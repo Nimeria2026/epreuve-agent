@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T15:33:32.891459Z",
+  "fin_utc": "2026-10-29T15:33:51.427996Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 11,
+  "jetons": {
+    "entree": 45759,
+    "entree_en_cache": 35696,
+    "sortie": 2739,
+    "entree_ecrite_en_cache": 10047,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.002983935,
+  "energie_wh": null,
+  "duree_secondes": 18.536531059999106,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r1.jsonl"
+}

@@ -7,7 +7,8 @@ Seul ce qu'un manifeste liste fonde un chiffre public. Le manifeste s'écrit ici
 
 1. le code doit être commité, son commit dans main, et porter une étiquette du protocole ; le dossier
    de la publication ne doit pas exister, une publication ne se modifie jamais ;
-2. les témoins passent sur tous les terrains, sur ce commit ; un seul écart, et rien ne se publie ;
+2. les témoins passent sur les terrains de la publication, ou un passage conforme sur la même
+   empreinte du code est repris ; un seul écart, et rien ne se publie ;
 3. les données se calculent (ease.donnees_publication), et la liste des runs retenus en sort, avec
    leur rôle : socle, tranche, gardien, τ²-bench ; les runs des témoins s'y ajoutent ;
 4. chaque run est copié réduit à ses tâches publiques, sans les journaux du candidat ; la part des
@@ -18,11 +19,10 @@ Seul ce qu'un manifeste liste fonde un chiffre public. Le manifeste s'écrit ici
 La publication se construit dans 99_local/publication/, puis prend sa place d'un seul coup : une
 publication interrompue reste un brouillon et n'entre jamais dans 08_publications.
 
-    make publier SUJET=premier_post TEMOINS_DE=AAAA-MM-JJ_constat
-
-reprend le passage des témoins d'une publication écrite sur le même code (règle 2) : entre son
-commit et celui-ci, rien n'a changé de ce que les témoins mettent à l'épreuve (HORS_DES_TEMOINS),
-sinon refus ; le manifeste dit d'où viennent ses témoins (JOURNAL, entrée 362).
+Les témoins sont ceux des terrains de la publication (TERRAINS_DES_SUJETS), passés en parallèle ou
+repris d'un passage conforme sur la même empreinte du code (ease.temoins.empreinte_du_code) ;
+TEMOINS=neufs les repasse. Le manifeste dit d'où ils viennent (cadrage du 2026-10-28, alléger les
+garde-fous, A1 et A2 ; JOURNAL, entrée 365).
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ import re
 import shutil
 import subprocess
 import sys
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -46,6 +46,7 @@ import yaml
 from ease.candidats import DOSSIER as DOSSIER_CANDIDATS
 from ease.chargement import racine_depot
 from ease.donnees_publication import DOSSIER_TAU2, donnees_constat, donnees_premier_post, donnees_video
+from ease.instantane_tau2 import InstantaneImpossible, chemin_instantane
 from ease.jouet import TACHES_JOUET
 from ease.taches import JEUX, taches_du_jeu
 from ease.textes_publies import TextesImpossibles, textes_controles
@@ -96,15 +97,20 @@ def _git(*arguments: str, dans: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def verifier_code(racine: Path) -> tuple[str, str]:
+def verifier_code(racine: Path, tolere: Sequence[str] = ()) -> tuple[str, str]:
     """Le commit du code et l'étiquette du protocole qu'il porte ; refuse un code modifié, un commit
-    hors de main, un commit sans étiquette du protocole (règle 4 de la section 8)."""
-    modifications = _git("status", "--porcelain", dans=racine)
+    hors de main, un commit sans étiquette du protocole (règle 4 de la section 8). tolere : les
+    chemins écrits par la même sortie, que make sortie laisse passer entre ses deux publications."""
+    modifications = _git("status", "--porcelain", "-z", "--untracked-files=all", dans=racine)
     if modifications.returncode != 0:
         raise PublicationImpossible(f"git status : {modifications.stderr.strip()}")
-    if modifications.stdout.strip():
-        nombre = len(modifications.stdout.strip().splitlines())
-        raise PublicationImpossible(f"le code a {nombre} modification(s) non commitée(s) ; commiter d'abord")
+    restes = [
+        entree
+        for entree in modifications.stdout.split("\0")
+        if entree.strip() and not (tolere and entree[3:].startswith(tuple(tolere)))
+    ]
+    if restes:
+        raise PublicationImpossible(f"le code a {len(restes)} modification(s) non commitée(s) ; commiter d'abord")
     commit = _git("rev-parse", "HEAD", dans=racine).stdout.strip()
     if _git("merge-base", "--is-ancestor", "HEAD", "main", dans=racine).returncode != 0:
         raise PublicationImpossible(f"le commit {commit[:7]} n'est pas dans main")
@@ -223,56 +229,74 @@ def _ecrire(chemin: Path, contenu: object) -> None:
     chemin.write_text(json.dumps(contenu, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def _calculer(sujet: str, racine: Path) -> dict[str, Any]:
+def _calculer(sujet: str, racine: Path, instantane: str | None = None, jour: str | None = None) -> dict[str, Any]:
+    """Les données d'une publication ; les scores publiés de τ²-bench lus dans l'instantané de ce jour,
+    le plus récent gardé sinon ; son mois, celui de jour, sa date (aujourd'hui sinon)."""
     runs, runs_tau2 = racine / "99_local" / "runs", racine / "99_local" / "runs_tau2"
+    try:
+        chemin = chemin_instantane(instantane, racine)
+    except InstantaneImpossible as erreur:
+        raise PublicationImpossible(f"τ²-bench : {erreur}") from erreur
     if sujet == "constat":
-        return donnees_constat(runs, dossier_runs_tau2=runs_tau2)
-    return donnees_premier_post(runs, dossier_runs_tau2=runs_tau2)
+        return donnees_constat(runs, dossier_runs_tau2=runs_tau2, instantane_tau2=chemin, jour=jour)
+    return donnees_premier_post(runs, dossier_runs_tau2=runs_tau2, instantane_tau2=chemin, jour=jour)
 
 
-def _temoins(racine: Path) -> list[tuple[str, str, bool]]:
-    from ease.temoins import conforme, passage_complet
-
-    return [(d.name, t.identifiant, conforme(t, r)) for t, d, r in passage_complet(racine / "99_local" / "runs")]
-
-
-HORS_DES_TEMOINS = (
-    "08_publications/",
-    "JOURNAL_PUBLIC.md",
-    "JOURNAL.md",
-    "00_docs/sources/",
-    "Makefile",
-    "02_ease/src/ease/publier.py",
-    "02_ease/tests/test_publier.py",
-)
-"""Ce que les témoins ne mettent pas à l'épreuve, et qui peut donc changer entre deux publications
-sans qu'ils se repassent : les publications, les journaux, les sources, et l'écriture d'une
-publication elle-même (le passage des témoins n'appelle ni make ni ce module)."""
+TERRAINS_DES_SUJETS: dict[str, tuple[str, ...]] = {
+    "constat": ("jouet", "pme", "pme_cachees", "dure", "dure_cachees"),
+    "premier_post": ("jouet", "pme"),
+}
+"""Les terrains dont les témoins valent pour une publication : le jouet, qui vérifie le harnais, et
+ceux d'où viennent ses tâches (le socle, ses cachées, la tranche dure de la v1 et ses cachées ; le
+gardien joue sur les tâches du socle). Choix G1 du cadrage du 2026-10-28, alléger les garde-fous ;
+make temoins sans argument garde le passage complet."""
 
 
-def temoins_repris(atelier: Path, racine: Path, publication: str) -> list[tuple[str, str, bool]]:
-    """Le passage des témoins d'une publication déjà écrite, repris pour une autre sur le même code :
-    les témoins vérifient le code, et entre son commit et HEAD n'a changé que ce qu'ils ne mettent pas
-    à l'épreuve (HORS_DES_TEMOINS), sinon refus. Ce passage était conforme, puisque la publication
-    s'est écrite (publier refuse un témoin en écart)."""
-    chemin = atelier / "08_publications" / publication / "manifeste.json"
-    if not chemin.is_file():
-        raise PublicationImpossible(f"aucune publication {publication} dont reprendre les témoins")
-    manifeste = cast(dict[str, Any], json.loads(chemin.read_text(encoding="utf-8")))
-    difference = _git("diff", "--name-only", str(manifeste["commit"]), "HEAD", dans=racine)
-    if difference.returncode != 0:
-        raise PublicationImpossible(f"git diff depuis {publication} : {difference.stderr.strip()}")
-    changes = [f for f in difference.stdout.splitlines() if f and not f.startswith(HORS_DES_TEMOINS)]
-    if changes:
-        raise PublicationImpossible(
-            f"le code a changé depuis {publication} ({len(changes)} fichier(s), dont {changes[0]}) : "
-            "les témoins se repassent"
-        )
-    lignes = cast(list[dict[str, Any]], manifeste["runs"])
-    passages = [(str(r["run"]), str(r["reference"]), True) for r in lignes if "temoin" in r["roles"]]
-    if not passages:
-        raise PublicationImpossible(f"{publication} ne liste aucun témoin")
-    return passages
+@dataclass(frozen=True)
+class Temoins:
+    """Le passage des témoins d'une publication : (run, témoin, conforme) pour chacun, et d'où il vient
+    (ses terrains, l'empreinte du code, repris ou fait pour elle), que le manifeste écrit."""
+
+    passages: list[tuple[str, str, bool]]
+    origine: dict[str, Any]
+
+
+def temoins_de_la_publication(
+    sujet: str,
+    racine: Path,
+    neufs: bool = False,
+    passer: Callable[[tuple[str, ...]], list[tuple[str, str, str, bool]]] | None = None,
+) -> Temoins:
+    """Les témoins des terrains d'une publication : un passage conforme déjà fait sur la même
+    empreinte du code, repris, ou un passage neuf, gardé sous cette empreinte (choix G2 du cadrage du
+    2026-10-28 : les témoins prouvent un code, pas un jour). neufs : passer quand même."""
+    from ease.temoins import empreinte_du_code, garder_si_meme_code, passage_garde
+
+    terrains = TERRAINS_DES_SUJETS[sujet]
+    empreinte = empreinte_du_code(racine)
+    garde = None if neufs else passage_garde(empreinte, terrains, racine)
+    if garde is None:
+        garde = (passer or _passer_les_temoins(racine))(terrains)
+        print(garder_si_meme_code(empreinte, garde, racine))
+        repris = False
+    else:
+        repris = True
+    return Temoins(
+        [(run, temoin, ok) for _, temoin, run, ok in garde],
+        {"terrains": list(terrains), "empreinte": empreinte, "repris": repris},
+    )
+
+
+def _passer_les_temoins(racine: Path) -> Callable[[tuple[str, ...]], list[tuple[str, str, str, bool]]]:
+    def passer(terrains: tuple[str, ...]) -> list[tuple[str, str, str, bool]]:
+        from ease.temoins import _nom_du_terrain, conforme, passage_complet  # pyright: ignore[reportPrivateUsage]
+
+        return [
+            (_nom_du_terrain(t), t.identifiant, d.name, conforme(t, r))
+            for t, d, r in passage_complet(racine / "99_local" / "runs", terrains)
+        ]
+
+    return passer
 
 
 def publier(
@@ -281,21 +305,26 @@ def publier(
     racine: Path,
     atelier: Path,
     calculer: Callable[[], dict[str, Any]],
-    temoins: Callable[[], Iterable[tuple[str, str, bool]]],
+    temoins: Callable[[], Iterable[tuple[str, str, bool]] | Temoins],
     textes: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
-    temoins_repris_de: str | None = None,
+    verifier: Callable[[dict[str, Any], dict[str, Any] | None], list[str]] | None = None,
+    tolere: Sequence[str] = (),
 ) -> Path:
     """Écrit la publication dans atelier/08_publications/<date>_<sujet>/ ; racine est le code qui la
-    calcule, l'atelier ou un poste de mesure, dont 99_local est celui de l'atelier."""
+    calcule, l'atelier ou un poste de mesure, dont 99_local est celui de l'atelier. verifier compare
+    les données et les textes à ce qui a été relu, avant que rien ne s'écrive (make sortie) ; tolere,
+    les chemins déjà écrits par la même sortie."""
     if sujet not in SUJETS:
         raise PublicationImpossible(f"sujet inconnu : {sujet} (connus : {', '.join(SUJETS)})")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         raise PublicationImpossible(f"date illisible : {date} (AAAA-MM-JJ)")
-    commit, etiquette = verifier_code(racine)
+    commit, etiquette = verifier_code(racine, tolere)
     dossier = atelier / "08_publications" / f"{date}_{sujet}"
     if dossier.exists():
         raise PublicationImpossible(f"{dossier.name} existe déjà : une publication ne se modifie jamais")
-    passages = list(temoins())
+    obtenus = temoins()
+    origine = obtenus.origine if isinstance(obtenus, Temoins) else None
+    passages = list(obtenus.passages if isinstance(obtenus, Temoins) else obtenus)
     ecarts = [f"{temoin} ({run})" for run, temoin, ok in passages if not ok]
     if ecarts:
         raise PublicationImpossible(f"témoins en écart, le banc se trompe : {', '.join(ecarts)}")
@@ -306,6 +335,8 @@ def publier(
             ecrits = textes(donnees)
         except TextesImpossibles as erreur:
             raise PublicationImpossible(f"textes refusés : {erreur}") from erreur
+    if verifier is not None and (differences := verifier(donnees, ecrits)):
+        raise PublicationImpossible(f"différent de ce qui a été relu : {' ; '.join(differences)}")
     retenus = runs_retenus(donnees)
     for run, temoin, _ in passages:
         retenus[run] = Retenu("runs", temoin, {"temoin"})
@@ -361,7 +392,7 @@ def publier(
             "commit": commit,
             "protocole": etiquette,
             "empreintes": empreintes,
-            **({"temoins_repris_de": temoins_repris_de} if temoins_repris_de else {}),
+            **({"temoins": origine} if origine else {}),
             "runs": lignes,
         },
     )
@@ -395,7 +426,10 @@ def main(arguments: list[str] | None = None) -> int:
     analyse.add_argument("sujet", choices=SUJETS, help="la publication")
     analyse.add_argument("--date", default=datetime.now(UTC).date().isoformat(), help="AAAA-MM-JJ, aujourd'hui sinon")
     analyse.add_argument(
-        "--temoins-de", default=None, help="AAAA-MM-JJ_sujet : reprendre les témoins de cette publication, même code"
+        "--temoins-neufs", action="store_true", help="passer les témoins même si un passage vaut pour ce code"
+    )
+    analyse.add_argument(
+        "--instantane", default=None, help="AAAA-MM-JJ : l'instantané de τ²-bench gardé ce jour, le plus récent sinon"
     )
     options = analyse.parse_args(arguments)
     racine = racine_depot()
@@ -406,12 +440,9 @@ def main(arguments: list[str] | None = None) -> int:
             options.date,
             racine,
             atelier,
-            lambda: _calculer(options.sujet, racine),
-            (lambda: temoins_repris(atelier, racine, options.temoins_de))
-            if options.temoins_de
-            else (lambda: _temoins(racine)),
+            lambda: _calculer(options.sujet, racine, options.instantane, options.date),
+            lambda: temoins_de_la_publication(options.sujet, racine, options.temoins_neufs),
             lambda donnees: textes_controles(options.sujet, donnees),
-            options.temoins_de,
         )
     except PublicationImpossible as erreur:
         print(f"Publication refusée : {erreur}", file=sys.stderr)

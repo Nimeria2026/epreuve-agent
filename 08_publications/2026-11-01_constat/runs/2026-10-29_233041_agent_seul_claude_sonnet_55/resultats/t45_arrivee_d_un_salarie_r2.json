@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t45_arrivee_d_un_salarie",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-30T00:18:39.044814Z",
+  "fin_utc": "2026-10-30T00:19:01.194677Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 54443,
+    "entree_en_cache": 52661,
+    "sortie": 2172,
+    "entree_ecrite_en_cache": 1764,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0314321,
+  "energie_wh": null,
+  "duree_secondes": 22.149859744000423,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t45_arrivee_d_un_salarie_r2.jsonl"
+}

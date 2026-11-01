@@ -1,0 +1,53 @@
+# L'agent seul (03_orchestrations) sur DeepSeek V4.1 Flash 1017, quantifié en IST-DAS 2,25 bits
+# (IQ2_XS, GSQ-RCO), servi sur le poste d'Alexandre par le moteur Strata (make strata-deepseek), la
+# carte, la mémoire vive et le disque ensemble ; fiche du moteur :
+# 02_ease/src/ease/moteurs/strata_deepseek41.md. Hors du constat v1. Copié de
+# agent_seul_qwen_flash_next_strata, par la procédure d'AGENTS.md ; mêmes réglages que
+# agent_seul_deepseek_flash_1017, le même modèle par l'API, pour comparer les deux. Les tâches
+# cachées restent sur le poste. Délai d'une exécution : 7 200 s, comme Flash-Next ; à environ 13 jetons
+# par seconde en génération (essai du 2026-10-30), le plus long essai de la tranche dure par l'API,
+# 72 342 jetons de sortie, représenterait une heure et demie de génération seule, sans la lecture
+# des consignes ni les outils : la marge sous 7 200 s se vérifiera sur les premiers runs.
+fiche:
+  identifiant: agent_seul_deepseek_flash_strata
+  nom: Agent seul sur DeepSeek V4.1 Flash 1017 (IST-DAS 2,25 bits, en local par Strata)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: deepseek-v4.1-flash-1017-ist-das-2.25bpw
+      fournisseur: local
+  # Les jetons se comptent ; l'électricité n'est relevée que pour la carte, pas la mémoire vive.
+  cout_mesurable: false
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: deepseek-v4.1-flash-1017-ist-das-2.25bpw
+      fournisseur: local
+      version_renvoyee: "?"
+      parametres:
+        reasoning_effort: high
+      tarif: null
+# Relevé du 2026-10-30 (strata --version, /v1/models) : Strata 0.2.8, moteur 0.1.54, contexte de
+# 131 072 jetons.
+machine:
+  systeme: Ubuntu 24.04
+  processeur: AMD Ryzen 9 7950X3D
+  carte_graphique: NVIDIA GeForce RTX 3090
+  service_modele: Strata 0.2.8 (moteur 0.1.54), contexte de 131 072 jetons
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/deepseek_flash_strata.yaml]
+  delai_secondes: 7200
+  sonde: null
+  creneau: null
+  energie: nvidia_smi
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/deepseek_flash_strata.yaml
+    # Le préréglage du moteur : un préréglage nouveau change l'empreinte, et les runs ne s'assemblent pas.
+    - 02_ease/src/ease/moteurs/strata_deepseek41.json

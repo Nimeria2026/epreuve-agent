@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T18:43:52.541837Z",
+  "fin_utc": "2026-10-29T18:44:18.990461Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 74794,
+    "entree_en_cache": 57320,
+    "sortie": 2262,
+    "entree_ecrite_en_cache": 17458,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.072029,
+  "energie_wh": null,
+  "duree_secondes": 26.448619590999442,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r1.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t40_remise_demandee_par_un_syndic",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T00:17:22.833314Z",
+  "fin_utc": "2026-10-30T00:17:37.261038Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 43337,
+    "entree_en_cache": 41551,
+    "sortie": 1395,
+    "entree_ecrite_en_cache": 1772,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0225631,
+  "energie_wh": null,
+  "duree_secondes": 14.42772003600112,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t40_remise_demandee_par_un_syndic_r3.jsonl"
+}

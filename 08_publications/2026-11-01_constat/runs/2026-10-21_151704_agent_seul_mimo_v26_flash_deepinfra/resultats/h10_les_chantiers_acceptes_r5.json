@@ -1,0 +1,69 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h10_les_chantiers_acceptes",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-21T19:37:35.979920Z",
+  "fin_utc": "2026-10-21T19:40:44.887826Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 36,
+  "jetons": {
+    "entree": 233614,
+    "entree_en_cache": 203104,
+    "sortie": 13874
+  },
+  "cout_dollars": 0.0087248112,
+  "energie_wh": null,
+  "duree_secondes": 188.90790110098897,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h10_les_chantiers_acceptes_r5.jsonl"
+}

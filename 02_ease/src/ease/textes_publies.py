@@ -40,8 +40,12 @@ ALIAS = {
     "DS": "agent_seul_deepseek_flash_1017",
     "QW": "agent_seul_qwen_local_100k",
     "FN": "agent_seul_qwen_flash_next_strata",
+    "MI": "agent_seul_mimo_v26_flash_deepinfra",
+    "HA": "agent_seul_claude_haiku_55",
+    "SO": "agent_seul_claude_sonnet_55",
+    "OP": "agent_seul_claude_opus_55",
 }
-"""Les noms courts des modèles mesurés dans un renvoi."""
+"""Les noms courts des modèles mesurés dans un renvoi ; MiMo et Claude pour le constat de novembre."""
 
 SUPPOSE = "suppose"
 """La clé des suppositions : ce que les textes affirment sans nombre, contrôlé sur les données."""

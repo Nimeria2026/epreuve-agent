@@ -1,0 +1,36 @@
+{
+  "run": "2026-10-30_023447_reproduction_tau2_claude_sonnet_55",
+  "tache": {
+    "identifiant": "airline_20",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-30T03:24:44.221459Z",
+  "fin_utc": "2026-10-30T03:24:49.336404Z",
+  "arret": "erreur_technique",
+  "detail_arret": "clôture sans note de τ²-bench, MCPError : τ²-bench n'a pas rendu de simulation",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 0.0,
+      "detail": "clôture sans note de τ²-bench, MCPError : τ²-bench n'a pas rendu de simulation"
+    }
+  ],
+  "score": 0.0,
+  "reussie": false,
+  "etapes": 2,
+  "jetons": {
+    "entree": 14085,
+    "entree_en_cache": 7023,
+    "sortie": 63,
+    "entree_ecrite_en_cache": 7054,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.018983299999999998,
+  "energie_wh": null,
+  "duree_secondes": 5.114940062005189,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_20_r2.jsonl"
+}

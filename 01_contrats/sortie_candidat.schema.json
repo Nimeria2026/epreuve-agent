@@ -63,7 +63,7 @@
     },
     "Jetons": {
       "title": "Jetons",
-      "description": "Jetons consommés. L'entrée compte aussi la part servie depuis le cache.",
+      "description": "Jetons consommés. L'entrée compte aussi la part servie depuis le cache, et celle écrite dans le cache. entree_ecrite_en_cache et au_dela_du_palier sont absents ou null quand l'API ne les donne pas, et dans les fichiers écrits avant le 2026-10-29.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -84,6 +84,89 @@
           ]
         },
         "entree_en_cache": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            }
+          ]
+        },
+        "sortie": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            }
+          ]
+        },
+        "entree_ecrite_en_cache": {
+          "description": "Part de l'entrée écrite dans le cache, payée à son propre prix (Anthropic, cache_creation_input_tokens).",
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "au_dela_du_palier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JetonsAuDelaDuPalier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "JetonsAuDelaDuPalier": {
+      "title": "JetonsAuDelaDuPalier",
+      "description": "Part des jetons venue des appels dont l'entrée, cache compris, dépasse le palier du tarif (Claude Haiku 5.5, au-delà de 100 000 jetons) ; ces appels se paient au prix du palier.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entree",
+        "entree_en_cache",
+        "entree_ecrite_en_cache",
+        "sortie"
+      ],
+      "properties": {
+        "entree": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            }
+          ]
+        },
+        "entree_en_cache": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            }
+          ]
+        },
+        "entree_ecrite_en_cache": {
           "anyOf": [
             {
               "type": "integer",

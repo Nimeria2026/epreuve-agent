@@ -118,6 +118,9 @@ def regles_resultat(resultat: ResultatExecution) -> list[str]:
     entree, cache = jetons.entree, jetons.entree_en_cache
     if isinstance(entree, int) and isinstance(cache, int) and cache > entree:
         erreurs.append("jetons : la part en cache dépasse l'entrée totale")
+    ecrits = jetons.entree_ecrite_en_cache
+    if isinstance(entree, int) and isinstance(cache, int) and isinstance(ecrits, int) and cache + ecrits > entree:
+        erreurs.append("jetons : les parts lue et écrite en cache dépassent l'entrée totale")
     return erreurs
 
 

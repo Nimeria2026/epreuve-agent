@@ -1,0 +1,21 @@
+# DeepSeek V4.1 Flash 1017, quantifié en IST-DAS 2,25 bits (IQ2_XS, GSQ-RCO, ISTA-DASLab), servi
+# sur le poste d'Alexandre par Strata 0.2.8, moteur 0.1.54 (make strata-deepseek), préréglage
+# deepseek41, sur le port 30002, avec la clé de la variable STRATA_API_KEY du .env (la même que pour
+# Flash-Next, vérifiée le 2026-10-30). Fiche du moteur : 02_ease/src/ease/moteurs/strata_deepseek41.md.
+# Réglages : ceux du candidat par l'API officielle (configurations/deepseek_flash.yaml), raisonnement
+# actif, effort high, pour comparer les deux. L'API les applique par défaut ; Strata, non : le
+# 2026-10-30, sans effort demandé, un appel avec outil est revenu sans raisonnement, et avec
+# reasoning_effort high, avec (99_local/strata_deepseek41_test_*.json). L'effort s'écrit donc ici.
+# Un appel à la fois : Strata ignore les requêtes en parallèle pour DeepSeek.
+role: agent
+modele: deepseek-v4.1-flash
+adresse: http://127.0.0.1:30002/v1
+cle_env: STRATA_API_KEY
+parametres:
+  reasoning_effort: high
+# Avec des outils, DeepSeek demande qu'on lui renvoie le raisonnement de chaque tour précédent ;
+# Strata le rend dans reasoning_content, comme l'API (essai du 2026-10-30).
+raisonnement_renvoye: reasoning_content
+# En local, 12,9 jetons par seconde sur une réponse de 1 500 jetons (essai du 2026-10-30).
+delai_appel_secondes: 3600
+tours_max: 60

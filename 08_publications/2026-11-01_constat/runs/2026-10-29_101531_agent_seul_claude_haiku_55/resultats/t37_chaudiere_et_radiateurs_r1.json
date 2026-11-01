@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t37_chaudiere_et_radiateurs",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T11:21:36.395677Z",
+  "fin_utc": "2026-10-29T11:22:02.248950Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 22,
+  "jetons": {
+    "entree": 184880,
+    "entree_en_cache": 162070,
+    "sortie": 4346,
+    "entree_ecrite_en_cache": 22784,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.0066443000000000006,
+  "energie_wh": null,
+  "duree_secondes": 25.853267277001578,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t37_chaudiere_et_radiateurs_r1.jsonl"
+}

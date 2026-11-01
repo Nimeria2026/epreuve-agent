@@ -84,10 +84,24 @@ export interface ResultatControle {
   detail: string | null;
 }
 /**
- * Jetons consommés. L'entrée compte aussi la part servie depuis le cache.
+ * Jetons consommés. L'entrée compte aussi la part servie depuis le cache, et celle écrite dans le cache. entree_ecrite_en_cache et au_dela_du_palier sont absents ou null quand l'API ne les donne pas, et dans les fichiers écrits avant le 2026-10-29.
  */
 export interface Jetons {
   entree: number | Inconnu;
   entree_en_cache: number | Inconnu;
+  sortie: number | Inconnu;
+  /**
+   * Part de l'entrée écrite dans le cache, payée à son propre prix (Anthropic, cache_creation_input_tokens).
+   */
+  entree_ecrite_en_cache?: number | Inconnu | null;
+  au_dela_du_palier?: JetonsAuDelaDuPalier | null;
+}
+/**
+ * Part des jetons venue des appels dont l'entrée, cache compris, dépasse le palier du tarif (Claude Haiku 5.5, au-delà de 100 000 jetons) ; ces appels se paient au prix du palier.
+ */
+export interface JetonsAuDelaDuPalier {
+  entree: number | Inconnu;
+  entree_en_cache: number | Inconnu;
+  entree_ecrite_en_cache: number | Inconnu;
   sortie: number | Inconnu;
 }

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Crochet git avant chaque commit, activé par « make installer-hooks » : la garde refuse un fichier
-# ajouté hors du plan arborescence.toml. Quelques secondes. Les tests complets tournent avant
+# ajouté hors du plan arborescence.toml, puis la garde du style une ligne de texte ajoutée hors du
+# style de l'atelier (verifier_style.py ; JOURNAL, entrée 370). Quelques secondes. Les tests complets tournent avant
 # chaque poussée (crochet pre-push) et à la demande (make tests), et non plus à chaque commit
 # (ADR 0007, JOURNAL, cent-quatre-vingt-quinzième entrée) ; avant un commit, la séance lance au
 # premier plan les tests de ce qu'elle a touché et dit lesquels.
@@ -11,3 +12,5 @@ cd "$racine" || exit 1
 
 python3 09_outillage/garde/verifier_arborescence.py --indexe || exit 1
 echo "Crochet : arborescence conforme."
+python3 09_outillage/garde/verifier_style.py --indexe || exit 1
+echo "Crochet : style conforme."

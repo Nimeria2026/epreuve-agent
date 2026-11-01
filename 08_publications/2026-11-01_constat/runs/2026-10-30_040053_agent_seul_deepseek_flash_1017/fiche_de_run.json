@@ -1,0 +1,62 @@
+{
+ "identifiant": "2026-10-30_040053_agent_seul_deepseek_flash_1017",
+ "debut_utc": "2026-10-30T04:00:53.785162Z",
+ "fin_utc": "2026-10-30T04:05:34.387628Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_deepseek_flash_1017",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "deepseek-flash",
+    "fournisseur": "DeepSeek",
+    "version_renvoyee": "deepseek-flash",
+    "parametres": {},
+    "tarif": {
+     "entree_dollars_par_million": 0.15,
+     "entree_en_cache_dollars_par_million": 0.003,
+     "sortie_dollars_par_million": 0.6,
+     "source": "https://api-docs.deepseek.com/quick_start/pricing",
+     "releve_le": "2026-10-21",
+     "entree_ecrite_en_cache_dollars_par_million": null,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:325709baa8f9e4480d8f04265bc9657002b109a65f30d356545f47733ae11cbd",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3,
+    "empreinte_complement": "sha256:b572614019f33164f4a03dd255c1050691a3d8de1db199d82ec1354515f54ed9"
+   },
+   {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3,
+    "empreinte_complement": "sha256:e3fee7300061be44a6ed40367438be484d200e2d3b7df02acfe885fcc2bce73d"
+   }
+  ],
+  "empreinte": "sha256:58ceba3b11439201292c289d83418d5312d712598726cc58531e0c1054bce045"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

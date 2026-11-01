@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_210941_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-22T22:21:37.849181Z",
+  "fin_utc": "2026-10-22T22:22:07.301871Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 50265,
+    "entree_en_cache": 43392,
+    "sortie": 1377
+  },
+  "cout_dollars": 0.0014692776000000004,
+  "energie_wh": null,
+  "duree_secondes": 29.452684488962404,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r5.jsonl"
+}

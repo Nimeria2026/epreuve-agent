@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t37_chaudiere_et_radiateurs",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T19:53:37.911988Z",
+  "fin_utc": "2026-10-29T19:54:34.512918Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 24,
+  "jetons": {
+    "entree": 221927,
+    "entree_en_cache": 202765,
+    "sortie": 3036,
+    "entree_ecrite_en_cache": 19132,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.197053,
+  "energie_wh": null,
+  "duree_secondes": 56.60092590799468,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t37_chaudiere_et_radiateurs_r3.jsonl"
+}

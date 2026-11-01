@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t22_relances_fournisseurs",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T10:52:06.481522Z",
+  "fin_utc": "2026-10-29T10:52:21.220772Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 46399,
+    "entree_en_cache": 37099,
+    "sortie": 2276,
+    "entree_ecrite_en_cache": 9284,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.00267109,
+  "energie_wh": null,
+  "duree_secondes": 14.739245167000263,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t22_relances_fournisseurs_r2.jsonl"
+}

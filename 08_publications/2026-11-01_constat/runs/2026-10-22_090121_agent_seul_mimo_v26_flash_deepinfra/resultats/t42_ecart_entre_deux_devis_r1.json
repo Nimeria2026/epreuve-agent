@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t42_ecart_entre_deux_devis",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-22T14:14:39.372450Z",
+  "fin_utc": "2026-10-22T14:16:22.146657Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 104141,
+    "entree_en_cache": 90368,
+    "sortie": 3110
+  },
+  "cout_dollars": 0.0030520504000000007,
+  "energie_wh": null,
+  "duree_secondes": 102.77420215902384,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t42_ecart_entre_deux_devis_r1.jsonl"
+}

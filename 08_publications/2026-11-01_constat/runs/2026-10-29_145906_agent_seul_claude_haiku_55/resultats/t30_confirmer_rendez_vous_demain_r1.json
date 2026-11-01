@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t30_confirmer_rendez_vous_demain",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T15:27:57.074563Z",
+  "fin_utc": "2026-10-29T15:28:22.333228Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 25,
+  "jetons": {
+    "entree": 100287,
+    "entree_en_cache": 75324,
+    "sortie": 5513,
+    "entree_ecrite_en_cache": 24947,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.0066297150000000004,
+  "energie_wh": null,
+  "duree_secondes": 25.258659925999382,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t30_confirmer_rendez_vous_demain_r1.jsonl"
+}

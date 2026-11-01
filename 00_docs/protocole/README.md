@@ -8,7 +8,13 @@ plus : la cinquième sorte de faute grave nommée dans le tableau de lecture, le
 public, les chemins complets des fichiers cités, ce que dit une fourchette sans aucun essai raté,
 ce que contrôle τ²-bench, pourquoi il garde, comme les fautes graves, la fourchette de Wilson, les
 tâches sur lesquelles se lit l'horizon, cachées comprises, et le contexte de Qwen 3.8 27B sur
-τ²-bench et sur l'horizon.
+τ²-bench et sur l'horizon. Le 2026-10-29, une règle s'ajoute pour un cas que le tableau des arrêts
+laissait entre deux lignes, l'appel au modèle resté sans aucune réponse : la tâche se refait une
+fois (partie 3 ; journal public, entrée 5). Aucun chiffre publié n'en change.
+Le 2026-11-01, avec le constat de novembre, la partie 7 dit que Claude, avec qui les tâches sont
+écrites, est aussi mesuré, et date du constat d'octobre ses chiffres des tâches cachées ; la partie
+5, qu'une courbe qui monte n'a pas d'horizon lisible, et ce que le coût compte du tarif de Claude
+(journal public, entrée 7).
 
 ## 1. En une page
 
@@ -187,6 +193,16 @@ Un essai se déroule ainsi (`02_ease/src/ease/executeur.py`, `02_ease/src/ease/c
 | `delai_depasse` | le candidat a dépassé son délai, ou un appel à son modèle le sien | un échec, compté aussi à part |
 | `erreur_technique` | une panne sans rapport avec l'agent : une API qui refuse, une coupure | hors du taux, compté à part |
 
+Un appel au modèle resté sans aucune réponse dans son délai tient des deux dernières lignes : on ne
+sait pas si le fournisseur a calé ou si le modèle écrivait encore. Depuis le 2026-10-29, pour tous
+les modèles, l'essai garde son arrêt `delai_depasse`, mais la tâche se refait une fois, ses cinq
+essais dans une série plus récente, que le rapport retient à la place de la première (partie 5,
+« Les essais retenus ») ; si l'absence de réponse revient dans la série refaite, elle compte en
+échec. Le délai du candidat entier reste un échec de l'agent, sans reprise. `make sans-reponse`
+dit les tâches à refaire, les cachées sans leur nom, et la publication d'un constat refuse un lot
+qui en a encore (`02_ease/src/ease/sans_reponse.py`). Les tâches refaites ainsi sont dites dans le
+journal public.
+
 5. EASE lit l'état final de l'entreprise et passe les contrôles (partie 4).
 
 L'essai est réussi quand l'agent s'est arrêté de lui-même et que chaque contrôle vaut 1 : c'est la
@@ -286,7 +302,8 @@ Pour chaque agent et chaque tâche, le rapport prend les essais de la version co
 dans la série la plus récente qui les contient tous, au nombre d'essais demandé, cinq par défaut.
 Il refuse de mêler des séries dont la configuration, les consignes, la machine, l'état initial de
 l'entreprise ou le nombre d'essais diffèrent. Les essais rejoués (partie 8) n'entrent jamais dans
-un rapport.
+un rapport. Une tâche se refait dans une série plus récente après
+un appel au modèle resté sans réponse, une fois (partie 3).
 
 Une référence peut tenir en deux candidats déclarés qui ne diffèrent que par le contexte de leur
 serveur et leurs délais : Qwen 3.8 27B, à 102 400 jetons, et le même à 40 960 jetons pour les
@@ -348,7 +365,7 @@ Tasks*). Chaque essai est un point, la durée de sa tâche en abscisse, en logar
 réussite en ordonnée ; une courbe logistique est ajustée par maximum de vraisemblance, avec une
 pénalité faible (0,1) sur ses deux paramètres. L'horizon à 50 % est la durée jusqu'où la courbe
 reste au-dessus d'une chance sur deux, lue dans la plage des tâches mesurées : au-delà de la plus
-longue, le constat écrit « au-delà de » sa durée. Sa fourchette vient du bootstrap à deux niveaux,
+longue, le constat écrit « au-delà de » sa durée. Une courbe qui monte n'a pas d'horizon lisible : l'horizon suppose une réussite qui baisse quand la tâche s'allonge, et sa lecture ne dépendrait que du point de départ de la courbe. Le constat le dit, sauf si toute la bande à 95 % reste au-dessus d'une chance sur deux dans la plage : il écrit alors « au-delà de » la plus longue. Sa fourchette vient du bootstrap à deux niveaux,
 la courbe refaite à chaque tirage (`02_ease/src/ease/horizon.py`). Le rapport donne aussi l'horizon
 à 80 %.
 
@@ -377,7 +394,9 @@ rien exécuter.
 ### Le coût et l'énergie
 
 Le coût d'un essai est le nombre de jetons lus, lus en cache et écrits, au tarif noté dans la fiche
-du candidat avec sa source et sa date. DeepSeek se mesure aux heures creuses de son tarif : une
+du candidat avec sa source et sa date. Quand le tarif en a, il compte aussi l'écriture en cache, à son
+prix, et un palier : au-delà d'un seuil de jetons d'entrée par appel, tout l'appel passe au prix du
+palier (Claude Haiku 5.5, au-delà de 100 000 jetons). DeepSeek se mesure aux heures creuses de son tarif : une
 série s'arrête avant tout essai qui toucherait les heures pleines, de 1 h à 4 h et de 6 h à 10 h
 UTC en semaine (`02_ease/src/ease/creneaux.py`). Pour un modèle local, le coût est l'électricité :
 un wattmètre lit la puissance de la carte graphique toutes les 500 millisecondes
@@ -461,7 +480,7 @@ d'ailleurs.
 **L'entreprise est fictive, et écrite par nous.** Les tâches ressemblent au travail d'un bureau et
 renvoient chacune à une fiche ROME ; elles n'ont pas été relues par des salariés d'entreprises
 réelles. Le banc, ses tâches et leurs contrôles sont écrits par Alexandre Do avec Claude, un modèle
-d'Anthropic ; Claude n'est pas parmi les agents mesurés. Une entreprise réelle a d'autres outils et d'autres données : un agent
+d'Anthropic ; Claude est aussi mesuré depuis le constat de novembre 2026 (journal public, entrée 7) : un avantage de Claude sur ces énoncés n'est pas exclu. Une entreprise réelle a d'autres outils et d'autres données : un agent
 peut y faire mieux ou moins bien. Domivelle et Négovelle servent à
 voir un réglage involontaire sur Calorelle, sans pouvoir l'exclure.
 
@@ -501,7 +520,7 @@ top_p 0,95, top_k 20). Une autre configuration du même modèle peut donner d'au
 **DeepSeek a pu voir les tâches cachées.** Mesurer DeepSeek envoie les tâches cachées à son API,
 depuis le 2026-10-09 au moins, et sa politique lui permet d'entraîner ses modèles sur ce qu'elle
 reçoit. Une version de DeepSeek sortie après cette date a pu les apprendre ; un constat qui la
-mesure le dit. C'est le cas de la version 1017, sortie le 17 octobre 2026. Sur le socle, elle réussit
+mesure le dit. C'est le cas de la version 1017, sortie le 17 octobre 2026. Au constat d'octobre 2026, sur le socle, elle réussit
 99 essais sur 100 aux tâches cachées et 310 sur 315 aux publiques ; Qwen 3.8 27B, qui ne les a
 jamais reçues, 98 sur 100 et 284 sur 315 ; Qwen3.8-Flash-Next, local lui aussi, 97 sur 100 et 291
 sur 315. Les trois font mieux sur les cachées : 98,0 % des essais contre 93,7 %, un écart de 1,7

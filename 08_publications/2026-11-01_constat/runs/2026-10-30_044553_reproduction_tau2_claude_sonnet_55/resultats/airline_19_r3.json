@@ -1,0 +1,36 @@
+{
+  "run": "2026-10-30_044553_reproduction_tau2_claude_sonnet_55",
+  "tache": {
+    "identifiant": "airline_19",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T04:46:46.617072Z",
+  "fin_utc": "2026-10-30T04:47:07.568576Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 1.0,
+      "detail": "τ²-bench : récompense 1 ; fin user_stop ; base égale à la cible ; phrases dites 0 sur 0"
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 68453,
+    "entree_en_cache": 65659,
+    "sortie": 1144,
+    "entree_ecrite_en_cache": 2768,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0249779,
+  "energie_wh": null,
+  "duree_secondes": 20.951491211002576,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_19_r3.jsonl"
+}

@@ -1,0 +1,64 @@
+{
+  "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t54_deux_remises_pour_un_syndic",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-30T00:21:47.355791Z",
+  "fin_utc": "2026-10-30T00:22:16.815272Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 22,
+  "jetons": {
+    "entree": 104433,
+    "entree_en_cache": 101469,
+    "sortie": 2940,
+    "entree_ecrite_en_cache": 2942,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0469459,
+  "energie_wh": null,
+  "duree_secondes": 29.459476834999805,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t54_deux_remises_pour_un_syndic_r4.jsonl"
+}

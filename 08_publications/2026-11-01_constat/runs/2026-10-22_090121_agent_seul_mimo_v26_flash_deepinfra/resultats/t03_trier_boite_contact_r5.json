@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-22T09:17:57.783783Z",
+  "fin_utc": "2026-10-22T09:19:13.428336Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 25,
+  "jetons": {
+    "entree": 76786,
+    "entree_en_cache": 67872,
+    "sortie": 2681
+  },
+  "cout_dollars": 0.0021886816,
+  "energie_wh": null,
+  "duree_secondes": 75.64454922999721,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r5.jsonl"
+}

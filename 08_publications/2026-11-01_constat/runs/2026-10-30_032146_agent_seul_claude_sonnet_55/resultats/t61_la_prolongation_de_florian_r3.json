@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-30_032146_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T03:22:36.606026Z",
+  "fin_utc": "2026-10-30T03:22:59.159589Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 37033,
+    "entree_en_cache": 35952,
+    "sortie": 2142,
+    "entree_ecrite_en_cache": 1067,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0277107,
+  "energie_wh": null,
+  "duree_secondes": 22.553559342006338,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t61_la_prolongation_de_florian_r3.jsonl"
+}

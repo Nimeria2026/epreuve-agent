@@ -1,0 +1,62 @@
+{
+ "identifiant": "2026-10-30_021042_agent_seul_claude_sonnet_55",
+ "debut_utc": "2026-10-30T02:10:42.258609Z",
+ "fin_utc": "2026-10-30T02:14:27.520017Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_claude_sonnet_55",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "claude-sonnet-5-5",
+    "fournisseur": "Anthropic",
+    "version_renvoyee": "claude-sonnet-5-5",
+    "parametres": {
+     "max_tokens": 128000.0,
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    "tarif": {
+     "entree_dollars_par_million": 2.0,
+     "entree_en_cache_dollars_par_million": 0.1,
+     "sortie_dollars_par_million": 10.0,
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "releve_le": "2026-10-29",
+     "entree_ecrite_en_cache_dollars_par_million": 2.5,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:af25210bd61bf5426d09e0104de7802805e17b6377c99a69c58245951827d5ef",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t14_grand_tri_contact",
+    "version": 4,
+    "empreinte_complement": "sha256:24e452abbc646d8d173f48ea159bd024a5e2a159394dabea639476583d17564f"
+   }
+  ],
+  "empreinte": "sha256:828f7d53e7adcb13689d76e58113c4e18b28b7da3d9ff6e0daf562cc5cd853e9"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

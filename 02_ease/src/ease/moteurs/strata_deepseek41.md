@@ -1,0 +1,110 @@
+# Fiche du moteur : Strata, DeepSeek V4.1 Flash 1017 (IST-DAS 2,25 bits)
+
+Fiche officielle du serveur de modèle du candidat `agent_seul_deepseek_flash_strata`. Relevée le
+2026-10-30 sur le poste de mesure, par `strata --version`, `strata update --check`, `strata launch
+--plan`, le préréglage de lancement et le journal du moteur (JOURNAL, entrée 404). Le préréglage tel
+que Strata le garde est à côté, sans sa clé : `strata_deepseek41.json`.
+
+## Le modèle et le moteur
+
+- Modèle : DeepSeek-V4.1-Flash-1017, quantifié par ISTA-DASLab en GSQ-RCO, jeu IST-DAS 2,25 bits
+  (IQ2_XS), le plus gros des trois jeux du dépôt (2,00 et 1,75 bits pour les autres) : 155 Go de
+  modèle en quatre fichiers (`DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XS-0000N-of-00004.gguf`, de
+  36 771 591 232 à 39 535 776 992 octets), la table n-gramme commune (`DeepSeek-V4.1-Flash-Engram-
+  IQ4_NL.gguf`, 110 595 290 816 octets) et le petit modèle DSpark (7 976 914 240 octets), en tout
+  274 Go, dans `~/Modeles/strata/models/` ; le paquet que Strata en tire :
+  `~/Modeles/strata/packs/deepseek-v4.1-flash-ist-das-2.25bpw`. Le plan de Strata du 2026-10-30 le
+  donne à environ 7,3 % au-dessus de la perplexité du modèle d'origine, 2 à 3 % sur le code et le
+  travail d'agent ; la sortie de ce plan n'a pas été gardée.
+- Strata 0.2.8 (build 0.1.54), moteur DeepSeek 0.1.54, CUDA 13, mis à jour le 2026-10-30 depuis
+  0.2.4.2 par `strata update` (démarrage de test réussi). L'ancien moteur est gardé (`strata
+  components rollback`) et l'installation 0.2.4.2 entière est copiée dans
+  `~/Modeles/strata/sauvegardes/strata_0.2.4.2_2026-10-30/`.
+- Machine : AMD Ryzen 9 7950X3D (16 cœurs, 32 fils), 62 Gio de mémoire vive (les fiches du 26 octobre
+  en notent 60, pour la même machine), NVIDIA GeForce RTX 3090 (24 Gio), disque NVMe FIKWOT FN970 de
+  2 To, Ubuntu 24.04.
+
+## Le préréglage « deepseek41 »
+
+Créé le 2026-10-30 par `strata launch --family deepseek41 --model ist-das-2.25bpw --context 128k
+--vision off --access local --port 30002 --tune quick --save-preset deepseek41`.
+
+| Choix | Valeur |
+|---|---|
+| Contexte | 131 072 jetons |
+| Images | coupées |
+| Qualité | pleine, six experts par mot : le choix de Strata sur ce poste, que le préréglage ne fixe pas |
+| Requêtes en parallèle | une seule, selon le plan de Strata |
+| Réglage | rapide ; aucun préréglage de réglage enregistré (`strata presets list` ne connaît que flash-next) |
+| Accès | cet ordinateur seul, port 30002, clé d'API (celle de STRATA_API_KEY dans le .env) |
+| Nom servi | `deepseek-v4.1-flash` (`/v1/models`) |
+
+Ce que le moteur exécute alors, relevé dans son journal le 2026-10-30 :
+
+```
+strata-dsv41 --serve --pack ~/Modeles/strata/packs/deepseek-v4.1-flash-ist-das-2.25bpw \
+  --max-context 131072 --eos 1 --vision off --dspark auto --dspark-conf 0.65
+```
+
+Et comment il place le modèle, d'après le même journal :
+
+- sur la carte : les couches et la tête (5,86 Go), 1 407 des 15 360 experts (14,07 Go) ; 546 Mio
+  restent libres ;
+- en mémoire vive : une réserve de 38,4 Go pour les experts les plus sollicités (3 376 places),
+  dimensionnée par Strata sur les 50,4 Go libres après les poids de la carte (51,6 Go avant) ;
+- sur le disque : le reste des 13 953 experts calculés par le processeur, lus en place dans les
+  fichiers du modèle ;
+- DSpark n'est pas chargé : les experts sont bien plus gros que la carte, et sa vérification ne
+  gagnerait rien.
+
+## Ce que donnent les premiers appels, le 2026-10-30
+
+- Un appel avec un outil revient au format attendu par l'agent (`tool_calls`, `finish_reason:
+  tool_calls`) ; le raisonnement, dans `reasoning_content`, comme l'API officielle.
+- Sans effort de raisonnement demandé, cet appel est revenu sans raisonnement ; avec
+  `reasoning_effort: high`, avec. L'API officielle raisonne par défaut avec l'effort high : la
+  configuration du candidat le demande donc (`configurations/deepseek_flash_strata.yaml`).
+- Génération : 9 à 10 jetons par seconde sur les réponses courtes, 13,5 à 13,9 sur les longues.
+  Lecture d'une consigne neuve : lente, 9 à 23 jetons par seconde sur ces petits essais ; le cache
+  de conversation reprend ce qui a déjà été lu (1 042 jetons sur 1 059 au tour suivant).
+
+## Lancer, vérifier, arrêter
+
+```
+make strata-deepseek                          # vérifie, montre le plan, lance avec le moniteur
+strata launch --status                        # ce qui tourne
+strata launch --stop --preset deepseek41      # l'arrêter
+```
+
+`make strata-deepseek` (`09_outillage/scripts/servir_strata_deepseek.sh`) lance le préréglage en
+redisant ses choix (contexte, images, accès, port). Avant, il refuse :
+
+- un Strata d'une autre version, ou un préréglage de lancement qui diffère de
+  `strata_deepseek41.json` par ses choix (`09_outillage/scripts/verifier_strata.py deepseek41`) ;
+- une carte qui n'a pas 23 000 Mio libres, moins de 50 000 Mio de mémoire vive disponibles, ou un
+  port 30002 déjà pris.
+
+## Ce que les runs en gardent
+
+- La fiche de chaque run note la machine (« Strata 0.2.8 (moteur 0.1.54), contexte de 131 072
+  jetons ») et l'empreinte des consignes, qui compte la configuration de l'agent et
+  `strata_deepseek41.json`. Un préréglage nouveau change donc cette empreinte : ses runs ne
+  s'assemblent pas avec les anciens.
+- L'électricité relevée est celle de la carte seule ; la mémoire vive, le processeur et le disque,
+  qui portent la plus grande part du modèle, n'y sont pas.
+
+## Limites
+
+- Un run à la fois, et Strata seul : aucun run par API à côté, et ni Flash-Next ni Qwen 27B
+  chargés. La mémoire vive libre au lancement dimensionne la réserve des experts : moins de mémoire
+  ne change pas le modèle servi, seulement la vitesse, donc la marge sous les délais
+  (3 600 s par appel, 7 200 s par exécution).
+- La lecture des consignes neuves est lente ; le cache de conversation la limite d'un tour à
+  l'autre, pas entre deux essais.
+- La garde ne contrôle ni les fichiers du modèle ni le moteur au-delà de la version de Strata :
+  les tailles ci-dessus permettent de les revérifier.
+- Ce candidat mesure le modèle compressé à 2,25 bits, pas celui de l'API : un écart entre les deux
+  peut venir de la compression.
+- Les poids sont ceux de la version 1017, celle que l'API sert sous ce nom. Mesurer en local garde
+  les tâches cachées sur le poste pour la suite ; cela ne change rien au fait que la version mesurée
+  a pu les voir par l'API (limites du constat de novembre).

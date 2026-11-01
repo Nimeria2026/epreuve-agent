@@ -1,0 +1,64 @@
+{
+  "run": "2026-10-29_222644_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T00:04:09.846288Z",
+  "fin_utc": "2026-10-30T00:07:19.376907Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 110,
+  "jetons": {
+    "entree": 421410,
+    "entree_en_cache": 371141,
+    "sortie": 21085,
+    "entree_ecrite_en_cache": 50237,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.7472411999999999,
+  "energie_wh": null,
+  "duree_secondes": 189.530614755,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r3.jsonl"
+}

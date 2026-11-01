@@ -196,7 +196,7 @@
     },
     "Tarif": {
       "title": "Tarif",
-      "description": "Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour.",
+      "description": "Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour. Le prix d'écriture en cache et le palier manquent aux fiches écrites avant le 2026-10-29.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -235,6 +235,31 @@
           "type": "string",
           "format": "date",
           "description": "Date du relevé des prix."
+        },
+        "entree_ecrite_en_cache_dollars_par_million": {
+          "description": "Prix de l'entrée écrite dans le cache, quand il diffère de celui de l'entrée (Anthropic : 1,25 fois l'entrée pour 5 minutes) ; null ou absent sans écriture payée à part.",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/Inconnu"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "palier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TarifDuPalier"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -281,14 +306,29 @@
         "parametres": {
           "type": "object",
           "additionalProperties": {
-            "type": [
-              "number",
-              "string",
-              "boolean",
-              "null"
+            "anyOf": [
+              {
+                "type": [
+                  "number",
+                  "string",
+                  "boolean",
+                  "null"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
             ]
           },
-          "description": "Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement."
+          "description": "Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement ; un réglage peut être un objet de valeurs simples, comme cache_control chez Anthropic."
         },
         "tarif": {
           "anyOf": [
@@ -669,6 +709,42 @@
           "type": "string",
           "minLength": 1,
           "description": "Logiciel qui sert le modèle et sa version, par exemple vLLM."
+        }
+      }
+    },
+    "TarifDuPalier": {
+      "title": "TarifDuPalier",
+      "description": "Prix des appels dont l'entrée, cache compris, dépasse le seuil (Claude Haiku 5.5 : 100 000 jetons) ; tout l'appel se paie alors à ces prix.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seuil_entree",
+        "entree_dollars_par_million",
+        "entree_en_cache_dollars_par_million",
+        "entree_ecrite_en_cache_dollars_par_million",
+        "sortie_dollars_par_million"
+      ],
+      "properties": {
+        "seuil_entree": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Entrée, cache compris, au-delà de laquelle le palier s'applique ; le même que palier_entree dans la configuration du modèle."
+        },
+        "entree_dollars_par_million": {
+          "type": "number",
+          "minimum": 0
+        },
+        "entree_en_cache_dollars_par_million": {
+          "type": "number",
+          "minimum": 0
+        },
+        "entree_ecrite_en_cache_dollars_par_million": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sortie_dollars_par_million": {
+          "type": "number",
+          "minimum": 0
         }
       }
     }

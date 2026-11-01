@@ -43,3 +43,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 include = ["02_ease/src", "02_ease/tests", "03_orchestrations/src", "03_orchestrations/tests", "04_eke/src", "04_eke/tests", "11_bancs_publics/src", "11_bancs_publics/tests", "09_outillage"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
+
+[[tool.pyright.executionEnvironments]]
+# Les scripts de l'outillage s'importent entre eux (preparer_public.py lit exporter_public.py).
+root = "09_outillage/scripts"
+extraPaths = ["09_outillage/scripts"]

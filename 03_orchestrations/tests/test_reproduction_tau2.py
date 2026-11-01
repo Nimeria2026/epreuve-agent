@@ -224,6 +224,9 @@ def test_les_configurations_de_reproduction_portent_les_reglages_de_tau2() -> No
     """Température 0 et tool_choice auto, comme l'agent de τ²-bench 1.0.1 ; le reste comme l'agent seul."""
     lues = {chemin.stem: lire_configuration(chemin) for chemin in sorted(CONFIGURATIONS_TAU2.glob("*.yaml"))}
     assert sorted(lues) == [
+        "claude_haiku_55",
+        "claude_opus_55",
+        "claude_sonnet_55",
         "deepseek_flash",
         "mimo_v26_flash_deepinfra",
         "qwen_flash_next_strata",
@@ -234,8 +237,13 @@ def test_les_configurations_de_reproduction_portent_les_reglages_de_tau2() -> No
     # Flash-Next sous Strata comme lui.
     assert lues["qwen_local_100k"].delai_appel_secondes == 3600
     assert lues["qwen_flash_next_strata"].delai_appel_secondes == 3600
-    assert all(c.parametres == {"temperature": 0.0, "tool_choice": "auto"} for c in lues.values())
+    # Claude refuse ou fait omettre la température : seul tool_choice reste, avec max_tokens et le cache
+    # de son agent seul (cadrage du 2026-10-29, R6).
     seul = RACINE / "03_orchestrations" / "src" / "orchestrations" / "configurations"
+    claude = ("claude_haiku_55", "claude_opus_55", "claude_sonnet_55")
+    for nom in claude:
+        assert lues[nom].parametres == {**lire_configuration(seul / f"{nom}.yaml").parametres, "tool_choice": "auto"}
+    assert all(c.parametres == {"temperature": 0.0, "tool_choice": "auto"} for n, c in lues.items() if n not in claude)
     for nom, configuration in lues.items():
         reference = lire_configuration(seul / f"{nom}.yaml")
         assert (configuration.modele, configuration.adresse, configuration.cle_env) == (
@@ -244,3 +252,4 @@ def test_les_configurations_de_reproduction_portent_les_reglages_de_tau2() -> No
             reference.cle_env,
         )
         assert configuration.raisonnement_renvoye == reference.raisonnement_renvoye
+        assert (configuration.api, configuration.palier_entree) == (reference.api, reference.palier_entree)

@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T17:58:36.202777Z",
+  "fin_utc": "2026-10-29T17:59:20.186809Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 23,
+  "jetons": {
+    "entree": 64508,
+    "entree_en_cache": 53844,
+    "sortie": 3327,
+    "entree_ecrite_en_cache": 10646,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.1306108,
+  "energie_wh": null,
+  "duree_secondes": 43.98402882100345,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r5.jsonl"
+}

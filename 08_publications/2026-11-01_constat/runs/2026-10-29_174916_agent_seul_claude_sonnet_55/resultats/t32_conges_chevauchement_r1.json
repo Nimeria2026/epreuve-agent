@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T19:13:39.679758Z",
+  "fin_utc": "2026-10-29T19:14:00.824163Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 47460,
+    "entree_en_cache": 36970,
+    "sortie": 1840,
+    "entree_ecrite_en_cache": 10474,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.048314,
+  "energie_wh": null,
+  "duree_secondes": 21.144402120997256,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r1.jsonl"
+}

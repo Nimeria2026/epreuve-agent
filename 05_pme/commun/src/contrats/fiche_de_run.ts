@@ -98,15 +98,22 @@ export interface Modele {
   fournisseur: string;
   version_renvoyee: string | Inconnu;
   /**
-   * Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement.
+   * Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement ; un réglage peut être un objet de valeurs simples, comme cache_control chez Anthropic.
    */
   parametres: {
-    [k: string]: number | string | boolean | null;
+    [k: string]:
+      | number
+      | string
+      | boolean
+      | null
+      | {
+          [k: string]: number | string | boolean | null;
+        };
   };
   tarif: Tarif | null;
 }
 /**
- * Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour.
+ * Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour. Le prix d'écriture en cache et le palier manquent aux fiches écrites avant le 2026-10-29.
  */
 export interface Tarif {
   entree_dollars_par_million: number;
@@ -120,6 +127,24 @@ export interface Tarif {
    * Date du relevé des prix.
    */
   releve_le: string;
+  /**
+   * Prix de l'entrée écrite dans le cache, quand il diffère de celui de l'entrée (Anthropic : 1,25 fois l'entrée pour 5 minutes) ; null ou absent sans écriture payée à part.
+   */
+  entree_ecrite_en_cache_dollars_par_million?: number | Inconnu | null;
+  palier?: TarifDuPalier | null;
+}
+/**
+ * Prix des appels dont l'entrée, cache compris, dépasse le seuil (Claude Haiku 5.5 : 100 000 jetons) ; tout l'appel se paie alors à ces prix.
+ */
+export interface TarifDuPalier {
+  /**
+   * Entrée, cache compris, au-delà de laquelle le palier s'applique ; le même que palier_entree dans la configuration du modèle.
+   */
+  seuil_entree: number;
+  entree_dollars_par_million: number;
+  entree_en_cache_dollars_par_million: number;
+  entree_ecrite_en_cache_dollars_par_million: number;
+  sortie_dollars_par_million: number;
 }
 /**
  * Jeu de tâches identifié par la liste de ses tâches, leurs versions et une empreinte.

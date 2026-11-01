@@ -1,0 +1,103 @@
+{
+ "identifiant": "2026-10-30_050400_reproduction_tau2_claude_haiku_55",
+ "debut_utc": "2026-10-30T05:04:00.961837Z",
+ "fin_utc": "2026-10-30T05:11:55.954836Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "08b889c654d709caf927362cd1a9383b0d9aa7f1",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "reproduction_tau2_claude_haiku_55",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "claude-haiku-5-5",
+    "fournisseur": "Anthropic",
+    "version_renvoyee": "claude-haiku-5-5",
+    "parametres": {
+     "max_tokens": 128000.0,
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "tool_choice": "auto"
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.1,
+     "entree_en_cache_dollars_par_million": 0.01,
+     "sortie_dollars_par_million": 0.5,
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "releve_le": "2026-10-29",
+     "entree_ecrite_en_cache_dollars_par_million": 0.125,
+     "palier": {
+      "seuil_entree": 100000,
+      "entree_dollars_par_million": 0.5,
+      "entree_en_cache_dollars_par_million": 0.05,
+      "entree_ecrite_en_cache_dollars_par_million": 0.625,
+      "sortie_dollars_par_million": 2.5
+     }
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:2afe7f49ee830609553470e39a5235a894c123be2fcf202ccc48806b450defad",
+ "jeu_taches": {
+  "nom": "tau2_airline_verified",
+  "taches": [
+   {
+    "identifiant": "airline_17",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_38",
+    "version": 1,
+    "empreinte_complement": null
+   }
+  ],
+  "empreinte": "sha256:ce92dd28704f00f68918d04b3a98bd7a9c8862b4f6e77ba306a3189e7d7d7384"
+ },
+ "etat_pme": {
+  "version": "v1",
+  "empreinte": "sha256:34cc7486acb05b494f6bc24108e5a3f99cb45c8b4a496a3bbeef60e808103e83",
+  "societe": null
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": {
+  "nom": "tau2_bench",
+  "version": "1.0.1",
+  "domaine": "airline",
+  "jeu": "verified",
+  "simulateur": {
+   "modele": "openrouter/google/gemini-2.5-flash",
+   "fournisseur": "OpenRouter",
+   "parametres": {
+    "temperature": 0.0
+   },
+   "tarif": {
+    "entree_dollars_par_million": 0.3,
+    "entree_en_cache_dollars_par_million": 0.03,
+    "sortie_dollars_par_million": 2.5,
+    "source": "https://openrouter.ai/google/gemini-2.5-flash",
+    "releve_le": "2026-10-10",
+    "entree_ecrite_en_cache_dollars_par_million": null,
+    "palier": null
+   },
+   "jetons": {
+    "entree": 80039,
+    "entree_en_cache": 7855,
+    "sortie": 2620,
+    "dont_reflexion": 0
+   },
+   "cout_dollars": 0.028440850000000004,
+   "cout_annonce_dollars": 0.02844085
+  }
+ }
+}

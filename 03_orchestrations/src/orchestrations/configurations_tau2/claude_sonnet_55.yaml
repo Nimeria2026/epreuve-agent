@@ -1,0 +1,24 @@
+# Agent de reproduction τ²-bench (reproduction_tau2) sur Claude Sonnet 5.5 par l'API Messages d'Anthropic, avec cache
+# (cadrage du 2026-10-29 : 00_docs/sources/2026-10-29_cadrage_claude_par_api.md). Clé dans la variable
+# ANTHROPIC_API_KEY, ou dans le fichier .env à la racine du dépôt, hors git.
+# Réglages de l'éditeur : réflexion adaptative active par défaut, effort high ; aucun paramètre de
+# réflexion ni d'effort ajouté (R1). Recopiés tels quels : max_tokens, obligatoire dans l'API, à la
+# sortie maximale du modèle (R2) ; cache_control, le cache automatique de 5 minutes (R3).
+# Comme configurations/claude_sonnet_55.yaml, plus tool_choice auto de l'agent de τ²-bench 1.0.1,
+# traduit pour Anthropic ; sa température 0 est retirée, refusée ou à omettre chez Claude (R6).
+# Les blocs de réflexion sont renvoyés tels quels par le client (modele_anthropic), pas par
+# raisonnement_renvoye.
+role: agent
+api: anthropic
+modele: claude-sonnet-5-5
+adresse: https://api.anthropic.com
+cle_env: ANTHROPIC_API_KEY
+parametres:
+  max_tokens: 128000
+  cache_control:
+    type: ephemeral
+  tool_choice: auto
+raisonnement_renvoye: null
+delai_appel_secondes: 600
+# Au moins un geste par tour : le budget de 100 étapes d'EASE pour τ²-bench tombe le premier.
+tours_max: 100

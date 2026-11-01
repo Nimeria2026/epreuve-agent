@@ -1,0 +1,76 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-21T17:43:42.949811Z",
+  "fin_utc": "2026-10-21T17:46:01.736106Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 38,
+  "jetons": {
+    "entree": 127751,
+    "entree_en_cache": 112864,
+    "sortie": 8998
+  },
+  "cout_dollars": 0.004919639200000001,
+  "energie_wh": null,
+  "duree_secondes": 138.78628989699064,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r3.jsonl"
+}

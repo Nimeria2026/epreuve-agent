@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T18:57:59.157004Z",
+  "fin_utc": "2026-10-29T18:58:19.405207Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 41501,
+    "entree_en_cache": 39368,
+    "sortie": 1154,
+    "entree_ecrite_en_cache": 2117,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.041602599999999997,
+  "energie_wh": null,
+  "duree_secondes": 20.248199149995344,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r4.jsonl"
+}

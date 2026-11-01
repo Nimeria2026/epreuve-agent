@@ -1,0 +1,47 @@
+# L'agent seul (03_orchestrations) sur Claude Sonnet 5.5, par l'API Messages d'Anthropic, avec cache.
+# Cadrage, réglages et prix : 00_docs/sources/2026-10-29_cadrage_claude_par_api.md. Anthropic n'entraîne
+# pas ses modèles sur les requêtes de l'API (conditions commerciales, section B) : les tâches cachées
+# peuvent y aller, par l'API directe seulement (cadrage, §6).
+# Tarif : écriture en cache au prix de 5 minutes, 1,25 fois l'entrée.
+fiche:
+  identifiant: agent_seul_claude_sonnet_55
+  nom: Agent seul sur Claude Sonnet 5.5
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: claude-sonnet-5-5
+      fournisseur: Anthropic
+  cout_mesurable: true
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: claude-sonnet-5-5
+      fournisseur: Anthropic
+      version_renvoyee: "?"
+      parametres:
+        max_tokens: 128000
+        cache_control:
+          type: ephemeral
+      tarif:
+        entree_dollars_par_million: 2.0
+        entree_en_cache_dollars_par_million: 0.1
+        entree_ecrite_en_cache_dollars_par_million: 2.5
+        sortie_dollars_par_million: 10.0
+        source: https://platform.claude.com/docs/en/about-claude/pricing
+        releve_le: "2026-10-29"
+machine: null
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/claude_sonnet_55.yaml]
+  delai_secondes: 3600
+  sonde: null
+  creneau: null
+  energie: null
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/claude_sonnet_55.yaml

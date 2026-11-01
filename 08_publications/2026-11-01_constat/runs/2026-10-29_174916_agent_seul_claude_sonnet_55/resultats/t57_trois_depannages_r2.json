@@ -1,0 +1,64 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t57_trois_depannages",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T20:14:31.615650Z",
+  "fin_utc": "2026-10-29T20:15:16.199252Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 33,
+  "jetons": {
+    "entree": 187703,
+    "entree_en_cache": 164904,
+    "sortie": 5023,
+    "entree_ecrite_en_cache": 22775,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.1237059,
+  "energie_wh": null,
+  "duree_secondes": 44.58359837399621,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t57_trois_depannages_r2.jsonl"
+}

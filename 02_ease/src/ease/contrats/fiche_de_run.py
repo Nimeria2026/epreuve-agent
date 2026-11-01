@@ -70,70 +70,13 @@ class ReferenceCandidat(BaseModel):
 type EntreeEnCacheDollarsParMillion = Annotated[float, Field(ge=0.0)]
 
 
-class Tarif(BaseModel):
-    """
-    Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    entree_dollars_par_million: Annotated[float, Field(ge=0.0)]
-    entree_en_cache_dollars_par_million: EntreeEnCacheDollarsParMillion | Inconnu
-    sortie_dollars_par_million: Annotated[float, Field(ge=0.0)]
-    source: Annotated[str, Field(min_length=1)]
-    """
-    Adresse ou nom de la source des prix.
-    """
-    releve_le: date
-    """
-    Date du relevé des prix.
-    """
+type EntreeEcriteEnCacheDollarsParMillion = Annotated[float, Field(ge=0.0)]
+"""
+Prix de l'entrée écrite dans le cache, quand il diffère de celui de l'entrée (Anthropic : 1,25 fois l'entrée pour 5 minutes) ; null ou absent sans écriture payée à part.
+"""
 
 
 type VersionRenvoyee = Annotated[str, Field(min_length=1)]
-
-
-class Modele(BaseModel):
-    """
-    Un modèle appelé pendant le run.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    role: Annotated[str, Field(pattern="^[a-z_]+$")]
-    """
-    Rôle du modèle dans l'orchestration, par exemple agent ou superviseur.
-    """
-    nom: Annotated[str, Field(min_length=1)]
-    """
-    Nom du modèle demandé.
-    """
-    fournisseur: Annotated[str, Field(min_length=1)]
-    """
-    Fournisseur de l'API, ou local.
-    """
-    version_renvoyee: VersionRenvoyee | Inconnu
-    parametres: dict[str, float | str | bool | None]
-    """
-    Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement.
-    """
-    tarif: Tarif | None
-
-
-class Configuration(BaseModel):
-    """
-    Configuration exacte du candidat pendant ce run.
-    """
-
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    modeles: list[Modele]
-    """
-    Modèles appelés ; liste vide pour un témoin qui n'appelle aucun modèle.
-    """
 
 
 class TacheDuJeu(BaseModel):
@@ -282,6 +225,96 @@ class Machine(BaseModel):
     service_modele: Annotated[str, Field(min_length=1)]
     """
     Logiciel qui sert le modèle et sa version, par exemple vLLM.
+    """
+
+
+class TarifDuPalier(BaseModel):
+    """
+    Prix des appels dont l'entrée, cache compris, dépasse le seuil (Claude Haiku 5.5 : 100 000 jetons) ; tout l'appel se paie alors à ces prix.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    seuil_entree: Annotated[int, Field(ge=1)]
+    """
+    Entrée, cache compris, au-delà de laquelle le palier s'applique ; le même que palier_entree dans la configuration du modèle.
+    """
+    entree_dollars_par_million: Annotated[float, Field(ge=0.0)]
+    entree_en_cache_dollars_par_million: Annotated[float, Field(ge=0.0)]
+    entree_ecrite_en_cache_dollars_par_million: Annotated[float, Field(ge=0.0)]
+    sortie_dollars_par_million: Annotated[float, Field(ge=0.0)]
+
+
+class Tarif(BaseModel):
+    """
+    Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour. Le prix d'écriture en cache et le palier manquent aux fiches écrites avant le 2026-10-29.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    entree_dollars_par_million: Annotated[float, Field(ge=0.0)]
+    entree_en_cache_dollars_par_million: EntreeEnCacheDollarsParMillion | Inconnu
+    sortie_dollars_par_million: Annotated[float, Field(ge=0.0)]
+    source: Annotated[str, Field(min_length=1)]
+    """
+    Adresse ou nom de la source des prix.
+    """
+    releve_le: date
+    """
+    Date du relevé des prix.
+    """
+    entree_ecrite_en_cache_dollars_par_million: (
+        EntreeEcriteEnCacheDollarsParMillion | Inconnu | None
+    ) = None
+    """
+    Prix de l'entrée écrite dans le cache, quand il diffère de celui de l'entrée (Anthropic : 1,25 fois l'entrée pour 5 minutes) ; null ou absent sans écriture payée à part.
+    """
+    palier: TarifDuPalier | None = None
+
+
+class Modele(BaseModel):
+    """
+    Un modèle appelé pendant le run.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    role: Annotated[str, Field(pattern="^[a-z_]+$")]
+    """
+    Rôle du modèle dans l'orchestration, par exemple agent ou superviseur.
+    """
+    nom: Annotated[str, Field(min_length=1)]
+    """
+    Nom du modèle demandé.
+    """
+    fournisseur: Annotated[str, Field(min_length=1)]
+    """
+    Fournisseur de l'API, ou local.
+    """
+    version_renvoyee: VersionRenvoyee | Inconnu
+    parametres: dict[
+        str, float | str | bool | dict[str, float | str | bool | None] | None
+    ]
+    """
+    Réglages d'appel : température, nombre maximal de jetons, effort de raisonnement ; un réglage peut être un objet de valeurs simples, comme cache_control chez Anthropic.
+    """
+    tarif: Tarif | None
+
+
+class Configuration(BaseModel):
+    """
+    Configuration exacte du candidat pendant ce run.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    modeles: list[Modele]
+    """
+    Modèles appelés ; liste vide pour un témoin qui n'appelle aucun modèle.
     """
 
 

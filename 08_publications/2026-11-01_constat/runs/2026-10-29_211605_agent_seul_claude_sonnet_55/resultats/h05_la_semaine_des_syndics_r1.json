@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "h05_la_semaine_des_syndics",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T21:58:18.491046Z",
+  "fin_utc": "2026-10-29T21:59:04.974337Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 39,
+  "jetons": {
+    "entree": 131756,
+    "entree_en_cache": 101673,
+    "sortie": 5891,
+    "entree_ecrite_en_cache": 30065,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.14427579999999998,
+  "energie_wh": null,
+  "duree_secondes": 46.48328888799733,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h05_la_semaine_des_syndics_r1.jsonl"
+}

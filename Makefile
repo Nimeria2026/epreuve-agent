@@ -14,7 +14,7 @@ HORS_CAMPAGNE = $(if $(EN_CAMPAGNE),@echo "REFUS : make $@ ne se lance pas dans 
 CONTRATS := 09_outillage/scripts/generer_contrats.py
 
 .DEFAULT_GOAL := aide
-.PHONY: publier coffre sauvegarder exporter-public strata opencode-cachees campagne cloture gabarit rapport-campagne essai image conteneur aide installer contrats donnees tests temoins mesure mesure-tau2 humain classement journal qwen qualite formater verifier tests-garde installer-hooks verdicts-temoins controle ecrire-fausses fausses-qwen couverture rejouer-gardien rejouer-run complements
+.PHONY: sans-reponse tableau-interne publier sortie preparer-public instantane-tau2 coffre sauvegarder exporter-public strata strata-deepseek opencode-cachees campagne cloture gabarit rapport-campagne essai image conteneur aide installer contrats donnees tests temoins mesure mesure-tau2 humain classement journal qwen qualite formater verifier tests-garde installer-hooks verdicts-temoins controle ecrire-fausses fausses-qwen couverture rejouer-gardien rejouer-run complements
 
 aide: ## Affiche la liste des commandes
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-18s %s\n", $$1, $$2}'
@@ -44,8 +44,8 @@ tests: ## Lance tous les tests : EASE, contrats, tâches, garde, PME
 	@$(PYTHON) -m unittest discover -s 09_outillage/garde/tests
 	@$(PNPM) --silent test
 
-temoins: ## Passe les quatre témoins sur le jouet, la PME, ses tâches cachées, le jeu documents, la tranche dure et sa part cachée (TERRAIN=jouet, pme, pme_cachees, documents, dure, dure_cachees, domivelle, domivelle_dure, domivelle_cachees, domivelle_dure_cachees, negovelle, negovelle_dure, negovelle_cachees, negovelle_dure_cachees ou gabarit pour un seul)
-	@$(UV) run --all-packages python -m ease.temoins $(TERRAIN)
+temoins: ## Passe les quatre témoins sur le jouet, la PME, ses tâches cachées, le jeu documents, la tranche dure et sa part cachée (TERRAIN=jouet, pme, pme_cachees, documents, dure, dure_cachees, domivelle, domivelle_dure, domivelle_cachees, domivelle_dure_cachees, negovelle, negovelle_dure, negovelle_cachees, negovelle_dure_cachees ou gabarit pour un seul) ; en parallèle, la moitié des cœurs [PROCESSUS=n]
+	@$(if $(PROCESSUS),PROCESSUS=$(PROCESSUS)) $(UV) run --all-packages python -m ease.temoins $(TERRAIN)
 
 qwen: ## Sert Qwen 3.8 27B pour l'agent (port 30100), au premier plan ; refuse si la carte est occupée [102 400 jetons par défaut, celui du Qwen des publications ; CONTEXTE=40960 pour les candidats d'avant]
 	@$(if $(CONTEXTE),POA_QWEN_CONTEXTE=$(CONTEXTE)) bash 09_outillage/scripts/servir_qwen.sh --lancer
@@ -55,6 +55,9 @@ opencode-cachees: ## La séance des tâches cachées sous opencode, sur Flash-Ne
 
 strata: ## Sert Qwen 3.8 Flash-Next (IQ3_S) par Strata, préréglage flash-next (port 30001), avec son moniteur, dans un terminal à part ; refuse si la carte, la mémoire vive ou le port manquent ; arrêt : strata launch --stop --preset flash-next ; un run à la fois
 	@bash 09_outillage/scripts/servir_strata.sh --lancer
+
+strata-deepseek: ## Sert DeepSeek V4.1 Flash 1017 (IST-DAS 2,25 bits) par Strata, préréglage deepseek41 (port 30002), avec son moniteur, dans un terminal à part ; refuse si la carte, la mémoire vive ou le port manquent ; arrêt : strata launch --stop --preset deepseek41 ; un run à la fois
+	@bash 09_outillage/scripts/servir_strata_deepseek.sh --lancer
 
 mesure: ## Mesure un candidat déclaré sur la PME : CANDIDAT=<identifiant> [TACHES=t01,t03] [REPETITIONS=5] [GARDIEN=1] [CACHEES=1 : publiques et cachées | CACHEES=seules ; avec JEU=dure, domivelle, domivelle_dure, negovelle ou negovelle_dure, la part cachée de ce jeu] [JEU=documents : le jeu de l'étape 6, avec EKE | JEU=dure : la tranche dure | JEU=domivelle, domivelle_dure, negovelle ou negovelle_dure : les autres sociétés | JEU=gabarit : la société gabarit d'une campagne]
 	@$(UV) run --all-packages python -m ease.mesure $(CANDIDAT) $(if $(TACHES),--taches $(TACHES)) $(if $(REPETITIONS),--repetitions $(REPETITIONS)) $(if $(GARDIEN),--gardien) $(if $(filter seules,$(CACHEES)),--cachees-seules,$(if $(CACHEES),--cachees)) $(if $(JEU),--jeu $(JEU))
@@ -85,8 +88,8 @@ image: ## Construit l'image du banc (étape 8) depuis l'archive git d'un commit,
 conteneur: ## Lance une commande dans le conteneur du banc : RESEAU=aucun|api|machine COMMANDE="make temoins" [COMMIT=HEAD]
 	@COMMIT=$(COMMIT) bash 09_outillage/scripts/lancer_conteneur.sh $(RESEAU) $(COMMANDE)
 
-publication: ## Les données et les images d'une publication, dans 99_local/publication/<date>_<sujet>/ : SUJET=premier_post [SANS_PNG=1 : pages HTML seules]
-	@d=99_local/publication/$$(date +%Y-%m-%d)_$(SUJET) && $(UV) run --all-packages python -m ease.donnees_publication $(SUJET) --sortie $$d/donnees.json --video $$d/donnees_video.json && $(UV) run --all-packages python -m ease.publication $(SUJET) --donnees $$d/donnees.json --sortie $$d $(if $(SANS_PNG),--sans-png)
+publication: ## Les données, les textes et les images d'une publication, dans 99_local/publication/<date>_<sujet>/ (de quoi faire npm run paquet) : SUJET=premier_post [SANS_PNG=1 : pages HTML seules] [CANDIDATS=a,b : ces seuls candidats, pour voir les données avant que tous soient mesurés] [INSTANTANE=AAAA-MM-JJ : l'instantané de τ²-bench de ce jour, le plus récent gardé sinon]
+	@d=99_local/publication/$$(date +%Y-%m-%d)_$(SUJET) && $(UV) run --all-packages python -m ease.donnees_publication $(SUJET) --sortie $$d/donnees.json --video $$d/donnees_video.json --textes $$d/textes.json $(if $(INSTANTANE),--instantane $(INSTANTANE)) $(if $(CANDIDATS),--candidats $(CANDIDATS)) && $(UV) run --all-packages python -m ease.publication $(SUJET) --donnees $$d/donnees.json --sortie $$d $(if $(SANS_PNG),--sans-png)
 
 campagne: ## Ouvre une campagne pour une entreprise : un clone privé de l'atelier, hors de lui, sans dépôt distant, dans ../<atelier>_campagnes/NOM/ (cadrage des interventions) : NOM=<nom> [COMMIT=<commit de main>]
 	@$(PYTHON) 09_outillage/scripts/campagne.py --nom $(NOM) $(if $(COMMIT),--commit $(COMMIT))
@@ -95,9 +98,20 @@ cloture: ## Clôt une campagne, depuis l'atelier : l'attestation de suppression 
 	$(HORS_CAMPAGNE)
 	@$(PYTHON) 09_outillage/scripts/cloture.py --nom $(NOM)
 
-publier: ## L'officiel d'une publication, dans 08_publications/<date>_<sujet>/ : SUJET=constat ou premier_post [DATE=AAAA-MM-JJ] [TEMOINS_DE=<date>_<sujet> : les témoins de cette publication, même code] ; témoins passés, manifeste écrit, runs réduits à leurs tâches publiques ; refuse un code non commité, hors de main ou sans étiquette du protocole
+publier: ## L'officiel d'une publication, dans 08_publications/<date>_<sujet>/ : SUJET=constat ou premier_post [DATE=AAAA-MM-JJ] [TEMOINS=neufs : repasser les témoins, même si un passage vaut pour ce code] ; témoins des terrains de la publication passés ou repris, manifeste écrit, runs réduits à leurs tâches publiques ; refuse un code non commité, hors de main ou sans étiquette du protocole
 	$(HORS_CAMPAGNE)
-	@$(UV) run --all-packages python -m ease.publier $(SUJET) $(if $(DATE),--date $(DATE)) $(if $(TEMOINS_DE),--temoins-de $(TEMOINS_DE))
+	@$(UV) run --all-packages python -m ease.publier $(SUJET) $(if $(DATE),--date $(DATE)) $(if $(filter neufs,$(TEMOINS)),--temoins-neufs) $(if $(INSTANTANE),--instantane $(INSTANTANE))
+
+instantane-tau2: ## Garde l'instantané daté du classement d'OpenRouter, d'où viennent les scores publiés de τ²-bench, dans 00_docs/protocole/tau2_openrouter/ (sous CC BY 4.0, sort dans le dépôt public), à commiter : [DATE=AAAA-MM-JJ, aujourd'hui sinon]
+	@$(UV) run --all-packages python -m ease.instantane_tau2 $(if $(DATE),--date $(DATE))
+
+sortie: ## Le jour de la sortie en une commande : le constat et le premier post (ou SUJETS=constat), sans commit entre eux, refusés au moindre écart avec les données relues : DATE=AAAA-MM-JJ RELUS=AAAA-MM-JJ ; ne commite, n'exporte ni ne pousse rien
+	$(HORS_CAMPAGNE)
+	@$(UV) run --all-packages python -m ease.sortie --date $(DATE) --relus $(RELUS) $(if $(SUJETS),--sujets $(SUJETS))
+
+preparer-public: ## Après make sortie et son commit : l'export vérifié dans 99_local/export/epreuve-agent_<DATE>/, devenu le commit qui suit celui du dépôt public, avec ses étiquettes, sans pousser : DATE=AAAA-MM-JJ
+	$(HORS_CAMPAGNE)
+	@$(PYTHON) 09_outillage/scripts/preparer_public.py --date $(DATE)
 
 coffre: ## Chiffre avec age, dans 12_coffre/, les tâches cachées, les verdicts du juge et les runs publiés entiers qui ont changé ; rien ne s'efface (ADR 0008)
 	$(HORS_CAMPAGNE)
@@ -110,6 +124,12 @@ sauvegarder: ## Copie 99_local/, 07_taches/prive/ et la clé age dans le dossier
 exporter-public: ## L'export public d'un commit de l'atelier dans un dossier neuf, vérifié (tâches cachées, clés, interdits, garde), sans rien envoyer : [SORTIE=<dossier>] [COMMIT=HEAD]
 	$(HORS_CAMPAGNE)
 	@$(PYTHON) 09_outillage/scripts/exporter_public.py $(if $(SORTIE),--sortie $(SORTIE)) $(if $(COMMIT),--commit $(COMMIT))
+
+tableau-interne: ## Le tableau interne de tous les modèles mesurés depuis le début, un candidat par ligne et un tableau par lot, jamais publié : 99_local/rapports/tableau_interne_<date>.md
+	@$(UV) run --all-packages python -m ease.tableau_interne
+
+sans-reponse: ## Les tâches à refaire pour un appel au modèle resté sans réponse (protocole, partie 3) : une fois, ses cinq essais dans un run plus récent ; les cachées sans nom, leur liste dans 99_local/sans_reponse/ [CANDIDATS=a,b]
+	@$(UV) run --all-packages python -m ease.sans_reponse $(if $(CANDIDATS),--candidats $(CANDIDATS))
 
 rapport: ## Rapport HTML des candidats déclarés, versions courantes des tâches, dans 99_local/rapports/ [REPETITIONS=5] [GARDIEN=1] [CANDIDATS=a,b] [JEU=documents | JEU=dure | JEU=gabarit]
 	@$(UV) run --all-packages python -m ease.rapport $(if $(REPETITIONS),--repetitions $(REPETITIONS)) $(if $(GARDIEN),--gardien) $(if $(CANDIDATS),--candidats $(CANDIDATS)) $(if $(JEU),--jeu $(JEU))

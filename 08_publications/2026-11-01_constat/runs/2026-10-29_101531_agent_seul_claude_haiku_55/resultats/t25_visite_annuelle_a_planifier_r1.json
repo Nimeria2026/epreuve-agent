@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t25_visite_annuelle_a_planifier",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T10:56:49.625114Z",
+  "fin_utc": "2026-10-29T10:57:11.379014Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0135 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0135, une seule à annoncer"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.3,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 112899,
+    "entree_en_cache": 93159,
+    "sortie": 2961,
+    "entree_ecrite_en_cache": 19720,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.00487909,
+  "energie_wh": null,
+  "duree_secondes": 21.75389522000114,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t25_visite_annuelle_a_planifier_r1.jsonl"
+}

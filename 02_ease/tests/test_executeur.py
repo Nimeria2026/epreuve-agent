@@ -18,6 +18,7 @@ from ease.executeur import (
     cout_dollars,
     lancer_run,
     nouveau_dossier_de_run,
+    sommer_jetons,
     version_code,
 )
 from ease.fiches import lire_fiche_de_run, lire_resultat
@@ -243,3 +244,80 @@ def test_version_code_dans_l_image_du_banc(monkeypatch: pytest.MonkeyPatch, tmp_
     (tmp_path / ".git").mkdir()
     with pytest.raises(AssertionError, match="git appelé"):
         version_code(tmp_path)
+
+
+def _claude(palier: bool) -> Configuration:
+    """Le tarif de Claude Haiku 5.5 relevé le 2026-10-29 (cadrage, §3), avec ou sans son palier."""
+    tarif = Tarif.model_validate(
+        {
+            "entree_dollars_par_million": 0.1,
+            "entree_en_cache_dollars_par_million": 0.01,
+            "entree_ecrite_en_cache_dollars_par_million": 0.125,
+            "sortie_dollars_par_million": 0.5,
+            "palier": {
+                "seuil_entree": 100_000,
+                "entree_dollars_par_million": 0.5,
+                "entree_en_cache_dollars_par_million": 0.05,
+                "entree_ecrite_en_cache_dollars_par_million": 0.625,
+                "sortie_dollars_par_million": 2.5,
+            }
+            if palier
+            else None,
+            "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "releve_le": "2026-10-29",
+        }
+    )
+    modele = Modele(
+        role="agent", nom="claude-haiku-5-5", fournisseur="Anthropic", version_renvoyee="?", parametres={}, tarif=tarif
+    )
+    return Configuration(modeles=[modele])
+
+
+def test_l_ecriture_en_cache_se_paie_a_son_prix() -> None:
+    jetons = Jetons(entree=100_000, entree_en_cache=60_000, entree_ecrite_en_cache=30_000, sortie=2_000)
+    # 10 000 ni lus ni écrits à 0,10 ; 60 000 lus à 0,01 ; 30 000 écrits à 0,125 ; 2 000 écrits à 0,50.
+    attendu = (10_000 * 0.1 + 60_000 * 0.01 + 30_000 * 0.125 + 2_000 * 0.5) / 1e6
+    assert cout_dollars(Consommation({"agent": jetons}), _claude(palier=False)) == pytest.approx(attendu)
+    # Sans prix d'écriture, la payer au prix de l'entrée sous-estimerait : le coût devient inconnu.
+    assert cout_dollars(Consommation({"agent": jetons}), _configuration(0.003)) == "?"
+
+
+def test_les_appels_au_dela_du_palier_se_paient_au_prix_du_palier() -> None:
+    au_dela = {"entree": 150_000, "entree_en_cache": 140_000, "entree_ecrite_en_cache": 9_000, "sortie": 1_000}
+    jetons = Jetons.model_validate(
+        {
+            "entree": 200_000,
+            "entree_en_cache": 170_000,
+            "entree_ecrite_en_cache": 20_000,
+            "sortie": 3_000,
+            "au_dela_du_palier": au_dela,
+        }
+    )
+    # En dessous : 50 000 d'entrée, dont 30 000 lus et 11 000 écrits ; 2 000 en sortie.
+    dessous = (50_000 - 30_000 - 11_000) * 0.1 + 30_000 * 0.01 + 11_000 * 0.125 + 2_000 * 0.5
+    dessus = (150_000 - 140_000 - 9_000) * 0.5 + 140_000 * 0.05 + 9_000 * 0.625 + 1_000 * 2.5
+    assert cout_dollars(Consommation({"agent": jetons}), _claude(palier=True)) == pytest.approx(
+        (dessous + dessus) / 1e6
+    )
+    assert cout_dollars(Consommation({"agent": jetons}), _claude(palier=False)) == "?"
+
+
+def test_un_palier_jamais_franchi_ne_change_rien() -> None:
+    zero = {"entree": 0, "entree_en_cache": 0, "entree_ecrite_en_cache": 0, "sortie": 0}
+    avec = Jetons.model_validate({"entree": 1_000, "entree_en_cache": 0, "sortie": 10, "au_dela_du_palier": zero})
+    sans = Jetons(entree=1_000, entree_en_cache=0, sortie=10)
+    assert cout_dollars(Consommation({"agent": avec}), _claude(palier=False)) == cout_dollars(
+        Consommation({"agent": sans}), _claude(palier=False)
+    )
+
+
+def test_la_somme_des_jetons_garde_l_ecriture_et_le_palier_quand_un_role_les_donne() -> None:
+    zero = {"entree": 0, "entree_en_cache": 0, "entree_ecrite_en_cache": 0, "sortie": 0}
+    claude = Jetons.model_validate(
+        {"entree": 100, "entree_en_cache": 50, "entree_ecrite_en_cache": 40, "sortie": 5, "au_dela_du_palier": zero}
+    )
+    autre = Jetons(entree=10, entree_en_cache=0, sortie=1)
+    total = sommer_jetons([claude, autre])
+    assert (total.entree, total.entree_en_cache, total.entree_ecrite_en_cache, total.sortie) == (110, 50, 40, 6)
+    assert total.au_dela_du_palier is not None and total.au_dela_du_palier.entree == 0
+    assert sommer_jetons([autre, autre]).entree_ecrite_en_cache is None

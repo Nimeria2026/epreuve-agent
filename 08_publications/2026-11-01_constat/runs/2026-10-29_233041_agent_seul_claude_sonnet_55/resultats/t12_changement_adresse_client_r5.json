@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T23:51:59.111442Z",
+  "fin_utc": "2026-10-29T23:52:22.557146Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 11,
+  "jetons": {
+    "entree": 81606,
+    "entree_en_cache": 80320,
+    "sortie": 1781,
+    "entree_ecrite_en_cache": 1268,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.029048,
+  "energie_wh": null,
+  "duree_secondes": 23.445699767995393,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r5.jsonl"
+}

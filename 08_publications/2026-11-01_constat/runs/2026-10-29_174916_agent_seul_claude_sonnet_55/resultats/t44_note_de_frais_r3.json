@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t44_note_de_frais",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T19:39:24.102908Z",
+  "fin_utc": "2026-10-29T19:39:44.740439Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 9,
+  "jetons": {
+    "entree": 25998,
+    "entree_en_cache": 24938,
+    "sortie": 1868,
+    "entree_ecrite_en_cache": 1048,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0238178,
+  "energie_wh": null,
+  "duree_secondes": 20.637526553997304,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t44_note_de_frais_r3.jsonl"
+}

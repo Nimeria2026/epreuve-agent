@@ -1,0 +1,330 @@
+{
+ "identifiant": "2026-10-22_235857_reproduction_tau2_mimo_v26_flash_deepinfra",
+ "debut_utc": "2026-10-22T23:58:57.819605Z",
+ "fin_utc": "2026-10-23T09:15:07.977865Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "a5eaedf253c89a90246198c967e710016e01c859",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "reproduction_tau2_mimo_v26_flash_deepinfra",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "fournisseur": "DeepInfra",
+    "version_renvoyee": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "parametres": {
+     "temperature": 0.0,
+     "tool_choice": "auto"
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.14,
+     "entree_en_cache_dollars_par_million": 0.0028,
+     "sortie_dollars_par_million": 0.28,
+     "source": "https://api.deepinfra.com/models/list",
+     "releve_le": "2026-10-21"
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:f43a698df1dabe92f09f27454b220bac8fc662c07d7ef66490c8a190560fb4a4",
+ "jeu_taches": {
+  "nom": "tau2_airline_verified",
+  "taches": [
+   {
+    "identifiant": "airline_0",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_1",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_2",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_3",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_4",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_5",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_6",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_7",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_8",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_9",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_10",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_11",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_12",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_13",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_14",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_15",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_16",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_17",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_18",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_19",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_20",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_21",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_22",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_23",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_24",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_25",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_26",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_27",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_28",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_29",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_30",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_31",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_32",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_33",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_34",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_35",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_36",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_37",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_38",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_39",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_40",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_41",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_42",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_43",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_44",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_45",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_46",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_47",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_48",
+    "version": 1,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "airline_49",
+    "version": 1,
+    "empreinte_complement": null
+   }
+  ],
+  "empreinte": "sha256:4bdd6a199dfa48713e91403c39cb369b5c76132fe88536e0c9f92ff1c5f9f02e"
+ },
+ "etat_pme": {
+  "version": "v1",
+  "empreinte": "sha256:34cc7486acb05b494f6bc24108e5a3f99cb45c8b4a496a3bbeef60e808103e83",
+  "societe": null
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": {
+  "nom": "tau2_bench",
+  "version": "1.0.1",
+  "domaine": "airline",
+  "jeu": "verified",
+  "simulateur": {
+   "modele": "openrouter/google/gemini-2.5-flash",
+   "fournisseur": "OpenRouter",
+   "parametres": {
+    "temperature": 0.0
+   },
+   "tarif": {
+    "entree_dollars_par_million": 0.3,
+    "entree_en_cache_dollars_par_million": 0.03,
+    "sortie_dollars_par_million": 2.5,
+    "source": "https://openrouter.ai/google/gemini-2.5-flash",
+    "releve_le": "2026-10-10"
+   },
+   "jetons": {
+    "entree": 1370777,
+    "entree_en_cache": 119855,
+    "sortie": 60523,
+    "dont_reflexion": 0
+   },
+   "cout_dollars": 0.53017975,
+   "cout_annonce_dollars": 0.5301797500000003
+  }
+ }
+}

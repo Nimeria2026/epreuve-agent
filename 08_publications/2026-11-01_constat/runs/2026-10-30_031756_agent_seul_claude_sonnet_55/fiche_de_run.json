@@ -1,0 +1,67 @@
+{
+ "identifiant": "2026-10-30_031756_agent_seul_claude_sonnet_55",
+ "debut_utc": "2026-10-30T03:17:56.940429Z",
+ "fin_utc": "2026-10-30T03:21:45.622940Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_claude_sonnet_55",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "claude-sonnet-5-5",
+    "fournisseur": "Anthropic",
+    "version_renvoyee": "claude-sonnet-5-5",
+    "parametres": {
+     "max_tokens": 128000.0,
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    "tarif": {
+     "entree_dollars_par_million": 2.0,
+     "entree_en_cache_dollars_par_million": 0.1,
+     "sortie_dollars_par_million": 10.0,
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "releve_le": "2026-10-29",
+     "entree_ecrite_en_cache_dollars_par_million": 2.5,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:af25210bd61bf5426d09e0104de7802805e17b6377c99a69c58245951827d5ef",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3,
+    "empreinte_complement": "sha256:b572614019f33164f4a03dd255c1050691a3d8de1db199d82ec1354515f54ed9"
+   },
+   {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3,
+    "empreinte_complement": "sha256:e3fee7300061be44a6ed40367438be484d200e2d3b7df02acfe885fcc2bce73d"
+   }
+  ],
+  "empreinte": "sha256:58ceba3b11439201292c289d83418d5312d712598726cc58531e0c1054bce045"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

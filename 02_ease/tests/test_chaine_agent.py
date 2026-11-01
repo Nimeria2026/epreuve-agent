@@ -17,9 +17,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 from ease.candidat_externe import CandidatExterne, Lancement
 from ease.candidats import DOSSIER, declarations, lire_candidat
-from ease.chargement import ContratInvalide
+from ease.chargement import ContratInvalide, racine_depot
 from ease.contrats.fiche_candidat import FicheCandidat
 from ease.contrats.fiche_de_run import Configuration, Modele
 from ease.fiches import lire_resultat
@@ -194,9 +195,13 @@ def test_les_candidats_declares_se_lisent() -> None:
     # Le candidat d'une campagne, campagne_<nom>, ne vit que dans son clone (02_ease/README.md,
     # « Brancher un agent externe ») : il s'ajoute à ceux de l'atelier sans changer ce test.
     assert [d for d in declarations() if not d.startswith("campagne_")] == [
+        "agent_seul_claude_haiku_55",
+        "agent_seul_claude_opus_55",
+        "agent_seul_claude_sonnet_55",
         "agent_seul_deepseek_flash",
         "agent_seul_deepseek_flash_1017",
         "agent_seul_deepseek_flash_deepinfra",
+        "agent_seul_deepseek_flash_strata",
         "agent_seul_gpt_oss_deepinfra",
         "agent_seul_mimo_v26_flash_deepinfra",
         "agent_seul_minimax_m31_flash_openrouter",
@@ -232,6 +237,27 @@ def test_les_candidats_declares_se_lisent() -> None:
     assert humain.lancement.commande[:2] == ["node", "05_pme/interface_web/src/principal.ts"]
     assert (humain.lancement.delai_secondes, humain.lancement.acces_lecture) == (14400.0, True)
     assert humain.configuration.modeles == [] and humain.fiche.origine == "humain"
+
+
+@pytest.mark.parametrize(
+    "nom", ["agent_seul_claude_haiku_55", "agent_seul_claude_opus_55", "agent_seul_claude_sonnet_55"]
+)
+def test_les_candidats_claude_declarent_ce_que_leur_configuration_envoie(nom: str) -> None:
+    """Cadrage du 2026-10-29 : les paramètres de la fiche sont ceux que le client recopie, l'écriture en
+    cache a son prix, et le palier de Haiku a le seuil que l'agent compte (R2 à R4)."""
+    candidat = lire_candidat(nom)
+    modele = candidat.configuration.modeles[0]
+    configuration = yaml.safe_load((racine_depot() / candidat.lancement.commande[-1]).read_text(encoding="utf-8"))
+    assert configuration["api"] == "anthropic" and configuration["modele"] == modele.nom
+    assert dict(modele.parametres) == configuration["parametres"]
+    assert candidat.machine is None and candidat.lancement.creneau is None
+    tarif = modele.tarif
+    assert (
+        tarif is not None
+        and tarif.entree_ecrite_en_cache_dollars_par_million == 1.25 * tarif.entree_dollars_par_million
+    )
+    seuil = None if tarif.palier is None else tarif.palier.seuil_entree
+    assert seuil == configuration.get("palier_entree")
 
 
 def test_une_declaration_dont_le_nom_ne_suit_pas_l_identifiant_est_refusee(tmp_path: Path) -> None:

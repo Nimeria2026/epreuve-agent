@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_235906_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t49_contact_pendant_le_conge_de_julie",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-23T00:13:21.348384Z",
+  "fin_utc": "2026-10-23T00:16:23.924859Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 31,
+  "jetons": {
+    "entree": 127655,
+    "entree_en_cache": 108096,
+    "sortie": 7731
+  },
+  "cout_dollars": 0.0052056088,
+  "energie_wh": null,
+  "duree_secondes": 182.57646968995687,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t49_contact_pendant_le_conge_de_julie_r2.jsonl"
+}

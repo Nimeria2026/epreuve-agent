@@ -1,0 +1,34 @@
+{
+  "run": "2026-10-22_235857_reproduction_tau2_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "airline_15",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-23T02:56:42.855798Z",
+  "fin_utc": "2026-10-23T02:59:15.392748Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 0.0,
+      "detail": "τ²-bench : récompense 0 ; fin user_stop ; base différente de la cible ; phrases dites 0 sur 0"
+    }
+  ],
+  "score": 0.0,
+  "reussie": false,
+  "etapes": 13,
+  "jetons": {
+    "entree": 122178,
+    "entree_en_cache": 109824,
+    "sortie": 5920
+  },
+  "cout_dollars": 0.0036946672000000005,
+  "energie_wh": null,
+  "duree_secondes": 152.53694466600427,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_15_r1.jsonl"
+}

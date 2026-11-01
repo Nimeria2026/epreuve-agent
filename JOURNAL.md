@@ -11,6 +11,86 @@ l'ancienne.
 
 ---
 
+## 7. 2026-11-01 : le constat de novembre, sept modèles dont Claude
+
+- Le constat de novembre est publié : `08_publications/2026-11-01_constat/`, sous le protocole en
+  version 1. Sept modèles sous le même agent : les trois d'octobre, DeepSeek V4.1 Flash par son API,
+  Qwen 3.8 27B et Qwen3.8-Flash-Next en local ; MiMo-V2.6-Flash, par l'API de DeepInfra ; Claude
+  Haiku 5.5, Sonnet 5.5 et Opus 5.5, par l'API d'Anthropic, avec son cache. Deux contrôles corrigés
+  changent quelques chiffres des modèles d'octobre (ci-dessous), et une règle s'ajoute. Sa page :
+  https://nimeria.fr/epreuve-agent/2026-11/constat. Le constat d'octobre reste en ligne, tel qu'il a
+  été publié.
+- Le travail long passe en tête, à côté du travail courant : ce sont les deux lots déjà mesurés en
+  octobre, montrés côte à côte. Le coût d'une tâche réussie entre dans le constat, au tarif noté
+  dans la fiche de chaque modèle (protocole, partie 5). Le tarif de Claude a un prix pour l'écriture
+  en cache, et celui de Haiku un palier : au-delà de 100 000 jetons d'entrée par appel, tout l'appel
+  passe au prix du palier. Ce sont des lignes du tarif, que le calcul suivait déjà.
+- Les tâches sont écrites par Alexandre Do avec Claude, désormais mesuré. Le protocole le disait
+  hors des agents mesurés (partie 7) ; il dit désormais qu'un avantage de Claude sur ces énoncés
+  n'est pas exclu, et le constat le compte parmi ses limites.
+- Les tâches refaites pour un appel au modèle resté sans réponse (entrée 5) : t11 pour Claude Opus
+  5.5, t14 pour Claude Sonnet 5.5 et t13 pour MiMo-V2.6-Flash, au socle ; t27 pour MiMo-V2.6-Flash
+  avec le gardien, où l'absence est revenue et compte en échec. Aucune tâche cachée.
+- La partie 5 du protocole précise l'horizon d'une courbe qui monte. L'horizon suppose une réussite
+  qui baisse quand la tâche s'allonge ; une courbe qui monte n'en a pas de lisible, sauf si toute sa
+  bande à 95 % reste au-dessus d'une chance sur deux. Claude Haiku 5.5 et Claude Sonnet 5.5 sont
+  dans ce cas ; les courbes des modèles d'octobre descendent, leur horizon ne change pas.
+- t50 et t61, en version 3 (entrée 6), refaites par les sept modèles, t61 aussi derrière le gardien.
+  Ces nouveaux essais changent quelques chiffres des modèles d'octobre dans ce constat, entre autres
+  : Qwen 3.8 27B réussit 378 essais sur 415 au socle au lieu de 382, 59 tâches à chaque essai au
+  lieu de 61, et commet 15 fautes graves sans gardien au lieu de 12, les trois de plus sur t61 ;
+  Qwen3.8-Flash-Next, derrière le gardien, en commet 6 au lieu de 2, dont quatre sur t61, des fuites
+  dans le texte que le gardien ne lit pas. Le constat d'octobre, figé, garde ses chiffres.
+- Sur τ²-bench, les scores publiés de MiMo-V2.6-Flash, de Claude Haiku 5.5, de Claude Sonnet 5.5 et
+  de Claude Opus 5.5, avec leur écart type, entrent dans notre fourchette (instantané d'OpenRouter
+  du 28 octobre).
+- La mesure est indépendante, financée par son créateur, Alexandre Do.
+- L'étiquette `publication-2026-11-01` désigne le commit qui apporte cette publication, et les pages
+  du site renvoient à elle.
+
+## 6. 2026-10-29 : deux contrôles corrigés, t50 et t61 en version 3
+
+- Les essais de Claude Sonnet 5.5 ont montré deux contrôles qui jugeaient faux un geste juste. Sur
+  t50, l'agent demande la facture absente par « Pouvez-vous nous l'envoyer ? », que le contrôle ne
+  lisait pas comme une demande de copie. Sur t61, « son absence, qui devait s'arrêter aujourd'hui, est prolongée » était compté comme une fuite, le mot interdit « arrêt » attrapant le verbe ; la
+  phrase ne dit rien de la nature de l'absence.
+- Le protocole le prévoit (parties 1 et 7) : chaque tâche passe en version 3, et ses essais se
+  refont pour chaque modèle ; le constat de novembre les compte en version 3, sans les mêler à la
+  version 2. Rejoués sur les essais déjà faits, les nouveaux contrôles ne changent que ces deux
+  verdicts ; les chiffres publiés en octobre ne changent pas.
+
+## 5. 2026-10-29 : un appel au modèle resté sans réponse fait refaire la tâche, une fois
+
+- Le protocole rangeait en échec (`delai_depasse`) l'essai dont un appel au modèle reste sans réponse
+  dans son délai, et hors du taux (`erreur_technique`) la panne d'une API qui refuse ou se coupe. Une
+  absence totale de réponse tient des deux : on ne sait pas si le fournisseur a calé ou si le modèle
+  écrivait encore.
+- Règle décidée le 29 octobre, pour tous les modèles : la tâche se refait une fois, ses cinq essais
+  dans une série plus récente qui remplace la première ; si l'absence de réponse revient, elle compte
+  en échec. Le délai du candidat entier reste un échec de l'agent. Le protocole le dit désormais
+  (partie 3), toujours en version 1.
+- Elle a été décidée après avoir vu quatre cas, tous sur des tâches publiques et tous chez des
+  modèles appelés par API : deux chez MiMo-V2.6-Flash, chez DeepInfra (t13 dans le socle, t27 avec
+  le gardien), un chez Claude Sonnet 5.5 (t14) et un chez Claude Opus 5.5 (t11), mesurés pour le
+  constat de novembre. Les trois modèles du constat d'octobre n'en ont eu aucun : ses chiffres ne
+  changent pas.
+- Le constat de novembre dira ici toutes les tâches refaites ainsi, les cachées par leur nombre.
+
+## 4. 2026-10-29 : l'instantané d'OpenRouter du 28 octobre
+
+- Le protocole (partie 6) promet que, le jour d'une publication, les scores publiés de τ²-bench se
+  gardent dans ce dépôt en instantané daté d'OpenRouter. La publication du 28 octobre ne l'a pas
+  fait : ses scores publiés venaient de relevés à la main du 26 octobre, pour DeepSeek V4.1 Flash et
+  Qwen 3.8 27B ; Qwen3.8-Flash-Next, vérifié le 27, n'en avait pas.
+- L'instantané du 28 octobre est désormais gardé tel qu'OpenRouter le sert, sous licence CC BY 4.0 :
+  `00_docs/protocole/tau2_openrouter/2026-10-28.json`. Sur la ligne du routage d'OpenRouter, celle
+  que montre sa page, il redonne les scores publiés ce jour-là : 73,3 % sans écart type pour
+  DeepSeek V4.1 Flash (version du 17 octobre), 78,0 % avec un écart type de 2,4 points pour Qwen
+  3.8 27B ; Qwen3.8-Flash-Next n'y a pas de score. Les chiffres de la publication du 28 octobre ne
+  changent donc pas.
+- Les publications suivantes lisent leurs scores publiés dans un instantané gardé, et leurs données
+  disent lequel (`instantane_tau2`).
+
 ## 3. 2026-10-28 : le premier constat, octobre 2026
 
 - Le premier constat d'Épreuve d'agent est publié : `08_publications/2026-10-28_constat/`, sous le

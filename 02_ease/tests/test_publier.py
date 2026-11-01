@@ -17,7 +17,6 @@ from ease.publier import (
     identifiants_publics,
     publier,
     runs_retenus,
-    temoins_repris,
     verifier_code,
 )
 from ease.taches import lire_taches
@@ -188,37 +187,39 @@ def test_les_textes_ecrits_entrent_dans_le_paquet_et_un_texte_refuse_l_arrete(tm
     assert all(e.startswith("sha256:") for e in manifeste["empreintes"].values())
 
 
-def test_les_temoins_d_une_publication_se_reprennent_sur_le_meme_code_seulement(tmp_path: Path) -> None:
-    # Le jour de la sortie (JOURNAL, entrée 362) : le premier post reprend les témoins du constat,
-    # écrit sur le même code ; un code changé entre les deux les fait repasser.
+def test_une_publication_reprend_un_passage_des_temoins_sur_la_meme_empreinte(tmp_path: Path) -> None:
+    # Cadrage du 2026-10-28, alléger les garde-fous, A1 et A2 : les terrains de la publication, un
+    # passage repris s'il vaut pour la même empreinte du code ; le manifeste dit d'où il vient.
+    from ease.publier import TERRAINS_DES_SUJETS, Temoins, temoins_de_la_publication
+
     atelier = _depot(tmp_path / "atelier")
     runs = atelier / "99_local" / "runs"
     _run(runs, "2026-10-21_120000_ref_a", [(PUBLIQUE.identifiant, 1)], "ref_a")
-    _run(runs, "2026-10-26_090000_temoin_parfait", [(PUBLIQUE.identifiant, 1)], "temoin_parfait")
     donnees: dict[str, Any] = {"socle": {"runs": {"ref_a": ["2026-10-21_120000_ref_a"]}}}
+    appels: list[tuple[str, ...]] = []
 
-    def conformes() -> list[tuple[str, str, bool]]:
-        return [("2026-10-26_090000_temoin_parfait", "temoin_parfait", True)]
+    def passer(terrains: tuple[str, ...]) -> list[tuple[str, str, str, bool]]:
+        appels.append(terrains)
+        for terrain in terrains:
+            _run(runs, f"2026-10-26_09000{len(appels)}_temoin_{terrain}", [(PUBLIQUE.identifiant, 1)], "temoin_parfait")
+        return [(t, "temoin_parfait", f"2026-10-26_09000{len(appels)}_temoin_{t}", True) for t in terrains]
 
-    with pytest.raises(PublicationImpossible, match="aucune publication"):
-        temoins_repris(atelier, atelier, "2026-11-02_constat")
-    publier("constat", "2026-11-02", atelier, atelier, lambda: donnees, conformes)
-    _git(atelier, "add", "08_publications")
-    _git(atelier, "commit", "-q", "-m", "le constat")
-    (atelier / "JOURNAL_PUBLIC.md").write_text("entrée 3\n", encoding="utf-8")
-    _git(atelier, "add", "JOURNAL_PUBLIC.md")
-    _git(atelier, "commit", "-q", "-m", "le journal public")
-    repris = temoins_repris(atelier, atelier, "2026-11-02_constat")
-    assert repris == [("2026-10-26_090000_temoin_parfait", "temoin_parfait", True)]
+    premier = temoins_de_la_publication("constat", atelier, passer=passer)
+    assert appels == [TERRAINS_DES_SUJETS["constat"]]
+    assert premier.origine["repris"] is False and premier.origine["terrains"] == list(TERRAINS_DES_SUJETS["constat"])
+    # Le premier post demande moins de terrains, déjà passés sur le même code : repris, sans repasser.
+    repris = temoins_de_la_publication("premier_post", atelier, passer=passer)
+    assert len(appels) == 1 and repris.origine["repris"] is True
+    assert [r for r, _, _ in repris.passages] == ["2026-10-26_090001_temoin_jouet", "2026-10-26_090001_temoin_pme"]
+    assert temoins_de_la_publication("premier_post", atelier, neufs=True, passer=passer).origine["repris"] is False
     dossier = publier(
-        "constat", "2026-11-03", atelier, atelier, lambda: donnees, lambda: repris, None, "2026-11-02_constat"
+        "constat",
+        "2026-11-02",
+        atelier,
+        atelier,
+        lambda: donnees,
+        lambda: Temoins(repris.passages, repris.origine),
     )
     manifeste = json.loads((dossier / "manifeste.json").read_text(encoding="utf-8"))
-    assert manifeste["temoins_repris_de"] == "2026-11-02_constat"
-    assert [r["roles"] for r in manifeste["runs"]] == [["socle"], ["temoin"]]
-    _git(atelier, "add", "08_publications")
-    _git(atelier, "commit", "-q", "-m", "la seconde publication")
-    (atelier / "code.py").write_text("x = 2\n", encoding="utf-8")
-    _git(atelier, "commit", "-q", "-am", "le code change")
-    with pytest.raises(PublicationImpossible, match="le code a changé depuis 2026-11-02_constat"):
-        temoins_repris(atelier, atelier, "2026-11-02_constat")
+    assert manifeste["temoins"]["repris"] is True
+    assert sorted(r["run"] for r in manifeste["runs"] if "temoin" in r["roles"]) == [r for r, _, _ in repris.passages]

@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T19:41:49.716714Z",
+  "fin_utc": "2026-10-29T19:42:16.668844Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 42045,
+    "entree_en_cache": 35657,
+    "sortie": 1928,
+    "entree_ecrite_en_cache": 6374,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.07761739999999999,
+  "energie_wh": null,
+  "duree_secondes": 26.952124344999902,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r4.jsonl"
+}

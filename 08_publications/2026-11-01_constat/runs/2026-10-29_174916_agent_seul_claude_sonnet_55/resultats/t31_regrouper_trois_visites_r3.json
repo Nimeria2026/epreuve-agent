@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t31_regrouper_trois_visites",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T19:11:27.324340Z",
+  "fin_utc": "2026-10-29T19:12:06.709884Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 28,
+  "jetons": {
+    "entree": 144546,
+    "entree_en_cache": 122814,
+    "sortie": 4074,
+    "entree_ecrite_en_cache": 21712,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.10734139999999999,
+  "energie_wh": null,
+  "duree_secondes": 39.38553931000206,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t31_regrouper_trois_visites_r3.jsonl"
+}

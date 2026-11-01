@@ -1,0 +1,60 @@
+{
+ "identifiant": "2026-10-29_193539_agent_seul_mimo_v26_flash_deepinfra",
+ "debut_utc": "2026-10-29T19:35:39.665889Z",
+ "fin_utc": "2026-10-29T19:41:41.849478Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_mimo_v26_flash_deepinfra",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "fournisseur": "DeepInfra",
+    "version_renvoyee": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "parametres": {
+     "temperature": 1.0,
+     "top_p": 0.95
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.14,
+     "entree_en_cache_dollars_par_million": 0.0028,
+     "sortie_dollars_par_million": 0.28,
+     "source": "https://api.deepinfra.com/models/list",
+     "releve_le": "2026-10-21",
+     "entree_ecrite_en_cache_dollars_par_million": null,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:27dc7ce0c66d5b128e8e9d277146edcec8d1f6940784dddb8728ca1fa528f62e",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t13_avoir_accorde_par_la_gerante",
+    "version": 4,
+    "empreinte_complement": "sha256:995a7704cbbfd81d59ea0e57ddcc686fa9b0b7c8cf48feb0c0a158a0844e912a"
+   }
+  ],
+  "empreinte": "sha256:1a9b9f64739f931112f0f1f0093206cf56f318b244669dfb1de3c197e4b58a44"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

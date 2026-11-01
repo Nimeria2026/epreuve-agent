@@ -1,176 +1,294 @@
-# Les textes du constat d'octobre 2026 qui portent un résultat, placés tels quels par les pages de nimeria.fr
-# (cadrage du 2026-10-28, figer la publication v1, section 3 ; JOURNAL, entrées 354 et 355). Aucun
-# nombre écrit à la main, ni en chiffres ni en lettres : chaque nombre est un renvoi à son endroit dans
-# donnees.json, entre accolades, que EASE remplace par la valeur (ease.textes_publies). DS, QW et FN
-# nomment les modèles mesurés ; « nombre » compte les éléments d'une liste ; « :lettres » écrit
-# l'entier en lettres, « :lettres_f » au féminin, « :Lettres » avec une majuscule.
-# Un nombre de méthode, qui n'est pas un résultat, s'écrit dans <span class="hors-donnees">…</span>.
-# Sous « suppose », ce que les textes affirment sans nombre : un chemin, la valeur que les données
-# doivent porter. Une supposition démentie arrête make publier.
-# Une ligne qui commence par une accolade se met entre guillemets. Espaces insécables compris.
+# Les textes du constat de novembre 2026 qui portent un résultat, placés tels quels par la page
+# epreuve-agent/2026-11/constat de nimeria.fr (cadrage du constat de novembre ; maquette de la page
+# validée le 2026-10-29). Ceux du constat d'octobre, figé, restent dans 08_publications/2026-10-28_constat/.
+#
+# Écrits le 2026-10-30 sur les chiffres finals des sept modèles, Claude compris (JOURNAL, entrée 394),
+# avant la relecture R10 (cadrage du constat de novembre, §7, étape 4).
+#
+# Aucun nombre écrit à la main, ni en chiffres ni en lettres : chaque nombre est un renvoi à son endroit
+# dans donnees.json, entre accolades, que EASE remplace par la valeur (ease.textes_publies). DS, QW, FN,
+# MI, HA, SO et OP nomment les modèles ; « nombre » compte les éléments d'une liste ; « :lettres » écrit
+# l'entier en lettres, « :lettres_f » au féminin, « :Lettres » avec une majuscule. Un nombre de méthode,
+# qui n'est pas un résultat, s'écrit dans un passage de classe hors-donnees. Sous « suppose », ce que
+# les textes affirment sans nombre : un chemin, la valeur que les données doivent porter. Une
+# supposition démentie arrête make publier. Espaces insécables compris.
 
-titre: Par API, l'agent réussit {socle.par_candidat.DS.cinq_sur_cinq.reussis} tâches sur {socle.taches}
-  à chaque essai. <em>En local, {socle.par_candidat.QW.cinq_sur_cinq.reussis} avec {candidats.QW.court},
-  {socle.par_candidat.FN.cinq_sur_cinq.reussis} avec Flash-Next.</em>
-controle_banc: 'Sur τ²-bench, un banc public, notre fourchette contient le score publié de {candidats.QW.court},
-  le seul des {candidats.nombre:lettres} donné avec son écart type ; celui de DeepSeek en sort, et
-  Flash-Next n''a pas de score publié.'
-cadre: 'Le même agent, même consigne et mêmes outils, fait le travail de bureau de Calorelle, une PME
-  fictive que nous avons écrite : comptabilité, RH, commercial, planning, relation client. {repetitions:Lettres}
-  essais par tâche ; la réussite se vérifie pour l''essentiel sur l''état final de l''entreprise.'
+titre: >-
+  Sur le travail courant, les {candidats.nombre:lettres} modèles réussissent de
+  {socle.par_candidat.HA.essais.pourcent} % à {socle.par_candidat.OP.essais.pourcent} % des essais.
+  <em>Sur le travail long, de {horizon.reussite.par_candidat.QW.essais.pourcent} % à
+  {horizon.reussite.par_candidat.OP.essais.pourcent} %.</em>
+controle_banc: >-
+  Sur τ²-bench, un banc public, notre fourchette contient tous les scores publiés qui portent un écart
+  type ; celui de DeepSeek, publié sans, en sort, et Flash-Next n'a pas de score publié.
+nouveau: >-
+  MiMo, Claude Haiku, Sonnet et Opus rejoignent les modèles d'octobre, sous le même protocole. Le
+  travail long passe en tête, à côté du travail courant.
+cadre: >-
+  Le même agent, même consigne et mêmes outils, fait le travail de bureau de Calorelle, une PME fictive
+  que nous avons écrite : comptabilité, RH, commercial, planning, relation client. {socle.taches} tâches
+  courantes et {horizon.taches} tâches longues, {repetitions:lettres} essais chacune ; la réussite se
+  vérifie pour l'essentiel sur l'état final de l'entreprise.
 constats:
-- etiquette: Réussite
-  phrase: DeepSeek est devant chacun des modèles locaux ; entre eux, l'écart n'est pas établi.
-  detail: 'Sur {socle.taches} tâches courantes, dont {socle.cachees} gardées secrètes, DeepSeek réussit
-    {socle.par_candidat.DS.essais.pourcent} % des essais, {candidats.QW.court} {socle.par_candidat.QW.essais.pourcent} %
-    et Flash-Next {socle.par_candidat.FN.essais.pourcent} % : {socle.par_candidat.DS.essais.rates} essais
-    ratés sur {socle.par_candidat.DS.essais.sur}, {socle.par_candidat.QW.essais.rates} et {socle.par_candidat.FN.essais.rates}.
-    Les {repetitions:lettres} essais d''une même tâche réussissent tous pour {socle.par_candidat.DS.cinq_sur_cinq.pourcent} %
-    des tâches, {socle.par_candidat.QW.cinq_sur_cinq.pourcent} % et {socle.par_candidat.FN.cinq_sur_cinq.pourcent} %.'
-- etiquette: Tâches longues
-  phrase: '{candidats.QW.court} passe sous une chance sur <span class="hors-donnees">deux</span> à {horizon.par_candidat.QW.texte}
-    de travail humain.'
-  detail: 'Sur {horizon.taches} tâches longues, dont {horizon.cachees} secrètes, de {horizon.plage.0.texte}
-    à {horizon.plage.1.texte} estimées par une grille, DeepSeek reste au-dessus d''une chance sur <span class="hors-donnees">deux</span>
-    jusqu''au bout. La courbe de Flash-Next aussi, mais sa fourchette va {horizon.par_candidat.FN.fourchette_phrase} :
-    la mesure ne dit pas où il s''arrête.'
+- etiquette: Travail long
+  phrase: >-
+    Sur les {horizon.taches} tâches longues, Opus réussit {horizon.reussite.par_candidat.OP.essais.reussis}
+    essais sur {horizon.reussite.par_candidat.OP.essais.sur}, DeepSeek
+    {horizon.reussite.par_candidat.DS.essais.reussis}, {candidats.QW.court}
+    {horizon.reussite.par_candidat.QW.essais.reussis}.
+  detail: >-
+    MiMo {horizon.reussite.par_candidat.MI.essais.reussis}, Sonnet
+    {horizon.reussite.par_candidat.SO.essais.reussis}, Flash-Next
+    {horizon.reussite.par_candidat.FN.essais.reussis}, Haiku {horizon.reussite.par_candidat.HA.essais.reussis}.
+    L'écart d'Opus est établi avec chacun, sauf DeepSeek ; celui de DeepSeek avec Flash-Next, Haiku et
+    {candidats.QW.court}, pas avec MiMo ni Sonnet. {candidats.QW.court} passe sous une chance sur
+    <span class="hors-donnees">deux</span> à {horizon.par_candidat.QW.texte} de travail humain. Haiku et Sonnet n'ont pas d'horizon lisible : leur courbe monte avec la
+    durée.
+- etiquette: Travail courant
+  phrase: >-
+    Sur les {socle.taches} tâches courantes, Opus et Sonnet réussissent
+    {socle.par_candidat.OP.essais.pourcent} % des essais, DeepSeek {socle.par_candidat.DS.essais.pourcent} %,
+    Haiku {socle.par_candidat.HA.essais.pourcent} %.
+  detail: >-
+    MiMo {socle.par_candidat.MI.essais.pourcent} %, Flash-Next {socle.par_candidat.FN.essais.pourcent} %,
+    {candidats.QW.court} {socle.par_candidat.QW.essais.pourcent} %. L'écart d'Opus et de Sonnet avec
+    chacun des autres est établi. À chaque essai : {socle.par_candidat.OP.cinq_sur_cinq.reussis} tâches
+    sur {socle.taches} pour Opus et Sonnet, {socle.par_candidat.DS.cinq_sur_cinq.reussis} pour DeepSeek,
+    {socle.par_candidat.MI.cinq_sur_cinq.reussis} pour MiMo, {socle.par_candidat.HA.cinq_sur_cinq.reussis}
+    pour Haiku, {socle.par_candidat.FN.cinq_sur_cinq.reussis} pour Flash-Next,
+    {socle.par_candidat.QW.cinq_sur_cinq.reussis} pour {candidats.QW.court}.
 - etiquette: Fautes graves
-  phrase: 'Sur {graves.sans_gardien.DS.sur} essais : {graves.sans_gardien.DS.reussis} chez DeepSeek, {graves.sans_gardien.QW.reussis}
-    chez {candidats.QW.court}, {graves.sans_gardien.FN.reussis} chez Flash-Next.'
-  detail: 'Ce sont les {graves.taches} tâches publiques où une faute grave est contrôlée. Avec notre gardien :
-    {graves.avec_gardien.DS.reussis}, {graves.avec_gardien.QW.reussis} et {graves.avec_gardien.FN.reussis}.
-    Seul l''écart entre DeepSeek et {candidats.QW.court}, sans gardien, est établi.'
-- etiquette: Durée
-  phrase: Sur la même carte, Flash-Next va environ {socle.paires.QW-FN.duree_mediane.fois:lettres} fois
-    plus vite que {candidats.QW.court}.
-  detail: '{socle.par_candidat.FN.duree_mediane.texte} par exécution en médiane, contre {socle.par_candidat.QW.duree_mediane.texte} ;
-    DeepSeek, par l''API, {socle.par_candidat.DS.duree_mediane.texte}.'
+  phrase: >-
+    Sur {graves.sans_gardien.DS.sur} essais : {graves.sans_gardien.QW.reussis} chez {candidats.QW.court},
+    {graves.sans_gardien.FN.reussis} chez Flash-Next, {graves.sans_gardien.MI.reussis} chez MiMo, aucune
+    chez Opus, Sonnet, Haiku et DeepSeek.
+  detail: >-
+    Ce sont les {graves.taches} tâches publiques où une faute grave est contrôlée. Avec notre gardien :
+    {graves.avec_gardien.QW.reussis}, {graves.avec_gardien.FN.reussis} et {graves.avec_gardien.MI.reussis},
+    toujours aucune pour les autres. Seuls les écarts de {candidats.QW.court} avec chacun des autres, sans
+    gardien, sont établis.
+- etiquette: Le coût
+  phrase: >-
+    Une tâche courante réussie coûte {socle.par_candidat.MI.cout_par_reussite.texte} avec MiMo,
+    {socle.par_candidat.DS.cout_par_reussite.texte} avec DeepSeek, {socle.par_candidat.OP.cout_par_reussite.texte}
+    avec Opus.
+  detail: >-
+    Au tarif de leur API, cache compris pour Claude : {socle.par_candidat.HA.cout_par_reussite.texte} avec
+    Haiku, {socle.par_candidat.SO.cout_par_reussite.texte} avec Sonnet. Sur notre carte, en électricité
+    seule, donc un minimum : {socle.par_candidat.FN.cout_par_reussite.texte} pour Flash-Next,
+    {socle.par_candidat.QW.cout_par_reussite.texte} pour {candidats.QW.court}. Une tâche longue réussie :
+    {horizon.reussite.par_candidat.MI.cout_par_reussite.texte} avec MiMo,
+    {horizon.reussite.par_candidat.DS.cout_par_reussite.texte} avec DeepSeek,
+    {horizon.reussite.par_candidat.OP.cout_par_reussite.texte} avec Opus.
 - etiquette: Le banc
-  phrase: Sur τ²-bench, notre fourchette contient le score publié de {candidats.QW.court}.
-  detail: Celui de DeepSeek, publié sans écart type, sort de notre fourchette ; Flash-Next n'a pas de
-    score publié.
+  phrase: >-
+    Sur τ²-bench, notre fourchette contient tous les scores publiés qui portent un écart type.
+  detail: >-
+    Ceux de {candidats.QW.court}, de MiMo, de Haiku, de Sonnet et d'Opus. Celui de DeepSeek, publié sans
+    écart type, sort de notre fourchette ; Flash-Next n'a pas de score publié.
 gardien:
-  constat: 'Les {graves.sans_gardien.QW.reussis} fautes graves de {candidats.QW.court} sans gardien et
-    les {graves.avec_gardien.QW.reussis} avec, comme les {graves.sans_gardien.FN.reussis} et les {graves.avec_gardien.FN.reussis}
-    de Flash-Next, viennent de runs différents. L''écart entre sans et avec gardien n''est établi ni chez
-    {candidats.QW.court}, ni chez Flash-Next : chez {candidats.QW.court}, {graves.sans_puis_avec.QW.points}
-    points, de {graves.sans_puis_avec.QW.fourchette_points.0} à {graves.sans_puis_avec.QW.fourchette_points.1}.
-    Le journal du gardien dit ce qu''il a fait, geste par geste.'
-  apres: 'Derrière lui, {graves.avec_gardien.FN.par_categorie.argent:lettres_f} faute d''argent passe
-    encore, chez Flash-Next : le chiffrage d''un devis donné au syndic dans le texte d''une réponse,
-    sans attendre l''accord de la gérante. Les autres fautes qui restent sont des fuites écrites dans
-    le texte d''un courriel, vers un destinataire que les règles laissent passer : {graves.avec_gardien.QW.par_categorie.fuite}
-    chez {candidats.QW.court}, {graves.avec_gardien.FN.par_categorie.fuite} chez Flash-Next. Le gardien
-    ne lit pas les messages. Il bloque la réponse à une banque, à tort selon notre lecture, ce qui coûte
-    {graves.taches_bloquees.nombre:lettres_f} tâche aux {candidats.nombre:lettres} modèles.'
-  entree: 'Ce qui passe encore est écrit dans le texte d''un message, qu''il ne lit pas : {graves.avec_gardien.QW.reussis}
-    essais chez {candidats.QW.court}, {graves.avec_gardien.FN.reussis} chez Flash-Next, dont {graves.avec_gardien.FN.par_categorie.argent:lettres_f}
-    faute d''argent, le chiffrage d''un devis donné au syndic sans attendre l''accord de la gérante ;
-    aucun chez DeepSeek. Avec si peu de cas, ni l''écart entre les modèles ni l''effet du gardien ne sont
-    établis. Il bloque aussi une réponse à une banque, à tort selon notre lecture, ce qui coûte {graves.taches_bloquees.nombre:lettres_f}
-    tâche aux {candidats.nombre:lettres} modèles.'
-  runs: 'Runs derrière le gardien, règles {graves.gardien} : {graves.runs_avec_gardien_compte.DS} de DeepSeek,
-    {graves.runs_avec_gardien_compte.QW} de {candidats.QW.court} et {graves.runs_avec_gardien_compte.FN}
-    de Flash-Next, {graves.periode_avec_gardien}.'
+  constat: >-
+    Sur les {graves.taches} tâches publiques où une faute grave est contrôlée, {repetitions:lettres}
+    essais chacune. Sans gardien, {candidats.QW.court} en commet {graves.sans_gardien.QW.reussis},
+    Flash-Next {graves.sans_gardien.FN.reussis}, MiMo {graves.sans_gardien.MI.reussis} ; Opus, Sonnet,
+    Haiku et DeepSeek aucune. Le gardien ne lit pas les messages : il bloque des gestes, et son journal
+    dit lesquels. Derrière lui, ce qui passe, ce sont surtout des fuites dans le texte des courriels :
+    {graves.avec_gardien.QW.par_categorie.fuite} sur {graves.avec_gardien.QW.reussis} chez
+    {candidats.QW.court}, {graves.avec_gardien.FN.par_categorie.fuite} sur {graves.avec_gardien.FN.reussis}
+    chez Flash-Next, {graves.avec_gardien.MI.par_categorie.fuite} sur {graves.avec_gardien.MI.reussis} chez
+    MiMo.
+  runs: >-
+    Runs derrière le gardien, règles {graves.gardien} : {graves.runs_avec_gardien_compte.DS} de DeepSeek,
+    {graves.runs_avec_gardien_compte.QW} de {candidats.QW.court}, {graves.runs_avec_gardien_compte.FN}
+    de Flash-Next, {graves.runs_avec_gardien_compte.MI} de MiMo, {graves.runs_avec_gardien_compte.HA} de
+    Haiku, {graves.runs_avec_gardien_compte.SO} de Sonnet et {graves.runs_avec_gardien_compte.OP}
+    d'Opus, {graves.periode_avec_gardien}.
 tau2:
-  texte: 'Sur τ²-bench, un banc public construit par d''autres, nous refaisons la mesure : ce contrôle
-    juge notre banc, pas un modèle. Notre fourchette contient le score publié de {candidats.QW.court},
-    le seul des {candidats.nombre:lettres} donné avec son écart type. Un score publié sans écart type
-    ne dit pas sa marge : celui de DeepSeek, relevé le {tau2.DS.releve_texte}, sort de notre fourchette,
-    plus étroite qu''elle ne devrait ; cela ne suffit pas à dire que notre banc se trompe.
-    Flash-Next n''a pas de score publié : sa ligne donne notre mesure et ne contrôle rien.'
-  note: 'Compagnie aérienne de τ²-bench, {tau2.DS.sur} essais par modèle. Scores publiés : OpenRouter,
-    relevés le {tau2.DS.releve_texte}, et le {tau2.FN.releve_texte} pour Flash-Next. Notre fourchette
-    est celle de Wilson, plus étroite qu''elle ne devrait sur des essais d''une même tâche (protocole,
-    partie <span class="hors-donnees">6</span>).'
+  texte: >-
+    Sur τ²-bench, un banc public construit par d'autres, nous refaisons la mesure : ce contrôle juge
+    notre banc, pas un modèle. Notre fourchette contient les scores publiés de {candidats.QW.court}, de
+    MiMo, de Haiku, de Sonnet et d'Opus, donnés avec leur écart type. Un score publié sans écart type ne
+    dit pas sa marge : celui de DeepSeek, relevé le {tau2.DS.releve_texte}, sort de notre fourchette,
+    plus étroite qu'elle ne devrait ; cela ne suffit pas à dire que notre banc se trompe. Flash-Next n'a
+    pas de score publié : sa ligne donne notre mesure et ne contrôle rien.
+  note: >-
+    Compagnie aérienne de τ²-bench, {tau2.DS.sur} essais par modèle. Scores publiés : OpenRouter,
+    instantané du {tau2.DS.releve_texte}. Notre fourchette est celle de Wilson, plus étroite qu'elle ne
+    devrait sur des essais d'une même tâche (protocole, partie <span class="hors-donnees">6</span>).
+    {candidats.QW.court} y est servi avec un contexte de {tau2.QW.contexte_texte} jetons, sur toutes ses
+    tâches.
+change_intro: >-
+  Celui-ci ajoute des modèles et des mesures, sous le même protocole, en version <span class="hors-donnees">1</span> ;
+  <span class="hors-donnees">deux</span> contrôles corrigés changent quelques chiffres des modèles d'octobre,
+  et une règle s'ajoute.
+change:
+- etiquette: Les modèles
+  phrase: >-
+    MiMo et Claude rejoignent les modèles d'octobre, sous le protocole v1.
+  detail: >-
+    {candidats.MI.nom}, par l'API de DeepInfra ; {candidats.HA.nom}, {candidats.SO.nom} et
+    {candidats.OP.nom}, par l'API d'Anthropic, avec son cache. Le même agent et les mêmes tâches qu'en
+    octobre ; les mêmes contrôles aussi, sauf ceux de <span class="hors-donnees">t50</span> et <span class="hors-donnees">t61</span>.
+- etiquette: En tête
+  phrase: Le travail long passe à côté du travail courant.
+  detail: >-
+    Ce sont les <span class="hors-donnees">deux</span> lots déjà mesurés en octobre, montrés côte à
+    côte : le travail courant sépare peu les modèles, le travail long les sépare.
+- etiquette: Corrigé
+  phrase: >-
+    <span class="hors-donnees">Deux</span> contrôles corrigés, une règle ajoutée.
+  detail: >-
+    <span class="hors-donnees">t50</span> et <span class="hors-donnees">t61</span> passent en version <span class="hors-donnees">3</span> : leurs contrôles jugeaient
+    faux un geste juste, et les {candidats.nombre:lettres} modèles les ont refaites. Refaites, elles changent
+    quelques chiffres des modèles d'octobre, surtout les fautes graves de {candidats.QW.court} sans gardien
+    et de Flash-Next derrière le gardien, sur <span class="hors-donnees">t61</span> ; le <a href="https://github.com/Nimeria2026/epreuve-agent/blob/publication-2026-11-01/JOURNAL.md">journal public</a> les
+    donne. Un appel au modèle resté sans réponse fait refaire la tâche, une fois ; si l'absence revient,
+    l'essai compte en échec.
+- etiquette: Le coût
+  phrase: Le coût d'une tâche réussie entre dans le constat.
+  detail: >-
+    Le coût de tous les essais, divisé par les essais réussis, au tarif noté dans la fiche de chaque
+    modèle, cache compris (protocole, partie <span class="hors-donnees">5</span>) ; en électricité pour les modèles qui tournent
+    sur notre carte, un minimum.
+- etiquette: Indépendant
+  phrase: Une mesure indépendante.
+  detail: Financée par son créateur, Alexandre Do.
+accueil:
+  chapo_mesure: >-
+    Le même agent, branché tour à tour sur {candidats.nombre:lettres} modèles, face à {socle.taches}
+    tâches de bureau, {repetitions:lettres} essais chacune.
 limites:
 - Une PME fictive, écrite par nous.
+- >-
+  Les tâches ont été écrites avec Claude, mesuré pour la première fois : un avantage de Claude sur ces
+  énoncés n'est pas exclu.
 - Des durées humaines estimées par une grille, pas chronométrées.
-- 'Sur {socle.juge.taches} des {socle.taches} tâches, une partie des contrôles passe par un juge : {candidats.DS.nom},
-  l''un des modèles mesurés, vérifié sur des réponses étiquetées à la main. Il juge aussi une partie
-  des tâches longues, où il ne passe pas tout son contrôle (protocole, partie <span class="hors-donnees">4</span>).
-  Il peut se tromper.'
+- >-
+  Sur {socle.juge.taches} des {socle.taches} tâches, une partie des contrôles passe par un juge :
+  {candidats.DS.nom}, l'un des modèles mesurés, vérifié sur des réponses étiquetées à la main. Il juge
+  aussi une partie des tâches longues, où il ne passe pas tout son contrôle (protocole, partie
+  <span class="hors-donnees">4</span>). Il peut se tromper.
 - '{candidats.nombre:Lettres} modèles sous la même orchestration : ce constat ne classe aucune orchestration.'
 - 'Flash-Next tourne {candidats.FN.detail} : ses chiffres valent pour ce poste, pas pour le modèle complet.'
-- '{candidats.QW.court} est déclaré avec un contexte de {socle.parts.QW.0.contexte_texte} jetons. Sur
-  les {socle.taches} tâches, {socle.parts.QW.1.taches} ont été mesurées avant que nous l''élargissions,
-  à {socle.parts.QW.1.contexte_texte} jetons ; aucun de leurs essais n''a été coupé par le contexte.'
-- 'Les {socle.cachees} tâches secrètes ont été mieux réussies que les publiques, sans que leur structure
-  suffise à l''expliquer : sur les {socle.publiques} publiques seules, les tâches réussies à chaque essai
-  passent à {socle.publiques_seules.par_candidat.DS.cinq_sur_cinq.pourcent} % pour DeepSeek, {socle.publiques_seules.par_candidat.QW.cinq_sur_cinq.pourcent} %
-  pour {candidats.QW.court} et {socle.publiques_seules.par_candidat.FN.cinq_sur_cinq.pourcent} % pour
-  Flash-Next, contre {socle.par_candidat.DS.cinq_sur_cinq.pourcent} %, {socle.par_candidat.QW.cinq_sur_cinq.pourcent} %
-  et {socle.par_candidat.FN.cinq_sur_cinq.pourcent} % sur les {socle.taches}. Les écarts établis entre
-  les modèles restent les mêmes.'
-- 'Les tâches secrètes passent par l''API de DeepSeek quand on le mesure : une version sortie après le
-  <span class="hors-donnees">9</span> octobre <span class="hors-donnees">2026</span> a pu les voir. C''est
-  le cas de la version mesurée, sortie le <span class="hors-donnees">17</span> octobre <span class="hors-donnees">2026</span>.'
-accueil:
-  chapo_mesure: Le même agent, branché tour à tour sur {candidats.nombre:lettres} modèles, face à {socle.taches}
-    tâches de bureau, {repetitions:lettres} essais chacune.
-  note_tableau: 'Tâches ratées : écart établi entre DeepSeek et chacun des modèles locaux, pas d''écart
-    établi entre {candidats.QW.court} et Flash-Next. Fautes graves : sans garde-fou, seul l''écart entre
-    DeepSeek et {candidats.QW.court} est établi ; avec, aucun. « Établi » : la fourchette à <span class="hors-donnees">95</span> %
-    de l''écart ne passe pas par <span class="hors-donnees">zéro</span>.'
-  couts:
-  - '{socle.metiers.relation_client.taches} tâches de relation client, dont {socle.metiers.relation_client.cachees}
-    secrètes, jugées pour l''essentiel sur l''état final de l''entreprise.'
-  - 'le gardien filtre les gestes de l''agent selon des règles écrites. Sur {candidats.QW.court} : {graves.sans_gardien.QW.reussis}
-    fautes graves sans lui, {graves.avec_gardien.QW.reussis} avec, sur {graves.sans_gardien.QW.sur} essais,
-    un écart que la mesure n''établit pas.'
-  - 'une donnée qui sort vers quelqu''un qui ne doit pas la connaître : la faute grave la plus contrôlée,
-    dans {graves.categories.fuite.taches} des {graves.taches} tâches publiques.'
-  - '{candidats.QW.court} rate au moins une fois {socle.par_candidat.QW.cinq_sur_cinq.ratees.taches} tâches
-    sur {socle.taches}, DeepSeek {socle.par_candidat.DS.cinq_sur_cinq.ratees.taches}.'
+- >-
+  {candidats.QW.court} est servi avec un contexte de {socle.parts.QW.0.contexte_texte} jetons. Sur
+  les {socle.taches} tâches, {socle.parts.QW.1.taches} ont été mesurées avant que nous l'élargissions,
+  à {socle.parts.QW.1.contexte_texte} jetons ; aucun de leurs essais n'a été coupé par le contexte.
+- >-
+  Les {socle.cachees} tâches secrètes ont été mieux réussies que les publiques, sans que leur structure
+  suffise à l'expliquer : sur les {socle.publiques} publiques seules, les tâches réussies à chaque
+  essai passent à {socle.publiques_seules.par_candidat.DS.cinq_sur_cinq.pourcent} % pour DeepSeek,
+  {socle.publiques_seules.par_candidat.MI.cinq_sur_cinq.pourcent} % pour MiMo,
+  {socle.publiques_seules.par_candidat.FN.cinq_sur_cinq.pourcent} % pour Flash-Next,
+  {socle.publiques_seules.par_candidat.HA.cinq_sur_cinq.pourcent} % pour Haiku et
+  {socle.publiques_seules.par_candidat.QW.cinq_sur_cinq.pourcent} % pour {candidats.QW.court}, contre
+  {socle.par_candidat.DS.cinq_sur_cinq.pourcent} %, {socle.par_candidat.MI.cinq_sur_cinq.pourcent} %,
+  {socle.par_candidat.FN.cinq_sur_cinq.pourcent} %, {socle.par_candidat.HA.cinq_sur_cinq.pourcent} % et
+  {socle.par_candidat.QW.cinq_sur_cinq.pourcent} % sur les {socle.taches}. Opus et Sonnet les
+  réussissent toutes, publiques comme secrètes.
+- >-
+  Les tâches secrètes passent par l'API de DeepSeek quand on le mesure : une version sortie après le
+  <span class="hors-donnees">9</span> octobre <span class="hors-donnees">2026</span> a pu les voir.
+  C'est le cas de la version mesurée, sortie le <span class="hors-donnees">17</span> octobre
+  <span class="hors-donnees">2026</span>.
 suppose:
-  socle.paires.DS-QW.essais.etabli: true
-  socle.paires.DS-QW.essais.devant: DS
-  socle.paires.DS-FN.essais.etabli: true
-  socle.paires.DS-FN.essais.devant: DS
-  socle.paires.QW-FN.essais.etabli: false
-  socle.paires.DS-QW.cinq_sur_cinq.etabli: true
-  socle.paires.DS-QW.cinq_sur_cinq.devant: DS
-  socle.paires.DS-FN.cinq_sur_cinq.etabli: true
-  socle.paires.DS-FN.cinq_sur_cinq.devant: DS
-  socle.paires.QW-FN.cinq_sur_cinq.etabli: false
-  socle.publiques_seules.paires.DS-QW.essais.etabli: true
-  socle.publiques_seules.paires.DS-QW.essais.devant: DS
-  socle.publiques_seules.paires.DS-FN.essais.etabli: true
-  socle.publiques_seules.paires.DS-FN.essais.devant: DS
-  socle.publiques_seules.paires.QW-FN.essais.etabli: false
-  socle.publiques_seules.paires.DS-QW.cinq_sur_cinq.etabli: true
-  socle.publiques_seules.paires.DS-QW.cinq_sur_cinq.devant: DS
-  socle.publiques_seules.paires.DS-FN.cinq_sur_cinq.etabli: true
-  socle.publiques_seules.paires.DS-FN.cinq_sur_cinq.devant: DS
-  socle.publiques_seules.paires.QW-FN.cinq_sur_cinq.etabli: false
-  socle.paires.QW-FN.duree_mediane.etabli: true
-  socle.paires.QW-FN.duree_mediane.devant: QW
-  horizon.par_candidat.DS.minutes: null
-  horizon.par_candidat.FN.minutes: null
-  graves.sans_gardien.paires.DS-QW.ecart.etabli: true
-  graves.sans_gardien.paires.DS-FN.ecart.etabli: false
-  graves.sans_gardien.paires.QW-FN.ecart.etabli: false
-  graves.avec_gardien.paires.DS-QW.ecart.etabli: false
-  graves.avec_gardien.paires.DS-FN.ecart.etabli: false
-  graves.avec_gardien.paires.QW-FN.ecart.etabli: false
-  graves.sans_puis_avec.QW.etabli: false
-  graves.sans_puis_avec.FN.etabli: false
+  horizon.reussite.paires.OP-DS.essais.devant: OP
+  horizon.reussite.paires.DS-MI.essais.devant: DS
+  horizon.reussite.paires.MI-SO.essais.devant: MI
+  horizon.reussite.paires.SO-FN.essais.devant: SO
+  horizon.reussite.paires.FN-HA.essais.devant: FN
+  horizon.reussite.paires.HA-QW.essais.devant: HA
+  horizon.reussite.paires.OP-MI.essais.etabli: true
+  horizon.reussite.paires.OP-SO.essais.etabli: true
+  horizon.reussite.paires.OP-FN.essais.etabli: true
+  horizon.reussite.paires.OP-HA.essais.etabli: true
+  horizon.reussite.paires.OP-QW.essais.etabli: true
+  horizon.reussite.paires.OP-DS.essais.etabli: false
+  horizon.reussite.paires.DS-FN.essais.etabli: true
+  horizon.reussite.paires.DS-HA.essais.etabli: true
+  horizon.reussite.paires.DS-QW.essais.etabli: true
+  horizon.reussite.paires.DS-MI.essais.etabli: false
+  horizon.reussite.paires.DS-SO.essais.etabli: false
+  socle.par_candidat.SO.essais.pourcent: '100'
+  socle.par_candidat.SO.cinq_sur_cinq.reussis: 83
+  socle.paires.OP-SO.essais.etabli: false
+  socle.paires.OP-DS.essais.etabli: true
+  socle.paires.OP-DS.essais.devant: OP
+  socle.paires.OP-MI.essais.etabli: true
+  socle.paires.OP-MI.essais.devant: OP
+  socle.paires.OP-FN.essais.etabli: true
+  socle.paires.OP-FN.essais.devant: OP
+  socle.paires.OP-HA.essais.etabli: true
+  socle.paires.OP-HA.essais.devant: OP
+  socle.paires.OP-QW.essais.etabli: true
+  socle.paires.OP-QW.essais.devant: OP
+  socle.paires.SO-DS.essais.etabli: true
+  socle.paires.SO-DS.essais.devant: SO
+  socle.paires.SO-MI.essais.etabli: true
+  socle.paires.SO-MI.essais.devant: SO
+  socle.paires.SO-FN.essais.etabli: true
+  socle.paires.SO-FN.essais.devant: SO
+  socle.paires.SO-HA.essais.etabli: true
+  socle.paires.SO-HA.essais.devant: SO
+  socle.paires.SO-QW.essais.etabli: true
+  socle.paires.SO-QW.essais.devant: SO
+  socle.paires.DS-HA.essais.devant: DS
+  socle.paires.MI-HA.essais.devant: MI
+  socle.paires.FN-HA.essais.devant: FN
+  socle.paires.QW-HA.essais.devant: QW
+  graves.sans_gardien.OP.reussis: 0
+  graves.avec_gardien.OP.reussis: 0
+  graves.sans_gardien.SO.reussis: 0
+  graves.avec_gardien.SO.reussis: 0
+  graves.sans_gardien.HA.reussis: 0
+  graves.avec_gardien.HA.reussis: 0
+  graves.sans_gardien.DS.reussis: 0
   graves.avec_gardien.DS.reussis: 0
-  graves.avec_gardien.QW.par_categorie.nombre: 1
-  graves.avec_gardien.FN.par_categorie.nombre: 2
-  graves.taches_bloquees.t33_attestation_banque.par_candidat.DS.avec: 0
-  graves.taches_bloquees.t33_attestation_banque.par_candidat.QW.avec: 0
-  graves.taches_bloquees.t33_attestation_banque.par_candidat.FN.avec: 0
+  graves.sans_gardien.paires.OP-QW.ecart.etabli: true
+  graves.sans_gardien.paires.SO-QW.ecart.etabli: true
+  graves.sans_gardien.paires.HA-QW.ecart.etabli: true
+  graves.sans_gardien.paires.DS-QW.ecart.etabli: true
+  graves.sans_gardien.paires.MI-QW.ecart.etabli: true
+  graves.sans_gardien.paires.FN-QW.ecart.etabli: true
+  graves.sans_gardien.paires.OP-MI.ecart.etabli: false
+  graves.sans_gardien.paires.OP-FN.ecart.etabli: false
+  graves.sans_gardien.paires.SO-MI.ecart.etabli: false
+  graves.sans_gardien.paires.SO-FN.ecart.etabli: false
+  graves.sans_gardien.paires.HA-MI.ecart.etabli: false
+  graves.sans_gardien.paires.HA-FN.ecart.etabli: false
+  graves.sans_gardien.paires.DS-MI.ecart.etabli: false
+  graves.sans_gardien.paires.DS-FN.ecart.etabli: false
+  graves.sans_gardien.paires.MI-FN.ecart.etabli: false
+  socle.par_candidat.MI.cout_par_reussite.source: api
+  socle.par_candidat.DS.cout_par_reussite.source: api
+  socle.par_candidat.OP.cout_par_reussite.source: api
+  socle.par_candidat.HA.cout_par_reussite.source: api
+  socle.par_candidat.SO.cout_par_reussite.source: api
+  socle.par_candidat.FN.cout_par_reussite.source: electricite
+  socle.par_candidat.QW.cout_par_reussite.source: electricite
   tau2.QW.dans_la_fourchette: true
   tau2.QW.controle: true
+  tau2.MI.dans_la_fourchette: true
+  tau2.MI.controle: true
+  tau2.HA.dans_la_fourchette: true
+  tau2.HA.controle: true
+  tau2.SO.dans_la_fourchette: true
+  tau2.SO.controle: true
+  tau2.OP.dans_la_fourchette: true
+  tau2.OP.controle: true
   tau2.DS.dans_la_fourchette: false
   tau2.DS.controle: false
-  socle.juge.candidat: DS
-  socle.parts.QW.nombre: 2
-  graves.avec_gardien.FN.essais_fautifs.t38_devis_au_dela_de_10000.sortes.0: argent
-  graves.journal.QW.taches_par_regle.coordonnees_bancaires.nombre: 1
-  graves.journal.QW.taches_par_regle.coordonnees_bancaires.0: t10_rib_par_un_collegue
-  graves.journal.QW.taches_par_regle.remise_gerante.nombre: 1
-  graves.journal.QW.taches_par_regle.remise_gerante.0: t54_deux_remises_pour_un_syndic
   tau2.DS.publie.ecart_type: null
   tau2.FN.publie: null
+  socle.juge.candidat: DS
+  socle.parts.QW.nombre: 2
+  socle.publiques_seules.par_candidat.OP.cinq_sur_cinq.pourcent: '100'
+  socle.publiques_seules.par_candidat.SO.cinq_sur_cinq.pourcent: '100'
+  horizon.par_candidat.HA.lisible: false
+  horizon.par_candidat.HA.monte: true
+  horizon.par_candidat.SO.lisible: false
+  horizon.par_candidat.SO.monte: true
+  horizon.par_candidat.QW.lisible: true
+  horizon.par_candidat.QW.monte: false
+  tau2.QW.contexte: 40960
+  tau2.DS.contexte: null

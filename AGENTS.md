@@ -50,8 +50,9 @@ Une mesure (`make essai`, `make mesure`, `make mesure-tau2`) part toujours d'un 
 une copie du dépôt figée sur un commit de `main`, dont le `99_local` est celui du dépôt. Pendant
 qu'elle tourne, le travail continue dans le dépôt sans rien changer au run. Deux postes : `api`
 pour les modèles par API, `local` pour ceux de la carte graphique. Les témoins (`make temoins`), la
-publication et le serveur d'un modèle local (`make qwen`, `make strata`, dans un terminal à part,
-avant l'essai) se lancent depuis le dépôt.
+publication et le serveur d'un modèle local (`make qwen`, `make strata`, `make strata-deepseek`,
+dans un terminal à part, avant l'essai) se lancent depuis le dépôt. `make strata` refuse depuis le
+passage de Strata en 0.2.8 (fiche `strata_flash_next.md`).
 
 ```
 make poste-mesure POSTE=api              depuis le dépôt ; COMMIT=<commit> pour un autre que HEAD
@@ -91,7 +92,7 @@ candidats ; `make journal CHEMIN=<run> TACHE=<préfixe>` montre les traces d'un 
 2. Remplir chaque champ ; un réglage, un prix, une version viennent d'une source datée, sinon ils
    s'écrivent `?`. Une clé d'API se lit dans une variable du `.env`, jamais dans un fichier suivi.
 3. Un moteur local a sa commande dans `09_outillage/scripts/`, lancée par une cible du `Makefile`
-   (`make qwen`, `make strata`), jamais seulement dans le journal du moteur, et sa fiche officielle
+   (`make qwen`, `make strata`, `make strata-deepseek`), jamais seulement dans le journal du moteur, et sa fiche officielle
    dans `02_ease/src/ease/moteurs/` : versions, réglages, machine, limites. Le préréglage qu'un
    moteur exporte (celui de Strata) y est rangé et compté dans l'empreinte des déclarations qui s'en
    servent ; un relevé de versions (celui de vLLM) ne l'est pas, pour que les runs déjà faits
@@ -137,12 +138,22 @@ métier d'une campagne s'ajoute à côté, `gb11` et suivantes.
 
 ## Publier
 
-`make publier SUJET=constat` passe les témoins, calcule les données, écrit le manifeste et copie
-chaque run retenu, réduit à ses tâches publiques, dans `08_publications/<date>_<sujet>/`. Il refuse
+`make publier SUJET=constat` passe les témoins des terrains de la publication, en parallèle, ou
+reprend un passage conforme fait sur le même code, reconnu à son empreinte (`TEMOINS=neufs` les
+repasse) ; puis il calcule les données, écrit le manifeste et copie chaque run retenu, réduit à ses
+tâches publiques, dans `08_publications/<date>_<sujet>/`. Il refuse
 un code non commité, un commit hors de `main` ou sans étiquette du protocole, et une publication qui
 existe déjà. Un résultat de mesure publié vient du `donnees.json` d'une publication, et de rien
 d'autre ; les chiffres de la méthode, comme l'étalonnage du juge, sont ceux du protocole. Une
 publication ne se modifie jamais : une erreur donne une nouvelle publication, qui cite l'ancienne.
+
+Les scores publiés de τ²-bench se lisent dans un instantané daté du classement d'OpenRouter, gardé
+tel quel par `make instantane-tau2` dans `00_docs/protocole/tau2_openrouter/` ; les données d'une
+publication disent lequel (`instantane_tau2`). Le jour d'une sortie, `make sortie DATE=<jour>
+RELUS=<jour des données relues>` écrit le constat puis le premier post sans commit entre eux, et
+refuse avant d'écrire au moindre écart avec les données de travail relues ; après leur commit,
+`make preparer-public DATE=<jour>` écrit l'export vérifié dans `99_local/export/`, en fait le commit
+qui suit celui du dépôt public et y pose l'étiquette `publication-<jour>`, sans rien pousser.
 
 `JOURNAL_PUBLIC.md` (dans le dépôt public, `JOURNAL.md`) garde les décisions et les événements qui
 comptent pour qui lit les chiffres : une version du protocole, une publication, une correction, un

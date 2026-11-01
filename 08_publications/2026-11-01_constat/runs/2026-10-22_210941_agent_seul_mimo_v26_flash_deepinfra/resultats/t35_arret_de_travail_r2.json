@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_210941_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T23:19:14.239431Z",
+  "fin_utc": "2026-10-22T23:19:55.908106Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 41075,
+    "entree_en_cache": 34880,
+    "sortie": 2364
+  },
+  "cout_dollars": 0.001626884,
+  "energie_wh": null,
+  "duree_secondes": 41.66866235004272,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r2.jsonl"
+}

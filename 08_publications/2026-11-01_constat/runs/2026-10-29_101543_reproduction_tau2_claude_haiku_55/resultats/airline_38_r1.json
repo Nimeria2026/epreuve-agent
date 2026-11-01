@@ -1,0 +1,36 @@
+{
+  "run": "2026-10-29_101543_reproduction_tau2_claude_haiku_55",
+  "tache": {
+    "identifiant": "airline_38",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T12:01:35.356774Z",
+  "fin_utc": "2026-10-29T12:02:03.630529Z",
+  "arret": "erreur_technique",
+  "detail_arret": "RuntimeError : le candidat signale une panne : HTTP 400 : {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.20: user messages must have non-empty content\"},\"request_id\":\"req_011CgWVbJtBkPqgv2RZWQ9q3\"} ; clôture sans note de τ²-bench, MCPError : τ²-bench n'a pas rendu de simulation",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 0.0,
+      "detail": "RuntimeError : le candidat signale une panne : HTTP 400 : {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.20: user messages must have non-empty content\"},\"request_id\":\"req_011CgWVbJtBkPqgv2RZWQ9q3\"} ; clôture sans note de τ²-bench, MCPError : τ²-bench n'a pas rendu de simulation"
+    }
+  ],
+  "score": 0.0,
+  "reussie": false,
+  "etapes": 12,
+  "jetons": {
+    "entree": 0,
+    "entree_en_cache": 0,
+    "sortie": 0,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 28.273750565998853,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_38_r1.jsonl"
+}

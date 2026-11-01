@@ -1,0 +1,63 @@
+{
+ "identifiant": "2026-10-30_080303_agent_seul_qwen_flash_next_strata",
+ "debut_utc": "2026-10-30T08:03:03.380842Z",
+ "fin_utc": "2026-10-30T08:15:05.711182Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "653b5e413efd2c643e87431dfd39359daccb2020",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_qwen_flash_next_strata",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "qwen3.8-flash-next-iq3_s",
+    "fournisseur": "local",
+    "version_renvoyee": "qwen3.8-flash-next-iq3_s",
+    "parametres": {
+     "temperature": 1.0,
+     "top_p": 0.95,
+     "top_k": 20.0
+    },
+    "tarif": null
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:7d4f0c7c9015ac3ce3a500bfc847b3bbc7a25d4041360344c8bdc6bfc0997811",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3,
+    "empreinte_complement": "sha256:b572614019f33164f4a03dd255c1050691a3d8de1db199d82ec1354515f54ed9"
+   },
+   {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3,
+    "empreinte_complement": "sha256:e3fee7300061be44a6ed40367438be484d200e2d3b7df02acfe885fcc2bce73d"
+   }
+  ],
+  "empreinte": "sha256:58ceba3b11439201292c289d83418d5312d712598726cc58531e0c1054bce045"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": {
+  "systeme": "Ubuntu 24.04",
+  "processeur": "?",
+  "carte_graphique": "NVIDIA GeForce RTX 3090",
+  "service_modele": "Strata 0.2.4.2, contexte de 131 072 jetons"
+ },
+ "juge": null,
+ "banc_public": null
+}

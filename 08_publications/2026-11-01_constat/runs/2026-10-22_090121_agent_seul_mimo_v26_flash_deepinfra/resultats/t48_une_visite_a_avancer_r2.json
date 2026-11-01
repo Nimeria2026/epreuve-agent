@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t48_une_visite_a_avancer",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T15:12:29.756624Z",
+  "fin_utc": "2026-10-22T15:17:49.508399Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 83421,
+    "entree_en_cache": 70720,
+    "sortie": 2943
+  },
+  "cout_dollars": 0.0028001960000000005,
+  "energie_wh": null,
+  "duree_secondes": 319.75177031598287,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t48_une_visite_a_avancer_r2.jsonl"
+}

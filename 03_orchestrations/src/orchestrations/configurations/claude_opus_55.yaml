@@ -1,0 +1,20 @@
+# Claude Opus 5.5 par l'API Messages d'Anthropic, avec cache
+# (cadrage du 2026-10-29 : 00_docs/sources/2026-10-29_cadrage_claude_par_api.md). Clé dans la variable
+# ANTHROPIC_API_KEY, ou dans le fichier .env à la racine du dépôt, hors git.
+# Réglages de l'éditeur : réflexion adaptative toujours active, effort medium ; aucun paramètre de
+# réflexion ni d'effort ajouté (R1). Recopiés tels quels : max_tokens, obligatoire dans l'API, à la
+# sortie maximale du modèle (R2) ; cache_control, le cache automatique de 5 minutes (R3).
+# Les blocs de réflexion sont renvoyés tels quels par le client (modele_anthropic), pas par
+# raisonnement_renvoye.
+role: agent
+api: anthropic
+modele: claude-opus-5-5
+adresse: https://api.anthropic.com
+cle_env: ANTHROPIC_API_KEY
+parametres:
+  max_tokens: 128000
+  cache_control:
+    type: ephemeral
+raisonnement_renvoye: null
+delai_appel_secondes: 600
+tours_max: 60

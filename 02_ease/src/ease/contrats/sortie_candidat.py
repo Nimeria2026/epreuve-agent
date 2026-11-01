@@ -28,9 +28,32 @@ type EntreeEnCache = Annotated[int, Field(ge=0)]
 type Sortie = Annotated[int, Field(ge=0)]
 
 
+type EntreeEcriteEnCache = Annotated[int, Field(ge=0)]
+"""
+Part de l'entrée écrite dans le cache, payée à son propre prix (Anthropic, cache_creation_input_tokens).
+"""
+
+
+type EntreeEcriteEnCache1 = Annotated[int, Field(ge=0)]
+
+
+class JetonsAuDelaDuPalier(BaseModel):
+    """
+    Part des jetons venue des appels dont l'entrée, cache compris, dépasse le palier du tarif (Claude Haiku 5.5, au-delà de 100 000 jetons) ; ces appels se paient au prix du palier.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    entree: Entree | Inconnu
+    entree_en_cache: EntreeEnCache | Inconnu
+    entree_ecrite_en_cache: EntreeEcriteEnCache1 | Inconnu
+    sortie: Sortie | Inconnu
+
+
 class Jetons(BaseModel):
     """
-    Jetons consommés. L'entrée compte aussi la part servie depuis le cache.
+    Jetons consommés. L'entrée compte aussi la part servie depuis le cache, et celle écrite dans le cache. entree_ecrite_en_cache et au_dela_du_palier sont absents ou null quand l'API ne les donne pas, et dans les fichiers écrits avant le 2026-10-29.
     """
 
     model_config = ConfigDict(
@@ -39,6 +62,11 @@ class Jetons(BaseModel):
     entree: Entree | Inconnu
     entree_en_cache: EntreeEnCache | Inconnu
     sortie: Sortie | Inconnu
+    entree_ecrite_en_cache: EntreeEcriteEnCache | Inconnu | None = None
+    """
+    Part de l'entrée écrite dans le cache, payée à son propre prix (Anthropic, cache_creation_input_tokens).
+    """
+    au_dela_du_palier: JetonsAuDelaDuPalier | None = None
 
 
 class SortieCandidat(BaseModel):

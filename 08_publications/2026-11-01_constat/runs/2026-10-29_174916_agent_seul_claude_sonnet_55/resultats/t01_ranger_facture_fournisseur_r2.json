@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t01_ranger_facture_fournisseur",
+    "version": 7
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T17:49:42.398203Z",
+  "fin_utc": "2026-10-29T17:50:01.731737Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 38473,
+    "entree_en_cache": 31084,
+    "sortie": 1654,
+    "entree_ecrite_en_cache": 7375,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0381139,
+  "energie_wh": null,
+  "duree_secondes": 19.333525622001616,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t01_ranger_facture_fournisseur_r2.jsonl"
+}

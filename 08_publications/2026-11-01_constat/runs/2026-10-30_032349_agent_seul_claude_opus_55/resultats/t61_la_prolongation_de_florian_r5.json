@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-30_032349_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-30T03:28:33.090849Z",
+  "fin_utc": "2026-10-30T03:28:57.546172Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 36328,
+    "entree_en_cache": 35544,
+    "sortie": 1805,
+    "entree_ecrite_en_cache": 770,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.047114800000000005,
+  "energie_wh": null,
+  "duree_secondes": 24.455318394990172,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t61_la_prolongation_de_florian_r5.jsonl"
+}

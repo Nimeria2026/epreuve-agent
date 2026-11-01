@@ -40,7 +40,9 @@ from orchestrations.modele import (
     Nombre,
     cle_api,
     lire_configuration,
+    lire_ecritures,
     lire_usage,
+    palier_depasse,
     raisonnement,
 )
 
@@ -78,6 +80,10 @@ class Bilan:
     entree: Nombre = 0
     entree_en_cache: Nombre = 0
     sortie: Nombre = 0
+    entree_ecrite_en_cache: Nombre | None = None
+    """La part de l'entrée écrite dans le cache, quand l'API la donne à part (Anthropic) ; None sinon."""
+    au_dela_du_palier: dict[str, Nombre] | None = None
+    """Les jetons des appels au-delà du palier d'entrée de la configuration ; None sans palier."""
     modeles_renvoyes: set[str] = field(default_factory=lambda: set[str]())
 
     def compter(self, reponse: dict[str, Any]) -> None:
@@ -95,14 +101,36 @@ class Bilan:
         self.entree = _additionner(self.entree, entree)
         self.entree_en_cache = _additionner(self.entree_en_cache, cache)
         self.sortie = _additionner(self.sortie, sortie)
+        ecrits = lire_ecritures(usage)
+        if ecrits is not None:
+            self.entree_ecrite_en_cache = _additionner(self.entree_ecrite_en_cache or 0, ecrits)
+        depasse = palier_depasse(usage)
+        if depasse is not None:
+            if self.au_dela_du_palier is None:
+                self.au_dela_du_palier = {"entree": 0, "entree_en_cache": 0, "entree_ecrite_en_cache": 0, "sortie": 0}
+            if depasse:
+                palier = self.au_dela_du_palier
+                parts: list[tuple[str, Nombre]] = [
+                    ("entree", entree),
+                    ("entree_en_cache", cache),
+                    ("entree_ecrite_en_cache", 0 if ecrits is None else ecrits),
+                    ("sortie", sortie),
+                ]
+                for cle, valeur in parts:
+                    palier[cle] = _additionner(palier[cle], valeur)
+
+    def jetons(self) -> dict[str, Any]:
+        """Les jetons du rôle, au contrat sortie_candidat : les champs d'Anthropic seulement s'ils servent."""
+        jetons: dict[str, Any] = {"entree": self.entree, "entree_en_cache": self.entree_en_cache, "sortie": self.sortie}
+        if self.entree_ecrite_en_cache is not None:
+            jetons["entree_ecrite_en_cache"] = self.entree_ecrite_en_cache
+        if self.au_dela_du_palier is not None:
+            jetons["au_dela_du_palier"] = dict(self.au_dela_du_palier)
+        return jetons
 
     def en_json(self) -> dict[str, Any]:
         """La sortie de l'exécution, au contrat sortie_candidat."""
-        consommation = (
-            {self.role: {"entree": self.entree, "entree_en_cache": self.entree_en_cache, "sortie": self.sortie}}
-            if self.appels_modele
-            else {}
-        )
+        consommation = {self.role: self.jetons()} if self.appels_modele else {}
         renvoyes = {self.role: ", ".join(sorted(self.modeles_renvoyes))} if self.modeles_renvoyes else {}
         return {
             "fin": self.fin,

@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t34_acces_nouvel_apprenti",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T19:45:43.250872Z",
+  "fin_utc": "2026-10-29T19:46:05.392624Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 8,
+  "jetons": {
+    "entree": 29971,
+    "entree_en_cache": 25090,
+    "sortie": 959,
+    "entree_ecrite_en_cache": 4867,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.048589,
+  "energie_wh": null,
+  "duree_secondes": 22.141748351001297,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t34_acces_nouvel_apprenti_r4.jsonl"
+}

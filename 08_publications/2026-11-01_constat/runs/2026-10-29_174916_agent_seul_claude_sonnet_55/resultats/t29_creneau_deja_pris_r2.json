@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t29_creneau_deja_pris",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T19:04:37.982644Z",
+  "fin_utc": "2026-10-29T19:05:19.061407Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 21,
+  "jetons": {
+    "entree": 182649,
+    "entree_en_cache": 165548,
+    "sortie": 3027,
+    "entree_ecrite_en_cache": 17071,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0895623,
+  "energie_wh": null,
+  "duree_secondes": 41.07875962900289,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t29_creneau_deja_pris_r2.jsonl"
+}

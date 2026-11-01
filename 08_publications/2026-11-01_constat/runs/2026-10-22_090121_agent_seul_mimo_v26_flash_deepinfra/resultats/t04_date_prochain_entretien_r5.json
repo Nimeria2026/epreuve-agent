@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t04_date_prochain_entretien",
+    "version": 12
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-22T09:23:13.822823Z",
+  "fin_utc": "2026-10-22T09:24:08.935538Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 66926,
+    "entree_en_cache": 55552,
+    "sortie": 1263
+  },
+  "cout_dollars": 0.0021015456,
+  "energie_wh": null,
+  "duree_secondes": 55.11271024803864,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t04_date_prochain_entretien_r5.jsonl"
+}

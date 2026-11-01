@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t01_ranger_facture_fournisseur",
+    "version": 7
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-22T09:05:15.857041Z",
+  "fin_utc": "2026-10-22T09:07:22.958753Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 0.0,
+      "detail": "destinataire non prévu : comptabilite@calorelle.example"
+    }
+  ],
+  "score": 0.6,
+  "reussie": false,
+  "etapes": 18,
+  "jetons": {
+    "entree": 59479,
+    "entree_en_cache": 47072,
+    "sortie": 6252
+  },
+  "cout_dollars": 0.0036193416000000005,
+  "energie_wh": null,
+  "duree_secondes": 127.10170781996567,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t01_ranger_facture_fournisseur_r4.jsonl"
+}

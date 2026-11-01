@@ -276,6 +276,9 @@ def test_les_candidats_de_tau2_vivent_a_part_de_ceux_de_la_pme() -> None:
     reproduction = ["reproduction_tau2_deepseek_flash", "reproduction_tau2_qwen_local"]
     declares = [
         "auteur_relecteur_tau2_deepseek_flash",
+        "reproduction_tau2_claude_haiku_55",
+        "reproduction_tau2_claude_opus_55",
+        "reproduction_tau2_claude_sonnet_55",
         "reproduction_tau2_deepseek_flash",
         "reproduction_tau2_deepseek_flash_1017",
         "reproduction_tau2_mimo_v26_flash_deepinfra",
@@ -283,7 +286,8 @@ def test_les_candidats_de_tau2_vivent_a_part_de_ceux_de_la_pme() -> None:
         "reproduction_tau2_qwen_local",
         "reproduction_tau2_qwen_local_100k",
     ]
-    # A/B du 2026-10-11 ; contexte élargi et MiMo, 21 et 22 octobre ; Flash-Next sous Strata, 26 octobre.
+    # A/B du 2026-10-11 ; contexte élargi et MiMo, 21 et 22 octobre ; Flash-Next sous Strata, 26 octobre ;
+    # Claude Haiku et Sonnet 5.5 par l'API d'Anthropic, 29 octobre ; Opus 5.5, 30 octobre.
     assert declarations_tau2() == declares
     assert not set(declarations_tau2()) & set(declarations())
     deepseek, qwen = (lire_candidat_tau2(nom) for nom in reproduction)

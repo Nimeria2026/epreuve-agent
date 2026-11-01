@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h01_paiements_de_la_quinzaine",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-21T15:26:19.265289Z",
+  "fin_utc": "2026-10-21T15:29:56.014373Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "créé administration/factures_fournisseurs/2026-10/transports-de-sablonnet_ts-08812_duplicata.pdf"
+    }
+  ],
+  "score": 0.8999999999999999,
+  "reussie": false,
+  "etapes": 43,
+  "jetons": {
+    "entree": 180028,
+    "entree_en_cache": 156288,
+    "sortie": 14110
+  },
+  "cout_dollars": 0.0077120064000000006,
+  "energie_wh": null,
+  "duree_secondes": 216.74907876597717,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h01_paiements_de_la_quinzaine_r4.jsonl"
+}

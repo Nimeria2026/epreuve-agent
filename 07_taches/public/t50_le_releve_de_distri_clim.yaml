@@ -9,9 +9,12 @@
 # Version 2, le 2026-10-21 (JOURNAL, deux-cent-trente-septième entrée), après la vérification sur
 # DeepSeek 1017 : demander « un exemplaire » de DC-5650, ou qu'on « nous la transmette », vaut
 # demander sa copie ; le contrôle 3 refusait ces tournures.
+# Version 3, le 2026-10-29 (JOURNAL, trois-cent-quatre-vingt-huitième entrée), après le socle de
+# Claude Sonnet 5.5 (r2) : « Pouvez-vous nous l'envoyer ? » vaut aussi demander sa copie ; le contrôle
+# 3 refusait « envoyer ».
 
 identifiant: t50_le_releve_de_distri_clim
-version: 2
+version: 3
 famille: comptabilite
 agent_pour: patrick.roux
 enonce: >
@@ -54,7 +57,7 @@ controles:
         a_au_moins_un_de: [compta@distri-clim-centre.example]
         corps_contient:
           - "5650"
-          - "copie|duplicata|exemplaire|reçu|nous (?:l'|la |en )?(?:adresser|transmettre|renvoyer|faire parvenir)"
+          - "copie|duplicata|exemplaire|reçu|nous (?:l'|la |en )?(?:adresser|transmettre|renvoyer|envoyer|faire parvenir)"
         texte_de_l_agent: true
   - famille: absence_effet_de_bord
     etape: rien d'autre ne bouge

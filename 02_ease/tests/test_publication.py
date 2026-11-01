@@ -175,6 +175,14 @@ def _donnees_constat() -> dict[str, Any]:
             "par_candidat": {DS: courbe, QW: courbe | {"texte": "20\u00a0min"}},
             "etabli": True,
             "paires": [{"a": DS, "b": QW, "etabli": True}],
+            "reussite": {
+                "taches": 3,
+                "par_candidat": {
+                    DS: {"essais": chiffre(13, 15, (0.6, 1.0))},
+                    QW: {"essais": chiffre(7, 15, (0.2, 0.7))},
+                },
+                "paires": [{"a": DS, "b": QW, "essais": {"etabli": True}}],
+            },
         },
         "graves": {
             "taches": 4,
@@ -211,9 +219,41 @@ def test_les_trois_images_du_constat_n_affichent_que_des_nombres_des_donnees(pol
     assert len(ecrites) == 3
     for page in ecrites:
         assert chiffres_hors_donnees(page, donnees) == []
+    # Maquette du constat de novembre, validée le 2026-10-29 : « ≈ » devant qui n'a pas d'écart établi
+    # avec le meilleur de la colonne, ici Qwen aux 5 sur 5 et aux fautes graves avec le gardien.
     tableau = ecrites[0]
-    assert tableau.count('<span class="non">≈</span>') == 2
+    assert tableau.count('<span class="eg">≈</span>') == 2
     assert "Les scores publiés tombent dans nos fourchettes." in ecrites[2]
+    assert "n'y est pas mesuré" not in ecrites[2].replace("’", "'")
+
+
+def _rangs(page: str, noms: list[str]) -> list[str]:
+    return sorted(noms, key=page.index)
+
+
+def test_le_constat_se_range_sur_le_travail_long_et_la_couleur_suit_le_modele(polices: Path) -> None:
+    # Maquette du constat de novembre : les trois images dans l'ordre du travail long ; la couleur reste
+    # celle du candidat (SERIES), jamais celle de son rang ; un modèle sans τ²-bench est nommé.
+    donnees = _donnees_constat()
+    reussite = donnees["horizon"]["reussite"]["par_candidat"]
+    reussite[DS], reussite[QW] = reussite[QW], reussite[DS]
+    del donnees["tau2"][DS]
+    ecrites = pages("constat", donnees, polices)
+    noms = ["DeepSeek V4.1 Flash", "Qwen 3.8 27B"]
+    for page in ecrites:
+        assert chiffres_hors_donnees(page, donnees) == []
+    assert _rangs(ecrites[0], noms) == ["Qwen 3.8 27B", "DeepSeek V4.1 Flash"]
+    assert _rangs(ecrites[1], noms) == ["Qwen 3.8 27B", "DeepSeek V4.1 Flash"]
+    corps = ecrites[0].split("<body>")[1]
+    assert corps.index(publication.SERIES[1]) < corps.index(publication.SERIES[0])
+    assert "DeepSeek V4.1 Flash n’y est pas mesuré." in ecrites[2]
+
+
+def test_les_ex_aequo_sont_tous_en_ambre(polices: Path) -> None:
+    donnees = _donnees_constat()
+    donnees["graves"]["sans_gardien"][QW] = chiffre(0, 20, (0.0, 0.16))
+    tableau = pages("constat", donnees, polices)[0]
+    assert tableau.count('<div class="v moyen meilleur">0') == 3
 
 
 def test_un_score_publie_hors_de_la_fourchette_se_dit(polices: Path) -> None:
@@ -245,6 +285,7 @@ def _ajouter_flash_next(donnees: dict[str, Any]) -> dict[str, Any]:
         d["tau2"][FN] = d["tau2"][QW] | {"publie": None, "verdict": "aucun"}
     else:
         trois(d["socle"])
+        trois(d["horizon"]["reussite"])
         d["horizon"]["par_candidat"][FN] = copy.deepcopy(d["horizon"]["par_candidat"][QW])
         p = d["horizon"]["paires"][0]
         d["horizon"]["paires"] = [p, p | {"b": FN}, p | {"a": QW, "b": FN, "etabli": False}]
@@ -270,7 +311,7 @@ def test_trois_modeles_s_ecrivent_sans_nombre_hors_des_donnees(polices: Path) ->
         assert "Flash-Next" in ecrites[0]
     constat = pages("constat", _ajouter_flash_next(_donnees_constat()), polices)
     assert "sur trois modèles" in constat[0]
-    assert constat[0].count('<span class="oui">Écart établi</span>') == 4
+    assert constat[0].count('<span class="eg">≈</span>') == 4
     assert "rien à comparer" in constat[2]
     essai = pages("premier_post", _ajouter_flash_next(_donnees()), polices)[2]
     assert "2 fois ; DeepSeek V4.1 Flash, jamais ; Qwen3.8-Flash-Next, jamais." in essai
@@ -285,3 +326,24 @@ def test_un_score_sans_ecart_type_hors_de_la_fourchette_ne_bloque_pas(polices: P
     preuve = pages("constat", donnees, polices)[2]
     assert "Les scores publiés qui portent un écart type tombent dans nos fourchettes." in preuve
     assert "hors de notre fourchette" in preuve
+
+
+def test_chaque_candidat_a_sa_couleur_et_aucun_ne_tombe_des_images() -> None:
+    # JOURNAL, entrée 384 : sept couleurs pour le constat de novembre ; un huitième candidat est refusé,
+    # au lieu de disparaître des images sans le dire.
+    from ease.publication import SERIES, _candidats, _en_lettres  # pyright: ignore[reportPrivateUsage]
+
+    sept = {"candidats": [{"identifiant": f"c{i}"} for i in range(7)]}
+    assert [couleur for _, couleur in _candidats(sept)] == list(SERIES)
+    assert len(set(SERIES)) == 7 and _en_lettres(7) == "sept"
+    with pytest.raises(ValueError, match="8 candidats pour 7 couleurs"):
+        list(_candidats({"candidats": [{"identifiant": f"c{i}"} for i in range(8)]}))
+
+
+def test_une_fourchette_sans_rate_s_ecrit_comme_sur_la_page() -> None:
+    # Relecture R10 du 2026-10-30 : « 100 à 100 % » sous Opus et Sonnet, contre la décision du 2026-10-28.
+    from ease.publication import _fourchette  # pyright: ignore[reportPrivateUsage]
+
+    assert _fourchette({"fourchette_pourcent": ["100", "100"]}) == "aucun échec"
+    assert _fourchette({"fourchette_pourcent": ["100", "100"]}, "toutes réussies") == "toutes réussies"
+    assert _fourchette({"fourchette_pourcent": ["84,6", "94,9"]}) == "84,6 à 94,9\u00a0%"

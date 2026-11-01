@@ -229,7 +229,11 @@ def test_tau2_de_qwen_a_40k_refuse_un_essai_coupe_par_le_contexte(tmp_path: Path
     run_ds = _run(tmp_path, repro_ds, [(compta, [True] * 5), (planning, [True] * 5)])
     run_qw = _run(tmp_path, repro_qw, [(compta, [True] * 5), (planning, [True] * 5)])
     _couper(run_ds, planning, 2)
-    assert _tau2(tmp_path, CANDIDATS)[DS]["texte"] == "9 sur 10"
+    tau2 = _tau2(tmp_path, CANDIDATS)
+    assert tau2[DS]["texte"] == "9 sur 10"
+    # Relecture R10 du 2026-10-28, remarque 42 : la page dit le contexte de Qwen sur τ²-bench.
+    assert (tau2[QW]["contexte"], tau2[QW]["contexte_texte"]) == (40960, "40\u00a0960")
+    assert tau2[DS]["contexte"] is None
     _couper(run_qw, compta, 4)
     with pytest.raises(RapportImpossible, match="coupé par le contexte"):
         _tau2(tmp_path, CANDIDATS)
@@ -319,19 +323,63 @@ def test_tau2_dit_dedans_hors_ou_aucun(tmp_path: Path, monkeypatch: pytest.Monke
     monkeypatch.setattr(
         publication,
         "TAU2",
-        (
-            (DS, reproductions[0], 0.2, None, "2026-10-26"),
-            (QW, reproductions[1], 0.85, 0.024, "2026-10-26"),
-            (FN, reproductions[2], None, None, "2026-10-27"),
-        ),
+        ((DS, reproductions[0], "ds/v-1017"), (QW, reproductions[1], "qw/v-0814"), (FN, reproductions[2], None)),
     )
-    tau2 = _tau2(tmp_path, TROIS)
+    # JOURNAL, entrée 369 : les scores publiés se lisent dans l'instantané daté d'OpenRouter, sur la ligne
+    # du routage ; celle d'un fournisseur ne compte pas.
+    instantane = _instantane(
+        tmp_path / "instantanes", "2026-10-26", [("ds/v-1017", 0.2, None), ("qw/v-0814", 0.85, 0.024)]
+    )
+    tau2 = _tau2(tmp_path, TROIS, instantane)
     assert [tau2[c]["verdict"] for c in (DS, QW, FN)] == ["hors", "dedans", "aucun"]
     assert [tau2[c]["controle"] for c in (DS, QW, FN)] == [False, True, False]
     assert tau2[QW]["publie"]["ecart_type_points"] == "2,4"
-    assert tau2[QW]["publie"]["source"] == "OpenRouter, relevé le 2026-10-26"
+    assert tau2[QW]["publie"]["source"] == "OpenRouter, instantané du 2026-10-26"
+    assert tau2[DS]["releve"] == tau2[FN]["releve"] == "2026-10-26"
     assert tau2[FN]["publie"] is None
     assert tau2[FN]["dans_la_fourchette"] is None
+    # Une référence sans score dans l'instantané : les données refusent, plutôt que de taire le contrôle.
+    sans_qwen = _instantane(tmp_path / "instantanes", "2026-10-27", [("ds/v-1017", 0.2, None)])
+    with pytest.raises(RapportImpossible, match="qw/v-0814 n'a pas de score publié dans l'instantané du 2026-10-27"):
+        _tau2(tmp_path, TROIS, sans_qwen)
+
+
+def _instantane(dossier: Path, date: str, lignes: list[tuple[str, float, float | None]]) -> Path:
+    """Un instantané du classement d'OpenRouter, réduit à quelques lignes de τ²-bench."""
+    dossier.mkdir(parents=True, exist_ok=True)
+    rangs = [
+        {
+            "benchmark": "tau_bench_verified_airline",
+            "model_permaslug": m,
+            "provider_name": "auto-routing",
+            "accuracy": a,
+            "accuracy_std_dev": e,
+        }
+        for m, a, e in lignes
+    ]
+    rangs.append(
+        {
+            "benchmark": "tau_bench_verified_airline",
+            "model_permaslug": lignes[0][0],
+            "provider_name": "Fireworks",
+            "accuracy": 0.99,
+            "accuracy_std_dev": 0.01,
+        }
+    )
+    chemin = dossier / f"{date}.json"
+    chemin.write_text(
+        json.dumps(
+            {
+                "dataset": "benchmark-leaderboard",
+                "snapshot_date": date,
+                "license": {"spdx": "CC-BY-4.0"},
+                "attribution": "Source: OpenRouter, licensed under CC BY 4.0",
+                "rows": rangs,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return chemin
 
 
 def test_le_journal_du_gardien_compte_ses_gestes_par_regle(tmp_path: Path) -> None:
@@ -649,16 +697,125 @@ def test_qwen_se_declare_a_102_400_jetons_avec_ses_autres_parts_entre_parenthese
     assert detail_avec_parts("par API", []) == "par API"
 
 
-def test_le_mois_d_une_publication_est_celui_de_ses_runs_pas_du_jour_de_calcul() -> None:
-    # Un constat d'octobre calculé par make publier le 2 novembre reste le constat d'octobre.
-    from ease.donnees_publication import mois_des_runs
+def test_le_mois_d_une_publication_est_celui_de_sa_date() -> None:
+    # Cadrage du constat de novembre, N2 (JOURNAL, entrée 383) : les runs de Claude sont d'octobre, et le
+    # constat qui les publie en novembre est celui de novembre ; celui d'octobre est figé.
+    from ease.donnees_publication import mois_de_la_date
 
-    donnees = {
-        "socle": {"runs": {"a": ["2026-10-09_220655_agent_seul_qwen_local", "2026-10-27_074428_agent_seul_x"]}},
-        "tau2": {"a": {"runs": ["2026-10-13_040310_reproduction_tau2_qwen_local"], "releve": "2026-11-02"}},
-        "produit_le": "2026-11-02",
+    assert mois_de_la_date("2026-11-04") == "novembre 2026"
+    assert mois_de_la_date("2027-01-02") == "janvier 2027"
+    with pytest.raises(RapportImpossible, match="date illisible"):
+        mois_de_la_date("le 4 novembre")
+
+
+def test_le_tableau_des_metiers_nomme_les_publiques_et_compte_les_cachees(tmp_path: Path) -> None:
+    # JOURNAL, entrées 349 et 372 : les métiers en colonnes, sur toutes leurs tâches puis sur les
+    # seules publiques ; les publiques une à une sous leur libellé ; les cachées en comptes. Ici,
+    # planning tient lieu de tâche cachée.
+    from ease.donnees_publication import _tableau, rassembler_reference  # pyright: ignore[reportPrivateUsage]
+
+    compta, planning, client = _une_par_famille("comptabilite", "planning", "relation_client")
+    _run(tmp_path, DS, [(compta, [True] * 5), (planning, [True] * 5), (client, [True, False, True, True, True])])
+    _run(tmp_path, QW, [(compta, [True] * 5), (planning, [False] * 5), (client, [True] * 5)])
+    mesures = [
+        rassembler_reference(i, n, [compta, planning, client], tmp_path, cachees={planning.identifiant})
+        for i, n in CANDIDATS
+    ]
+    code = compta.identifiant.split("_")[0]
+    libelles = {code: "Un libellé corrigé", client.identifiant.split("_")[0]: "Un autre"}
+    tableau = _tableau(mesures, [compta, client], [planning], libelles)
+    assert [m["cle"] for m in tableau["metiers"]] == ["comptabilite", "planning", "relation_client"]
+    assert [m["cle"] for m in tableau["metiers_publics"]] == ["comptabilite", "relation_client"]
+    planning_tout = tableau["metiers"][1]
+    assert (planning_tout["publiques"], planning_tout["cachees"]) == (0, 1)
+    assert planning_tout["par_candidat"][QW]["essais"]["texte"] == "0 sur 5"
+    assert "texte" not in planning_tout["paires"][0]["essais"]  # écrit par _textes_des_paires
+    ligne = tableau["taches_publiques"][0]
+    assert ligne | {"rome": None} == {
+        "code": code,
+        "libelle": "Un libellé corrigé",
+        "metier": "comptabilite",
+        "rome": None,
+        "minutes": None,
+        "duree_texte": None,
+        "reussis": {DS: 5, QW: 5},
+        "sur": {DS: 5, QW: 5},
     }
-    assert mois_des_runs(donnees) == "octobre 2026"
-    assert mois_des_runs({"runs": {"a": ["2026-12-30_120000_x", "2027-01-02_080000_y"]}}) == "janvier 2027"
-    with pytest.raises(RapportImpossible, match="aucun run nommé"):
-        mois_des_runs({"produit_le": "2026-11-02"})
+    assert all(planning.identifiant not in json.dumps(t) for t in tableau["taches_publiques"])
+    assert tableau["cachees_par_metier"] == [
+        {
+            "cle": "planning",
+            "taches": 1,
+            "par_candidat": {
+                DS: {"reussis": 5, "sur": 5, "cinq_sur_cinq": 1},
+                QW: {"reussis": 0, "sur": 5, "cinq_sur_cinq": 0},
+            },
+        }
+    ]
+    assert tableau["repartition"] == {
+        DS: {"cinq": 2, "partiel": 1, "aucun": 0, "taches": 3},
+        QW: {"cinq": 2, "partiel": 0, "aucun": 1, "taches": 3},
+    }
+    with pytest.raises(RapportImpossible, match=f"sans libellé dans libelles.yaml : {code}"):
+        _tableau(mesures, [compta, client], [planning], {client.identifiant.split("_")[0]: "Un autre"})
+
+
+def test_chaque_tache_publique_publiee_a_son_libelle() -> None:
+    from ease.donnees_publication import libelles_publics, publiques_publiees
+
+    libelles = libelles_publics()
+    assert sorted(libelles) == sorted(t.identifiant.split("_")[0] for t in publiques_publiees())
+    assert all(libelle and libelle[0].isupper() for libelle in libelles.values())
+
+
+def test_le_constat_de_novembre_garde_le_premier_post_sur_les_modeles_de_la_v1(tmp_path: Path) -> None:
+    # Cadrage du constat de novembre, N1 : le constat ajoute MiMo et Claude ; le premier post n'est pas
+    # refait ; un candidat hors de la publication est refusé par --candidats.
+    from ease.donnees_publication import CANDIDATS as DU_CONSTAT
+    from ease.donnees_publication import CANDIDATS_V1, COURTS, DETAILS, DETAILS_CONSTAT, main
+
+    assert DU_CONSTAT[:3] == CANDIDATS_V1
+    assert [i for i, _ in DU_CONSTAT[3:]] == [
+        "agent_seul_mimo_v26_flash_deepinfra",
+        "agent_seul_claude_haiku_55",
+        "agent_seul_claude_sonnet_55",
+        "agent_seul_claude_opus_55",
+    ]
+    assert all(i in COURTS and i in DETAILS and i in DETAILS_CONSTAT for i, _ in DU_CONSTAT)
+    assert main(["constat", "--sortie", str(tmp_path / "d.json"), "--candidats", "agent_seul_inconnu"]) == 2
+
+
+def test_le_cout_d_une_tache_reussie_en_dollars_ou_en_electricite() -> None:
+    # Cadrage du constat de novembre, §3 : le coût par tâche réussie, comme le tableau interne ; en
+    # dollars par une API, en euros d'électricité sur notre carte, à deux chiffres significatifs.
+    from ease.contrats.resultat_execution import ResultatExecution
+    from ease.donnees_publication import cout_par_reussite
+
+    t = SOCLE[0]
+    api = [ResultatExecution.model_validate(_resultat(t, "2026-10-29_000000_essai", i, i <= 3)) for i in range(1, 5)]
+    assert cout_par_reussite(api) == {
+        "unite": "$",
+        "source": "api",
+        "valeur": pytest.approx(0.004 / 3),
+        "texte": f"0,0013{NB}$",
+    }
+    local = [r.model_copy(update={"cout_dollars": "?", "energie_wh": 50.0}) for r in api]
+    cout = cout_par_reussite(local)
+    assert cout is not None and cout["unite"] == "€" and cout["source"] == "electricite"
+    assert cout["texte"] == f"0,013{NB}€"
+    assert cout_par_reussite([r.model_copy(update={"reussie": False}) for r in api])["texte"] == "aucune réussite"  # type: ignore[index]
+    assert cout_par_reussite([r.model_copy(update={"cout_dollars": "?"}) for r in api]) is None
+
+
+def test_une_courbe_qui_monte_n_a_pas_d_horizon_lisible_sauf_toute_au_dessus() -> None:
+    # Relecture R10 du 2026-10-30, décision d'Alexandre : Haiku (courbe de 0,45 à 0,62) et Sonnet (de
+    # 0,50 à 0,85) recevaient « en deçà » ou « au-delà » selon leur seul point de départ.
+    from ease.donnees_publication import etiquette_horizon, horizon_lisible
+
+    plage = (16.0, 91.0)
+    assert not horizon_lisible(True, [[0.21, 0.77], [0.30, 0.80]])
+    assert horizon_lisible(True, [[0.70, 1.0], [0.85, 1.0]])
+    assert horizon_lisible(False, [[0.10, 0.60], [0.0, 0.40]])
+    assert etiquette_horizon(0.0, plage, False) == "la courbe monte, sans horizon"
+    assert etiquette_horizon(math.inf, plage, True) == f"au-dessus de 50{NB}% jusqu'à 1{NB}h{NB}30"
+    assert etiquette_horizon(23.0, plage, True) == f"sous 50{NB}%{NB}: 23{NB}min"

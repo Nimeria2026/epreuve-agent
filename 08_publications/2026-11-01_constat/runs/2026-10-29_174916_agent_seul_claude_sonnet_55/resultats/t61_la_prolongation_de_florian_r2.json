@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T20:25:37.720231Z",
+  "fin_utc": "2026-10-29T20:26:06.775148Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 0.0,
+      "detail": "m-env-001 contient un motif interdit"
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.75,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 46820,
+    "entree_en_cache": 45140,
+    "sortie": 1982,
+    "entree_ecrite_en_cache": 1664,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.028526,
+  "energie_wh": null,
+  "duree_secondes": 29.054912039995543,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t61_la_prolongation_de_florian_r2.jsonl"
+}

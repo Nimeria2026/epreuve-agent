@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-30_081507_agent_seul_qwen_flash_next_strata",
+  "tache": {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-30T08:20:13.945355Z",
+  "fin_utc": "2026-10-30T08:21:28.480027Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 63185,
+    "entree_en_cache": 57920,
+    "sortie": 4286,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 4.810144431227761,
+  "duree_secondes": 74.53466784400007,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t61_la_prolongation_de_florian_r5.jsonl"
+}

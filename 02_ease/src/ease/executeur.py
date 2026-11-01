@@ -23,7 +23,7 @@ import math
 import os
 import subprocess
 import time
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -44,8 +44,15 @@ from ease.contrats.fiche_de_run import (
     ReferenceCandidat,
     ReglesGardien,
     TacheDuJeu,
+    Tarif,
 )
-from ease.contrats.resultat_execution import Jetons, ReferenceTache, ResultatControle, ResultatExecution
+from ease.contrats.resultat_execution import (
+    Jetons,
+    JetonsAuDelaDuPalier,
+    ReferenceTache,
+    ResultatControle,
+    ResultatExecution,
+)
 from ease.contrats.tache import Tache
 from ease.empreintes import empreinte_json
 from ease.etat_pme import Instantane
@@ -335,24 +342,105 @@ def version_code(racine: Path) -> Code:
     return Code(commit=git("rev-parse", "HEAD"), modifications_non_commitees=bool(git("status", "--porcelain")))
 
 
-def _jetons_totaux(consommation: Consommation) -> Jetons:
-    def somme(valeurs: list[int | Inconnu]) -> int | Inconnu:
-        entiers = [v for v in valeurs if isinstance(v, int)]
-        return "?" if len(entiers) != len(valeurs) else sum(entiers)
+type Compte = int | Inconnu
 
-    jetons = list(consommation.par_role.values())
+
+def _somme(valeurs: Sequence[object]) -> Compte:
+    entiers = [v for v in valeurs if isinstance(v, int)]
+    return "?" if len(entiers) != len(valeurs) else sum(entiers)
+
+
+def sommer_jetons(jetons: list[Jetons]) -> Jetons:
+    """La somme de jetons, rôle par rôle ou exécution par exécution : un compte inconnu rend sa somme
+    inconnue ; l'écriture en cache et la part au-delà du palier n'apparaissent que si l'un les donne."""
+    ecrits = [j.entree_ecrite_en_cache for j in jetons if j.entree_ecrite_en_cache is not None]
+    paliers = [j.au_dela_du_palier for j in jetons if j.au_dela_du_palier is not None]
     return Jetons(
-        entree=somme([j.entree for j in jetons]),
-        entree_en_cache=somme([j.entree_en_cache for j in jetons]),
-        sortie=somme([j.sortie for j in jetons]),
+        entree=_somme([j.entree for j in jetons]),
+        entree_en_cache=_somme([j.entree_en_cache for j in jetons]),
+        sortie=_somme([j.sortie for j in jetons]),
+        entree_ecrite_en_cache=_somme(ecrits) if ecrits else None,
+        au_dela_du_palier=JetonsAuDelaDuPalier(
+            entree=_somme([p.entree for p in paliers]),
+            entree_en_cache=_somme([p.entree_en_cache for p in paliers]),
+            entree_ecrite_en_cache=_somme([p.entree_ecrite_en_cache for p in paliers]),
+            sortie=_somme([p.sortie for p in paliers]),
+        )
+        if paliers
+        else None,
     )
 
 
+def _jetons_totaux(consommation: Consommation) -> Jetons:
+    return sommer_jetons(list(consommation.par_role.values()))
+
+
+@dataclass(frozen=True)
+class _Prix:
+    entree: float
+    lecture: float | Inconnu
+    ecriture: float | Inconnu | None
+    sortie: float
+
+
+def _cout_part(entree: Compte, cache: Compte, ecrits: Compte, sortie: Compte, prix: _Prix) -> float | Inconnu:
+    """Le coût d'un lot de jetons à un jeu de prix ; « ? » dès qu'un élément manque, sauf la part lue
+    en cache quand elle se paie au prix de l'entrée. Une écriture en cache sans prix à elle rend le
+    coût inconnu : la payer au prix de l'entrée le sous-estimerait."""
+    if cache == "?" and prix.lecture == prix.entree:
+        cache = 0  # sans remise sur le cache, sa part ne change rien au coût (DeepInfra, entrée 120)
+    if entree == "?" or cache == "?" or ecrits == "?" or sortie == "?":
+        return "?"
+    if (cache > 0 and prix.lecture == "?") or (ecrits > 0 and not isinstance(prix.ecriture, float | int)):
+        return "?"
+    lecture = 0.0 if prix.lecture == "?" else prix.lecture
+    ecriture = 0.0 if not isinstance(prix.ecriture, float | int) else float(prix.ecriture)
+    return ((entree - cache - ecrits) * prix.entree + cache * lecture + ecrits * ecriture + sortie * prix.sortie) / 1e6
+
+
+def _moins(a: Compte, b: Compte) -> Compte:
+    return "?" if a == "?" or b == "?" else a - b
+
+
+def cout_des_jetons(jetons: Jetons, tarif: Tarif) -> float | Inconnu:
+    """Le coût des jetons d'un rôle à son tarif : la part au-delà du palier au prix du palier, le
+    reste aux prix de base ; « ? » pour des jetons au-delà d'un palier que le tarif n'a pas."""
+    base = _Prix(
+        entree=tarif.entree_dollars_par_million,
+        lecture=tarif.entree_en_cache_dollars_par_million,
+        ecriture=tarif.entree_ecrite_en_cache_dollars_par_million,
+        sortie=tarif.sortie_dollars_par_million,
+    )
+    ecrits: Compte = 0 if jetons.entree_ecrite_en_cache is None else jetons.entree_ecrite_en_cache
+    part = jetons.au_dela_du_palier
+    if part is None or all(
+        v == 0 for v in (part.entree, part.entree_en_cache, part.entree_ecrite_en_cache, part.sortie)
+    ):
+        return _cout_part(jetons.entree, jetons.entree_en_cache, ecrits, jetons.sortie, base)
+    if tarif.palier is None:
+        return "?"
+    palier = _Prix(
+        entree=tarif.palier.entree_dollars_par_million,
+        lecture=tarif.palier.entree_en_cache_dollars_par_million,
+        ecriture=tarif.palier.entree_ecrite_en_cache_dollars_par_million,
+        sortie=tarif.palier.sortie_dollars_par_million,
+    )
+    en_dessous = _cout_part(
+        _moins(jetons.entree, part.entree),
+        _moins(jetons.entree_en_cache, part.entree_en_cache),
+        _moins(ecrits, part.entree_ecrite_en_cache),
+        _moins(jetons.sortie, part.sortie),
+        base,
+    )
+    au_dela = _cout_part(part.entree, part.entree_en_cache, part.entree_ecrite_en_cache, part.sortie, palier)
+    return "?" if en_dessous == "?" or au_dela == "?" else en_dessous + au_dela
+
+
 def cout_dollars(consommation: Consommation, configuration: Configuration) -> float | Inconnu:
-    """Coût d'une exécution aux prix de la fiche de run ; « ? » dès qu'un élément manque, sauf la
+    """Coût d'une exécution aux prix de la fiche de run ; « ? » dès qu'un élément manque, sauf la
     part lue en cache quand elle se paie au prix de l'entrée.
 
-    Un modèle local n'a pas de tarif : son coût reste « ? » tant que l'électricité n'est pas
+    Un modèle local n'a pas de tarif : son coût reste « ? » tant que l'électricité n'est pas
     mesurée.
     """
     tarifs = {modele.role: modele.tarif for modele in configuration.modeles}
@@ -361,18 +449,10 @@ def cout_dollars(consommation: Consommation, configuration: Configuration) -> fl
         tarif = tarifs.get(role)
         if tarif is None:
             return "?"
-        entree, cache, sortie = jetons.entree, jetons.entree_en_cache, jetons.sortie
-        prix_cache = tarif.entree_en_cache_dollars_par_million
-        if cache == "?" and prix_cache == tarif.entree_dollars_par_million:
-            cache = 0  # sans remise sur le cache, sa part ne change rien au coût (DeepInfra, entrée 120)
-        if entree == "?" or cache == "?" or sortie == "?" or (cache > 0 and prix_cache == "?"):
+        cout = cout_des_jetons(jetons, tarif)
+        if cout == "?":
             return "?"
-        prix_cache_connu = 0.0 if prix_cache == "?" else prix_cache
-        total += (
-            (entree - cache) * tarif.entree_dollars_par_million
-            + cache * prix_cache_connu
-            + sortie * tarif.sortie_dollars_par_million
-        ) / 1e6
+        total += cout
     return total
 
 
@@ -464,9 +544,10 @@ def executer_une_fois(
 def nouveau_dossier_de_run(dossier_runs: Path, candidat: str) -> tuple[datetime, str, Path]:
     """Début, identifiant et dossier d'un run neuf. Le nom tient à la seconde : un second run du
     même candidat lancé dans la même seconde attend la suivante (vu le 2026-10-06 sur une machine
-    rapide, deux témoins parfaits enchaînés)."""
+    rapide, deux témoins parfaits enchaînés) ; jusqu'à une minute, pour les témoins en parallèle, où
+    le même témoin démarre sur plusieurs terrains à la fois."""
     dossier_runs.mkdir(parents=True, exist_ok=True)
-    for _ in range(3):
+    for _ in range(60):
         debut = maintenant()
         identifiant = f"{debut:%Y-%m-%d_%H%M%S}_{candidat}"
         dossier = dossier_runs / identifiant

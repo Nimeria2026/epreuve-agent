@@ -11,8 +11,8 @@
 #   4. lancer make verifier.
 # La garde refuse un plan qui cite un ADR absent.
 
-version = 12
-adr = "0012"
+version = 14
+adr = "0014"
 
 [nommage]
 # Tout nom non déclaré explicitement dans ce plan doit suivre ce motif :
@@ -48,7 +48,7 @@ fichiers = [
 dossiers = [
   "00_docs", "01_contrats", "02_ease", "03_orchestrations", "04_eke", "05_pme", "06_gardien",
   "07_taches", "08_publications", "09_outillage", "10_deploiement", "11_bancs_publics", "12_coffre", "99_local",
-  ".claude", ".github",
+  ".claude", ".github", ".opencode",
 ]
 
 # Une zone par dossier de premier niveau.
@@ -63,7 +63,7 @@ dossiers = [
 role = "Documentation : sources datées, décisions d'architecture, protocole de mesure"
 entrees = ["README.md", "sources/", "adr/", "protocole/", "manuels/"]
 obligatoires = ["README.md", "adr/"]
-extensions = [".md", ".png", ".svg", ".pdf", ".csv"]
+extensions = [".md", ".png", ".svg", ".pdf", ".csv", ".json"]  # .json : les instantanés de τ²-bench (ADR 0013)
 
 [zones."01_contrats"]
 role = "Contrats de données en JSON Schema, source de vérité pour Python et TypeScript"
@@ -144,6 +144,13 @@ role = "Réglages de Claude Code pour ce dépôt, dont le crochet de la garde"
 entrees = ["settings.json", "settings.local.json"]
 obligatoires = ["settings.json"]
 extensions = [".json"]
+
+[zones.".opencode"]
+role = "Réglages d'OpenCode pour ce dépôt, dont le greffon de la garde (ADR 0014)"
+entrees = ["plugins/", "package.json", "package-lock.json", "bun.lock", ".gitignore"]
+obligatoires = ["plugins/"]
+extensions = [".ts", ".json", ".lock"]
+sans_extension = [".gitignore"]
 
 [zones.".github"]
 role = "Intégration continue"

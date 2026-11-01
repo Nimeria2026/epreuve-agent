@@ -144,3 +144,117 @@ def test_sur_la_pme_le_temoin_parfait_externe_reussit_tout_par_le_relais(tmp_pat
     terrain = terrain_pme(tmp_path / "pme")
     _, resume = mesurer(temoin_externe("pme", "parfait"), terrain, tmp_path / "runs", repetitions=1)
     assert (resume.reussites, resume.executions, resume.erreurs_techniques) == (63, 63, 0)
+
+
+def test_les_temoins_passent_en_parallele_chacun_dans_son_etat(tmp_path: Path) -> None:
+    # Cadrage du 2026-10-28, alléger les garde-fous, A3 : le jouet d'abord, seul, puis les autres
+    # terrains sur plusieurs processus, chacun dans son état de travail ; le même ordre qu'à la suite.
+    from ease.temoins import passer_en_parallele
+
+    passages = passer_en_parallele(["jouet", "documents"], tmp_path / "runs", processus=2, travail=tmp_path / "travail")
+    assert [(t.terrain.nom, t.identifiant) for t, _, _ in passages] == [
+        (terrain, temoin)
+        for terrain in ("jouet", "documents_v3")
+        for temoin in ("temoin_parfait", "temoin_toujours_faux", "temoin_une_fois_sur_deux", "temoin_inerte")
+    ]
+    assert all(conforme(t, r) for t, _, r in passages)
+    assert all(d.parent == tmp_path / "runs" for _, d, _ in passages)
+    assert len({d.name for _, d, _ in passages}) == 8
+    assert sorted(p.name for p in (tmp_path / "travail").iterdir() if p.is_dir()) == ["pme_temoins_0", "pme_temoins_1"]
+
+
+def test_un_passage_vaut_pour_une_empreinte_du_code(tmp_path: Path) -> None:
+    # Cadrage du 2026-10-28, alléger les garde-fous, A2 : les témoins prouvent un code, pas un jour.
+    import os
+    import subprocess
+
+    from ease.temoins import empreinte_du_code, garder_passage, passage_garde
+
+    def git(*arguments: str) -> None:
+        environnement = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        subprocess.run(["git", *arguments], cwd=tmp_path, check=True, capture_output=True, env=environnement)
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "essai@exemple.fr")
+    git("config", "user.name", "Essai")
+    (tmp_path / ".gitignore").write_text("99_local/\n", encoding="utf-8")
+    (tmp_path / "code.py").write_text("x = 1\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-q", "-m", "départ")
+    empreinte = empreinte_du_code(tmp_path)
+    assert empreinte is not None
+    passage = [("jouet", "temoin_parfait", "2026-11-02_120000_temoin_parfait", True)]
+    assert passage_garde(empreinte, ["jouet"], tmp_path) is None
+    garder_passage(empreinte, passage, tmp_path)
+    assert passage_garde(empreinte, ["jouet"], tmp_path) == passage
+    assert passage_garde(empreinte, ["jouet", "pme"], tmp_path) is None
+    # Un texte change : l'empreinte reste ; le code change : elle change ; un code non commité n'en a pas.
+    (tmp_path / "JOURNAL.md").write_text("une entrée\n", encoding="utf-8")
+    git("add", "JOURNAL.md")
+    git("commit", "-q", "-m", "journal")
+    assert empreinte_du_code(tmp_path) == empreinte
+    # Le coffre non plus (JOURNAL 369) : il chiffre des runs et des tâches qui comptent déjà.
+    (tmp_path / "12_coffre").mkdir()
+    (tmp_path / "12_coffre" / "00001.age").write_bytes(b"chiffre")
+    git("add", "12_coffre")
+    git("commit", "-q", "-m", "coffre")
+    assert empreinte_du_code(tmp_path) == empreinte
+    (tmp_path / "code.py").write_text("x = 2\n", encoding="utf-8")
+    assert empreinte_du_code(tmp_path) is None
+    git("commit", "-q", "-am", "le code change")
+    assert empreinte_du_code(tmp_path) not in (None, empreinte)
+    # Un passage en écart ne se reprend pas.
+    garder_passage(empreinte, [("jouet", "temoin_parfait", "r", False)], tmp_path)
+    assert passage_garde(empreinte, ["jouet"], tmp_path) is None
+
+
+def test_un_passage_ne_se_garde_que_sur_le_code_de_son_depart(tmp_path: Path) -> None:
+    # JOURNAL 366 : l'empreinte se prend au départ du passage et se compare à la fin ; un texte en cours
+    # d'écriture (HORS_DES_TEMOINS) ne l'empêche pas, un changement du code, commité ou non, si.
+    import os
+    import subprocess
+
+    from ease.temoins import empreinte_du_code, garder_si_meme_code, passage_garde
+
+    def git(*arguments: str) -> None:
+        environnement = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        subprocess.run(["git", *arguments], cwd=tmp_path, check=True, capture_output=True, env=environnement)
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "essai@exemple.fr")
+    git("config", "user.name", "Essai")
+    (tmp_path / ".gitignore").write_text("99_local/\n", encoding="utf-8")
+    (tmp_path / "code.py").write_text("x = 1\n", encoding="utf-8")
+    (tmp_path / "JOURNAL.md").write_text("départ\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-q", "-m", "départ")
+    empreinte = empreinte_du_code(tmp_path)
+    assert empreinte is not None
+    # Un texte modifié et un nouveau, non commités : le code est le même, le passage se garde.
+    (tmp_path / "JOURNAL.md").write_text("une entrée en cours\n", encoding="utf-8")
+    (tmp_path / "00_docs").mkdir()
+    (tmp_path / "00_docs" / "note.md").write_text("x\n", encoding="utf-8")
+    assert empreinte_du_code(tmp_path) == empreinte
+    passage = [("jouet", "temoin_parfait", "r1", True)]
+    assert garder_si_meme_code(empreinte, passage, tmp_path).startswith("Passage gardé")
+    assert passage_garde(empreinte, ["jouet"], tmp_path) == passage
+    # Un renommage compte ses deux chemins : entre textes, rien ; d'un texte vers le code, une modification.
+    git("add", "00_docs/note.md")
+    git("commit", "-q", "-m", "note")
+    git("mv", "00_docs/note.md", "00_docs/note2.md")
+    assert empreinte_du_code(tmp_path) == empreinte
+    git("mv", "00_docs/note2.md", "outil.py")
+    assert empreinte_du_code(tmp_path) is None
+    git("mv", "outil.py", "00_docs/note.md")
+    assert empreinte_du_code(tmp_path) == empreinte
+    # Le code change pendant le passage, commité ou non : rien de gardé sous l'empreinte du départ.
+    autre = [("jouet", "temoin_parfait", "r2", True)]
+    (tmp_path / "code.py").write_text("x = 2\n", encoding="utf-8")
+    assert "a changé" in garder_si_meme_code(empreinte, autre, tmp_path)
+    git("commit", "-q", "-am", "le code change")
+    assert "a changé" in garder_si_meme_code(empreinte, autre, tmp_path)
+    assert passage_garde(empreinte, ["jouet"], tmp_path) == passage
+    # Un fichier de code nouveau, non suivi, est une modification ; sans empreinte au départ, rien.
+    (tmp_path / "nouveau.py").write_text("y = 1\n", encoding="utf-8")
+    assert empreinte_du_code(tmp_path) is None
+    assert "au départ" in garder_si_meme_code(None, autre, tmp_path)

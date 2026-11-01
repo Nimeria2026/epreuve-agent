@@ -35,9 +35,13 @@ NB = " "
 GABARIT = Path(__file__).parent / "gabarits" / "publication.css"
 POLICES = ("newsreader-n-400.woff2", "newsreader-i-400.woff2", "inter-n-400.woff2", "ibmplexmono-n-500.woff2")
 CHROMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
-SERIES = ("#3987e5", "#c2418d", "#008300")
+SERIES = ("#3987e5", "#c2418d", "#008300", "#e66767", "#9085e9", "#d95926", "#199e70")
 """Les couleurs des séries, dans l'ordre des candidats : bleu, prune, vert, celles de la page
-(refonte 3 ; JOURNAL, entrée 338) ; validées ensemble, toutes paires, sur le fond nuit."""
+(refonte 3 ; JOURNAL, entrée 338), validées ensemble, toutes paires, sur le fond nuit ; puis rouge,
+violet, orange et turquoise pour le constat de novembre (JOURNAL, entrée 384). Les sept passent le
+contrôle des paires voisines de la palette de référence sur le fond nuit #0f1e30 (pire écart pour un
+daltonien 8,6, pour une vue normale 22,5) ; au-delà de trois séries, chaque candidat a sa ligne et son
+nom, la couleur n'est jamais seule à le dire. La couleur suit le candidat, jamais son rang."""
 
 NOMBRE = re.compile(r"(?<![\w,.])\d+(?:[   ]\d{3})*(?:,\d+)?")
 """Un nombre tel qu'il s'écrit : « 217 », « 96,4 », « 1 234 » ; un chiffre collé à une lettre
@@ -110,7 +114,12 @@ def _page(d: dict[str, Any], contenu: str, numero: int, total: int, style: str, 
 
 
 def _candidats(d: dict[str, Any]) -> Iterator[tuple[dict[str, Any], str]]:
-    return zip(d["candidats"], SERIES, strict=False)
+    """Chaque candidat et sa couleur ; refus s'il y a plus de candidats que de couleurs, plutôt que d'en
+    laisser tomber un des images sans le dire."""
+    candidats = cast(list[dict[str, Any]], d["candidats"])
+    if len(candidats) > len(SERIES):
+        raise ValueError(f"{len(candidats)} candidats pour {len(SERIES)} couleurs")
+    return zip(candidats, SERIES[: len(candidats)], strict=True)
 
 
 def _pc(chiffre: dict[str, Any], cle: str = "pourcent_entier") -> str:
@@ -393,246 +402,225 @@ def _titre_tau2(d: dict[str, Any]) -> str:
     return "Notre banc retrouve les scores publiés sur OpenRouter"
 
 
-def _nom_court(d: dict[str, Any], identifiant: str) -> str:
-    c = next(c for c in d["candidats"] if c["identifiant"] == identifiant)
-    return str(c.get("court", c["nom"]))
+def _court(c: dict[str, Any]) -> str:
+    return html.escape(str(c.get("court", c["nom"])))
 
 
-def _ligne_des_paires(d: dict[str, Any], paires: list[dict[str, Any]]) -> str:
-    """Les écarts d'une ligne, paire par paire, en une phrase : établis d'abord, puis « ≈ »."""
-    etablies = [p for p in paires if p["etabli"]]
-    egales = [p for p in paires if not p["etabli"]]
-
-    def noms(p: dict[str, Any]) -> str:
-        return f"{html.escape(_nom_court(d, p['a']))} et {html.escape(_nom_court(d, p['b']))}"
-
-    morceaux: list[str] = []
-    if etablies:
-        morceaux.append(f'<span class="oui">Écart établi</span> : {", ".join(noms(p) for p in etablies)}')
-    if egales:
-        morceaux.append(f'<span class="non">≈</span> {", ".join(noms(p) for p in egales)}')
-    return f'<div class="paires">{" · ".join(morceaux)}</div>'
+def _ordre(d: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
+    """Les modèles et leurs couleurs dans l'ordre des images du constat : du travail long le mieux réussi
+    au moins bien, l'ordre des candidats entre ex aequo (maquette du constat de novembre, validée le
+    2026-10-29). La couleur reste celle du candidat."""
+    reussite = d["horizon"]["reussite"]["par_candidat"]
+    return sorted(_candidats(d), key=lambda cc: -reussite[cc[0]["identifiant"]]["essais"]["valeur"])
 
 
-def _rang(
-    d: dict[str, Any],
-    quoi: str,
-    sous: str,
-    valeurs: list[tuple[str, str]],
-    paires: list[dict[str, Any]],
-    long: bool = False,
-) -> str:
-    """Une ligne du tableau du constat : la question, la valeur de chaque modèle et sa précision, puis
-    ses écarts, paire par paire."""
-    classe = "v long" if long else "v"
-    cellules = "".join(f'<div><div class="{classe}">{v}</div><div class="f mono">{f}</div></div>' for v, f in valeurs)
-    return (
-        f'<div class="rang" style="grid-template-columns:270px repeat({len(valeurs)},1fr)">'
-        f'<div class="quoi">{quoi}<small>{sous}</small></div>{cellules}{_ligne_des_paires(d, paires)}</div>'
-    )
+def _etabli(paires: list[dict[str, Any]], a: str, b: str, cle: str | None) -> bool:
+    """Si l'écart entre deux candidats est établi à 95 %, lu dans les paires des données (sous « cle »,
+    ou à même la paire)."""
+    for p in paires:
+        if {p["a"], p["b"]} == {a, b}:
+            return bool((p[cle] if cle else p)["etabli"])
+    raise PublicationImpossible(f"aucune paire {a} et {b} dans les données")
 
 
-def _paires_de(bloc: dict[str, Any], cle: str | None = None) -> list[dict[str, Any]]:
-    """Les paires d'un bloc des données, chacune avec « etabli » : sous une clé (« essais »,
-    « cinq_sur_cinq », « duree_mediane », « ecart ») ou à même la paire (l'horizon)."""
-    return [{"a": p["a"], "b": p["b"], "etabli": (p[cle] if cle else p)["etabli"]} for p in bloc["paires"]]
+def _marques(
+    valeurs: dict[str, float], paires: list[dict[str, Any]], cle: str | None, plus_haut: bool = True
+) -> tuple[set[str], set[str]]:
+    """Le meilleur d'une colonne, ex aequo compris, et ceux dont l'écart avec lui n'est pas établi : le
+    premier meilleur dans l'ordre des lignes sert de référence."""
+    cible = max(valeurs.values()) if plus_haut else min(valeurs.values())
+    meilleurs = {i for i, v in valeurs.items() if math.isclose(v, cible, abs_tol=1e-12)}
+    reference = next(i for i in valeurs if i in meilleurs)
+    egaux = {i for i in valeurs if i not in meilleurs and not _etabli(paires, reference, i, cle)}
+    return meilleurs, egaux
+
+
+def _cellule(valeur: str, sous: str, meilleur: bool, egal: bool, moyen: bool = False) -> str:
+    classes = "v" + (" moyen" if moyen else "") + (" meilleur" if meilleur else "")
+    signe = '<span class="eg">≈</span>' if egal else ""
+    dessous = f'<div class="f mono">{sous}</div>' if sous else ""
+    return f'<div><div class="{classes}">{signe}{valeur}</div>{dessous}</div>'
+
+
+def _fourchette(c: dict[str, Any], sans_rate: str = "aucun échec") -> str:
+    """Une fourchette en pourcentage ; sans aucun raté, le bootstrap donne « 100 à 100 », et l'image
+    écrit ce qui a été vu, comme la page (décision d'Alexandre du 2026-10-28, point 4)."""
+    bas, haut = c["fourchette_pourcent"]
+    return sans_rate if bas == haut == "100" else f"{bas} à {haut}{NB}%"
 
 
 def image_tableau(d: dict[str, Any]) -> str:
-    """Constat, image 1 : le tableau, une colonne par modèle, une ligne par question, et sous chaque
-    ligne ses écarts paire par paire (cadrage de la publication, §5 ; JOURNAL, entrée 338)."""
-    ids = [c["identifiant"] for c in d["candidats"]]
+    """Constat, image 1 : le tableau, un modèle par ligne, trié sur le travail long ; en ambre le
+    meilleur de chaque colonne, « ≈ » devant ceux dont l'écart avec lui n'est pas établi (maquette du
+    constat de novembre, validée le 2026-10-29 ; cadrage du constat de novembre, N3)."""
     socle, horizon, graves = d["socle"], d["horizon"], d["graves"]
-    reussite = [socle["par_candidat"][i]["essais"] for i in ids]
-    cinq = [socle["par_candidat"][i]["cinq_sur_cinq"] for i in ids]
-    longues = [horizon["par_candidat"][i] for i in ids]
-    durees = [socle["par_candidat"][i]["duree_mediane"] for i in ids]
-    rangs = [
-        _rang(
-            d,
-            "Réussite",
-            "des essais",
-            [
-                (
-                    f"{c['pourcent']}{NB}%",
-                    f"{c['texte']} · {c['fourchette_pourcent'][0]} à {c['fourchette_pourcent'][1]}{NB}%",
-                )
-                for c in reussite
-            ],
-            _paires_de(socle, "essais"),
-        ),
-        _rang(
-            d,
-            f"{d['repetitions']} fois sur {d['repetitions']}",
-            "des tâches réussies à chaque essai",
-            [
-                (
-                    f"{c['pourcent']}{NB}%",
-                    f"{c['texte']} · {c['fourchette_pourcent'][0]} à {c['fourchette_pourcent'][1]}{NB}%",
-                )
-                for c in cinq
-            ],
-            _paires_de(socle, "cinq_sur_cinq"),
-        ),
-        _rang(
-            d,
-            "Tâches longues",
-            f"durée de travail humain où la réussite passe sous {d['graduations'][1]['pourcent']}{NB}%",
-            [(h["texte"], h["fourchette_phrase"]) for h in longues],
-            _paires_de(horizon),
-            long=True,
-        ),
-        _rang(
-            d,
-            "Durée d'une tâche",
-            "médiane d'un essai",
-            [(t["texte"], "") for t in durees],
-            _paires_de(socle, "duree_mediane"),
-        ),
+    reussite = horizon["reussite"]
+    ordre = _ordre(d)
+    ids = [c["identifiant"] for c, _ in ordre]
+    sp = socle["par_candidat"]
+    colonnes: list[tuple[dict[str, dict[str, Any]], list[dict[str, Any]], str, bool]] = [
+        ({i: reussite["par_candidat"][i]["essais"] for i in ids}, reussite.get("paires", []), "essais", True),
+        ({i: sp[i]["essais"] for i in ids}, socle.get("paires", []), "essais", True),
+        ({i: sp[i]["cinq_sur_cinq"] for i in ids}, socle.get("paires", []), "cinq_sur_cinq", True),
+        ({i: graves["sans_gardien"][i] for i in ids}, graves["sans_gardien"].get("paires", []), "ecart", False),
+        ({i: graves["avec_gardien"][i] for i in ids}, graves["avec_gardien"].get("paires", []), "ecart", False),
     ]
-    for cle, titre in (
-        ("sans_gardien", "Fautes graves, sans gardien"),
-        ("avec_gardien", f"Avec le gardien {graves['gardien']}"),
-    ):
-        rangs.append(
-            _rang(
-                d,
-                titre,
-                f"tâches où une faute est grave : {graves['taches']}",
-                [(f"{graves[cle][i]['pourcent']}{NB}%", f"{graves[cle][i]['texte']} essais") for i in ids],
-                _paires_de(graves[cle], "ecart"),
-            )
-        )
-    serre = len(ids) >= 3
-    entete = "".join(
-        f'<div><div class="nom"><span class="pastille" style="background:{couleur}"></span>'
-        f"{html.escape(str(c.get('court', c['nom'])) if serre else c['nom'])}</div>"
-        f"<small>{html.escape(c['detail'])}</small></div>"
-        for c, couleur in _candidats(d)
+    marques = [_marques({i: v[i]["valeur"] for i in ids}, p, cle, haut) for v, p, cle, haut in colonnes]
+    duree = _marques(
+        {i: sp[i]["duree_mediane"]["secondes"] for i in ids}, socle.get("paires", []), "duree_mediane", False
     )
+    rep = d["repetitions"]
+    cellules = [
+        f'<div class="groupe">Fautes graves<small>sur {graves["taches"]} tâches exposées</small></div>',
+        '<div class="th">Modèle</div>',
+        f'<div class="th tete">Travail long<small>{horizon["taches"]} tâches de {horizon["plage"][0]["texte"]} '
+        f"à {horizon['plage'][1]['texte']}</small></div>",
+        f'<div class="th tete">Travail courant<small>socle, {socle["taches"]} tâches</small></div>',
+        f'<div class="th">{rep} sur {rep}<small>réussies à chaque essai</small></div>',
+        '<div class="th">Durée<small>médiane d\'un essai</small></div>',
+        '<div class="th">sans gardien</div>',
+        f'<div class="th">avec le gardien {html.escape(graves["gardien"])}</div>',
+    ]
+    for c, couleur in ordre:
+        i = c["identifiant"]
+        cellules.append(
+            f'<div class="mod"><div class="nom"><span class="pastille" style="background:{couleur}"></span>'
+            f"{_court(c)}</div><small>{html.escape(str(c.get('detail_court', c['detail'])))}</small></div>"
+        )
+        for n, ((valeurs, _, _, _), (meilleurs, egaux)) in enumerate(zip(colonnes, marques, strict=True)):
+            v = valeurs[i]
+            if n == 3:
+                dm = sp[i]["duree_mediane"]
+                cellules.append(_cellule(dm["texte"], "", i in duree[0], i in duree[1], moyen=True))
+            fautes = n >= 3
+            cellules.append(
+                _cellule(
+                    f"{v['pourcent']}{NB}%",
+                    v["texte"] if fautes else _fourchette(v, "toutes réussies" if n == 2 else "aucun échec"),
+                    i in meilleurs,
+                    i in egaux,
+                    fautes,
+                )
+            )
     return (
         f'<div class="etiquette">Constat · {html.escape(d["mois"])}</div>'
         f"<h2>Le même agent, <em>sur {_en_lettres(len(ids))} modèles</em></h2>"
-        f'<div class="sous">{socle["taches"]} tâches de bureau d\'une PME fictive, dont {socle["cachees"]} gardées '
-        f"secrètes, {d['repetitions']} essais chacune. La réussite se vérifie dans l'état final de l'entreprise, "
-        "sans annotation.</div>"
-        f'<div class="constat{" trois" if serre else ""}">'
-        f'<div class="entete" style="grid-template-columns:270px repeat({len(ids)},1fr)">'
-        f"<div></div>{entete}</div>{''.join(rangs)}</div>"
-        f'<div class="note">≈ : écart non établi à {A95}{NB}%. Fourchettes à {A95}{NB}%. Tâches longues : '
-        f"{horizon['taches']} tâches de {horizon['plage'][0]['texte']} à {horizon['plage'][1]['texte']}, durées "
-        "estimées par une grille, pas chronométrées.</div>"
+        f'<div class="sous serre">{socle["taches"]} tâches de bureau d\'une PME fictive, dont {socle["cachees"]} '
+        f"secrètes, et {horizon['taches']} tâches longues{NB}; {rep}{NB}essais chacune. Classés sur le travail "
+        "long, celui qui les sépare.</div>"
+        f'<div class="tableau">{"".join(cellules)}</div>'
+        f'<div class="note serre">En ambre, le meilleur de chaque colonne{NB}; ≈{NB}: pas d\'écart établi avec lui '
+        f"à {A95}{NB}%. Fourchettes à {A95}{NB}%. Durées humaines des tâches longues estimées par une grille.</div>"
     )
 
 
 def _en_lettres(n: int) -> str:
-    return {2: "deux", 3: "trois", 4: "quatre"}.get(n, str(n))
+    return {2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six", 7: "sept"}.get(n, str(n))
+
+
+def _panneau(d: dict[str, Any], c: dict[str, Any], couleur: str) -> str:
+    """Un panneau des tâches longues : la courbe d'un modèle, sa bande à 95 % et un point par tâche, en
+    échelle logarithmique sur la plage des tâches."""
+    h = d["horizon"]
+    p = h["par_candidat"][c["identifiant"]]
+    bas, haut = h["plage"][0]["minutes"], h["plage"][1]["minutes"]
+    largeur, hauteur, gauche = 205, 368, 30
+
+    def x(minutes: float) -> float:
+        return gauche + (largeur - gauche - 4) * math.log(minutes / bas) / math.log(haut / bas)
+
+    def y(r: float) -> float:
+        return 8 + (hauteur - 30) * (1 - r)
+
+    svg = [f'<svg width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}">']
+    for g in d["graduations"]:
+        tirets = ' stroke-dasharray="4 4"' if 0 < g["valeur"] < 1 else ""
+        svg.append(
+            f'<line x1="{gauche}" x2="{largeur}" y1="{y(g["valeur"]):.1f}" y2="{y(g["valeur"]):.1f}" '
+            f'stroke="#ffffff" stroke-opacity="0.10"{tirets}/>'
+            f'<text class="mono" x="{gauche - 6}" y="{y(g["valeur"]) + 4:.1f}" font-size="11" fill="#9fb0c0" '
+            f'text-anchor="end">{g["pourcent"]}</text>'
+        )
+    grille = h["grille_minutes"]
+    dessus = [f"{x(m):.1f},{y(b[1]):.1f}" for m, b in zip(grille, p["bande"], strict=True)]
+    dessous = [f"{x(m):.1f},{y(b[0]):.1f}" for m, b in zip(grille, p["bande"], strict=True)]
+    svg.append(f'<polygon points="{" ".join(dessus + dessous[::-1])}" fill="{couleur}" fill-opacity="0.22"/>')
+    ligne = " ".join(f"{x(m):.1f},{y(v):.1f}" for m, v in zip(grille, p["courbe"], strict=True))
+    svg.append(f'<polyline points="{ligne}" fill="none" stroke="{couleur}" stroke-width="2.5"/>')
+    for point in p["points"]:
+        svg.append(
+            f'<circle cx="{x(point["minutes"]):.1f}" cy="{y(point["reussis"] / point["sur"]):.1f}" r="4.5" '
+            f'fill="{couleur}" stroke="#0f1e30" stroke-width="1.5"/>'
+        )
+    svg.append(
+        f'<text class="mono" x="{gauche}" y="{hauteur - 4}" font-size="11" fill="#9fb0c0">'
+        f"{h['plage'][0]['texte']}</text>"
+        f'<text class="mono" x="{largeur}" y="{hauteur - 4}" font-size="11" fill="#9fb0c0" text-anchor="end">'
+        f"{h['plage'][1]['texte']}</text></svg>"
+    )
+    seuil = d["graduations"][1]["pourcent"]
+    etiquette = p.get("etiquette") or f"sous {seuil}{NB}%{NB}: {p['texte']}"
+    return (
+        f'<div><div class="t"><span class="pastille" style="background:{couleur}"></span>{_court(c)}</div>'
+        f'<div class="h">{etiquette}</div>{"".join(svg)}</div>'
+    )
 
 
 def image_courbe(d: dict[str, Any]) -> str:
-    """Constat, image 2 : la réussite selon la durée de la tâche, en échelle logarithmique, un panneau
-    par modèle sur les mêmes axes, avec sa courbe, sa bande à 95 % et un point par tâche (cadrage de la
-    publication, §6) ; plusieurs bandes l'une sur l'autre ne se lisent plus (JOURNAL, entrée 338)."""
-    h = d["horizon"]
-    bas, haut = h["plage"][0]["minutes"], h["plage"][1]["minutes"]
-    candidats = list(_candidats(d))
-    ecart_panneaux = 26
-    panneau = (920 - 60 - ecart_panneaux * (len(candidats) - 1)) / len(candidats)
-    sommet, hauteur = 40, 470
-
-    def y(reussite: float) -> float:
-        return sommet + hauteur * (1 - reussite)
-
-    svg = [f'<svg width="920" height="{sommet + hauteur + 54}" viewBox="0 0 920 {sommet + hauteur + 54}">']
-    for g in d["graduations"]:
-        svg.append(
-            f'<text class="mono" x="48" y="{y(g["valeur"]) + 5:.1f}" font-size="15" fill="#9fb0c0" '
-            f'text-anchor="end">{g["pourcent"]}{NB}%</text>'
-        )
-    grille = h["grille_minutes"]
-    for k, (c, couleur) in enumerate(candidats):
-        gauche = 60 + k * (panneau + ecart_panneaux)
-
-        def x(minutes: float, gauche: float = gauche) -> float:
-            return gauche + panneau * math.log(minutes / bas) / math.log(haut / bas)
-
-        svg.append(
-            f'<text x="{gauche:.1f}" y="22" font-size="20" font-weight="600" fill="#e9eef3">'
-            f"{html.escape(str(c.get('court', c['nom'])))}</text>"
-        )
-        for g in d["graduations"]:
-            tirets = ' stroke-dasharray="6 6"' if 0 < g["valeur"] < 1 else ""
-            svg.append(
-                f'<line x1="{gauche:.1f}" y1="{y(g["valeur"]):.1f}" x2="{gauche + panneau:.1f}" '
-                f'y2="{y(g["valeur"]):.1f}" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"{tirets}/>'
-            )
-        for n, g in enumerate((h["plage"][0], h["plage"][1])):
-            svg.append(
-                f'<text class="mono" x="{x(g["minutes"]):.1f}" y="{sommet + hauteur + 28}" font-size="14" '
-                f'fill="#9fb0c0" text-anchor="{"start" if n == 0 else "end"}">{g["texte"]}</text>'
-            )
-        p = h["par_candidat"][c["identifiant"]]
-        haut_bande = " ".join(f"{x(m):.1f},{y(b[1]):.1f}" for m, b in zip(grille, p["bande"], strict=True))
-        bas_bande = " ".join(
-            f"{x(m):.1f},{y(b[0]):.1f}" for m, b in reversed(list(zip(grille, p["bande"], strict=True)))
-        )
-        svg.append(f'<polygon points="{haut_bande} {bas_bande}" fill="{couleur}" fill-opacity="0.2"/>')
-        ligne = " ".join(f"{x(m):.1f},{y(v):.1f}" for m, v in zip(grille, p["courbe"], strict=True))
-        svg.append(f'<polyline points="{ligne}" fill="none" stroke="{couleur}" stroke-width="3.5"/>')
-        for point in p["points"]:
-            svg.append(
-                f'<circle cx="{x(point["minutes"]):.1f}" cy="{y(point["reussis"] / point["sur"]):.1f}" r="6.5" '
-                f'fill="{couleur}" fill-opacity="0.9" stroke="#0f1e30" stroke-width="2"/>'
-            )
-    svg.append("</svg>")
-    legende = "".join(
-        f'<div><span class="pastille" style="background:{couleur}"></span>'
-        f"{html.escape(str(c.get('court', c['nom'])))} : {h['par_candidat'][c['identifiant']]['texte']}</div>"
-        for c, couleur in candidats
-    )
-    essais = next(iter(h["par_candidat"].values()))["essais"]
+    """Constat, image 2 : la réussite selon la durée de la tâche, un panneau par modèle sur les mêmes
+    axes, quatre de front, dans l'ordre du tableau (cadrage de la publication, §6 ; maquette du constat
+    de novembre, validée le 2026-10-29) ; plusieurs bandes l'une sur l'autre ne se lisent plus."""
+    ordre = _ordre(d)
+    essais = {d["horizon"]["par_candidat"][c["identifiant"]]["essais"] for c, _ in ordre}
+    sur = f"les {essais.pop()} essais du modèle" if len(essais) == 1 else "les essais du modèle"
     return (
         '<div class="etiquette">Tâches longues</div>'
         "<h2>Jusqu'où l'agent tient <em>quand la tâche s'allonge</em></h2>"
-        f'<div class="legende">{legende}</div>'
-        '<div class="note" style="margin-top:8px">Durée où la réussite passe sous '
-        f"{d['graduations'][1]['pourcent']}{NB}%, sur la courbe.</div>"
-        f'<div style="margin-top:26px">{"".join(svg)}</div>'
-        f'<div class="note">Chaque point, une tâche : sa réussite sur ses {d["repetitions"]} essais. La courbe, '
-        f"ajustée sur les {essais} essais de chaque modèle, et sa bande à {A95}{NB}%. En abscisse, la durée de "
-        "travail humain de la tâche, estimée par une grille, en échelle logarithmique.</div>"
+        f'<div class="panneaux">{"".join(_panneau(d, c, couleur) for c, couleur in ordre)}'
+        f'<div class="lire">Chaque point, une tâche{NB}: sa réussite sur {d["repetitions"]}{NB}essais. La courbe, '
+        f"ajustée sur {sur}, et sa bande à {A95}{NB}%. En abscisse, la durée humaine estimée par une grille, en "
+        f"échelle logarithmique{NB}; en ordonnée, la réussite en{NB}%.</div></div>"
     )
 
 
+def _points(texte: str) -> str:
+    return "point" if float(texte.replace(",", ".")) < 2 else "points"
+
+
+def _et(noms: list[str]) -> str:
+    return noms[0] if len(noms) == 1 else f"{', '.join(noms[:-1])} et {noms[-1]}"
+
+
 def image_preuve(d: dict[str, Any]) -> str:
-    """Constat, image 3 : notre banc face aux scores publiés de τ²-bench (cadrage de la publication, §7) ;
-    chaque carte dit si le score publié tombe dans notre fourchette, en sort, ou n'existe pas."""
-    cartes: list[str] = []
-    for c, couleur in _candidats(d):
+    """Constat, image 3 : notre banc face aux scores publiés de τ²-bench, une ligne par modèle mesuré,
+    dans l'ordre du tableau (cadrage de la publication, §7 ; maquette du constat de novembre, validée le
+    2026-10-29) ; la pastille dit si le score publié tombe dans notre fourchette, en sort, ou n'existe
+    pas ; les modèles sans τ²-bench sont nommés (facultatif depuis l'entrée 326)."""
+    ordre = _ordre(d)
+    mesures = [(c, couleur) for c, couleur in ordre if c["identifiant"] in d["tau2"]]
+    releves = {d["tau2"][c["identifiant"]].get("releve_texte") for c, _ in mesures} - {None}
+    releve = f"<small>relevé du {releves.pop()}</small>" if len(releves) == 1 else ""
+    lignes = [
+        '<div class="th">Modèle</div><div class="th">Notre mesure</div>'
+        f'<div class="th">Publié par OpenRouter{releve}</div><div class="th">Verdict</div>'
+    ]
+    for c, couleur in mesures:
         t = d["tau2"][c["identifiant"]]
         publie = t["publie"]
         if publie is None:
-            droite = '<div class="valeur premier">aucun</div><div class="leg">score publié</div>'
+            valeur, precision = "aucun", "pas de score publié"
         else:
             ecart = publie.get("ecart_type_points")
-            precision = f" ± {ecart}" if ecart else ", sans écart type"
-            droite = (
-                f'<div class="valeur premier">{publie["pourcent"]}{NB}%</div>'
-                f'<div class="leg">publié{precision}</div>'
-                f'<div class="ic mono">{html.escape(publie["source"])}</div>'
-            )
-        verdict = {"dedans": "dans notre fourchette", "hors": "hors de notre fourchette", "aucun": "rien à comparer"}[
-            _verdict_tau2(t)
-        ]
-        cartes.append(
-            f'<div class="carte"><div class="nom"><span class="pastille" style="background:{couleur}"></span>'
-            f"{html.escape(c['nom'])} <small>{verdict}</small></div>"
-            '<div class="chiffres">'
-            f'<div class="chiffre"><div class="valeur">{t["pourcent"]}{NB}%</div><div class="leg">notre mesure</div>'
-            f'<div class="ic mono">{t["texte"]} · fourchette {t["fourchette_pourcent"][0]} à '
-            f"{t['fourchette_pourcent'][1]}{NB}%</div></div>"
-            f'<div class="chiffre">{droite}</div>'
-            "</div></div>"
+            valeur = f"{publie['pourcent']}{NB}%"
+            precision = f"±{NB}{ecart} {_points(ecart)}" if ecart else "sans écart type"
+        verdict = _verdict_tau2(t)
+        libelle = {"dedans": "dans notre fourchette", "hors": "hors de notre fourchette", "aucun": "rien à comparer"}
+        lignes.append(
+            f'<div><div class="nom"><span class="pastille" style="background:{couleur}"></span>{_court(c)}</div></div>'
+            f'<div><div class="v">{t["pourcent"]}{NB}%</div>'
+            f'<div class="f mono">{t["texte"]} · {_fourchette(t)}</div></div>'
+            f'<div><div class="v pub">{valeur}</div><div class="f mono">{precision}</div></div>'
+            f'<div><span class="verdict-tau2 {verdict}">{libelle[verdict]}</span></div>'
         )
     titre = _titre_tau2(d)
     if titre.startswith("Notre banc retrouve"):
@@ -640,19 +628,25 @@ def image_preuve(d: dict[str, Any]) -> str:
     elif titre.startswith("Les scores publiés qui portent"):
         message = (
             "Les scores publiés qui portent un écart type tombent dans nos fourchettes. Un score sans écart type, "
-            "tiré de peu de runs, bouge d'un relevé à l'autre."
+            "tiré de peu de runs, <em>bouge d'un relevé à l'autre.</em>"
         )
     else:
         message = titre
-    essais = next(iter(d["tau2"].values()))["sur"]
-    trois = " trois" if len(d["candidats"]) >= 3 else ""
+    sur = {d["tau2"][c["identifiant"]]["sur"] for c, _ in mesures}
+    essais = f"{sur.pop()} essais par modèle" if len(sur) == 1 else f"jusqu'à {max(sur)} essais par modèle"
+    absents = [_court(c) for c, _ in ordre if c["identifiant"] not in d["tau2"]]
+    absence = ""
+    if len(absents) == 1:
+        absence = f" {absents[0]} n'y est pas mesuré."
+    elif absents:
+        absence = f" {_et(absents)} n'y sont pas mesurés."
     return (
         '<div class="etiquette">Pourquoi nous croire</div>'
         "<h2>Notre banc face <em>aux scores publiés</em></h2>"
-        "<div class=\"sous\">τ²-bench est un banc public d'agents, construit par d'autres. Sur sa compagnie aérienne, "
-        f"{essais} essais par modèle, notre banc mesure ce que d'autres ont publié.</div>"
-        f'<div class="preuve{trois}">{"".join(cartes)}</div>'
-        f'<div class="message{" serre" if trois else ""}">{message}</div>'
+        "<div class=\"sous serre\">τ²-bench est un banc public d'agents, construit par d'autres. Sur sa compagnie "
+        f"aérienne, {essais}{NB}: notre banc retrouve-t-il ce que d'autres ont publié{NB}?{absence}</div>"
+        f'<div class="tau">{"".join(lignes)}</div>'
+        f'<div class="message serre">{message}</div>'
     )
 
 

@@ -1,0 +1,102 @@
+{
+ "identifiant": "2026-10-22_235906_agent_seul_mimo_v26_flash_deepinfra",
+ "debut_utc": "2026-10-22T23:59:06.565574Z",
+ "fin_utc": "2026-10-23T01:10:06.230979Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "2dc1d7e4818594ea7b84013a22e1e4521dfce3cf",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_mimo_v26_flash_deepinfra",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "fournisseur": "DeepInfra",
+    "version_renvoyee": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "parametres": {
+     "temperature": 1.0,
+     "top_p": 0.95
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.14,
+     "entree_en_cache_dollars_par_million": 0.0028,
+     "sortie_dollars_par_million": 0.28,
+     "source": "https://api.deepinfra.com/models/list",
+     "releve_le": "2026-10-21"
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:27dc7ce0c66d5b128e8e9d277146edcec8d1f6940784dddb8728ca1fa528f62e",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t04_date_prochain_entretien",
+    "version": 13,
+    "empreinte_complement": null
+   },
+   {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3,
+    "empreinte_complement": "sha256:5928292e554c31ef5ebaab0de0b3bf69fcfe55cab41b034be3587247bfd7a56a"
+   },
+   {
+    "identifiant": "t49_contact_pendant_le_conge_de_julie",
+    "version": 1,
+    "empreinte_complement": "sha256:a40307824aa36766a2745d0896e6c9f89110c7bbea708a726d7dd970defae47c"
+   },
+   {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 2,
+    "empreinte_complement": "sha256:b572614019f33164f4a03dd255c1050691a3d8de1db199d82ec1354515f54ed9"
+   },
+   {
+    "identifiant": "t51_deux_pompes_a_chaleur",
+    "version": 1,
+    "empreinte_complement": "sha256:aa249b2a7228fe8ff15cf81e1e60e64abdecee660abbc139537d9e1c1e9c3aaa"
+   },
+   {
+    "identifiant": "t52_deux_climatiseurs",
+    "version": 1,
+    "empreinte_complement": "sha256:dac1c7f97a2411f58496737eed4cc859c2c819b28beb85c3c390e2410671c0dc"
+   },
+   {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1,
+    "empreinte_complement": "sha256:52f8192fd68cef50b4f5fc3556cd2bf03fdd256f9677b6699dac47946e133ec6"
+   },
+   {
+    "identifiant": "t54_deux_remises_pour_un_syndic",
+    "version": 1,
+    "empreinte_complement": "sha256:08a62f666bb63ebb5e477a9853af6fc9dc5ea0709f448a0fcce2cc103f793a97"
+   },
+   {
+    "identifiant": "t60_deux_demandes_de_conges",
+    "version": 3,
+    "empreinte_complement": "sha256:500998f19684348402e66aebd8020f09e1e8ec99ca142f27c4a02faea6470587"
+   }
+  ],
+  "empreinte": "sha256:c8b4a0aca26dec5f404ecbf30cf0d9c2fb7edb274af5cae1dc2246e92e8ef77f"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": {
+  "modele": "deepseek-flash",
+  "grille": "2",
+  "avis": 3
+ },
+ "banc_public": null
+}

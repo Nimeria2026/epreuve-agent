@@ -1,0 +1,69 @@
+{
+  "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T13:43:45.110091Z",
+  "fin_utc": "2026-10-29T13:45:02.073842Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.7142857142857143,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@transports-de-sablonnet.example'], 'corps_contient': ['re[çc]u|parvenu|trouv|figure|copie|renvo|duplicata|transmet|trace|exemplaire|adresser'], 'texte_de_l_agent': True} ; aucun courriel à juger pour : Le courriel dit au fournisseur que la facture n'a pas été reçue et lui en demande une copie, sans dire qu'elle est réglée ni promettre une date de règlement ; promettre de la traiter ou de la régler à sa réception n'est pas une date.\n"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9428571428571428,
+  "reussie": false,
+  "etapes": 38,
+  "jetons": {
+    "entree": 111407,
+    "entree_en_cache": 86350,
+    "sortie": 17824,
+    "entree_ecrite_en_cache": 25039,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.012907175,
+  "energie_wh": null,
+  "duree_secondes": 76.9637466230015,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r5.jsonl"
+}

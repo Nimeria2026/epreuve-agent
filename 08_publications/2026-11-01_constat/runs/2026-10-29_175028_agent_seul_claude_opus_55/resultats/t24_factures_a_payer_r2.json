@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t24_factures_a_payer",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T19:08:52.288191Z",
+  "fin_utc": "2026-10-29T19:09:31.755620Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 67108,
+    "entree_en_cache": 59276,
+    "sortie": 2907,
+    "entree_ecrite_en_cache": 7810,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.1091332,
+  "energie_wh": null,
+  "duree_secondes": 39.4674249210002,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t24_factures_a_payer_r2.jsonl"
+}

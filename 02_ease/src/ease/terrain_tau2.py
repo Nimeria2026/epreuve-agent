@@ -75,6 +75,7 @@ from ease.executeur import (
     cout_dollars,
     maintenant,
     nouveau_dossier_de_run,
+    sommer_jetons,
     version_code,
 )
 from ease.fiches import regles_fiche_de_run, regles_resultat
@@ -427,17 +428,7 @@ def sans_note(raison: str) -> list[ResultatControle]:
 
 def _jetons_totaux(consommation: Consommation) -> Jetons:
     """Comme executeur._jetons_totaux : un rôle sans compte rend tout le total inconnu."""
-
-    def somme(valeurs: list[int | Literal["?"]]) -> int | Literal["?"]:
-        entiers = [v for v in valeurs if isinstance(v, int)]
-        return "?" if len(entiers) != len(valeurs) else sum(entiers)
-
-    jetons = list(consommation.par_role.values())
-    return Jetons(
-        entree=somme([j.entree for j in jetons]),
-        entree_en_cache=somme([j.entree_en_cache for j in jetons]),
-        sortie=somme([j.sortie for j in jetons]),
-    )
+    return sommer_jetons(list(consommation.par_role.values()))
 
 
 def _ecrire_contrat[M: BaseModel](chemin: Path, contrat: str, objet: M, regles: Callable[[M], list[str]]) -> None:

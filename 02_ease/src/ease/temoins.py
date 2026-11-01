@@ -21,11 +21,18 @@ from __future__ import annotations
 
 import contextlib
 import functools
+import hashlib
+import json
+import os
 import re
+import subprocess
 import sys
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Any, cast
 
@@ -622,28 +629,251 @@ def conforme(temoin: Temoin, resume: Resume) -> bool:
     return resume.taux == temoin.taux_attendu
 
 
-def passage_complet(dossier_runs: Path | None = None) -> list[tuple[Temoin, Path, Resume]]:
-    """Les témoins sur tous les terrains qui ont des tâches, le juge rejoué sur la PME, comme
-    make temoins sans argument : le passage que liste le manifeste d'une publication (cadrage du
-    dépôt public et de l'organisation, section 8, règle 3)."""
-    juge = juge_rejoue()
-    passages: list[tuple[Temoin, Path, Resume]] = []
-    for nom, fabrique in TERRAINS.items():
-        terrain = fabrique()
-        if terrain.taches:
-            passages += passer_terrain(terrain, juge if nom == "pme" else None, dossier_runs)
-    return passages
+def passage_complet(
+    dossier_runs: Path | None = None, terrains: Sequence[str] | None = None, processus: int | None = None
+) -> list[tuple[Temoin, Path, Resume]]:
+    """Les témoins sur les terrains demandés (tous par défaut) qui ont des tâches, le juge rejoué sur
+    la PME, en parallèle (passer_en_parallele) : le passage que liste le manifeste d'une publication
+    (cadrage du dépôt public et de l'organisation, section 8, règle 3 ; cadrage du 2026-10-28,
+    alléger les garde-fous, A1 et A3)."""
+    noms = [nom for nom in (terrains or list(TERRAINS)) if TERRAINS[nom]().taches]
+    return passer_en_parallele(noms, dossier_runs, processus)
+
+
+# ----- les témoins en parallèle (cadrage du 2026-10-28, alléger les garde-fous, A3) -----
+
+_poste: Path | None = None
+"""L'état de travail de la PME de ce processus de témoins ; None : 99_local/travail/pme, à la suite."""
+_verrou_du_poste: Any = None
+
+
+def etat_du_poste(rang: int, travail: Path | None = None) -> Path:
+    """L'état de travail de la PME du rang-ième processus de témoins, un par processus : ils passent
+    ensemble sans se marcher dessus, comme les candidats (ease.mesure). travail : 99_local/travail
+    sinon."""
+    return (travail or racine_depot() / "99_local" / "travail") / f"pme_temoins_{rang}"
+
+
+def _ouvrir_poste(rangs: Any, travail: Path | None) -> None:
+    """À l'ouverture d'un processus de témoins : son état de travail, verrouillé pour lui seul."""
+    from ease.mesure import verrouiller
+
+    global _poste, _verrou_du_poste
+    etat = etat_du_poste(int(rangs.get()), travail)
+    verrou = verrouiller(etat.with_name(f"{etat.name}.verrou"))
+    if verrou is None:
+        raise RuntimeError(f"{etat.name} est déjà pris : un autre passage des témoins tourne")
+    _poste, _verrou_du_poste = etat, verrou
+
+
+def _un_passage(nom: str, rang: int, dossier_runs: Path | None) -> tuple[str, int, Path, Resume]:
+    """Un témoin sur un terrain, dans l'état de travail de ce processus ; le juge rejoué sur la PME."""
+    fabrique = cast(Callable[..., Terrain], TERRAINS[nom])
+    terrain = fabrique() if nom == "jouet" or _poste is None else fabrique(dossier=_poste)
+    temoin = temoins(terrain)[rang]
+    dossier, resume = passer(temoin, dossier_runs, juge=juge_rejoue() if nom == "pme" else None)
+    return nom, rang, dossier, resume
+
+
+def processus_par_defaut() -> int:
+    """La moitié des cœurs, au moins un (choix G3 du cadrage du 2026-10-28)."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
+def passer_en_parallele(
+    noms: Sequence[str], dossier_runs: Path | None = None, processus: int | None = None, travail: Path | None = None
+) -> list[tuple[Temoin, Path, Resume]]:
+    """Les quatre témoins de chaque terrain nommé, rendus dans l'ordre des terrains puis des témoins.
+    Le jouet passe d'abord, seul : un harnais cassé arrête tout avant le reste. Les autres passages
+    se répartissent sur des processus, chacun dans son état de travail (etat_du_poste) ; avec un seul
+    processus, ils passent à la suite dans 99_local/travail/pme, comme avant."""
+    nombre = processus or processus_par_defaut()
+    resultats: dict[tuple[str, int], tuple[Path, Resume]] = {}
+    travaux = [(nom, rang) for nom in noms for rang in range(len(temoins(TERRAINS[nom]())))]
+    premiers = [t for t in travaux if t[0] == "jouet"]
+    for nom, rang in premiers:
+        _, _, dossier, resume = _un_passage(nom, rang, dossier_runs)
+        resultats[(nom, rang)] = (dossier, resume)
+    jouet = [_passage_rendu(nom, rang, *resultats[(nom, rang)]) for nom, rang in premiers]
+    if any(not conforme(t, r) for t, _, r in jouet):
+        return jouet
+    reste = [t for t in travaux if t[0] != "jouet"]
+    if nombre == 1 or len(reste) <= 1:
+        for nom, rang in reste:
+            _, _, dossier, resume = _un_passage(nom, rang, dossier_runs)
+            resultats[(nom, rang)] = (dossier, resume)
+    else:
+        contexte = get_context("spawn")
+        rangs = contexte.Queue()
+        for rang_du_poste in range(nombre):
+            rangs.put(rang_du_poste)
+        with ProcessPoolExecutor(
+            max_workers=nombre, mp_context=contexte, initializer=_ouvrir_poste, initargs=(rangs, travail)
+        ) as groupe:
+            for nom, rang, dossier, resume in groupe.map(
+                _un_passage, *zip(*reste, strict=True), [dossier_runs] * len(reste)
+            ):
+                resultats[(nom, rang)] = (dossier, resume)
+    return [_passage_rendu(nom, rang, *resultats[(nom, rang)]) for nom, rang in travaux]
+
+
+def _passage_rendu(nom: str, rang: int, dossier: Path, resume: Resume) -> tuple[Temoin, Path, Resume]:
+    return temoins(TERRAINS[nom]())[rang], dossier, resume
+
+
+# ----- un passage par empreinte du code (cadrage du 2026-10-28, alléger les garde-fous, A2) -----
+
+HORS_DES_TEMOINS = (
+    "08_publications/",
+    "12_coffre/",
+    "00_docs/",
+    "02_ease/tests/",
+    "JOURNAL_PUBLIC.md",
+    "JOURNAL.md",
+    "PLAN.md",
+    "BRIEF.md",
+    "ATELIER.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "Makefile",
+    "02_ease/src/ease/publier.py",
+)
+"""Ce que les témoins ne mettent pas à l'épreuve, et qui peut donc changer sans qu'un passage cesse de
+valoir : les publications, le coffre (les tâches cachées comptent déjà par leurs octets), les textes
+et les instantanés de τ²-bench de 00_docs/, les tests, et l'écriture d'une publication (le passage des
+témoins n'appelle ni make ni ease.publier)."""
+
+
+def _git_racine(racine: Path, *arguments: str) -> subprocess.CompletedProcess[bytes]:
+    environnement = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {"GIT_OPTIONAL_LOCKS": "0"}
+    return subprocess.run(["git", *arguments], cwd=racine, capture_output=True, check=False, env=environnement)
+
+
+def _touche_au_code(statut: bytes) -> bool:
+    """Vrai si une modification de l'atelier (sortie de git status --porcelain -z) touche à ce que les
+    témoins mettent à l'épreuve, c'est-à-dire hors HORS_DES_TEMOINS ; un renommage compte ses deux
+    chemins."""
+    morceaux = statut.decode("utf-8", "surrogateescape").split("\0")
+    i = 0
+    while i < len(morceaux):
+        entree = morceaux[i]
+        i += 1
+        if not entree:
+            continue
+        chemins = [entree[3:]]
+        if entree[0] in "RC":
+            chemins.append(morceaux[i])
+            i += 1
+        if not all(chemin.startswith(HORS_DES_TEMOINS) for chemin in chemins):
+            return True
+    return False
+
+
+def empreinte_du_code(racine: Path | None = None) -> str | None:
+    """L'empreinte de ce que les témoins mettent à l'épreuve : l'arbre git du commit (hors
+    HORS_DES_TEMOINS), uv.lock compris, les tâches cachées (hors git, lues octet par octet, jamais
+    nommées) et la version de Python. None si l'atelier a des modifications hors de HORS_DES_TEMOINS :
+    un passage ne vaut que pour un code commité ; un texte en cours d'écriture ne l'empêche pas."""
+    racine = racine or racine_depot()
+    statut = _git_racine(racine, "status", "--porcelain", "-z")
+    if statut.returncode != 0 or _touche_au_code(statut.stdout):
+        return None
+    arbre = _git_racine(racine, "ls-tree", "-r", "HEAD")
+    if arbre.returncode != 0:
+        return None
+    empreinte = hashlib.sha256()
+    for ligne in sorted(arbre.stdout.decode("utf-8", "surrogateescape").splitlines()):
+        if not ligne.split("\t", 1)[-1].startswith(HORS_DES_TEMOINS):
+            empreinte.update(ligne.encode("utf-8", "surrogateescape") + b"\n")
+    prive = racine / "07_taches" / "prive"
+    if prive.is_dir():
+        for chemin in sorted(p for p in prive.rglob("*") if p.is_file()):
+            empreinte.update(hashlib.sha256(str(chemin.relative_to(prive)).encode()).digest())
+            empreinte.update(hashlib.sha256(chemin.read_bytes()).digest())
+    empreinte.update(f"python {sys.version_info[0]}.{sys.version_info[1]}.{sys.version_info[2]}".encode())
+    return empreinte.hexdigest()
+
+
+def _dossier_des_passages(racine: Path) -> Path:
+    return racine / "99_local" / "temoins"
+
+
+def garder_passage(
+    empreinte: str | None, passages: Sequence[tuple[str, str, str, bool]], racine: Path | None = None
+) -> Path | None:
+    """Garde un passage (terrain, témoin, run, conforme) sous l'empreinte du code, dans 99_local/temoins/ ;
+    rien sans empreinte, sur un code non commité."""
+    if empreinte is None:
+        return None
+    racine = racine or racine_depot()
+    dossier = _dossier_des_passages(racine)
+    dossier.mkdir(parents=True, exist_ok=True)
+    le = datetime.now(UTC)
+    chemin = dossier / f"{empreinte[:16]}_{le:%Y%m%d_%H%M%S_%f}.json"
+    contenu = {
+        "empreinte": empreinte,
+        "le": le.isoformat(timespec="seconds"),
+        "passages": [{"terrain": t, "temoin": m, "run": r, "conforme": c} for t, m, r, c in passages],
+    }
+    chemin.write_text(json.dumps(contenu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return chemin
+
+
+def garder_si_meme_code(
+    empreinte: str | None, passages: Sequence[tuple[str, str, str, bool]], racine: Path | None = None
+) -> str:
+    """Garde un passage sous l'empreinte prise à son départ, si le code est encore le même à la fin :
+    un commit ou une modification pendant le passage le laisserait sous un code qu'il n'a pas mis à
+    l'épreuve. Rend la phrase à imprimer, gardé ou pas, et pourquoi."""
+    if empreinte is None:
+        return "Passage non gardé : le code avait des modifications au départ (un passage ne vaut que commité)."
+    if empreinte_du_code(racine) != empreinte:
+        return "Passage non gardé : le code a changé pendant le passage (commit ou modification)."
+    garder_passage(empreinte, passages, racine)
+    return f"Passage gardé sous l'empreinte {empreinte[:16]} : make publier le reprend tant que le code ne change pas."
+
+
+def passage_garde(
+    empreinte: str | None, terrains: Sequence[str], racine: Path | None = None
+) -> list[tuple[str, str, str, bool]] | None:
+    """Un passage conforme déjà fait sur la même empreinte, pour chacun des terrains demandés, le plus
+    récent par terrain ; None s'il en manque un ou si l'un n'était pas conforme."""
+    if empreinte is None:
+        return None
+    racine = racine or racine_depot()
+    par_terrain: dict[str, tuple[str, list[tuple[str, str, str, bool]]]] = {}
+    for chemin in sorted(_dossier_des_passages(racine).glob(f"{empreinte[:16]}_*.json")):
+        contenu = cast(dict[str, Any], json.loads(chemin.read_text(encoding="utf-8")))
+        if contenu.get("empreinte") != empreinte:
+            continue
+        for terrain in {str(p["terrain"]) for p in contenu["passages"]}:
+            lignes = [
+                (str(p["terrain"]), str(p["temoin"]), str(p["run"]), bool(p["conforme"]))
+                for p in contenu["passages"]
+                if p["terrain"] == terrain
+            ]
+            if terrain not in par_terrain or par_terrain[terrain][0] <= str(contenu["le"]):
+                par_terrain[terrain] = (str(contenu["le"]), lignes)
+    if any(t not in par_terrain or not all(c for *_, c in par_terrain[t][1]) for t in terrains):
+        return None
+    return [ligne for t in terrains for ligne in par_terrain[t][1]]
 
 
 def _pourcent(valeur: float) -> str:
     return f"{valeur * 100:.1f}".replace(".", ",").removesuffix(",0") + " %"
 
 
-def _tableau(terrain: Terrain, juge: Jugement | None = None) -> bool:
-    """Passe les quatre témoins sur un terrain et imprime leurs résultats. Vrai si tout est conforme."""
+def _nom_du_terrain(temoin: Temoin) -> str:
+    """Le nom, dans TERRAINS, du terrain d'un témoin."""
+    return next(nom for nom, fabrique in TERRAINS.items() if fabrique().nom == temoin.terrain.nom)
+
+
+def _imprimer(terrain: Terrain, passages: Sequence[tuple[Temoin, Path, Resume]]) -> bool:
+    """Imprime les résultats des témoins d'un terrain. Vrai si tout est conforme."""
     lignes: list[list[Any]] = []
     tout_conforme = True
-    for temoin, dossier, resume in passer_terrain(terrain, juge):
+    for temoin, dossier, resume in passages:
         bas, haut = resume.intervalle
         verdict = "conforme" if conforme(temoin, resume) else "ÉCART"
         tout_conforme &= verdict == "conforme"
@@ -700,12 +930,27 @@ def main(arguments: list[str] | None = None) -> int:
     vides = [n for n, t in terrains.items() if not t.taches]
     for nom in vides:
         print(f"Terrain {nom} : aucune tâche{', sauté' if not arguments else ''}.\n")
-    verdicts = [_tableau(t, juge if nom == "pme" else None) for nom, t in terrains.items() if t.taches]
+    processus = int(os.environ.get("PROCESSUS") or processus_par_defaut())
+    pleins = [nom for nom, t in terrains.items() if t.taches]
+    print(f"{len(pleins)} terrain(s), {processus} processus.\n")
+    empreinte = empreinte_du_code()
+    passages = passer_en_parallele(pleins, processus=processus)
+    verdicts = [
+        _imprimer(terrains[nom], [p for p in passages if p[0].terrain.nom == terrains[nom].nom]) for nom in pleins
+    ]
+    if len(passages) == sum(4 for _ in pleins):
+        print(
+            garder_si_meme_code(
+                empreinte, [(_nom_du_terrain(t), t.identifiant, d.name, conforme(t, r)) for t, d, r in passages]
+            )
+        )
+    else:
+        print("Passage non gardé : incomplet, le jouet en écart arrête les autres terrains.")
     if arguments and vides:
         verdicts.append(False)
-    conforme = all(verdicts)
-    print("Le banc mesure ce qu'il doit." if conforme else "ÉCART : le banc ne retrouve pas les taux attendus.")
-    return 0 if conforme else 1
+    tout_conforme = all(verdicts)
+    print("Le banc mesure ce qu'il doit." if tout_conforme else "ÉCART : le banc ne retrouve pas les taux attendus.")
+    return 0 if tout_conforme else 1
 
 
 if __name__ == "__main__":

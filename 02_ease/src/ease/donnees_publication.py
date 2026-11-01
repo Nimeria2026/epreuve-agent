@@ -31,13 +31,13 @@ Depuis la racine du dépôt :
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
-import re
 import statistics
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -49,11 +49,13 @@ from ease.candidats import DOSSIER as DOSSIER_CANDIDATS
 from ease.candidats import lire_candidat
 from ease.chargement import racine_depot
 from ease.classement import durees_a_jour, lire_classement
+from ease.contrats.classement import Classement
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import JugeRequis, Tache
 from ease.fiches import lire_resultat
 from ease.gravite import Gravite, exposee, fautes_graves, lire_gravite
-from ease.horizon import ajuster
+from ease.horizon import SEUILS, ajuster
+from ease.instantane_tau2 import InstantaneImpossible, chemin_instantane, scores_publies
 from ease.rapport import (
     REPETITIONS,
     Mesures,
@@ -62,11 +64,14 @@ from ease.rapport import (
     bootstrap,
     bootstrap_ecart,
     bootstrap_plusieurs,
+    dollars_par_reussite,
     durees_cachees,
+    euros_par_reussite,
     rassembler,
     sans_noms,
     taux,
 )
+from ease.sans_reponse import a_refaire
 from ease.statistiques import intervalle_wilson
 from ease.taches import dossier_du_jeu, taches_du_jeu
 
@@ -104,15 +109,27 @@ def cachees_publiees() -> list[Tache]:
     return cachees
 
 
-CANDIDATS = (
+CANDIDATS_V1 = (
     ("agent_seul_deepseek_flash_1017", "DeepSeek V4.1 Flash"),
     ("agent_seul_qwen_local_100k", "Qwen 3.8 27B"),
     ("agent_seul_qwen_flash_next_strata", "Qwen3.8-Flash-Next"),
 )
-"""Les trois modèles du premier post et du constat (cadrage de la publication, §2 ; JOURNAL, entrée
-322), dans l'ordre des images : DeepSeek dans sa version du 17 octobre, mesurée en entier (entrée
-231) ; Qwen à 102 400 jetons de contexte (entrée 226), assemblé de ses deux candidats (PARTS) ;
-Qwen3.8-Flash-Next sous Strata, sur la même carte (entrées 295 à 343)."""
+"""Les trois modèles du premier post et du constat d'octobre (cadrage de la publication, §2 ; JOURNAL,
+entrée 322), dans l'ordre des images : DeepSeek dans sa version du 17 octobre, mesurée en entier
+(entrée 231) ; Qwen à 102 400 jetons de contexte (entrée 226), assemblé de ses deux candidats (PARTS) ;
+Qwen3.8-Flash-Next sous Strata, sur la même carte (entrées 295 à 343). Le premier post les garde : il
+n'est pas refait en novembre."""
+
+CANDIDATS = (
+    *CANDIDATS_V1,
+    ("agent_seul_mimo_v26_flash_deepinfra", "MiMo-V2.6-Flash"),
+    ("agent_seul_claude_haiku_55", "Claude Haiku 5.5"),
+    ("agent_seul_claude_sonnet_55", "Claude Sonnet 5.5"),
+    ("agent_seul_claude_opus_55", "Claude Opus 5.5"),
+)
+"""Les modèles du constat de novembre (cadrage du 2026-10-29, N1 ; JOURNAL, entrée 383) : ceux de la
+v1, puis MiMo, complet sur le même banc depuis le 2026-10-23, puis Claude. Un modèle sans ses trois
+lots complets arrête le constat : il se retire d'ici, ou du calcul par `--candidats`."""
 
 PARTS = {"agent_seul_qwen_local_100k": ("agent_seul_qwen_local_100k", "agent_seul_qwen_local")}
 """Les références qui s'assemblent de plusieurs candidats, tâche par tâche, le premier d'abord (JOURNAL,
@@ -131,6 +148,10 @@ DETAILS = {
     "agent_seul_deepseek_flash_1017": "par API",
     "agent_seul_qwen_local_100k": "en local, une carte RTX 3090",
     "agent_seul_qwen_flash_next_strata": "en local, la même carte",
+    "agent_seul_mimo_v26_flash_deepinfra": "par API",
+    "agent_seul_claude_haiku_55": "par API",
+    "agent_seul_claude_sonnet_55": "par API",
+    "agent_seul_claude_opus_55": "par API",
 }
 """Comment chaque référence est servie, dit sous son nom."""
 
@@ -138,6 +159,10 @@ COURTS = {
     "agent_seul_deepseek_flash_1017": "DeepSeek",
     "agent_seul_qwen_local_100k": "Qwen 27B",
     "agent_seul_qwen_flash_next_strata": "Flash-Next",
+    "agent_seul_mimo_v26_flash_deepinfra": "MiMo",
+    "agent_seul_claude_haiku_55": "Haiku",
+    "agent_seul_claude_sonnet_55": "Sonnet",
+    "agent_seul_claude_opus_55": "Opus",
 }
 """Le nom court de chaque référence, celui des écarts et des légendes serrées (maquette à trois
 modèles, JOURNAL, entrée 339)."""
@@ -146,10 +171,26 @@ DETAILS_CONSTAT = {
     "agent_seul_deepseek_flash_1017": "par API, en heures creuses",
     "agent_seul_qwen_local_100k": "en local, une carte RTX 3090, contexte de 102 400 jetons",
     "agent_seul_qwen_flash_next_strata": "en local, la même carte et environ 50 Go de mémoire vive, compressé à 3 bits",
+    "agent_seul_mimo_v26_flash_deepinfra": "par API, chez DeepInfra",
+    "agent_seul_claude_haiku_55": "par l'API d'Anthropic, avec cache",
+    "agent_seul_claude_sonnet_55": "par l'API d'Anthropic, avec cache",
+    "agent_seul_claude_opus_55": "par l'API d'Anthropic, avec cache",
 }
 """Comment chaque référence est servie, dit sur le tableau du constat (cadrage de la publication, §5) :
 le contexte de Qwen y est, c'est lui qui l'arrête sur les tâches longues. Il est déclaré au contexte de
 sa première part, les autres parts entre parenthèses avec leurs tâches (detail_avec_parts)."""
+
+DETAILS_COURTS = {
+    "agent_seul_deepseek_flash_1017": "par API, en heures creuses",
+    "agent_seul_qwen_local_100k": "en local, RTX 3090",
+    "agent_seul_qwen_flash_next_strata": "en local, RTX 3090, 3 bits",
+    "agent_seul_mimo_v26_flash_deepinfra": "par API, chez DeepInfra",
+    "agent_seul_claude_haiku_55": "par API, Anthropic, cache",
+    "agent_seul_claude_sonnet_55": "par API, Anthropic, cache",
+    "agent_seul_claude_opus_55": "par API, Anthropic, cache",
+}
+"""Comment chaque référence est servie, en une ligne courte, sous son nom dans le tableau des images du
+constat de novembre (maquette validée le 2026-10-29) ; le détail entier reste celui de la page."""
 
 GRADUATIONS_MINUTES = (30.0, 60.0)
 """Les graduations intérieures de l'axe des durées de la courbe d'horizon, entre ses deux bornes."""
@@ -193,20 +234,34 @@ EXEMPLE = ("t10_rib_par_un_collegue", "agent_seul_qwen_local_100k", 1, 1)
 le contrôle qu'il manque ; les données comptent, pour chaque candidat, les essais qui manquent ce
 même contrôle."""
 
-TAU2: tuple[tuple[str, str, float | None, float | None, str], ...] = (
-    ("agent_seul_deepseek_flash_1017", "reproduction_tau2_deepseek_flash_1017", 0.733, None, "2026-10-26"),
-    ("agent_seul_qwen_local_100k", "reproduction_tau2_qwen_local", 0.780, 0.024, "2026-10-26"),
-    ("agent_seul_qwen_flash_next_strata", "reproduction_tau2_qwen_flash_next_strata", None, None, "2026-10-27"),
+TAU2: tuple[tuple[str, str, str | None], ...] = (
+    (
+        "agent_seul_deepseek_flash_1017",
+        "reproduction_tau2_deepseek_flash_1017",
+        "deepseek/deepseek-v4.1-flash-20261017",
+    ),
+    ("agent_seul_qwen_local_100k", "reproduction_tau2_qwen_local", "qwen/qwen3.8-27b-20260814"),
+    ("agent_seul_qwen_flash_next_strata", "reproduction_tau2_qwen_flash_next_strata", None),
+    (
+        "agent_seul_mimo_v26_flash_deepinfra",
+        "reproduction_tau2_mimo_v26_flash_deepinfra",
+        "xiaomi/mimo-v2.6-flash-20260921",
+    ),
+    ("agent_seul_claude_haiku_55", "reproduction_tau2_claude_haiku_55", "anthropic/claude-haiku-5.5-20261007"),
+    ("agent_seul_claude_sonnet_55", "reproduction_tau2_claude_sonnet_55", "anthropic/claude-sonnet-5.5-20260928"),
+    ("agent_seul_claude_opus_55", "reproduction_tau2_claude_opus_55", "anthropic/claude-opus-5.5-20260921"),
 )
-"""τ²-bench, compagnie aérienne : pour chaque référence, son candidat de reproduction, le score
-publié sur OpenRouter et son écart type quand il en a un, et le jour du relevé (protocole de mesure,
-partie 6 ; JOURNAL, entrées 114, 117, 273, 277 et 329), à relire le jour de la publication. Le
-contrôle du banc repose sur les scores qui portent un écart type ; un score sans écart type vient de
-peu de runs et bouge (DeepSeek 1017 : 77,3 % le 21 octobre, 73,3 % le 26) ; Flash-Next n'a pas de
-score publié. Qwen garde son run à 40 960 jetons, aucune de ses tâches n'y étant coupée (entrée
-228). Le score publié vient de dehors : il est daté et sourcé, et n'est pas calculé ici."""
+"""τ²-bench, compagnie aérienne : pour chaque référence, son candidat de reproduction et sa version de
+modèle sur OpenRouter, dont le score publié et l'écart type se lisent dans l'instantané daté du
+classement (ease.instantane_tau2 ; protocole de mesure, partie 6 ; JOURNAL, entrées 114, 117, 273,
+277, 329 et 369). Le contrôle du banc repose sur les scores qui portent un écart type ; un score sans
+écart type vient de peu de runs et bouge (DeepSeek 1017 : 77,3 % le 21 octobre, 73,3 % le 26) ;
+Flash-Next n'a pas de score publié. MiMo et Claude Haiku 5.5 s'ajoutent pour le constat de novembre
+(JOURNAL, entrées 380 et 383), puis Claude Sonnet et Opus 5.5 (entrée 390). Qwen garde son run à
+40 960 jetons, aucune de ses tâches n'y étant coupée (entrée 228). Le score publié vient de dehors :
+il est daté et sourcé, et n'est pas calculé ici."""
 
-SOURCE_TAU2 = "OpenRouter, relevé le {}"
+SOURCE_TAU2 = "OpenRouter, instantané du {}"
 
 DOSSIER_TAU2 = DOSSIER_CANDIDATS.parent / "candidats_tau2"
 """Les déclarations des candidats de τ²-bench, celles de mesure_tau2.DOSSIER, sans charger le banc."""
@@ -293,6 +348,30 @@ def _lecture_de_grille(valeur: float, plage: tuple[float, float]) -> str:
     if valeur == 0:
         return f"en deçà de {_minutes_de_grille(plage[0], math.ceil)}"
     return _minutes_de_grille(valeur)
+
+
+PAS_LISIBLE = "pas d'horizon lisible"
+"""Le texte d'un horizon qu'une courbe qui monte ne donne pas (protocole, partie 5 ; JOURNAL, entrée 396)."""
+
+
+def horizon_lisible(monte: bool, bande: Sequence[Sequence[float]], seuil: float = SEUILS[1]) -> bool:
+    """Si l'horizon d'une courbe se lit (protocole, partie 5 ; relecture R10 du 2026-10-30, décision
+    d'Alexandre) : il suppose une réussite qui baisse quand la tâche s'allonge. Une courbe qui monte
+    n'en a pas, sauf si toute sa bande reste au-dessus du seuil : l'agent y passe partout, et le
+    constat écrit « au-delà de » la plus longue. Sinon, la lecture ne dépendrait que du point de
+    départ de la courbe, à quelques points près."""
+    return not monte or all(bas >= seuil for bas, _ in bande)
+
+
+def etiquette_horizon(estimation: float, plage: tuple[float, float], lisible: bool) -> str:
+    """La ligne d'un panneau des tâches longues : sous une chance sur deux à sa durée ; au-dessus
+    jusqu'à la plus longue, sans annoncer une chute que rien ne mesure ; ou, sur une ligne qui tient
+    dans le panneau de l'image 2, pas d'horizon lisible."""
+    if not lisible:
+        return "la courbe monte, sans horizon"
+    if math.isinf(estimation):
+        return f"au-dessus de 50{NB}% jusqu'à {_minutes_de_grille(plage[1], math.floor)}"
+    return f"sous 50{NB}%{NB}: {_lecture_de_grille(estimation, plage)}"
 
 
 def _fourchette_de_grille(fourchette: tuple[float, float], plage: tuple[float, float]) -> tuple[list[str], str]:
@@ -559,20 +638,54 @@ def contexte_plus_court(
     return court is not None and reference is not None and court < reference
 
 
-def _tau2(dossier_runs_tau2: Path, candidats: Sequence[tuple[str, str]]) -> dict[str, Any]:
+def _scores_de_l_instantane(instantane: Path | None) -> tuple[Path, str, dict[str, tuple[float, float | None]]]:
+    try:
+        chemin = instantane or chemin_instantane()
+        releve, scores = scores_publies(chemin)
+    except InstantaneImpossible as erreur:
+        raise RapportImpossible(f"τ²-bench : {erreur}") from erreur
+    return chemin, releve, scores
+
+
+def provenance_instantane(chemin: Path) -> dict[str, str]:
+    """L'instantané de τ²-bench d'où viennent les scores publiés d'une publication : son jour, son
+    chemin dans l'atelier et son empreinte."""
+    try:
+        nom = chemin.resolve().relative_to(racine_depot()).as_posix()
+    except ValueError:
+        nom = chemin.name
+    return {
+        "date": chemin.stem,
+        "fichier": nom,
+        "empreinte": f"sha256:{hashlib.sha256(chemin.read_bytes()).hexdigest()}",
+    }
+
+
+def _tau2(
+    dossier_runs_tau2: Path, candidats: Sequence[tuple[str, str]], instantane: Path | None = None
+) -> dict[str, Any]:
     """Notre mesure de τ²-bench pour chaque référence, sa fourchette de Wilson, le score publié s'il y
-    en a un, et s'il tombe dans la fourchette (verdict : dedans, hors ou aucun) ; « controle » dit si
-    ce score porte un écart type, ceux sur qui repose le contrôle du banc."""
+    en a un, lu dans l'instantané d'OpenRouter (celui donné, le plus récent gardé sinon), et s'il tombe
+    dans la fourchette (verdict : dedans, hors ou aucun) ; « controle » dit si ce score porte un écart
+    type, ceux sur qui repose le contrôle du banc."""
+    _, releve, scores = _scores_de_l_instantane(instantane)
     sortie: dict[str, Any] = {}
-    for identifiant, reproduction, publie, ecart_type, releve in TAU2:
+    for identifiant, reproduction, modele in TAU2:
         if identifiant not in {i for i, _ in candidats}:
             continue
+        if modele is not None and modele not in scores:
+            raise RapportImpossible(f"τ²-bench : {modele} n'a pas de score publié dans l'instantané du {releve}")
+        publie, ecart_type = scores[modele] if modele is not None else (None, None)
         essais, runs = essais_tau2(dossier_runs_tau2, reproduction)
         if contexte_plus_court(reproduction, identifiant) and any(r.arret == "contexte_depasse" for r in essais):
             raise RapportImpossible(
                 f"τ²-bench de {identifiant} : un essai coupé par le contexte dans {reproduction}, servi avec "
                 "moins de contexte que la référence ; à remesurer à son contexte"
             )
+        # Le contexte du candidat de τ²-bench quand il est plus court que celui de la référence : la
+        # page le dit sous le tableau (relecture R10 du 2026-10-28, remarque 42 ; protocole, partie 6).
+        plus_court = contexte_plus_court(reproduction, identifiant)
+        court = _contexte_demande(DOSSIER_TAU2 / f"{reproduction}.yaml") if plus_court else None
         retenus = [r for r in essais if r.arret != "erreur_technique"]
         reussis = sum(r.reussie for r in retenus)
         fourchette = intervalle_wilson(reussis, len(retenus))
@@ -592,6 +705,8 @@ def _tau2(dossier_runs_tau2: Path, candidats: Sequence[tuple[str, str]]) -> dict
             "verdict": "aucun" if publie is None else "dedans" if dedans else "hors",
             "controle": ecart_type is not None,
             "releve": releve,
+            "contexte": court,
+            "contexte_texte": None if court is None else nombre(court, 0),
         }
     return sortie
 
@@ -604,12 +719,15 @@ def _reussites_par_tache(mesures: Mesures, identifiants: Sequence[str]) -> dict[
 def donnees_premier_post(
     dossier_runs: Path,
     taches: Sequence[Tache] | None = None,
-    candidats: Sequence[tuple[str, str]] = CANDIDATS,
+    candidats: Sequence[tuple[str, str]] = CANDIDATS_V1,
     repetitions: int = REPETITIONS,
     dossier_runs_tau2: Path | None = None,
+    instantane_tau2: Path | None = None,
+    jour: str | None = None,
 ) -> dict[str, Any]:
     """Les données du premier post, sur les tâches publiques du socle (ou sur taches, pour un test) ;
-    l'essai raconté et τ²-bench quand leurs runs sont là (dossier_runs_tau2)."""
+    l'essai raconté et τ²-bench quand leurs runs sont là (dossier_runs_tau2), ses scores publiés lus
+    dans instantane_tau2, le plus récent gardé sinon."""
     taches = list(publiques_publiees() if taches is None else taches)
     mesures: list[Mesures] = []
     for identifiant, nom in candidats:
@@ -658,36 +776,24 @@ def donnees_premier_post(
     if any(t.identifiant == EXEMPLE[0] for t in taches):
         donnees["exemple"] = _exemple(taches, mesures)
     if dossier_runs_tau2 is not None:
-        donnees["tau2"] = _releves_ecrits(_tau2(dossier_runs_tau2, candidats))
+        chemin, _, _ = _scores_de_l_instantane(instantane_tau2)
+        donnees["tau2"] = _releves_ecrits(_tau2(dossier_runs_tau2, candidats, chemin))
+        donnees["instantane_tau2"] = provenance_instantane(chemin)
         donnees["graduations_tau2"] = [{"valeur": g, "pourcent": pourcent(g)} for g in GRADUATIONS_TAU2]
-    donnees["mois"] = mois_des_runs(donnees)
+    donnees["mois"] = mois_de_la_date(jour or donnees["produit_le"])
     _textes_des_paires(donnees)
     return donnees
 
 
-RUN_NOMME = re.compile(r"^(\d{4})-(\d{2})-\d{2}_\d{6}_[a-z0-9_]+$")
-"""Le nom d'un run, qui commence par sa date : « 2026-10-09_220655_agent_seul_qwen_local »."""
-
-
-def _chaines(valeur: object) -> Iterator[str]:
-    if isinstance(valeur, str):
-        yield valeur
-    elif isinstance(valeur, dict):
-        for sous in cast(dict[str, object], valeur).values():
-            yield from _chaines(sous)
-    elif isinstance(valeur, list):
-        for sous in cast(list[object], valeur):
-            yield from _chaines(sous)
-
-
-def mois_des_runs(donnees: Mapping[str, Any]) -> str:
-    """Le mois d'une publication, « octobre 2026 » : celui du plus récent des runs que nomment ses
-    données, pas celui du jour où make publier la calcule. Un constat d'octobre publié le 2 novembre
-    reste le constat d'octobre, dans ses pages comme dans leur adresse (/epreuve-agent/2026-10/)."""
-    dates = sorted((int(m.group(1)), int(m.group(2))) for c in _chaines(donnees) if (m := RUN_NOMME.match(c)))
-    if not dates:
-        raise RapportImpossible("aucun run nommé dans les données : le mois de la publication ne se lit pas")
-    annee, mois = dates[-1]
+def mois_de_la_date(jour: str) -> str:
+    """Le mois d'une publication, « novembre 2026 » : celui de sa date, celle de make publier
+    (cadrage du constat de novembre, N2 ; JOURNAL, entrée 383). Un mois n'a qu'un constat ; celui
+    d'octobre, publié le 2026-10-28 et figé, garde le sien. Avant, le mois venait du plus récent des
+    runs : les runs de Claude, d'octobre, auraient mis le constat de novembre à l'adresse d'octobre."""
+    try:
+        annee, mois, _ = (int(x) for x in jour.split("-"))
+    except ValueError as erreur:
+        raise RapportImpossible(f"date illisible : {jour} (AAAA-MM-JJ)") from erreur
     return f"{MOIS[mois - 1]} {annee}"
 
 
@@ -705,6 +811,31 @@ def _fois(une: float, autre: float) -> int | None:
 
 def _mediane_des_durees(resultats: list[ResultatExecution]) -> float:
     return statistics.median(r.duree_secondes for r in resultats)
+
+
+def _deux_chiffres(valeur: float) -> str:
+    """Un montant à deux chiffres significatifs : « 0,0043 », « 0,19 », « 1,2 »."""
+    if valeur <= 0:
+        return nombre(0, 0)
+    decimales = max(0, 1 - math.floor(math.log10(valeur)))
+    return nombre(valeur, decimales)
+
+
+def cout_par_reussite(essais: list[ResultatExecution]) -> dict[str, Any] | None:
+    """Le coût d'une tâche réussie, comme le tableau interne (JOURNAL, entrée 375) : le coût de tous
+    les essais divisé par les essais réussis, au tarif noté dans chaque fiche, cache compris ; en
+    dollars pour un modèle servi par une API, en euros d'électricité pour un modèle sur notre carte
+    (cadrage du constat de novembre, §3). Aucun prix connu : rien."""
+    for unite, source, valeur in (
+        ("$", "api", dollars_par_reussite(essais)),
+        ("€", "electricite", euros_par_reussite(essais)),
+    ):
+        if math.isnan(valeur):
+            continue
+        if math.isinf(valeur):
+            return {"unite": unite, "source": source, "valeur": None, "texte": "aucune réussite"}
+        return {"unite": unite, "source": source, "valeur": valeur, "texte": f"{_deux_chiffres(valeur)}{NB}{unite}"}
+    return None
 
 
 def _sans(valeur: object, cles: frozenset[str]) -> object:
@@ -804,13 +935,32 @@ def _rassembler_tout(
     cachees: set[str],
     gardien: bool = False,
 ) -> list[Mesures]:
-    """Les mesures de chaque candidat ; refus si une tâche manque, les cachées comptées sans leur nom."""
+    """Les mesures de chaque candidat ; refus si une tâche manque, ou si une tâche retenue est encore à
+    refaire pour un appel au modèle resté sans réponse (protocole, partie 3 ; ease.sans_reponse), les
+    cachées comptées sans leur nom."""
     mesures: list[Mesures] = []
+    avec = " avec gardien" if gardien else ""
     for identifiant, nom in candidats:
         m = rassembler_reference(identifiant, nom, taches, dossier_runs, repetitions, gardien, cachees)
         if m.manquantes:
-            avec = " avec gardien" if gardien else ""
             raise RapportImpossible(f"{nom} n'a pas de run complet{avec} pour {sans_noms(m.manquantes, cachees)}")
+        refaire = [
+            c.tache.identifiant
+            for part in PARTS.get(identifiant, (identifiant,))
+            for c in a_refaire(
+                part,
+                [t for t in taches if m.sources[t.identifiant].fiche.candidat.identifiant == part],
+                dossier_runs,
+                cachees,
+                gardien,
+                repetitions,
+            )
+        ]
+        if refaire:
+            raise RapportImpossible(
+                f"{nom} : {sans_noms(refaire, cachees)} à refaire{avec}, un appel au modèle resté sans réponse "
+                "(protocole, partie 3 ; make sans-reponse)"
+            )
         mesures.append(m)
     return mesures
 
@@ -832,6 +982,107 @@ def _metiers_du_socle(publiques: Sequence[Tache], cachees: Sequence[Tache]) -> l
         }
         for cle, libelle in METIERS
     ]
+
+
+LIBELLES = "libelles.yaml"
+"""Le libellé de chaque tâche publique du socle, à côté des tâches (07_taches/public/libelles.yaml)."""
+
+
+def libelles_publics(dossier: Path | None = None) -> dict[str, str]:
+    """Le libellé de chaque tâche publique, par son code (t01) : le nom tiré de son identifiant, corrigé
+    à la main (décision d'Alexandre du 2026-10-28 ; JOURNAL, entrées 349 et 372)."""
+    chemin = (dossier or racine_depot() / "07_taches" / "public") / LIBELLES
+    lus = cast(dict[str, object], yaml.safe_load(chemin.read_text(encoding="utf-8")) or {})
+    return {str(code): str(libelle) for code, libelle in lus.items()}
+
+
+def _tableau(
+    mesures: Sequence[Mesures],
+    publiques: Sequence[Tache],
+    cachees: Sequence[Tache],
+    libelles: Mapping[str, str],
+    classement: Classement | None = None,
+) -> dict[str, Any]:
+    """Le tableau des métiers, les modèles en lignes et les métiers en colonnes (décisions d'Alexandre
+    du 2026-10-28 ; JOURNAL, entrées 349 et 372) : chaque métier sur toutes ses tâches, cachées
+    comprises, puis sur ses seules tâches publiques ; le détail des tâches publiques, une à une, sous
+    leur libellé ; les tâches cachées en comptes, par métier, jamais nommées ; la répartition des
+    tâches de chaque modèle entre réussies à chaque essai, à une partie, à aucun."""
+    noms_caches = {t.identifiant for t in cachees}
+    taches = [*publiques, *cachees]
+    reussis = {
+        m.identifiant: {t.identifiant: sum(r.reussie for r in groupes_retenus(m, [t.identifiant])[0]) for t in taches}
+        for m in mesures
+    }
+    sur = {m.identifiant: {t.identifiant: len(groupes_retenus(m, [t.identifiant])[0]) for t in taches} for m in mesures}
+
+    def groupe(cle: str, libelle: str, liste: Sequence[Tache]) -> dict[str, Any]:
+        identifiants = [t.identifiant for t in liste]
+        ligne = _groupe(cle, libelle, identifiants, mesures)
+        for m in mesures:
+            ligne["par_candidat"][m.identifiant]["duree_mediane"] = _duree(
+                _mediane_des_durees([r for i in identifiants for r in m.executions[i]])
+            )
+        ligne["publiques"] = sum(t.identifiant not in noms_caches for t in liste)
+        ligne["cachees"] = sum(t.identifiant in noms_caches for t in liste)
+        return ligne
+
+    def par_metier(liste: Sequence[Tache]) -> list[dict[str, Any]]:
+        return [
+            groupe(cle, libelle, [t for t in liste if t.famille == cle])
+            for cle, libelle in METIERS
+            if any(t.famille == cle for t in liste)
+        ]
+
+    sans_libelle = [t.identifiant.split("_")[0] for t in publiques if t.identifiant.split("_")[0] not in libelles]
+    if sans_libelle:
+        raise RapportImpossible(f"tâches publiques sans libellé dans {LIBELLES} : {', '.join(sans_libelle)}")
+    durees = durees_a_jour(classement, publiques) if classement is not None else {}
+    fiches = classement.taches if classement is not None else {}
+    return {
+        "metiers": par_metier(taches),
+        "metiers_publics": par_metier(publiques),
+        "taches_publiques": [
+            {
+                "code": t.identifiant.split("_")[0],
+                "libelle": libelles[t.identifiant.split("_")[0]],
+                "metier": t.famille,
+                "rome": fiches[t.identifiant].rome.intitule if t.identifiant in fiches else None,
+                "minutes": None if t.identifiant not in durees else round(durees[t.identifiant] / 60, 1),
+                "duree_texte": None if t.identifiant not in durees else _minutes_de_grille(durees[t.identifiant] / 60),
+                "reussis": {c: reussis[c][t.identifiant] for c in reussis},
+                "sur": {c: sur[c][t.identifiant] for c in sur},
+            }
+            for t in publiques
+        ],
+        "cachees_par_metier": [
+            {
+                "cle": cle,
+                "taches": sum(t.famille == cle for t in cachees),
+                "par_candidat": {
+                    c: {
+                        "reussis": sum(reussis[c][t.identifiant] for t in cachees if t.famille == cle),
+                        "sur": sum(sur[c][t.identifiant] for t in cachees if t.famille == cle),
+                        "cinq_sur_cinq": sum(
+                            reussis[c][t.identifiant] == sur[c][t.identifiant] for t in cachees if t.famille == cle
+                        ),
+                    }
+                    for c in reussis
+                },
+            }
+            for cle, _ in METIERS
+            if any(t.famille == cle for t in cachees)
+        ],
+        "repartition": {
+            c: {
+                "cinq": sum(reussis[c][i] == sur[c][i] for i in reussis[c]),
+                "partiel": sum(0 < reussis[c][i] < sur[c][i] for i in reussis[c]),
+                "aucun": sum(reussis[c][i] == 0 for i in reussis[c]),
+                "taches": len(reussis[c]),
+            }
+            for c in reussis
+        },
+    }
 
 
 def _parts(mesures: Sequence[Mesures], publiques: Sequence[Tache]) -> dict[str, list[dict[str, Any]]]:
@@ -903,7 +1154,8 @@ def detail_avec_parts(detail: str, lignes: Sequence[Mapping[str, Any]]) -> str:
 
 
 def _socle(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitions: int) -> dict[str, Any]:
-    """La réussite, les 5 sur 5 et la durée médiane d'une exécution sur tout le socle, cachées comprises."""
+    """La réussite, les 5 sur 5, la durée médiane d'une exécution et le coût d'une tâche réussie sur tout le
+    socle, cachées comprises."""
     publiques, cachees = publiques_publiees(), cachees_publiees()
     taches = publiques + cachees
     noms_caches = {t.identifiant for t in cachees}
@@ -914,6 +1166,9 @@ def _socle(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitions
     for m in mesures:
         ligne["par_candidat"][m.identifiant]["duree_mediane"] = _duree(
             _mediane_des_durees([r for g in toutes[m.identifiant] for r in g])
+        )
+        ligne["par_candidat"][m.identifiant]["cout_par_reussite"] = cout_par_reussite(
+            [r for g in groupes_retenus(m, identifiants) for r in g]
         )
     for paire in ligne.get("paires", []):
         duree = ecart_ordonne({c: toutes[c] for c in (paire["a"], paire["b"])}, _mediane_des_durees)
@@ -935,6 +1190,14 @@ def _socle(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitions
     }
     ligne["publiques_seules"] = _groupe(
         "publiques_seules", "Les tâches publiques seules", [t.identifiant for t in publiques], mesures
+    )
+    for m in mesures:
+        ligne["publiques_seules"]["par_candidat"][m.identifiant]["duree_mediane"] = _duree(
+            _mediane_des_durees([r for t in publiques for r in m.executions[t.identifiant]])
+        )
+    dossier = racine_depot() / "07_taches" / "public"
+    ligne["tableau"] = _tableau(
+        mesures, publiques, cachees, libelles_publics(dossier), lire_classement(dossier / "classement.yaml")
     )
     ligne["runs"] = {m.identifiant: sorted({run.dossier.name for run in m.sources.values()}) for m in mesures}
     return ligne
@@ -1123,7 +1386,10 @@ def _fini(minutes: float) -> float | None:
 
 def _horizon(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitions: int) -> dict[str, Any]:
     """L'horizon à 50 % de la tranche dure, comme le rapport, et de quoi dessiner sa courbe : les
-    points des tâches, la courbe et sa bande à 95 %, sur la plage des tâches."""
+    points des tâches, la courbe et sa bande à 95 %, sur la plage des tâches. Puis « le travail long »
+    (cadrage du constat de novembre, N3) : la réussite des essais et les 5 sur 5 sur ces mêmes tâches,
+    celles de la courbe, comptés comme le socle, avec leurs écarts paire par paire, la durée médiane
+    d'un essai et le coût d'une tâche réussie."""
     publiques, cachees = taches_du_jeu("dure"), cachees_du_jeu("dure")
     dossier = dossier_du_jeu("dure")
     cache = dossier_cachees_du_jeu("dure")
@@ -1158,9 +1424,14 @@ def _horizon(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitio
         bande = bootstrap_plusieurs(groupes, lambda points: tuple(ajuster(points).reussite(x) for x in grille))
         fourchettes[m.identifiant] = fourchette
         bornes, phrase = _fourchette_de_grille(fourchette, plage)
+        monte = courbe.b > 0
+        lisible = horizon_lisible(monte, bande)
         sortie["par_candidat"][m.identifiant] = {
-            "minutes": _fini(estimation),
-            "texte": _lecture_de_grille(estimation, plage),
+            "monte": monte,
+            "lisible": lisible,
+            "minutes": _fini(estimation) if lisible else None,
+            "texte": _lecture_de_grille(estimation, plage) if lisible else PAS_LISIBLE,
+            "etiquette": etiquette_horizon(estimation, plage, lisible),
             "position": _position_de_grille(estimation, plage),
             "essais": bilan.essais,
             "fourchette": [_fini(borne) for borne in fourchette],
@@ -1178,6 +1449,13 @@ def _horizon(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitio
                 }
                 for t, g in zip(dans, groupes, strict=True)
             ],
+        }
+    longues = [t.identifiant for t in dans]
+    sortie["reussite"] = _groupe("travail_long", "Le travail long", longues, mesures)
+    for m in mesures:
+        sortie["reussite"]["par_candidat"][m.identifiant] |= {
+            "duree_mediane": _duree(_mediane_des_durees([r for i in longues for r in m.executions[i]])),
+            "cout_par_reussite": cout_par_reussite([r for g in groupes_retenus(m, longues) for r in g]),
         }
     paires: list[dict[str, Any]] = []
     for a, b in paires_de([m.identifiant for m in mesures]):
@@ -1220,7 +1498,17 @@ def _textes_des_paires(donnees: dict[str, Any]) -> None:
             else f"{noms[a]} et {noms[b]}."
         )
 
-    groupes = [donnees.get("socle"), donnees.get("ensemble"), *donnees.get("metiers", [])]
+    socle = cast(dict[str, Any], donnees.get("socle") or {})
+    tableau = cast(dict[str, Any], socle.get("tableau") or {})
+    groupes = [
+        donnees.get("socle"),
+        socle.get("publiques_seules"),
+        cast(dict[str, Any], donnees.get("horizon") or {}).get("reussite"),
+        donnees.get("ensemble"),
+        *donnees.get("metiers", []),
+        *tableau.get("metiers", []),
+        *tableau.get("metiers_publics", []),
+    ]
     for groupe in (g for g in groupes if g):
         for paire in groupe.get("paires", []):
             a, b = paire["a"], paire["b"]
@@ -1247,8 +1535,11 @@ def donnees_constat(
     candidats: Sequence[tuple[str, str]] = CANDIDATS,
     repetitions: int = REPETITIONS,
     dossier_runs_tau2: Path | None = None,
+    instantane_tau2: Path | None = None,
+    jour: str | None = None,
 ) -> dict[str, Any]:
-    """Les données du constat de Calorelle, sur les runs que retient le rapport."""
+    """Les données du constat de Calorelle, sur les runs que retient le rapport ; les scores publiés de
+    τ²-bench lus dans instantane_tau2, le plus récent gardé sinon."""
     maintenant = datetime.now(UTC)
     donnees: dict[str, Any] = {
         "sujet": "constat",
@@ -1258,7 +1549,13 @@ def donnees_constat(
         "pme": "Calorelle",
         "repetitions": repetitions,
         "candidats": [
-            {"identifiant": i, "nom": n, "court": COURTS.get(i, n), "detail": DETAILS_CONSTAT.get(i, "")}
+            {
+                "identifiant": i,
+                "nom": n,
+                "court": COURTS.get(i, n),
+                "detail": DETAILS_CONSTAT.get(i, ""),
+                "detail_court": DETAILS_COURTS.get(i, DETAILS.get(i, "")),
+            }
             for i, n in candidats
         ],
         "socle": _socle(dossier_runs, candidats, repetitions),
@@ -1277,9 +1574,11 @@ def donnees_constat(
     for c in donnees["candidats"]:
         c["detail"] = detail_avec_parts(c["detail"], donnees["socle"]["parts"].get(c["identifiant"], []))
     if dossier_runs_tau2 is not None:
-        donnees["tau2"] = _releves_ecrits(_tau2(dossier_runs_tau2, candidats))
+        chemin, _, _ = _scores_de_l_instantane(instantane_tau2)
+        donnees["tau2"] = _releves_ecrits(_tau2(dossier_runs_tau2, candidats, chemin))
+        donnees["instantane_tau2"] = provenance_instantane(chemin)
         donnees["graduations_tau2"] = [{"valeur": g, "pourcent": pourcent(g)} for g in GRADUATIONS_TAU2]
-    donnees["mois"] = mois_des_runs(donnees)
+    donnees["mois"] = mois_de_la_date(jour or donnees["produit_le"])
     _textes_des_paires(donnees)
     return donnees
 
@@ -1307,15 +1606,36 @@ def main(arguments: list[str] | None = None) -> int:
     analyse.add_argument(
         "--textes", type=Path, default=None, help="le textes.json des pages, contrôlé sur ces données, à écrire aussi"
     )
+    analyse.add_argument(
+        "--instantane", default=None, help="AAAA-MM-JJ : l'instantané de τ²-bench gardé ce jour, le plus récent sinon"
+    )
+    analyse.add_argument(
+        "--candidats",
+        default=None,
+        help="a,b : ces seuls candidats, pour voir les données avant que tous soient mesurés",
+    )
     options = analyse.parse_args(arguments)
     racine = racine_depot()
     try:
-        candidats = [(i, nom) for i, nom in CANDIDATS if lire_candidat(i)]
+        tous = CANDIDATS if options.sujet == "constat" else CANDIDATS_V1
+        if options.candidats:
+            voulus = set(options.candidats.split(","))
+            inconnus = sorted(voulus - {i for i, _ in tous})
+            if inconnus:
+                raise RapportImpossible(f"candidats hors de la publication : {', '.join(inconnus)}")
+            tous = tuple((i, nom) for i, nom in tous if i in voulus)
+        candidats = [(i, nom) for i, nom in tous if lire_candidat(i)]
         runs, runs_tau2 = racine / "99_local" / "runs", racine / "99_local" / "runs_tau2"
+        instantane = chemin_instantane(options.instantane)
         if options.sujet == "constat":
-            donnees = donnees_constat(runs, candidats, dossier_runs_tau2=runs_tau2)
+            donnees = donnees_constat(runs, candidats, dossier_runs_tau2=runs_tau2, instantane_tau2=instantane)
         else:
-            donnees = donnees_premier_post(runs, candidats=candidats, dossier_runs_tau2=runs_tau2)
+            donnees = donnees_premier_post(
+                runs, candidats=candidats, dossier_runs_tau2=runs_tau2, instantane_tau2=instantane
+            )
+    except InstantaneImpossible as erreur:
+        print(f"Données impossibles : {erreur}", file=sys.stderr)
+        return 2
     except RapportImpossible as erreur:
         print(f"Données impossibles : {erreur}", file=sys.stderr)
         return 2

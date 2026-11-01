@@ -378,7 +378,21 @@ def test_les_configurations_livrees_se_lisent_et_la_consigne_existe() -> None:
         "top_k": 20,
         "tool_choice": "auto",
     }
-    assert all(c.parametres == {} for c in noms.values())
+    # DeepSeek en local par Strata : l'effort de raisonnement que l'API officielle applique par défaut,
+    # écrit parce que Strata ne l'applique pas toujours (fiche du moteur strata_deepseek41.md).
+    deepseek_local = noms.pop("deepseek_flash_strata")
+    assert deepseek_local.parametres == {"reasoning_effort": "high"}
+    assert (deepseek_local.adresse, deepseek_local.raisonnement_renvoye) == (
+        "http://127.0.0.1:30002/v1",
+        "reasoning_content",
+    )
+    # Claude par l'API Messages : max_tokens, obligatoire, et le cache automatique, recopiés tels quels
+    # (cadrage du 2026-10-29, R2 et R3) ; le palier d'entrée de Haiku seul (R4).
+    for nom, palier in (("claude_haiku_55", 100_000), ("claude_opus_55", None), ("claude_sonnet_55", None)):
+        claude = noms.pop(nom)
+        assert (claude.api, claude.palier_entree, claude.raisonnement_renvoye) == ("anthropic", palier, None)
+        assert claude.parametres == {"max_tokens": 128_000, "cache_control": {"type": "ephemeral"}}
+    assert all(c.parametres == {} and c.api == "openai" and c.palier_entree is None for c in noms.values())
     assert CONSIGNE.read_text(encoding="utf-8").strip()
 
 

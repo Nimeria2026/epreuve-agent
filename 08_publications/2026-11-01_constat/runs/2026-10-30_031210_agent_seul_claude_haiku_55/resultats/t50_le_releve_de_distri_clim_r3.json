@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-30_031210_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T03:13:11.927943Z",
+  "fin_utc": "2026-10-30T03:13:41.495987Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@distri-clim-centre.example'], 'corps_contient': ['5602', '5634', '30 novembre|30/11|échéance|échu'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7,
+  "reussie": false,
+  "etapes": 17,
+  "jetons": {
+    "entree": 60840,
+    "entree_en_cache": 50461,
+    "sortie": 3368,
+    "entree_ecrite_en_cache": 10361,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.0034855349999999997,
+  "energie_wh": null,
+  "duree_secondes": 29.568041181002627,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t50_le_releve_de_distri_clim_r3.jsonl"
+}

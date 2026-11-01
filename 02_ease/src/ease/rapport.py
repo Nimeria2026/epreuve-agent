@@ -97,7 +97,7 @@ def runs_retenus(
 ) -> list[Run]:
     """Runs terminés ou interrompus d'un candidat au nombre de répétitions donné, du plus récent au
     plus ancien ; avec gardien ou sans, selon gardien : les deux ne se mélangent jamais. Un run en
-    cours n'y est pas ; d'un run interrompu, _executions ne prend que les tâches complètes."""
+    cours n'y est pas ; d'un run interrompu, executions_completes ne prend que les tâches complètes."""
     runs = [Run(c.parent, lire_fiche_de_run(c)) for c in dossier_runs.glob(f"*_{identifiant}/fiche_de_run.json")]
     retenus = [
         r
@@ -110,7 +110,7 @@ def runs_retenus(
     return sorted(retenus, key=lambda r: r.fiche.debut_utc, reverse=True)
 
 
-def _executions(run: Run, tache: Tache, cachee: bool = False) -> list[ResultatExecution] | None:
+def executions_completes(run: Run, tache: Tache, cachee: bool = False) -> list[ResultatExecution] | None:
     """Les exécutions de la version courante de la tâche dans ce run, si elles y sont toutes ; une
     tâche à complément d'état demande aussi le même complément, à l'empreinte près. Une tâche
     cachée n'est pas nommée dans l'erreur."""
@@ -176,7 +176,7 @@ def rassembler(
     manquantes: list[str] = []
     for tache in taches:
         for run in runs:
-            trouvees = _executions(run, tache, tache.identifiant in cachees)
+            trouvees = executions_completes(run, tache, tache.identifiant in cachees)
             if trouvees is not None:
                 executions[tache.identifiant], sources[tache.identifiant] = trouvees, run
                 break
@@ -1078,10 +1078,24 @@ def _section_methode(
             if modele.tarif is not None and cle not in vus:
                 vus.add(cle)
                 t = modele.tarif
+                ecriture = (
+                    ""
+                    if t.entree_ecrite_en_cache_dollars_par_million is None
+                    else f"{_e(t.entree_ecrite_en_cache_dollars_par_million)}{NB}$ écrits en cache, "
+                )
+                palier = (
+                    ""
+                    if t.palier is None
+                    else f" ; au-delà de {_e(t.palier.seuil_entree)} jetons d'entrée par appel, "
+                    f"{_nombre(t.palier.entree_dollars_par_million, 3)}{NB}$, "
+                    f"{_e(t.palier.entree_en_cache_dollars_par_million)}{NB}$ lus en cache, "
+                    f"{_e(t.palier.entree_ecrite_en_cache_dollars_par_million)}{NB}$ écrits en cache et "
+                    f"{_nombre(t.palier.sortie_dollars_par_million, 3)}{NB}$ en sortie"
+                )
                 lignes.append(
                     f"<li>Prix de {_e(modele.nom)} : {_nombre(t.entree_dollars_par_million, 3)}{NB}$ le million "
-                    f"de jetons d'entrée, {_e(t.entree_en_cache_dollars_par_million)}{NB}$ lus en cache, "
-                    f"{_nombre(t.sortie_dollars_par_million, 3)}{NB}$ en sortie ; {_e(t.source)}, relevé le "
+                    f"de jetons d'entrée, {_e(t.entree_en_cache_dollars_par_million)}{NB}$ lus en cache, {ecriture}"
+                    f"{_nombre(t.sortie_dollars_par_million, 3)}{NB}$ en sortie{palier} ; {_e(t.source)}, relevé le "
                     f"{_e(t.releve_le)}.</li>"
                 )
     corrigees = (

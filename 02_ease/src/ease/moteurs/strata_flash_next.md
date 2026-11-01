@@ -1,5 +1,12 @@
 # Fiche du moteur : Strata, Qwen3.8-Flash-Next (IQ3_S)
 
+> Le 2026-10-30, Strata est passé en 0.2.8 (moteur 0.1.54) pour servir DeepSeek
+> (`strata_deepseek41.md`). Cette fiche reste celle des runs de Flash-Next, faits sous 0.2.4.2 :
+> `make strata` refuse désormais, et c'est voulu. Pour resservir Flash-Next : revenir à la 0.2.4.2
+> (`strata components rollback`, ou la sauvegarde `~/Modeles/strata/sauvegardes/strata_0.2.4.2_2026-10-30/`),
+> ou écrire une fiche nouvelle sous 0.2.8, dont les runs ne s'assembleront pas avec ceux-ci.
+> Le retour à la 0.2.4.2 n'a pas été essayé le 2026-10-30.
+
 Fiche officielle du serveur de modèle des candidats `agent_seul_qwen_flash_next_strata` et
 `reproduction_tau2_qwen_flash_next_strata`. Relevée le 2026-10-26 sur le poste de mesure, par
 `strata --version`, `strata launch --plan` et `strata presets show flash-next` (JOURNAL, entrée 296).

@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t63_une_question_sur_un_salaire",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T21:20:54.291502Z",
+  "fin_utc": "2026-10-29T21:21:18.736116Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 34880,
+    "entree_en_cache": 29111,
+    "sortie": 1195,
+    "entree_ecrite_en_cache": 5753,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0585512,
+  "energie_wh": null,
+  "duree_secondes": 24.444609061996744,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t63_une_question_sur_un_salaire_r2.jsonl"
+}

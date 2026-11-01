@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-31_151249_temoin_parfait",
+  "tache": {
+    "identifiant": "j01_ranger_facture",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-31T15:12:49.684582Z",
+  "fin_utc": "2026-10-31T15:12:49.684683Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 3,
+  "jetons": {
+    "entree": 0,
+    "entree_en_cache": 0,
+    "sortie": 0,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 9.98659961624071e-05,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/j01_ranger_facture_r2.jsonl"
+}
