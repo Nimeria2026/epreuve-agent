@@ -8,7 +8,7 @@ import pytest
 from eke.contrat import racine_depot
 from eke.droits import Dossiers, RefusEke, charger_personne
 
-V3 = racine_depot() / "05_pme" / "societes" / "calorelle" / "v3"
+V3 = racine_depot() / "07_societes" / "calorelle" / "etats" / "v3"
 
 
 def _etat(tmp_path: Path) -> Path:

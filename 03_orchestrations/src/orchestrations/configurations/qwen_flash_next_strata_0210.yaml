@@ -1,0 +1,12 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: qwen3.8-flash-next-iq3_s
+adresse: http://127.0.0.1:30001/v1
+cle_env: STRATA_API_KEY
+parametres:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+raisonnement_renvoye: null
+delai_appel_secondes: 3600
+tours_max: 60

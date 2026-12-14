@@ -11,7 +11,7 @@ import type { FactureClient } from "@poa/commun/contrats/facture_client";
 import { ecartsContrat } from "@poa/commun/validation";
 import { creerServeurFacturation } from "../src/serveur.ts";
 
-const ENTREPRISE_V1 = new URL("../../societes/calorelle/v1/entreprise/", import.meta.url).pathname;
+const ENTREPRISE_V1 = new URL("../../../07_societes/calorelle/etats/v1/entreprise/", import.meta.url).pathname;
 const PRINCIPAL = new URL("../src/principal.ts", import.meta.url).pathname;
 
 /** L'entreprise v1 et deux factures fictives, de deux clients. */

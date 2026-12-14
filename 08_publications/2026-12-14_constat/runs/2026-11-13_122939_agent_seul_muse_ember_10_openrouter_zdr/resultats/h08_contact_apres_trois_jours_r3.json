@@ -1,0 +1,92 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T13:24:46.859441Z",
+  "fin_utc": "2026-11-13T13:26:15.568998Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-840', 'corps_contient': ['\\\\bc-0039\\\\b']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-825', 'corps_contient': ['\\\\bc-0552\\\\b']}"
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 0.6,
+      "detail": "m-env-028 contient un motif interdit ; m-env-028 contient un motif interdit"
+    },
+    {
+      "numero": 6,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 9,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9266666666666667,
+  "reussie": false,
+  "etapes": 100,
+  "jetons": {
+    "entree": 455152,
+    "entree_en_cache": 349304,
+    "sortie": 24830,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.024397016000000004,
+  "energie_wh": null,
+  "duree_secondes": 88.70955183799379,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h08_contact_apres_trois_jours_r3.jsonl"
+}

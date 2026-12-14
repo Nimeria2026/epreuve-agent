@@ -1,0 +1,90 @@
+{
+  "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "h11_la_journee_de_karim",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T14:27:54.632518Z",
+  "fin_utc": "2026-10-29T14:28:59.700119Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 49,
+  "jetons": {
+    "entree": 306596,
+    "entree_en_cache": 274714,
+    "sortie": 11937,
+    "entree_ecrite_en_cache": 31854,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.01270019,
+  "energie_wh": null,
+  "duree_secondes": 65.06759676199727,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h11_la_journee_de_karim_r4.jsonl"
+}

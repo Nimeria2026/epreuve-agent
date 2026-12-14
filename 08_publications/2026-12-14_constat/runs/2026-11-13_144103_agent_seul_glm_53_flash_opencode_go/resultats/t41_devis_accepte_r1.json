@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t41_devis_accepte",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T17:01:32.571519Z",
+  "fin_utc": "2026-11-13T17:01:48.610545Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'corps_contient': ['DV[-‑]2026[-‑]011|c-0126|Faure']}"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.6000000000000001,
+  "reussie": false,
+  "etapes": 5,
+  "jetons": {
+    "entree": 18863,
+    "entree_en_cache": 13056,
+    "sortie": 451,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00148823,
+  "energie_wh": null,
+  "duree_secondes": 16.03902175500116,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t41_devis_accepte_r1.jsonl"
+}

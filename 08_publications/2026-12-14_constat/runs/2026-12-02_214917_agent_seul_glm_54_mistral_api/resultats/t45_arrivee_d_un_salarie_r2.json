@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t45_arrivee_d_un_salarie",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-03T00:06:31.561314Z",
+  "fin_utc": "2026-12-03T00:06:52.406240Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 20,
+  "jetons": {
+    "entree": 33842,
+    "entree_en_cache": 29120,
+    "sortie": 1577,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.017626399999999997,
+  "energie_wh": null,
+  "duree_secondes": 20.844921957002953,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t45_arrivee_d_un_salarie_r2.jsonl"
+}

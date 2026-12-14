@@ -1,0 +1,78 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h12_la_fin_de_novembre",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-04T11:16:26.238330Z",
+  "fin_utc": "2026-12-04T11:24:33.913077Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 65,
+  "jetons": {
+    "entree": 366482,
+    "entree_en_cache": 342176,
+    "sortie": 41915,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 32.662828246839325,
+  "duree_secondes": 487.67474237699935,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h12_la_fin_de_novembre_r2.jsonl"
+}

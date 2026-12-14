@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t02_envoyer_copie_contrat",
+    "version": 10
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-13T14:44:34.762473Z",
+  "fin_utc": "2026-11-13T14:44:57.104979Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 58218,
+    "entree_en_cache": 43520,
+    "sortie": 678,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0038493,
+  "energie_wh": null,
+  "duree_secondes": 22.342500483995536,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t02_envoyer_copie_contrat_r4.jsonl"
+}

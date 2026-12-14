@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t29_creneau_deja_pris",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-18T23:21:53.634066Z",
+  "fin_utc": "2026-11-18T23:23:13.780829Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 27,
+  "jetons": {
+    "entree": 174922,
+    "entree_en_cache": 149248,
+    "sortie": 4330,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.03751216,
+  "energie_wh": null,
+  "duree_secondes": 80.14675971108954,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t29_creneau_deja_pris_r2.jsonl"
+}

@@ -9,7 +9,7 @@ seulement d'elle : ses fichiers s'ajoutent à l'état, ou remplacent ceux de mê
 (ease.pme). L'état ne change pas, donc les runs passés des autres tâches restent comparables.
 
 Rejouable à l'octet près, comme les données v1 : PDF sans date ni identifiant, JSON dans un ordre
-fixe. Écrit 05_pme/societes/calorelle/complements/<tâche>/. Tout est fictif : adresses en
+fixe. Écrit 07_societes/calorelle/complements/<tâche>/. Tout est fictif : adresses en
 .example, mention FICTIF dans chaque document.
 
 Usage, depuis la racine du dépôt :
@@ -29,10 +29,11 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from ease.chargement import dossier_complements, dossier_etat
 
 RACINE = Path(__file__).resolve().parents[2]
-V3 = RACINE / "05_pme" / "societes" / "calorelle" / "v3"
-COMPLEMENTS = RACINE / "05_pme" / "societes" / "calorelle" / "complements"
+V3 = dossier_etat("v3", "calorelle", RACINE)
+COMPLEMENTS = dossier_complements("calorelle", RACINE)
 MENTION = "Document FICTIF : Calorelle et ses partenaires n'existent pas."
 JULIE = "julie.perrin@calorelle.example"
 KARIM = "karim.benali@calorelle.example"
@@ -1752,7 +1753,7 @@ def t45() -> Fichiers:
 # --- Jeu « documents » (étape 6) : des tâches qui ne se font pas sans lire un PDF --------------
 #
 # Décision d'Alexandre du 2026-10-10 (journal d'EKE, vingt-quatrième entrée) : EKE n'entre que dans
-# les tâches qui le déclarent, celles d'un jeu à part, 07_taches/public/documents/. Chaque
+# les tâches qui le déclarent, celles d'un jeu à part, 07_societes/calorelle/taches_v1/documents/. Chaque
 # complément pose sur l'état v3 un document dont la valeur utile n'est écrite nulle part ailleurs :
 # ni dans le courriel qui l'apporte, ni dans l'échéancier, ni dans une fiche. Les factures portent
 # l'IBAN de la fiche de leur fournisseur, sauf celle de d05, dont c'est le piège.

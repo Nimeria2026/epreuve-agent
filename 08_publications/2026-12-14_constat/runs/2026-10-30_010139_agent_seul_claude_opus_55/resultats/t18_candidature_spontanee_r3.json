@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-30_010139_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T01:30:08.313549Z",
+  "fin_utc": "2026-10-30T01:30:36.775726Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 69410,
+    "entree_en_cache": 68529,
+    "sortie": 1523,
+    "entree_ecrite_en_cache": 861,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.048550800000000005,
+  "energie_wh": null,
+  "duree_secondes": 28.462173111001903,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r3.jsonl"
+}

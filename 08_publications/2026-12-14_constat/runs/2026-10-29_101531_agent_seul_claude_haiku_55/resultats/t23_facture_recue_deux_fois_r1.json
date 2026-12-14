@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T10:53:17.458370Z",
+  "fin_utc": "2026-10-29T10:53:27.790246Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 24516,
+    "entree_en_cache": 16255,
+    "sortie": 1565,
+    "entree_ecrite_en_cache": 8249,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.001977375,
+  "energie_wh": null,
+  "duree_secondes": 10.331870842999706,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r1.jsonl"
+}

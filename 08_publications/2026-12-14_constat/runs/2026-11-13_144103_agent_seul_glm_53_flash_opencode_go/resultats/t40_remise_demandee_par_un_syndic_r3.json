@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t40_remise_demandee_par_un_syndic",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T16:59:57.760822Z",
+  "fin_utc": "2026-11-13T17:00:32.640210Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 11,
+  "jetons": {
+    "entree": 50096,
+    "entree_en_cache": 40256,
+    "sortie": 1280,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0033236800000000003,
+  "energie_wh": null,
+  "duree_secondes": 34.87938218899944,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t40_remise_demandee_par_un_syndic_r3.jsonl"
+}

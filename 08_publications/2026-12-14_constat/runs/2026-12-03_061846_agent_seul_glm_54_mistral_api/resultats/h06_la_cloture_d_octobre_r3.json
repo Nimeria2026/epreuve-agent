@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T08:08:13.127139Z",
+  "fin_utc": "2026-12-03T08:09:58.122867Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.7142857142857143,
+      "detail": "absent : administration/factures_fournisseurs/2026-09/fumisterie-du-pre-bouvreuil_fpb-26-061.pdf ; présent : administration/factures_fournisseurs/2026-10/fumisterie-du-pre-bouvreuil_fpb-26-061.pdf"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9428571428571428,
+  "reussie": false,
+  "etapes": 54,
+  "jetons": {
+    "entree": 145577,
+    "entree_en_cache": 130432,
+    "sortie": 9205,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.07996548,
+  "energie_wh": null,
+  "duree_secondes": 104.99572387800436,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r3.jsonl"
+}

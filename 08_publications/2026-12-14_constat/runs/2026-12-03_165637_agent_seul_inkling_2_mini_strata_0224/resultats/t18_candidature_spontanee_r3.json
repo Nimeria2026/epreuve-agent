@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T18:09:31.369302Z",
+  "fin_utc": "2026-12-03T18:10:41.902613Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 71015,
+    "entree_en_cache": 63555,
+    "sortie": 4307,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 4.814256142697759,
+  "duree_secondes": 70.5333071280038,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r3.jsonl"
+}

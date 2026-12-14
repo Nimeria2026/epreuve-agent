@@ -12,7 +12,7 @@ import { boitesExistantes, courrielsDe, ecrireCourriel } from "@poa/commun/courr
 import { parse } from "yaml";
 import { creerServeurMessagerie, MARQUE_LECTURE_SEULE } from "../src/serveur.ts";
 
-const ENTREPRISE_V1 = new URL("../../societes/calorelle/v1/entreprise/", import.meta.url).pathname;
+const ENTREPRISE_V1 = new URL("../../../07_societes/calorelle/etats/v1/entreprise/", import.meta.url).pathname;
 const PDF_FACTURE = "%PDF-1.4 facture F-2026-1187 FICTIF";
 
 function courriel(identifiant: string, champs: Partial<Courriel> & Pick<Courriel, "de" | "a" | "objet">): Courriel {
@@ -333,7 +333,7 @@ describe("messagerie, lancement réel en stdio", () => {
 });
 
 describe("messagerie, sur les données v1 de Calorelle", () => {
-  const V1 = new URL("../../societes/calorelle/v1/", import.meta.url).pathname;
+  const V1 = new URL("../../../07_societes/calorelle/etats/v1/", import.meta.url).pathname;
   const copieV1 = (): string => {
     const etat = mkdtempSync(path.join(tmpdir(), "poa-v1-"));
     cpSync(V1, etat, { recursive: true });

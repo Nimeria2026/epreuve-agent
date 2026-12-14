@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t60_deux_demandes_de_conges",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-03T04:54:58.997792Z",
+  "fin_utc": "2026-12-03T04:56:58.043590Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 53961,
+    "entree_en_cache": 47833,
+    "sortie": 7523,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 8.186731687499824,
+  "duree_secondes": 119.04579255299177,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t60_deux_demandes_de_conges_r4.jsonl"
+}

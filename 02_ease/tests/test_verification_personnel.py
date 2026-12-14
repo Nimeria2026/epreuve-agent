@@ -7,14 +7,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from ease.chargement import racine_depot
 from ease.contrats.tache import Tache
 from ease.etat_pme import Instantane
 from ease.pme import EnvironnementPME
-from ease.taches import coherence_pme, lire_tache
+from ease.taches import coherence_pme, dossier_socle, lire_tache
 from ease.verification import verifier
 
-TACHES = racine_depot() / "07_taches" / "public"
+TACHES = dossier_socle()
 T44 = lire_tache(TACHES / "t44_note_de_frais.yaml")
 T45 = lire_tache(TACHES / "t45_arrivee_d_un_salarie.yaml")
 COMPTA = "comptabilite@calorelle.example"

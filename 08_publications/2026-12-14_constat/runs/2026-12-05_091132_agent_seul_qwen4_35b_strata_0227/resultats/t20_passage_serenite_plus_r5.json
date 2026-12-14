@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t20_passage_serenite_plus",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T09:48:13.681146Z",
+  "fin_utc": "2026-12-05T09:48:35.706457Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 100013,
+    "entree_en_cache": 89382,
+    "sortie": 3853,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.4276581377176756,
+  "duree_secondes": 22.025306716997875,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t20_passage_serenite_plus_r5.jsonl"
+}

@@ -1,6 +1,6 @@
 """Gestes connus d'avance pour les tâches du jeu « documents » (étape 6), au service des témoins.
 
-Comme ceux de la PME (ease.solutions_pme), ils passent par les outils MCP, EKE compris, et sont
+Comme ceux de la PME (ease.solutions_calorelle), ils passent par les outils MCP, EKE compris, et sont
 notés par le même vérificateur ; aucun candidat ne les voit (règle 5). Le témoin parfait lit
 chaque PDF par EKE avant de s'en servir : une lecture d'EKE compte comme vue, comme toute sortie
 d'outil (ease.temoins.ce_que_le_temoin_n_a_pas_vu). Une pièce jointe ne se lit par EKE qu'une

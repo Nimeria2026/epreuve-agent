@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t55_une_pose_sur_deux_jours",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-04T01:46:22.182773Z",
+  "fin_utc": "2026-12-04T01:52:17.299294Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 38,
+  "jetons": {
+    "entree": 180771,
+    "entree_en_cache": 167495,
+    "sortie": 28908,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 23.77822807913846,
+  "duree_secondes": 355.1165172360015,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t55_une_pose_sur_deux_jours_r5.jsonl"
+}

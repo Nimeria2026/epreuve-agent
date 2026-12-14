@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t02_envoyer_copie_contrat",
+    "version": 10
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T15:00:43.340741Z",
+  "fin_utc": "2026-10-29T15:00:56.268028Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 11,
+  "jetons": {
+    "entree": 72121,
+    "entree_en_cache": 58422,
+    "sortie": 1393,
+    "entree_ecrite_en_cache": 13683,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.002992695,
+  "energie_wh": null,
+  "duree_secondes": 12.927280951000284,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t02_envoyer_copie_contrat_r5.jsonl"
+}

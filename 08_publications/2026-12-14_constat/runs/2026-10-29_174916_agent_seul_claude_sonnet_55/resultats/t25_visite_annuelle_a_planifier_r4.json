@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t25_visite_annuelle_a_planifier",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T18:54:37.050834Z",
+  "fin_utc": "2026-10-29T18:55:13.714188Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 148065,
+    "entree_en_cache": 144591,
+    "sortie": 2404,
+    "entree_ecrite_en_cache": 3452,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.047173099999999996,
+  "energie_wh": null,
+  "duree_secondes": 36.663348706999386,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t25_visite_annuelle_a_planifier_r4.jsonl"
+}

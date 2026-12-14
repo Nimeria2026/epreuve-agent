@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-14T08:19:45.601196Z",
+  "fin_utc": "2026-11-14T08:19:57.728576Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 44229,
+    "entree_en_cache": 27936,
+    "sortie": 2125,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.002803544,
+  "energie_wh": null,
+  "duree_secondes": 12.127375907002715,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r4.jsonl"
+}

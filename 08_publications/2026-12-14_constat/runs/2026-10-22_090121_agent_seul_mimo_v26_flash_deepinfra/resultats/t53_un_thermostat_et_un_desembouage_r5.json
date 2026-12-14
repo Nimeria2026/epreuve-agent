@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-22T15:44:03.743628Z",
+  "fin_utc": "2026-10-22T15:44:17.974327Z",
+  "arret": "erreur_technique",
+  "detail_arret": "RuntimeError : le candidat signale une panne : pas de réponse après 3 essais ; dernier échec : HTTP 500 : {\"error\":{\"message\":\"inference error\",\"type\":\"api_error\",\"param\":null,\"code\":null}}",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 0.0,
+      "detail": "0 devis créé(s) pour c-0387 (aucun), 1 attendu(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['aurelie.lefebvre@courriel.example'], 'joint_le_devis_de': 'c-0387'}"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.2,
+  "reussie": false,
+  "etapes": 0,
+  "jetons": {
+    "entree": 0,
+    "entree_en_cache": 0,
+    "sortie": 0
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 14.230694477038924,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t53_un_thermostat_et_un_desembouage_r5.jsonl"
+}

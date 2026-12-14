@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-03T22:06:00.883567Z",
+  "fin_utc": "2026-12-03T22:06:27.909700Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 33751,
+    "entree_en_cache": 30285,
+    "sortie": 1460,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.629263387919727,
+  "duree_secondes": 27.026128405000236,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r5.jsonl"
+}

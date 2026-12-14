@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t51_deux_pompes_a_chaleur",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-04T00:58:18.561135Z",
+  "fin_utc": "2026-12-04T00:59:29.103990Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 30,
+  "jetons": {
+    "entree": 182888,
+    "entree_en_cache": 169069,
+    "sortie": 4477,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 4.398712378804339,
+  "duree_secondes": 70.54285069699836,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t51_deux_pompes_a_chaleur_r1.jsonl"
+}

@@ -1,0 +1,36 @@
+{
+  "run": "2026-10-30_044046_reproduction_tau2_claude_opus_55",
+  "tache": {
+    "identifiant": "airline_21",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-30T05:51:50.775214Z",
+  "fin_utc": "2026-10-30T05:52:36.291506Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 1.0,
+      "detail": "τ²-bench : récompense 1 ; fin user_stop ; base égale à la cible ; phrases dites 0 sur 0"
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 120110,
+    "entree_en_cache": 114890,
+    "sortie": 3630,
+    "entree_ecrite_en_cache": 5190,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.121648,
+  "energie_wh": null,
+  "duree_secondes": 45.51628781600448,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_21_r5.jsonl"
+}

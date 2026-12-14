@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t20_passage_serenite_plus",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T18:43:13.120031Z",
+  "fin_utc": "2026-10-29T18:43:32.165083Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 71031,
+    "entree_en_cache": 70427,
+    "sortie": 1457,
+    "entree_ecrite_en_cache": 588,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.023114700000000002,
+  "energie_wh": null,
+  "duree_secondes": 19.04504818800342,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t20_passage_serenite_plus_r4.jsonl"
+}

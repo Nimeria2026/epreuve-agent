@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-30_010139_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t45_arrivee_d_un_salarie",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-30T01:59:49.453878Z",
+  "fin_utc": "2026-10-30T02:00:12.311692Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 40232,
+    "entree_en_cache": 32926,
+    "sortie": 2041,
+    "entree_ecrite_en_cache": 7290,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0839192,
+  "energie_wh": null,
+  "duree_secondes": 22.8578090719966,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t45_arrivee_d_un_salarie_r5.jsonl"
+}

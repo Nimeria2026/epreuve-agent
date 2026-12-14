@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t42_ecart_entre_deux_devis",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-04T00:13:39.677557Z",
+  "fin_utc": "2026-12-04T00:14:40.717056Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 96292,
+    "entree_en_cache": 84671,
+    "sortie": 4005,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.901937999739741,
+  "duree_secondes": 61.03949556000043,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t42_ecart_entre_deux_devis_r1.jsonl"
+}

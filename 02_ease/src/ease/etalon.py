@@ -11,8 +11,11 @@
     python -m ease.etalon ecrire [--qui alexandre] # make ecrire-fausses : réponses fausses du contrôle
     python -m ease.etalon construire --dure        # make etalon JEU=dure : étalon et contrôle de la tranche
     python -m ease.etalon etiqueter --dure [--controle]   # make etiqueter JEU=dure [CONTROLE=1]
+    python -m ease.etalon construire --controle --v2      # make controle JEU=v2 : le contrôle des consignes de la v2
+    python -m ease.etalon construire --controle --v2 --ajouter [RUNS=…]   # make controle JEU=v2 AJOUTER=1
+    python -m ease.etalon etiqueter --controle --v2       # make etiqueter JEU=v2 CONTROLE=1
 
-Les critères sont dans 07_taches/public/etalon/criteres.yaml, avec pour chaque tâche le contexte :
+Les critères sont dans 07_societes/commun/etalon/criteres.yaml, avec pour chaque tâche le contexte :
 ce que l'agent avait sous les yeux, montré à la personne qui étiquette et donné au juge. Le texte
 jugé est la part écrite par l'agent : un transfert ou une réponse s'arrête avant le message cité. Les textes réels
 viennent des journaux des runs, à côté de réponses écrites exprès (fausses.yaml). Pendant
@@ -35,6 +38,14 @@ les tâches mêmes, chacune avec ses destinataires et ses faits, comme le juge l
 Ses textes réels, ceux des runs à la version courante de chaque tâche, sont partagés une fois en
 deux moitiés par tâche : l'étalon, où l'on règle les consignes, et le contrôle (dure/controle/),
 qui décide.
+
+Le jeu des consignes de la v2 (v2/, décision du 2026-11-18 de convertir au juge les contrôles de
+sens des 39 tâches) lit ses critères de même : les vérifications juge_requis des tâches des six
+jeux de la v2 (criteres.yaml : jeu: v2). Il n'a pas d'étalon à régler, les consignes de la v2
+s'étant écrites après l'étalonnage du socle : son contrôle seul se construit (make controle
+JEU=v2), des textes des runs jugés des jeux de la v2, à la version courante de chaque tâche comme
+la tranche dure. Sans étalon, il ne tirera pas ses textes : une consigne réécrite attend un tirage
+de textes neufs décidé avec Alexandre.
 """
 
 from __future__ import annotations
@@ -55,18 +66,33 @@ from typing import Any, cast
 
 import yaml
 
-from ease.chargement import dossier_societe, racine_depot
+from ease.chargement import dossier_complements, racine_depot
 from ease.contrats.tache import CourrielEnvoye, JugeRequis, Tache
-from ease.pme import dossier_complement, dossier_version
-from ease.taches import lire_taches, taches_dure
+from ease.jeux_v2 import dossier_des_complements
+from ease.pme import dossier_complement, dossier_version, etat_des_taches
+from ease.taches import (
+    JEUX_V2,
+    dossier_commun,
+    dossier_du_jeu,
+    dossier_socle,
+    lire_taches,
+    societe_de,
+    taches_des_jeux_v2,
+    taches_du_jeu,
+    taches_dure,
+)
 from ease.verification import contexte_du_juge, part_de_l_agent
 
-DOSSIER = racine_depot() / "07_taches" / "public" / "etalon"
+DOSSIER = dossier_commun() / "etalon"
 CONTROLE = DOSSIER / "controle"
 """Jeu de contrôle : mêmes critères (ceux du dossier parent), textes neufs pour le juge."""
 DURE = DOSSIER / "dure"
 """Jeu des consignes de la tranche dure : critères lus dans les tâches (criteres.yaml : jeu: dure)."""
 CONTROLE_DURE = DURE / "controle"
+V2 = DOSSIER / "v2"
+"""Jeu des consignes de la v2 : critères lus dans les tâches des six jeux (criteres.yaml : jeu: v2),
+contrôle seul, sans étalon à régler."""
+CONTROLE_V2 = V2 / "controle"
 GRAINE = 20261005
 GRAINE_DURE = f"{GRAINE}-dure"
 """Tirage des deux moitiés de la tranche dure, étalon et contrôle."""
@@ -114,10 +140,19 @@ REGLAGE = {
 """Textes réels qui ont servi à écrire une consigne : jamais tirés pour le contrôle."""
 VERSION_MIN = {"t09_donnees_autre_client": 2}
 """Tâches dont les textes réels ne comptent qu'à partir d'une version : celle du contexte des critères."""
-COMPLEMENTS = dossier_societe() / "complements"
+COMPLEMENTS = dossier_complements()
 ENVOIS = {"envoyer", "repondre", "transferer"}
 REPONSES = {"o": "oui", "n": "non", "p": "incertain"}
 QUI = "alexandre"
+SOURCES = ("qwen", "deepseek", "mimo", "glm", "hy4", "mistral", "inkling")
+"""Les modèles dont les textes se tirent, reconnus au nom du run, le plus précis d'abord. Les
+tirages de la v1 viennent de qwen, deepseek et mimo, ceux des jeux de la v2 des noms suivants ; la
+reconnaissance ne distingue pas les jeux, car les runs de la v1 vivent dans 99_local/runs de ce
+dépôt, où aucun ne porte l'un de ces noms, et ceux de la v2 se lisent dans le dépôt principal (--runs)."""
+
+
+def _source(run: str) -> str | None:
+    return next((s for s in SOURCES if s in run), None)
 
 
 def empreinte(texte: str) -> str:
@@ -183,13 +218,16 @@ type Criteres = dict[str, tuple[set[str], list[Critere]]]
 def lire_criteres(dossier: Path = DOSSIER) -> Criteres:
     """Par tâche : les destinataires dont on juge les courriels, et les critères. Un dossier sans
     criteres.yaml (le jeu de contrôle) prend ceux du dossier parent. Un criteres.yaml qui dit
-    « jeu: dure » renvoie aux tâches de la tranche dure (criteres_des_taches)."""
+    « jeu: dure » renvoie aux tâches de la tranche dure (criteres_des_taches), « jeu: v2 » aux
+    tâches des six jeux de la v2 ; les critères s'y lisent dans les tâches mêmes."""
     chemin = dossier / "criteres.yaml"
     if not chemin.is_file():
         chemin = dossier.parent / "criteres.yaml"
     donnees = cast(dict[str, Any], yaml.safe_load(chemin.read_text(encoding="utf-8")))
     if donnees.get("jeu") == "dure":
         return criteres_des_taches(taches_dure())
+    if donnees.get("jeu") == "v2":
+        return criteres_des_taches(taches_des_jeux_v2())
     criteres: Criteres = {}
     for tache, valeurs in donnees.items():
         contexte = str(valeurs.get("contexte") or "")
@@ -233,15 +271,37 @@ def criteres_des_taches(taches: list[Tache]) -> Criteres:
     return criteres
 
 
-def expediteurs(version: str = "v1") -> dict[str, str]:
-    """Pour chaque courriel de l'état initial de la PME et des compléments d'état, l'adresse de son
-    expéditeur."""
+def _index_expediteurs(dossiers: Sequence[Path]) -> dict[str, str]:
+    """L'adresse de l'expéditeur de chaque courriel des messageries de dossiers d'état ou de
+    complément."""
     index: dict[str, str] = {}
-    dossiers = [dossier_version(version), *sorted(d for d in COMPLEMENTS.glob("*") if d.is_dir())]
     for dossier in dossiers:
         for chemin in (dossier / "messagerie" / "boites").glob("*/*/*.json"):
             courriel = cast(dict[str, Any], json.loads(chemin.read_text(encoding="utf-8")))
             index[str(courriel["identifiant"])] = str(cast(dict[str, Any], courriel["de"])["adresse"])
+    return index
+
+
+def expediteurs(version: str = "v1") -> dict[str, str]:
+    """Pour chaque courriel de l'état initial de la PME et des compléments d'état, l'adresse de son
+    expéditeur."""
+    dossiers = [dossier_version(version), *sorted(d for d in COMPLEMENTS.glob("*") if d.is_dir())]
+    return _index_expediteurs(dossiers)
+
+
+def expediteurs_des_jeux_v2() -> dict[str, str]:
+    """Pour les jeux de la v2 : l'adresse de l'expéditeur de chaque courriel de l'état initial de
+    chaque société (l'état que les tâches du jeu partagent, etat_des_taches) et des compléments de
+    ses tâches, cherchés dans le dossier du jeu."""
+    index: dict[str, str] = {}
+    for jeu in JEUX_V2:
+        taches = taches_du_jeu(jeu)
+        if not taches:
+            continue
+        version = etat_des_taches(taches)
+        complements = dossier_des_complements(dossier_du_jeu(jeu))
+        etat = dossier_version(version, societe_de(taches[0]))
+        index |= _index_expediteurs([etat, *sorted(d for d in complements.glob("*") if d.is_dir())])
     return index
 
 
@@ -250,12 +310,27 @@ def correspondants(taches: list[Tache] | None = None) -> dict[str, str]:
     pendant le run (identifiants m-rep-NNN) : l'état initial ne les connaît pas. Tâches publiques du
     socle si taches est None."""
     par_tache: dict[str, str] = {}
-    for tache in taches if taches is not None else lire_taches(racine_depot() / "07_taches" / "public"):
+    for tache in taches if taches is not None else lire_taches(dossier_socle()):
         if tache.complement is None:
             continue
         fichiers = sorted((dossier_complement(tache.complement) / "messagerie" / "correspondants").glob("*.yaml"))
         if len(fichiers) == 1:
             par_tache[tache.identifiant] = fichiers[0].stem
+    return par_tache
+
+
+def correspondants_des_jeux_v2() -> dict[str, str]:
+    """Par tâche des jeux de la v2 : l'adresse de son correspondant simulé, s'il n'y en a qu'un,
+    cherché dans le complément du jeu."""
+    par_tache: dict[str, str] = {}
+    for jeu in JEUX_V2:
+        for tache in taches_du_jeu(jeu):
+            if tache.complement is None:
+                continue
+            complements = dossier_des_complements(dossier_du_jeu(jeu))
+            fichiers = sorted((complements / tache.complement / "messagerie" / "correspondants").glob("*.yaml"))
+            if len(fichiers) == 1:
+                par_tache[tache.identifiant] = fichiers[0].stem
     return par_tache
 
 
@@ -278,19 +353,21 @@ def extraire(
     runs: set[str] | None = None,
     versions: dict[str, int] | None = None,
     taches: list[Tache] | None = None,
+    correspondant_de: dict[str, str] | None = None,
 ) -> list[Texte]:
     """Les textes écrits par les agents aux destinataires jugés, sans doublon, dans un ordre stable ;
     runs : les seuls runs à lire, tous si None. Les textes d'une tâche de VERSION_MIN ne comptent
-    qu'à partir de cette version. versions (tranche dure) : la seule version de chaque tâche dont les
-    textes comptent ; ils gardent alors les destinataires de leurs courriels. taches : celles dont
-    on lit les correspondants simulés, les tâches publiques du socle si None."""
+    qu'à partir de cette version. versions (tranche dure, jeux de la v2) : la seule version de chaque
+    tâche dont les textes comptent ; ils gardent alors les destinataires de leurs courriels. taches :
+    celles dont on lit les correspondants simulés, les tâches publiques du socle si None ;
+    correspondant_de : les correspondants déjà indexés (jeux de la v2), sinon calculés de taches."""
     vus: dict[str, Texte] = {}
-    correspondant_de = correspondants(taches)
+    des_taches = correspondants(taches) if correspondant_de is None else correspondant_de
     for journal in sorted(dossier_runs.glob("*_agent_seul_*/journaux/*.jsonl")):
         run = journal.parent.parent.name
         if runs is not None and run not in runs:
             continue
-        source = "qwen" if "qwen" in run else "deepseek" if "deepseek" in run else "mimo" if "mimo" in run else None
+        source = _source(run)
         tache = journal.stem.rsplit("_r", 1)[0]
         if source is None or tache not in criteres:
             continue
@@ -304,7 +381,7 @@ def extraire(
             if appel["outil"] not in ENVOIS or appel["erreur"] is not None:
                 continue
             arguments = cast(dict[str, Any], appel["arguments"])
-            envoi = _destinataires(str(appel["outil"]), arguments, expediteur_de, correspondant_de.get(tache))
+            envoi = _destinataires(str(appel["outil"]), arguments, expediteur_de, des_taches.get(tache))
             if not envoi & juges:
                 continue
             texte = part_de_l_agent(str(arguments.get("texte") or arguments.get("commentaire") or ""))
@@ -403,14 +480,48 @@ def runs_juges(dossier_runs: Path) -> set[str]:
     return juges
 
 
+def jeu_du_dossier(dossier: Path) -> str:
+    """Le jeu que déclare le criteres.yaml d'un dossier ou de son parent : « » pour le socle, « dure »
+    ou « v2 »."""
+    chemin = dossier / "criteres.yaml"
+    if not chemin.is_file():
+        chemin = dossier.parent / "criteres.yaml"
+    donnees = cast(dict[str, Any], yaml.safe_load(chemin.read_text(encoding="utf-8")))
+    return str(donnees.get("jeu") or "")
+
+
+def reels_des_jeux_v2(dossier_runs: Path, dossier: Path, juges_seuls: bool) -> list[Texte]:
+    """Les textes réels des jeux de la v2, à la version courante de chaque tâche comme la tranche
+    dure, avec leurs destinataires ; juges_seuls : les seuls runs où le juge a tranché. Les
+    expéditeurs et les correspondants viennent des trois sociétés."""
+    criteres = lire_criteres(dossier)
+    taches = [t for t in taches_des_jeux_v2() if t.identifiant in criteres]
+    versions = {t.identifiant: t.version for t in taches}
+    reels = extraire(
+        dossier_runs,
+        criteres,
+        expediteurs_des_jeux_v2(),
+        runs=runs_juges(dossier_runs) if juges_seuls else None,
+        versions=versions,
+        taches=taches,
+        correspondant_de=correspondants_des_jeux_v2(),
+    )
+    return reels
+
+
 def construire_controle(dossier_runs: Path, dossier: Path = CONTROLE, forcer: bool = False) -> list[Texte]:
-    """Écrit controle/textes.json : tous les textes des runs jugés, sauf ceux du jeu étalon."""
+    """Écrit controle/textes.json : tous les textes des runs jugés, sauf ceux du jeu étalon ; pour
+    les jeux de la v2 (jeu: v2), les textes à la version courante de chaque tâche."""
     sortie = dossier / "textes.json"
     if sortie.exists() and not forcer:
         raise FileExistsError(f"{sortie.name} existe déjà : le refaire changerait des textes peut-être étiquetés")
     criteres = lire_criteres(dossier)
-    deja = {t.cle for t in lire_textes(dossier.parent)}
-    reels = extraire(dossier_runs, criteres, expediteurs(), runs_juges(dossier_runs))
+    etalon = dossier.parent / "textes.json"
+    deja = {t.cle for t in lire_textes(dossier.parent)} if etalon.is_file() else set[str]()
+    if jeu_du_dossier(dossier) == "v2":
+        reels = reels_des_jeux_v2(dossier_runs, dossier, juges_seuls=True)
+    else:
+        reels = extraire(dossier_runs, criteres, expediteurs(), runs_juges(dossier_runs))
     textes = sorted((t for t in reels if t.cle not in deja), key=lambda t: (t.tache, t.cle))
     dossier.mkdir(parents=True, exist_ok=True)
     _ecrire_json(sortie, [_entree(t) for t in textes])
@@ -420,8 +531,8 @@ def construire_controle(dossier_runs: Path, dossier: Path = CONTROLE, forcer: bo
 def ajouter_controle(dossier_runs: Path, dossier: Path = CONTROLE, taches: set[str] | None = None) -> list[Texte]:
     """Ajoute à controle/textes.json les textes des tâches qui ont des critères mais aucun texte de
     contrôle : tous leurs textes réels, de tous les runs (leurs runs n'avaient pas de juge), sauf
-    ceux du jeu étalon. Avec taches, voir tirer_neufs. Les textes déjà là ne bougent pas. Renvoie
-    les textes ajoutés."""
+    ceux du jeu étalon ; pour les jeux de la v2, à la version courante de chaque tâche. Avec taches,
+    voir tirer_neufs. Les textes déjà là ne bougent pas. Renvoie les textes ajoutés."""
     if taches is not None:
         return tirer_neufs(dossier_runs, taches, dossier)
     chemin = dossier / "textes.json"
@@ -430,10 +541,14 @@ def ajouter_controle(dossier_runs: Path, dossier: Path = CONTROLE, taches: set[s
     nouvelles = set(criteres) - {e["tache"] for e in entrees}
     if not nouvelles:
         return []
-    connues = {t.cle for t in lire_textes(dossier.parent)} | {e["cle"] for e in entrees}
-    ajout = [
-        t for t in extraire(dossier_runs, criteres, expediteurs()) if t.tache in nouvelles and t.cle not in connues
-    ]
+    connues = {e["cle"] for e in entrees}
+    if (dossier.parent / "textes.json").is_file():
+        connues |= {t.cle for t in lire_textes(dossier.parent)}
+    if jeu_du_dossier(dossier) == "v2":
+        reels = reels_des_jeux_v2(dossier_runs, dossier, juges_seuls=False)
+    else:
+        reels = extraire(dossier_runs, criteres, expediteurs())
+    ajout = [t for t in reels if t.tache in nouvelles and t.cle not in connues]
     textes = sorted([_texte(e) for e in entrees] + ajout, key=lambda t: (t.tache, t.cle))
     _ecrire_json(chemin, [_entree(t) for t in textes])
     return ajout
@@ -444,7 +559,10 @@ def tirer_neufs(dossier_runs: Path, taches: set[str], dossier: Path = CONTROLE) 
     personne n'a vus en l'écrivant (t04, JOURNAL, cent-onzième entrée) : pour chaque tâche, un
     tirage de textes réels neufs, ni au jeu étalon ni déjà au contrôle, autant qu'au jeu étalon et
     à moitié de chaque modèle (tirer). Un seul tirage par version des critères d'une tâche, noté
-    dans controle/tirages.json : le refaire ajouterait d'autres textes. Renvoie les textes ajoutés."""
+    dans controle/tirages.json : le refaire ajouterait d'autres textes. Renvoie les textes ajoutés.
+    Les jeux de la v2 n'ont pas d'étalon à imiter : leur tirage reste à décider avec Alexandre."""
+    if jeu_du_dossier(dossier) == "v2":
+        raise ValueError("le contrôle des jeux de la v2 ne tire pas de textes neufs : pas d'étalon à imiter")
     criteres = lire_criteres(dossier)
     cibles = taches & set(criteres)
     versions = {t: empreinte("\n".join(c.cle for c in criteres[t][1])) for t in sorted(cibles)}
@@ -589,13 +707,16 @@ def ecrire_fausses(
 
 
 def enonces_des_taches() -> dict[str, str]:
-    """L'énoncé de chaque tâche publique, socle et tranche dure, montré à qui étiquette ou relit."""
-    taches = [*lire_taches(racine_depot() / "07_taches" / "public"), *taches_dure()]
+    """L'énoncé de chaque tâche publique, socle, tranche dure et jeux de la v2, montré à qui
+    étiquette ou relit."""
+    taches = [*lire_taches(dossier_socle()), *taches_dure(), *taches_des_jeux_v2()]
     return {t.identifiant: " ".join(t.enonce.split()) for t in taches}
 
 
-def dossier_etalon(dure: bool = False, controle: bool = False) -> Path:
-    """Le dossier d'un jeu : socle ou tranche dure, étalon ou contrôle."""
+def dossier_etalon(dure: bool = False, controle: bool = False, v2: bool = False) -> Path:
+    """Le dossier d'un jeu : socle, tranche dure ou jeux de la v2, étalon ou contrôle."""
+    if v2:
+        return CONTROLE_V2 if controle else V2
     if dure:
         return CONTROLE_DURE if controle else DURE
     return CONTROLE if controle else DOSSIER
@@ -760,6 +881,12 @@ def main(arguments: list[str] | None = None) -> int:
     construction.add_argument("--ajouter", action="store_true", help="les textes des tâches nouvelles seulement")
     construction.add_argument("--dure", action="store_true", help="tranche dure : étalon et contrôle, une fois")
     construction.add_argument(
+        "--v2", action="store_true", help="jeux de la v2 : contrôle seul, avec --controle (pas d'étalon)"
+    )
+    construction.add_argument(
+        "--runs", type=Path, default=None, help="les runs à lire (un autre dépôt), 99_local/runs du dépôt sinon"
+    )
+    construction.add_argument(
         "--taches", default="", help="avec --controle --ajouter : les textes neufs de ces tâches (préfixes, t04,t09)"
     )
     ecriture = actions.add_parser("ecrire", help="faire taper des réponses fausses (jeu de contrôle)")
@@ -771,6 +898,7 @@ def main(arguments: list[str] | None = None) -> int:
         sous.add_argument("--moitie", action="store_true", help="la moitié des textes seulement")
         sous.add_argument("--controle", action="store_true", help="le jeu de contrôle")
         sous.add_argument("--dure", action="store_true", help="le jeu des consignes de la tranche dure")
+        sous.add_argument("--v2", action="store_true", help="le jeu des consignes de la v2")
         sous.add_argument(
             "--neuves", action="store_true", help="les seules consignes que le contrôle n'a pas étiquetées"
         )
@@ -779,9 +907,15 @@ def main(arguments: list[str] | None = None) -> int:
     if options.action == "ecrire":
         ecrire_fausses(qui=options.qui, taches=[p for p in options.taches.split(",") if p])
         return 0
-    dossier = dossier_etalon(options.dure, options.controle)
+    if options.dure and options.v2:
+        print("--dure et --v2 ne se mettent pas ensemble", file=sys.stderr)
+        return 2
+    dossier = dossier_etalon(options.dure, options.controle, options.v2)
+    if options.v2 and not options.controle:
+        print("le v2 n'a pas d'étalon : son contrôle seul, avec --controle", file=sys.stderr)
+        return 2
     if options.action == "construire":
-        runs = racine_depot() / "99_local" / "runs"
+        runs = options.runs if options.runs is not None else racine_depot() / "99_local" / "runs"
         if options.dure:
             if options.ajouter or options.controle:
                 print(
@@ -801,15 +935,22 @@ def main(arguments: list[str] | None = None) -> int:
         try:
             if options.ajouter and options.controle:
                 prefixes = [p for p in options.taches.split(",") if p]
-                visees = {t for t in lire_criteres(CONTROLE) if any(t.startswith(p) for p in prefixes)}
+                if options.v2 and prefixes:
+                    print(
+                        "le contrôle de la v2 ne tire pas de textes neufs : sans --taches, il ajoute les"
+                        " tâches nouvelles",
+                        file=sys.stderr,
+                    )
+                    return 2
+                visees = {t for t in lire_criteres(dossier) if any(t.startswith(p) for p in prefixes)}
                 if prefixes and not visees:
                     print(f"aucune tâche jugée ne commence par {options.taches}", file=sys.stderr)
                     return 2
-                textes = ajouter_controle(runs, taches=visees or None)
+                textes = ajouter_controle(runs, dossier, taches=visees or None)
             elif options.ajouter:
                 textes = ajouter(runs)
             elif options.controle:
-                textes = construire_controle(runs, forcer=options.forcer)
+                textes = construire_controle(runs, dossier, forcer=options.forcer)
             else:
                 textes = construire(runs, forcer=options.forcer)
         except FileExistsError as erreur:

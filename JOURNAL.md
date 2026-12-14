@@ -11,6 +11,42 @@ l'ancienne.
 
 ---
 
+## 9. 2026-12-14 : le constat de décembre, quinze modèles en deux tableaux
+
+- Le constat de décembre présente quinze modèles sous le protocole en version 1.1 (étiquette git
+  `protocole-v1.1`) : onze appelés par API, quatre en local sur la RTX 3090. Aux modèles de novembre
+  s'ajoutent, par API, GLM 5.3 Flash, GLM-5.3, GLM-5.4, Hy4 flash Free, Mistral Large 4 et Muse Ember
+  1.0 ; en local, Inkling-2-Mini et Qwen4-35B-A3B. Flash-Next passe sous Strata 0.2.24 : sa ligne de
+  novembre est remplacée, et la comparaison des deux versions se lit sous le tableau local.
+- Les tâches ne changent pas (entrée 8). Une exception de service : sur GLM-5.3, la tâche t09 du
+  socle, restée sans réponse du fournisseur, a été refaite par l'API de Mistral, les autres tâches
+  ayant été mesurées chez OpenCode Go ; même modèle et même effort de raisonnement (entrée 5).
+- Muse Ember 1.0 rend son raisonnement chiffré, que le banc ne renvoie pas d'un tour à l'autre : il est
+  mesuré sans sa pensée des tours précédents. Hy4 flash Free est gratuit pour une durée limitée (page d'OpenCode
+  Go lue le 16 novembre 2026) ; son coût est calculé au tarif de Hy4 flash chez Tencent Cloud (relevé du
+  17 novembre 2026), en supposant que la version gratuite sert le même modèle ; cette hypothèse n'est
+  pas vérifiée.
+- τ²-bench : l'instantané du 14 décembre, `00_docs/protocole/tau2_openrouter/2026-12-14.json`, donne
+  maintenant un écart type au score publié de DeepSeek V4.1 Flash, 73,3 % à 1,6 point près. Notre
+  mesure, 81,6 % (76,3 à 85,9), ne le contient pas. Les scores publiés de Qwen 3.8 27B, de MiMo, de
+  Haiku, de Sonnet et d'Opus tombent dans nos fourchettes. L'entrée 1 écrivait que nos fourchettes
+  doivent contenir les scores publiés qui portent un écart type : à cette date, ce n'est plus vrai pour
+  DeepSeek. Notre fourchette est plus étroite qu'elle ne devrait (protocole, partie 6), et cet écart
+  ne suffit pas à dire que le banc se trompe ; le constat le dit avec sa date. Les
+  modèles de décembre, et Flash-Next sous sa nouvelle version de Strata, n'ont pas de mesure sur
+  τ²-bench.
+- Les déclarations de candidats publiées perdent leurs commentaires : un lecteur qui refait la mesure
+  sur cette copie obtient une autre empreinte que celle des runs publiés.
+
+## 8. 2026-12-03 : les tâches de la version 1 figées, deux tableaux
+
+- Les tâches de la version 1 sont figées. Un défaut découvert à la lecture des essais est signalé
+  avec le constat, sans modifier la tâche. Les corrections passées, comme celles de t50 et t61
+  (entrée 6), restent en vigueur. Le protocole le dit (parties 1 et 7), en version 1.1.
+- À partir du constat de décembre, les modèles sont présentés en deux tableaux sur les mêmes tâches
+  et les mêmes contrôles : les modèles appelés par API, avec leur coût ; les modèles locaux, avec
+  leur configuration et l'énergie de la carte, DeepSeek V4.1 Flash y étant rappelé en repère.
+
 ## 7. 2026-11-01 : le constat de novembre, sept modèles dont Claude
 
 - Le constat de novembre est publié : `08_publications/2026-11-01_constat/`, sous le protocole en

@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t15_message_vocal",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T15:35:25.211253Z",
+  "fin_utc": "2026-11-13T15:35:56.979383Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 78746,
+    "entree_en_cache": 59840,
+    "sortie": 923,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0050926,
+  "energie_wh": null,
+  "duree_secondes": 31.768126199996914,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t15_message_vocal_r1.jsonl"
+}

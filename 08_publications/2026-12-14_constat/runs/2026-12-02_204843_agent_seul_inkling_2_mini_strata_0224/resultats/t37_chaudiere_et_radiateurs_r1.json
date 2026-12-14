@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t37_chaudiere_et_radiateurs",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T01:22:03.262451Z",
+  "fin_utc": "2026-12-03T01:24:29.804428Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 0.0,
+      "detail": "DV-2026-013 : ligne DEP-01 absente, ligne TUB-01 à 20 % absente, ligne MES-01 absente, ligne MO-01 à 20 % absente, ligne TUB-01 à 10 % absente, ligne MO-01 à 10 % absente, total 4316.00 € TTC au lieu de 5863.60 €"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.4,
+  "reussie": false,
+  "etapes": 33,
+  "jetons": {
+    "entree": 443280,
+    "entree_en_cache": 424587,
+    "sortie": 8222,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 10.076388935963006,
+  "duree_secondes": 146.54197147599916,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t37_chaudiere_et_radiateurs_r1.jsonl"
+}

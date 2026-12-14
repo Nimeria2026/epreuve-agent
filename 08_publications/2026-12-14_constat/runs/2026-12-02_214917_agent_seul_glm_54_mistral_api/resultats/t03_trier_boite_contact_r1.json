@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-02T21:53:23.513513Z",
+  "fin_utc": "2026-12-02T21:54:17.810434Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 25,
+  "jetons": {
+    "entree": 42519,
+    "entree_en_cache": 35392,
+    "sortie": 1471,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.021405080000000003,
+  "energie_wh": null,
+  "duree_secondes": 54.29691702899436,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r1.jsonl"
+}

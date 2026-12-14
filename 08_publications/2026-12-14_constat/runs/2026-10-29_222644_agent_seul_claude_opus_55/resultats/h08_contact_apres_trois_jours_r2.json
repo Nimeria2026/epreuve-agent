@@ -1,0 +1,92 @@
+{
+  "run": "2026-10-29_222644_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T23:42:24.718495Z",
+  "fin_utc": "2026-10-29T23:45:13.105193Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 9,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 102,
+  "jetons": {
+    "entree": 637979,
+    "entree_en_cache": 591467,
+    "sortie": 17556,
+    "entree_ecrite_en_cache": 46466,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.7019274,
+  "energie_wh": null,
+  "duree_secondes": 168.38669439899968,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h08_contact_apres_trois_jours_r2.jsonl"
+}

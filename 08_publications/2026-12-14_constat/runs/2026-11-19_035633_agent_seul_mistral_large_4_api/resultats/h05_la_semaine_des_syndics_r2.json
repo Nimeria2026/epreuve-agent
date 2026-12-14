@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-19_035633_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "h05_la_semaine_des_syndics",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-19T05:20:33.682710Z",
+  "fin_utc": "2026-11-19T05:23:47.741623Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 37,
+  "jetons": {
+    "entree": 134375,
+    "entree_en_cache": 104704,
+    "sortie": 7873,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.044632279999999996,
+  "energie_wh": null,
+  "duree_secondes": 194.05890974600334,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h05_la_semaine_des_syndics_r2.jsonl"
+}

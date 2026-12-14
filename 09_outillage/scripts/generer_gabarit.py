@@ -1,13 +1,13 @@
 """Génère la société gabarit depuis ses variables (cadrage des interventions, section 11 ;
 JOURNAL, entrée 312).
 
-Depuis 05_pme/societes/gabarit/variables.yaml, lu par ease.gabarit, le script écrit :
+Depuis 07_societes/gabarit/variables.yaml, lu par ease.gabarit, le script écrit :
 
-- l'état initial 05_pme/societes/gabarit/v1/ : entreprise/ (paramètres, organigramme, accès,
+- l'état initial 07_societes/gabarit/etats/v1/ : entreprise/ (paramètres, organigramme, accès,
   manuel), dossiers/ (le manuel et l'annuaire dans commun/, les fiches des clients et des
   fournisseurs, la comptabilité, le commercial, les dossiers du personnel) et messagerie/ ;
 - les compléments des dix tâches communes, complements/gb01_* à gb10_* ;
-- les dix tâches, 07_taches/public/gabarit/gb01_*.yaml à gb10_*.yaml, avec leur budget tiré du
+- les dix tâches, 07_societes/gabarit/taches/gb01_*.yaml à gb10_*.yaml, avec leur budget tiré du
   témoin parfait (ease.solutions_gabarit) ;
 - leurs contrôles graves et leur classement, dans gravite.yaml et classement.yaml du même dossier,
   en gardant ce qu'y ont ajouté les tâches du métier (gb11 et suivantes) et les durées déjà
@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
+from ease.chargement import dossier_complements, dossier_etat, dossier_societe
 from ease.classement import EN_TETE, ecrire_classement, lire_classement
 from ease.contrats.classement import Classement, FicheClassement, FicheRome
 from ease.gabarit import (
@@ -70,10 +71,10 @@ from ease.solutions_gabarit import solutions
 from ease.taches import budget_etapes
 
 RACINE = Path(__file__).resolve().parents[2]
-SOCIETE_REL = Path("05_pme") / "societes" / SOCIETE
-V1 = SOCIETE_REL / "v1"
-COMPLEMENTS = SOCIETE_REL / "complements"
-TACHES_REL = Path("07_taches") / "public" / SOCIETE
+SOCIETE_REL = dossier_societe(SOCIETE, RACINE).relative_to(RACINE)
+V1 = dossier_etat("v1", SOCIETE, RACINE).relative_to(RACINE)
+COMPLEMENTS = dossier_complements(SOCIETE, RACINE).relative_to(RACINE)
+TACHES_REL = Path("07_societes") / SOCIETE / "taches"
 GARDIEN_REL = Path("06_gardien") / "regles" / SOCIETE / "v1.yaml"
 VERSION_TACHE = 1
 COUT_MAX = 0.30

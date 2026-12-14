@@ -50,6 +50,10 @@ export interface FicheDeRun {
    * Le banc public sur lequel le candidat a été mesuré, hors de la PME (étape 7) ; null ou absent : un run de la PME. etat_pme porte alors la version et l'empreinte des données du banc.
    */
   banc_public?: BancPublic | null;
+  /**
+   * Les épreuves de synthèse d'un run d'épreuves (cadrage du moteur des séquences du 2026-10-31) ; leurs séquences et leurs bilans figurent dans jeu_taches. Null ou absent : un run de tâches.
+   */
+  jeu_epreuves?: JeuEpreuves | null;
 }
 /**
  * Version du code qui a produit le run.
@@ -280,4 +284,28 @@ export interface JetonsSimulateur {
    * Jetons de réflexion compris dans la sortie, tels que l'API les donne (completion_tokens_details.reasoning_tokens) ; « ? » s'ils manquent à une réponse.
    */
   dont_reflexion: number | Inconnu;
+}
+export interface JeuEpreuves {
+  /**
+   * @minItems 1
+   */
+  epreuves: [EpreuveDuJeu, ...EpreuveDuJeu[]];
+}
+/**
+ * Une épreuve du run : sa version, l'empreinte de son fichier, ses séquences, son bilan, et l'empreinte de chaque complément que ses arrivées peuvent poser.
+ */
+export interface EpreuveDuJeu {
+  identifiant: string;
+  version: number;
+  empreinte: Empreinte;
+  /**
+   * @minItems 2
+   */
+  sequences: [string, string, ...string[]];
+  bilan: string | null;
+  arrivees: ArriveeDuJeu[];
+}
+export interface ArriveeDuJeu {
+  nom: string;
+  empreinte: Empreinte;
 }

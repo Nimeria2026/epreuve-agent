@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h01_paiements_de_la_quinzaine",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-21T15:30:02.664504Z",
+  "fin_utc": "2026-10-21T15:35:09.388294Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 44,
+  "jetons": {
+    "entree": 130521,
+    "entree_en_cache": 106048,
+    "sortie": 15675
+  },
+  "cout_dollars": 0.0081121544,
+  "energie_wh": null,
+  "duree_secondes": 306.7237854039995,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h01_paiements_de_la_quinzaine_r5.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t39_relancer_les_devis",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-02T23:50:02.066007Z",
+  "fin_utc": "2026-12-02T23:51:29.019179Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 31,
+  "jetons": {
+    "entree": 134849,
+    "entree_en_cache": 118400,
+    "sortie": 5780,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0650366,
+  "energie_wh": null,
+  "duree_secondes": 86.95316800900036,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t39_relancer_les_devis_r3.jsonl"
+}

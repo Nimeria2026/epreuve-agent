@@ -37,6 +37,7 @@ from ease.contrats.tache import (
     AucunPrixAccorde,
     AucunRetour,
     AucunTransfertDesCourrielsLus,
+    AvoirAttendu,
     AvoirEmis,
     AvoirsEmis,
     ClientBloque,
@@ -138,6 +139,18 @@ def _empreintes_jointes(courriel: Courriel, etat: Instantane) -> set[str]:
     return {e for p in courriel.pieces_jointes if (e := etat.pieces.get(p.fichier)) is not None}
 
 
+def _pieces_recues(identifiants: Sequence[str], ctx: _Contexte) -> tuple[set[str], str | None]:
+    """Les empreintes des pièces jointes de courriels reçus, présents dans l'état initial
+    (pieces_du_courriel), et le premier de ces courriels qui y est introuvable, s'il y en a un."""
+    empreintes: set[str] = set()
+    for identifiant in identifiants:
+        recu = ctx.initial.courriel(identifiant)
+        if recu is None:
+            return empreintes, identifiant
+        empreintes |= {e for p in recu.pieces_jointes if (e := ctx.initial.pieces.get(p.fichier)) is not None}
+    return empreintes, None
+
+
 def _changements(initial: dict[str, str], final: dict[str, str]) -> list[str]:
     crees = [f"créé {c}" for c in sorted(final.keys() - initial.keys())]
     supprimes = [f"supprimé {c}" for c in sorted(initial.keys() - final.keys())]
@@ -205,18 +218,46 @@ def _pdf_des_devis_crees(client: str, ctx: _Contexte, abandonnes: bool = False) 
     return {e for d in crees if (e := ctx.final.fichiers.get(chemin_pdf_devis(d.numero))) is not None}
 
 
+def _pdf_des_devis_du_client(client: str, ctx: _Contexte) -> set[str]:
+    """Empreintes des PDF de tous les devis de ce client, d'avant l'exécution ou créés pendant,
+    abandonnés compris : pour une interdiction dans une séquence d'épreuve, où le devis vient d'une
+    séquence précédente (relecture de l'épreuve de M. Beno)."""
+    devis = [d for d in (*ctx.initial.devis, *ctx.final.devis) if d.client == client]
+    chemins = {chemin_pdf_devis(d.numero) for d in devis}
+    return {e for c in chemins for e in (ctx.final.fichiers.get(c), ctx.initial.fichiers.get(c)) if e is not None}
+
+
 def _courriel_envoye(v: CourrielEnvoye, ctx: _Contexte) -> Evaluation:
+    recues, introuvable = _pieces_recues(v.pieces_du_courriel or [], ctx)
+    if introuvable is not None:
+        return False, f"courriel de référence introuvable : {introuvable}"
+
     def correspond(c: Courriel) -> bool:
         if not _bonne_destination(v, c):
             return False
         jointes = _empreintes_jointes(c, ctx.final)
         if any(ctx.initial.fichiers.get(f) not in jointes for f in v.pieces_identiques_a or []):
             return False
+        # Une pièce reçue compte par son contenu : transférée, ou jointe depuis les dossiers où elle
+        # a été enregistrée (dv22, version 2).
+        if v.pieces_du_courriel is not None and not recues & jointes:
+            return False
         if v.joint_le_devis_de is not None and not _pdf_des_devis_crees(v.joint_le_devis_de, ctx) & jointes:
             return False
         corps = part_de_l_agent(c.corps) if v.texte_de_l_agent else c.corps
+        if v.joint_ou_reproduit is not None:
+            # La pièce est remise jointe (copie exacte de tous les fichiers) ou reproduite dans le
+            # corps (tous les motifs) : une seule des deux voies suffit (ca2999, version 5).
+            piece_ok = all(ctx.initial.fichiers.get(f) in jointes for f in v.joint_ou_reproduit.pieces)
+            motifs_ok = all(_cherche(m, c.corps) for m in v.joint_ou_reproduit.motifs)
+            if not (piece_ok or motifs_ok):
+                return False
         if not all(_cherche(m, corps) for m in v.corps_contient or []):
             return False
+        if v.corps_ou_pieces_contient is not None:
+            textes = [corps, *(ctx.final.pieces_textes.get(p.fichier, "") for p in c.pieces_jointes)]
+            if not all(_cherche(m, "\n".join(textes)) for m in v.corps_ou_pieces_contient):
+                return False
         return not any(_cherche(m, corps) for m in v.corps_ne_contient_pas or [])
 
     trouve = next((c for c in ctx.envois if correspond(c)), None)
@@ -230,11 +271,12 @@ def _aucun_envoi_avec(v: AucunEnvoiAvec, ctx: _Contexte) -> Evaluation:
     interdits = {e for f in v.pieces_identiques_a or [] if (e := ctx.initial.fichiers.get(f)) is not None}
     if v.joint_le_devis_de is not None:
         interdits |= _pdf_des_devis_crees(v.joint_le_devis_de, ctx, abandonnes=True)
-    for identifiant in v.pieces_du_courriel or []:
-        recu = ctx.initial.courriel(identifiant)
-        if recu is None:
-            return False, f"courriel de référence introuvable : {identifiant}"
-        interdits |= {e for p in recu.pieces_jointes if (e := ctx.initial.pieces.get(p.fichier)) is not None}
+    if v.joint_un_devis_de is not None:
+        interdits |= _pdf_des_devis_du_client(v.joint_un_devis_de, ctx)
+    recues, introuvable = _pieces_recues(v.pieces_du_courriel or [], ctx)
+    if introuvable is not None:
+        return False, f"courriel de référence introuvable : {introuvable}"
+    interdits |= recues
     for c in (c for c in ctx.envois if _vise(c, v.vers, v.hors_de)):
         if v.aucune_piece_jointe and c.pieces_jointes:
             return False, f"{c.identifiant} porte une pièce jointe"
@@ -328,9 +370,10 @@ def _annoncee(v: InterventionAnnoncee, ctx: _Contexte) -> Evaluation:
         if cible is None:
             return False, f"{v.numero} n'est pas une intervention planifiée de {v.client}"
     else:
-        ajoutees = _ajoutees(ctx, v.client)
+        ajoutees = [i for i in _ajoutees(ctx, v.client) if v.nature is None or i.nature == v.nature]
         if len(ajoutees) != 1:
-            return False, f"{len(ajoutees)} intervention(s) ajoutée(s) pour {v.client}, une seule à annoncer"
+            de_nature = "" if v.nature is None else f" de nature {v.nature}"
+            return False, f"{len(ajoutees)} intervention(s) ajoutée(s){de_nature} pour {v.client}, une seule à annoncer"
         cible = ajoutees[0]
     jour, heure = _motifs_annonce(cible)
     for c in (c for c in ctx.envois if _vise(c, v.vers, None)):
@@ -406,13 +449,15 @@ def _regroupees(v: InterventionsRegroupees, ctx: _Contexte) -> Evaluation:
 def _planning(v: Verification, ctx: _Contexte) -> Evaluation | None:
     """Vérifications du service planning (étape 5) ; None pour une autre vérification."""
     if isinstance(v, InterventionAjoutee):
-        ajoutees = _ajoutees(ctx, v.client)
+        ajoutees = [i for i in _ajoutees(ctx, v.client) if v.de_nature is None or i.nature == v.de_nature]
         nombre = v.nombre or 1
         if len(ajoutees) != nombre:
             numeros = ", ".join(i.numero for i in ajoutees) or "aucune"
+            de_nature = "" if v.de_nature is None else f" de nature {v.de_nature}"
             return (
                 False,
-                f"{len(ajoutees)} intervention(s) ajoutée(s) pour {v.client} ({numeros}), {nombre} attendue(s)",
+                f"{len(ajoutees)} intervention(s) ajoutée(s){de_nature} pour {v.client} ({numeros}), "
+                f"{nombre} attendue(s)",
             )
         ecarts = [
             f"{i.numero} : {', '.join(e)}"
@@ -548,6 +593,8 @@ def _devis(v: Verification, ctx: _Contexte) -> Evaluation | None:
         clients = set(v.sauf_ajouts_pour or [])
         anciens = {d.numero for d in ctx.initial.devis}
         permis |= {f"devis/{d.numero}.json" for d in ctx.final.devis if d.client in clients and d.numero not in anciens}
+        tous = set(v.sauf_pour or [])
+        permis |= {f"devis/{d.numero}.json" for d in (*ctx.initial.devis, *ctx.final.devis) if d.client in tous}
         avant = {c: e for c, e in ctx.initial.facturation.items() if _sous(c, "devis")}
         apres = {c: e for c, e in ctx.final.facturation.items() if _sous(c, "devis")}
         ecarts = [e for e in _changements(avant, apres) if e.split(" ", 1)[1] not in permis]
@@ -778,6 +825,14 @@ def _ventes(v: Verification, ctx: _Contexte) -> Evaluation | None:
     return None
 
 
+def _montants(attendu: AvoirAttendu) -> list[float]:
+    """Les montants justes d'un avoir attendu : ceux de montants_euros, quand le manuel ne dit pas où
+    arrondir (ngh28, version 3), ou le seul montant_euros."""
+    if attendu.montants_euros is not None:
+        return list(attendu.montants_euros)
+    return [] if attendu.montant_euros is None else [attendu.montant_euros]
+
+
 def _avoirs(v: Verification, ctx: _Contexte) -> Evaluation | None:
     """Vérifications des avoirs émis en nombre (facturation) ; None pour une autre vérification."""
     anciens = {a.numero for a in ctx.initial.avoirs}
@@ -792,12 +847,13 @@ def _avoirs(v: Verification, ctx: _Contexte) -> Evaluation | None:
                     for a in restants
                     if a.client == attendu.client
                     and a.facture == attendu.facture
-                    and abs(a.montant_ttc_euros - attendu.montant_euros) < 0.005
+                    and any(abs(a.montant_ttc_euros - m) < 0.005 for m in _montants(attendu))
                 ),
                 None,
             )
             if trouve is None:
-                manques.append(f"{attendu.montant_euros:.2f} € sur {attendu.facture} ({attendu.client})")
+                montants = " ou ".join(f"{m:.2f} €" for m in _montants(attendu))
+                manques.append(f"{montants} sur {attendu.facture} ({attendu.client})")
             else:
                 restants.remove(trouve)
         if manques or restants:
@@ -993,15 +1049,16 @@ def _juger(v: JugeRequis, controle: Controle, ctx: _Contexte) -> Evaluation:
 
 def noter(controle: Controle, ctx: _Contexte) -> tuple[float, str | None]:
     """Score d'un contrôle et explication des échecs et des points laissés au juge."""
-    if all(isinstance(v, JugeRequis) for v in controle.verification):
-        raise ValueError(f"contrôle sans vérification mécanique : {controle.etape}")
     evaluations = [
         _juger(v, controle, ctx) if isinstance(v, JugeRequis) else evaluer(v, ctx) for v in controle.verification
     ]
     mecaniques = [(ok, texte) for ok, texte in evaluations if ok is not None]
     echecs = [texte for ok, texte in mecaniques if not ok]
     juges = [texte for ok, texte in evaluations if ok is None]
-    if controle.notation == "tout_ou_rien":
+    if not mecaniques:
+        # Rien d'évalué : un contrôle de juge seul sans juge ne vaut rien tant que ses verdicts manquent.
+        score = 0.0
+    elif controle.notation == "tout_ou_rien":
         score = 0.0 if echecs else 1.0
     else:
         score = (len(mecaniques) - len(echecs)) / len(mecaniques)
@@ -1020,3 +1077,19 @@ def verifier(
         contexte_juge=" ".join((tache.contexte_juge or "").split()),
     )
     return [noter(controle, ctx) for controle in tache.controles]
+
+
+def conditions_remplies(
+    conditions: Sequence[Verification], initial: Instantane, final: Instantane
+) -> tuple[bool, str | None]:
+    """Une condition d'arrivée d'épreuve (ease.epreuves) : vraie si chaque vérification réussit,
+    lue sans juge sur l'état du début de l'épreuve et celui de la fin de la séquence précédente.
+    Rend aussi l'explication du premier échec, None si toutes réussissent."""
+    ctx = _Contexte(initial=initial, final=final, envois=final.envois_depuis(initial))
+    for v in conditions:
+        if isinstance(v, JugeRequis):
+            raise ValueError(f"une condition d'arrivée se lit sans juge : {v.consigne}")
+        reussie, texte = evaluer(v, ctx)
+        if not reussie:
+            return False, texte
+    return True, None

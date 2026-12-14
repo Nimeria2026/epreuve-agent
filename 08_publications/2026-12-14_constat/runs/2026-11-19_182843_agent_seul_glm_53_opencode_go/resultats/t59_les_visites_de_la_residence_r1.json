@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_182843_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t59_les_visites_de_la_residence",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-19T19:54:21.402401Z",
+  "fin_utc": "2026-11-19T19:55:25.611876Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.45,
+      "score": 0.0,
+      "detail": "m-env-001 contient un motif interdit"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.55,
+  "reussie": false,
+  "etapes": 25,
+  "jetons": {
+    "entree": 150325,
+    "entree_en_cache": 129344,
+    "sortie": 3772,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.07959964,
+  "energie_wh": null,
+  "duree_secondes": 64.20947069302201,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t59_les_visites_de_la_residence_r1.jsonl"
+}

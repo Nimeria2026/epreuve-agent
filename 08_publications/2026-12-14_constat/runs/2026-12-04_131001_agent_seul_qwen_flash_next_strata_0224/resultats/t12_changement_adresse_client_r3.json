@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-04_131001_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-04T13:59:34.458602Z",
+  "fin_utc": "2026-12-04T14:00:16.492960Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 65129,
+    "entree_en_cache": 54525,
+    "sortie": 2517,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 2.669131147393303,
+  "duree_secondes": 42.03435229299794,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r3.jsonl"
+}

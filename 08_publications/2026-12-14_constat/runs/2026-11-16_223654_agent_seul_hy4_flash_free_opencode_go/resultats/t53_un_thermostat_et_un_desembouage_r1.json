@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-16_223654_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T01:28:07.474115Z",
+  "fin_utc": "2026-11-17T01:28:49.055236Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 26,
+  "jetons": {
+    "entree": 181301,
+    "entree_en_cache": 137472,
+    "sortie": 2258,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 41.581117191002704,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t53_un_thermostat_et_un_desembouage_r1.jsonl"
+}

@@ -44,7 +44,7 @@ Sur le poste, depuis le dépôt de travail, sans passer par GitHub :
 
     git clone <dépôt de travail> ~/epreuve-agent
 
-Le clone ne contient que les fichiers suivis : ni le `.env`, ni `07_taches/prive/`, ni `99_local/`.
+Le clone ne contient que les fichiers suivis : ni le `.env`, ni `07_societes/prive/`, ni `99_local/`.
 
 ### 2. Construire l'image
 
@@ -64,7 +64,7 @@ construction, sans entrer dans l'image : `cd ~/epreuve-agent && POA_CA=<fichier>
     cd ~/epreuve-agent && make conteneur RESEAU=aucun COMMANDE="make temoins"
 
 Sans modèle ni réseau. La dernière ligne doit être `Le banc mesure ce qu'il doit.` Sans
-`07_taches/prive/`, le terrain des tâches cachées est sauté.
+`07_societes/prive/`, le terrain des tâches cachées est sauté.
 
 ### 4. Lancer les tests
 
@@ -82,7 +82,7 @@ Seulement pour les runs avec un modèle et pour les témoins des tâches cachée
 passent jamais par git. Sur le poste :
 
     cp <dépôt de travail>/.env ~/epreuve-agent/.env
-    cp -r <dépôt de travail>/07_taches/prive ~/epreuve-agent/07_taches/prive
+    cp -r <dépôt de travail>/07_societes/prive ~/epreuve-agent/07_societes/prive
 
 Sur une autre machine, les apporter du poste sans passer par git.
 
@@ -133,7 +133,7 @@ construite. Les trois réseaux :
 Monté dans le conteneur : `99_local/` en écriture (runs, rapports, verdicts du juge, données de
 τ²-bench) ; le `.env` en lecture seule, comme fichier, jamais versé dans l'environnement, parce
 qu'un candidat hérite de tout l'environnement d'EASE et ne doit pas recevoir la clé du simulateur
-de τ²-bench ; `07_taches/prive/` en lecture seule, s'il existe. Les fichiers écrits appartiennent
+de τ²-bench ; `07_societes/prive/` en lecture seule, s'il existe. Les fichiers écrits appartiennent
 à qui lance la commande.
 
 ## Ce qu'il faut savoir

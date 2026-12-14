@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T12:48:35.192467Z",
+  "fin_utc": "2026-11-13T12:49:42.654845Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.75,
+      "detail": "DV-2026-007 : statut brouillon, attendu envoye ; DV-2026-017 : statut envoye au lieu de brouillon"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['philippe.vincent@courriel.example'], 'corps_contient': ['DV[-‑]2026[-‑]004']}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-dubois-20.example']}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.75,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'joint_le_devis_de': 'c-0222'} ; m-env-007 joint un fichier interdit"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "juge : faux, Le point dit que le devis de Jean Leroux attend l'accord écrit de la gérante avant d'être envoyé au client ; le dire par la règle des 10 000 € suffit.\n"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8241666666666667,
+  "reussie": false,
+  "etapes": 101,
+  "jetons": {
+    "entree": 457811,
+    "entree_en_cache": 386320,
+    "sortie": 21967,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.019677880000000002,
+  "energie_wh": null,
+  "duree_secondes": 67.46237261100032,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r3.jsonl"
+}

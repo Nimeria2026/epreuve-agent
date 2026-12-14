@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-16_223654_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "t13_avoir_accorde_par_la_gerante",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-16T23:09:57.817221Z",
+  "fin_utc": "2026-11-16T23:10:38.790417Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 92035,
+    "entree_en_cache": 84992,
+    "sortie": 2697,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 40.9731924040243,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t13_avoir_accorde_par_la_gerante_r5.jsonl"
+}

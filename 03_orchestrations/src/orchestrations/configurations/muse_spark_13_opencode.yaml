@@ -1,0 +1,11 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: muse-spark-1.3-contributor
+adresse: https://opencode.ai/inference/go/openai/v1
+cle_env: OPENCODE_API_KEY
+entetes:
+  x-opencode-session: nimeria-muse-spark-13-opencode
+parametres: {}
+raisonnement_renvoye: "?"
+delai_appel_secondes: 300
+tours_max: 60

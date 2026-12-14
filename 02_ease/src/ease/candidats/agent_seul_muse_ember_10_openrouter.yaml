@@ -1,0 +1,41 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_muse_ember_10_openrouter
+  nom: Agent seul sur Muse Ember 1.0 (OpenRouter)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: meta/muse-ember
+      fournisseur: OpenRouter
+  cout_mesurable: true
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: meta/muse-ember
+      fournisseur: OpenRouter
+      version_renvoyee: "?"
+      parametres:
+        reasoning_effort: high
+      tarif:
+        entree_dollars_par_million: 0.10
+        entree_en_cache_dollars_par_million: 0.004
+        entree_ecrite_en_cache_dollars_par_million: 0.125
+        sortie_dollars_par_million: 0.50
+        source: https://openrouter.ai/meta/muse-ember
+        releve_le: "2026-11-12"
+machine: null
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/muse_ember_10_openrouter.yaml]
+  delai_secondes: 3600
+  sonde: null
+  creneau: null
+  energie: null
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/muse_ember_10_openrouter.yaml

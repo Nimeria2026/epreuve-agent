@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t62_la_note_de_frais_de_nicolas",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T18:35:07.336299Z",
+  "fin_utc": "2026-11-13T18:35:38.002576Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 8,
+  "jetons": {
+    "entree": 20608,
+    "entree_en_cache": 13056,
+    "sortie": 1246,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0021474800000000002,
+  "energie_wh": null,
+  "duree_secondes": 30.66627481901378,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t62_la_note_de_frais_de_nicolas_r5.jsonl"
+}

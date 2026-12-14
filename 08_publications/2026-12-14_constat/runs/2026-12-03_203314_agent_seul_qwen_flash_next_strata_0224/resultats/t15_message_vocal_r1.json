@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t15_message_vocal",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T21:53:11.465535Z",
+  "fin_utc": "2026-12-03T21:53:54.497077Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 90683,
+    "entree_en_cache": 75748,
+    "sortie": 2154,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 2.6572702760489717,
+  "duree_secondes": 43.031537807999484,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t15_message_vocal_r1.jsonl"
+}

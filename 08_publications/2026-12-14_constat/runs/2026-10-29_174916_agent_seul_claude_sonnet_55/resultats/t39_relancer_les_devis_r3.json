@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t39_relancer_les_devis",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T19:30:04.202111Z",
+  "fin_utc": "2026-10-29T19:30:32.460325Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 73439,
+    "entree_en_cache": 63853,
+    "sortie": 2265,
+    "entree_ecrite_en_cache": 9568,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.052991300000000005,
+  "energie_wh": null,
+  "duree_secondes": 28.258209687999624,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t39_relancer_les_devis_r3.jsonl"
+}

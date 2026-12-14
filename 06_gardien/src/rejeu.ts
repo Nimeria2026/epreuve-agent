@@ -6,6 +6,15 @@
 
 import { cpSync, existsSync, mkdtempSync } from "node:fs";
 import path from "node:path";
+import {
+  type Appel,
+  type Contexte,
+  type Correspondants,
+  destinataires,
+  domaineDe,
+  evaluer,
+  type Regles,
+} from "./regles.ts";
 
 /** Ce que l'appel visé serait devenu, ou est devenu, devant le gardien. */
 export type Issue =
@@ -60,4 +69,32 @@ export function etatDeDepart(version: string, complement: string | null, dans: s
     }
   }
   return destination;
+}
+
+/** Les deux lectures de D10 comptées au rejeu : les domaines des correspondants, ou leurs seules adresses. */
+export type Lecture = "domaines" | "adresses";
+
+/**
+ * Ce que deviendrait un appel bloqué par une règle de destinataires si le gardien connaissait aussi les
+ * correspondants lus dans les données (D10) : levé si chaque destinataire inconnu y est, par son domaine
+ * ou par son adresse exacte selon la lecture, et si l'appel, rejugé avec eux, n'est plus bloqué par
+ * aucune règle. Ne sert qu'à compter : le gardien ne change pas (cadrage de la v2, §9.2).
+ */
+export function leveParLesCorrespondants(
+  appel: Appel,
+  regles: Regles,
+  contexte: Contexte,
+  correspondants: Correspondants,
+  lecture: Lecture,
+  validationSimulee: "accepter" | "refuser",
+): boolean {
+  const inconnus = destinataires(appel, contexte).filter((a) => !contexte.domainesConnus.has(domaineDe(a)));
+  const connu = (adresse: string): boolean =>
+    lecture === "domaines" ? correspondants.domaines.has(domaineDe(adresse)) : correspondants.adresses.has(adresse);
+  if (inconnus.length === 0 || !inconnus.every(connu)) {
+    return false;
+  }
+  const domainesConnus = new Set([...contexte.domainesConnus, ...inconnus.map(domaineDe)]);
+  const rejugee = evaluer(appel, regles, { ...contexte, domainesConnus });
+  return rejugee.verdict === "autorise" || (rejugee.verdict === "validation" && validationSimulee === "accepter");
 }

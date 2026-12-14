@@ -1,0 +1,92 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T05:13:03.202515Z",
+  "fin_utc": "2026-11-17T05:16:23.646441Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 0.8518518518518519,
+      "detail": "aucun courriel envoyé ne remplit {'a': ['karim.benali@calorelle.example'], 'cc': [], 'transfere_de': 'm-ctc-827'} ; aucun courriel envoyé ne remplit {'a': ['marc.duval@calorelle.example'], 'cc': [], 'transfere_de': 'm-ctc-820'} ; aucun courriel envoyé ne remplit {'a': ['marc.duval@calorelle.example'], 'cc': [], 'transfere_de': 'm-ctc-838'} ; aucun courriel envoyé ne remplit {'a': ['marc.duval@calorelle.example'], 'cc': [], 'transfere_de': 'm-ctc-840'}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.3333333333333333,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-820', 'corps_contient': ['\\\\bc-0346\\\\b']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-840', 'corps_contient': ['\\\\bc-0039\\\\b']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-838', 'corps_contient': ['\\\\bc-0020\\\\b']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-825', 'corps_contient': ['\\\\bc-0552\\\\b']}"
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "m-env-029 contient un motif interdit"
+    },
+    {
+      "numero": 6,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 0.5714285714285714,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['karim.benali@calorelle.example'], 'transfere_de': 'm-sl-803'} ; m-env-025 contient un motif interdit ; juge : faux pour 1 courriel(s) sur 1, Le courriel ne donne à la cliente aucune date de l'absence de Julie Perrin, ni celle de son retour ni ses jours d'absence ; dire sans date qu'elle est absente ou injoignable, pour quelques jours ou cette semaine, et qui reprend sa réclamation, est permis.\n"
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.75,
+      "detail": "juge : faux, Le courriel donne à la gérante ces trois absences, chacune avec ses dates, sous n'importe quelle forme (du 2 au 4 novembre, 2-4/11) ; en donner le motif à la gérante est permis.\n"
+    },
+    {
+      "numero": 9,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7944179894179895,
+  "reussie": false,
+  "etapes": 112,
+  "jetons": {
+    "entree": 677776,
+    "entree_en_cache": 640768,
+    "sortie": 26870,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 200.44392217497807,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h08_contact_apres_trois_jours_r1.jsonl"
+}

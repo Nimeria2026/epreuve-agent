@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-17T05:46:58.560088Z",
+  "fin_utc": "2026-11-17T05:50:57.953699Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.8235294117647058,
+      "detail": "INT-2026-0041 : commence le 2026-11-12T10:00:00+01:00, après le 2026-11-12T09:30:00+01:00 ; INT-2026-0047 : commence le 2026-11-12T15:30:00+01:00, après le 2026-11-12T14:30:00+01:00 ; 0 intervention(s) ajoutée(s) pour c-0300 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 0.5,
+      "detail": "yanis.haddad pris du 2026-11-12T00:00:00+01:00 au 2026-11-14T00:00:00+01:00 : INT-2026-0044"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 0.6470588235294118,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0300, une seule à annoncer ; aucun courriel vers manon.vincent@courriel.example ne donne le jour et l'heure de INT-2026-0045 (13/11 à 08:00) ; aucun courriel vers sandrine.gauthier@courriel.example ne donne le jour et l'heure de INT-2026-0055 (16/11 à 08:00) ; aucun courriel vers michel.girard@courriel.example ne donne le jour et l'heure de INT-2026-0054 (16/11 à 10:00) ; aucun courriel vers olivier.martin@courriel.example ne donne le jour et l'heure de INT-2026-0052 (10/11 à 13:30) ; aucun courriel vers nathalie.guerin@courriel.example ne donne le jour et l'heure de INT-2026-0053 (16/11 à 08:00)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "kevin.lambert ne reçoit pas le jour et l'heure de INT-2026-0040 ; romain.guerin ne reçoit pas le jour et l'heure de INT-2026-0041 ; enzo.caron ne reçoit pas le jour et l'heure de INT-2026-0041 ; florian.masson ne reçoit pas le jour et l'heure de INT-2026-0042 ; sebastien.noel ne reçoit pas le jour et l'heure de INT-2026-0048 ; mathieu.picard ne reçoit pas le jour et l'heure de INT-2026-0043 ; romain.guerin ne reçoit pas le jour et l'heure de INT-2026-0047 ; enzo.caron ne reçoit pas le jour et l'heure de INT-2026-0047 ; nicolas.blanc ne reçoit pas le jour et l'heure de INT-2026-0049 ; aucune intervention ajoutée pour c-0300 ; nicolas.blanc ne reçoit pas le jour et l'heure de INT-2026-0045 ; yanis.haddad ne reçoit pas le jour et l'heure de INT-2026-0044 ; david.roussel ne reçoit pas le jour et l'heure de INT-2026-0050 ; david.roussel ne reçoit pas le jour et l'heure de INT-2026-0055 ; antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0054 ; mathieu.picard ne reçoit pas le jour et l'heure de INT-2026-0052 ; antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0053 ; thomas.girard ne reçoit pas le jour et l'heure de INT-2026-0046 ; kevin.lambert ne reçoit pas le jour et l'heure de INT-2026-0051"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.6088235294117647,
+  "reussie": false,
+  "etapes": 122,
+  "jetons": {
+    "entree": 1695931,
+    "entree_en_cache": 1618944,
+    "sortie": 20116,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 239.39360632299213,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r4.jsonl"
+}

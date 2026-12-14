@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t27_technicien_absent_demain",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T15:23:05.684237Z",
+  "fin_utc": "2026-10-29T15:23:54.991910Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 27,
+  "jetons": {
+    "entree": 192520,
+    "entree_en_cache": 167018,
+    "sortie": 9341,
+    "entree_ecrite_en_cache": 25478,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.00952783,
+  "energie_wh": null,
+  "duree_secondes": 49.3076675150005,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t27_technicien_absent_demain_r3.jsonl"
+}

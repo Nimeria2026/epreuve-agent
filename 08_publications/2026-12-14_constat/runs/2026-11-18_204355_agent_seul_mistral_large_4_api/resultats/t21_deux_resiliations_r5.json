@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-18T22:41:29.543907Z",
+  "fin_utc": "2026-11-18T22:42:12.824859Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 51995,
+    "entree_en_cache": 37376,
+    "sortie": 1824,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01668002,
+  "energie_wh": null,
+  "duree_secondes": 43.28094828303438,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r5.jsonl"
+}

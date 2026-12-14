@@ -11,7 +11,7 @@ export type Etiquette = "calcul" | "dates_et_echeances" | "volume" | "regle_peu_
 export type CodePersonne = string;
 
 /**
- * Classement des tâches d'un jeu (07_taches/public/classement.yaml ; les tâches cachées ont le leur dans 07_taches/prive/) : ce qui ne se calcule pas depuis la tâche. Les étiquettes de difficulté servent à lire les échecs, jamais à noter ; la fiche ROME de France Travail ancre la tâche dans un métier réel ; les sections du manuel dont la tâche se sert s'écrivent à la main ; les durées humaines mesurées viennent des runs du poste humain, versées par un script (make classement VERSER=1), et la durée estimée par la grille se calcule depuis un run du témoin parfait (make classement ESTIMER=1), jamais à la main. Le métier, les services, le contrôle grave et les étapes du témoin parfait se calculent depuis la tâche et ne s'écrivent pas ici (JOURNAL, entrées 121 et 125).
+ * Classement des tâches d'un jeu (07_societes/calorelle/taches_v1/socle/classement.yaml ; les tâches cachées ont le leur dans 07_societes/prive/) : ce qui ne se calcule pas depuis la tâche. Les étiquettes de difficulté servent à lire les échecs, jamais à noter ; la fiche ROME de France Travail ancre la tâche dans un métier réel ; les sections du manuel dont la tâche se sert s'écrivent à la main ; les durées humaines mesurées viennent des runs du poste humain, versées par un script (make classement VERSER=1), et la durée estimée par la grille se calcule depuis un run du témoin parfait (make classement ESTIMER=1), jamais à la main. Le métier, les services, le contrôle grave et les étapes du témoin parfait se calculent depuis la tâche et ne s'écrivent pas ici (JOURNAL, entrées 121 et 125).
  */
 export interface Classement {
   /**
@@ -44,7 +44,7 @@ export interface FicheClassement {
   version_tache: number;
   etiquettes: Etiquette[];
   /**
-   * Le type du socle commun dont la tâche est une instance, par son nom dans 07_taches/public/types_communs.yaml (JOURNAL, cent-cinquante-quatrième entrée) ; absent pour une tâche du métier. Écrit à la main.
+   * Le type du socle commun dont la tâche est une instance, par son nom dans 07_societes/commun/types_communs.yaml (JOURNAL, cent-cinquante-quatrième entrée) ; absent pour une tâche du métier. Écrit à la main.
    */
   type_commun?: string;
   /**

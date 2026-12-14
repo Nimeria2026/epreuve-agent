@@ -1,11 +1,12 @@
 """Le poste de mesure : une seconde copie de travail du dépôt, figée sur un commit, d'où se lancent
-les runs (décision d'Alexandre, JOURNAL, entrée 108). Deux postes, et nul autre : api et local, dans
-<dépôt>_postes/ à côté du dossier de travail (cadrage du dépôt public et de l'organisation, section
-10 ; JOURNAL, entrée 285) ; ease.poste tient la même liste et refuse un run lancé d'ailleurs.
+les runs (décision d'Alexandre, JOURNAL, entrée 108). Trois postes, et nul autre : 1, 2 et 3, dans
+13_postes/ du dossier de travail, hors git (ADR 0020 ; avant lui, api et local dans <dépôt>_postes/, à
+côté) ; ease.poste tient la même liste et refuse un run lancé d'ailleurs.
 
-    make poste-mesure POSTE=api|local [COMMIT=HEAD]
+    make poste-mesure POSTE=1|2|3 [COMMIT=HEAD]
 
-La copie est un worktree git du dépôt, à côté du dossier de travail. Elle a son propre `.venv` et
+La copie est un worktree git du dépôt, rangé dans 13_postes/, que git, la garde et ruff
+ignorent. Elle a son propre `.venv` et
 ses propres `node_modules`, et reprend par des liens le `.env`, le `99_local/` et les tâches
 cachées du dossier de travail : les runs écrivent au même endroit, le rapport les trouve, et le
 verrou de chaque candidat reste commun. Pendant un run lancé depuis la copie, on travaille,
@@ -25,15 +26,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-POSTES = ("api", "local")
+POSTES = ("1", "2", "3")
 """Les postes de mesure, ceux de ease.poste.POSTES."""
 
-LIENS = (".env", "99_local", "07_taches/prive")
+DOSSIER_POSTES = "13_postes"
+"""Le dossier des postes dans le dossier de travail, celui d'ease.poste.DOSSIER_POSTES."""
+
+PRIVE = "07_societes/prive"
+"""Le dossier des tâches cachées, celui d'ease.chargement.dossier_prive (ADR 0019, commit 10) : ce script
+n'importe pas ease, test_poste_de_mesure.py vérifie qu'ils disent le même."""
+
+LIENS = (".env", "99_local", PRIVE)
 """Ce que la copie reprend du dossier de travail, par un lien, quand il existe."""
 
-EXCLUS = ("/99_local", "/07_taches/prive")
+EXCLUS = ("/99_local", f"/{PRIVE}", "/07_taches/prive", f"/{DOSSIER_POSTES}")
 """Les liens que git doit ignorer : le .gitignore ne vise que des dossiers (« 99_local/ »), et un
-lien n'en est pas un pour lui."""
+lien n'en est pas un pour lui. L'ancien chemin des tâches cachées reste exclu, en verrou, tant que le
+dossier n'a pas bougé dans l'atelier."""
 
 
 class PosteImpossible(Exception):
@@ -94,11 +103,12 @@ def _exclure(principal: Path) -> None:
 
 def preparer(principal: Path, dossier: Path, commit: str, installer: bool = True) -> str:
     """Crée la copie de mesure ou la place sur le commit, pose les liens, installe ; rend le commit."""
-    # Chemin normalisé : « ../<dépôt>_confirmation », donné depuis le dossier de travail, est à côté de
-    # lui, pas dedans, même si le chemin brut passe par le dossier de travail (JOURNAL, entrée 111).
+    # Chemin normalisé : un poste n'a sa place que dans 13_postes/ du dossier de travail (ADR 0020).
     dossier = dossier.resolve()
-    if dossier == principal or principal in dossier.parents:
-        raise PosteImpossible(f"la copie de mesure doit être hors du dossier de travail : {dossier}")
+    if dossier.parent != (principal / DOSSIER_POSTES).resolve() or dossier.name not in POSTES:
+        raise PosteImpossible(
+            f"un poste de mesure se range dans {principal / DOSSIER_POSTES}/, sous le nom 1, 2 ou 3 : {dossier}"
+        )
     complet = git("rev-parse", "--verify", f"{commit}^{{commit}}", dans=principal)
     _exclure(principal)
     if not dossier.exists():
@@ -129,12 +139,12 @@ def preparer(principal: Path, dossier: Path, commit: str, installer: bool = True
 
 def main(arguments: list[str] | None = None) -> int:
     analyse = argparse.ArgumentParser(prog="poste_de_mesure.py", description="Prépare le poste de mesure.")
-    analyse.add_argument("--poste", choices=POSTES, required=True, help="api : modèles par API ; local : la carte")
+    analyse.add_argument("--poste", choices=POSTES, required=True, help="1, 2 ou 3, sans rôle attaché")
     analyse.add_argument("--commit", default="HEAD", help="commit à mesurer (HEAD du dossier de travail par défaut)")
     options = analyse.parse_args(arguments)
     try:
         principal = dossier_principal(Path.cwd())
-        dossier = principal.parent / f"{principal.name}_postes" / options.poste
+        dossier = principal / DOSSIER_POSTES / options.poste
         complet = preparer(principal, dossier, options.commit)
     except (PosteImpossible, subprocess.CalledProcessError) as erreur:
         print(f"Poste de mesure non préparé : {erreur}", file=sys.stderr)

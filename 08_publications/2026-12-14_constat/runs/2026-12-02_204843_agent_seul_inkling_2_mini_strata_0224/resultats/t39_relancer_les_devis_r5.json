@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t39_relancer_les_devis",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-03T01:51:06.539721Z",
+  "fin_utc": "2026-12-03T01:52:57.580669Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 27,
+  "jetons": {
+    "entree": 157426,
+    "entree_en_cache": 140781,
+    "sortie": 6237,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 7.589493038822406,
+  "duree_secondes": 111.0409429670035,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t39_relancer_les_devis_r5.jsonl"
+}

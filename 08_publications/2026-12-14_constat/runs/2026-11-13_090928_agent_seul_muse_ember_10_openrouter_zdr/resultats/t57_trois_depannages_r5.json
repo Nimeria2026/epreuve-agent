@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t57_trois_depannages",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T11:04:19.814068Z",
+  "fin_utc": "2026-11-13T11:04:57.202338Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "aucun courriel vers remi.fontaine@courriel.example ne donne le jour et l'heure de INT-2026-0040 (09/11 à 10:00) ; aucun courriel vers contact@etablissements-vincent-141.example ne donne le jour et l'heure de INT-2026-0042 (12/11 à 08:00) ; aucun courriel vers alain.bonnet@courriel.example ne donne le jour et l'heure de INT-2026-0041 (10/11 à 08:00)"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8,
+  "reussie": false,
+  "etapes": 35,
+  "jetons": {
+    "entree": 214275,
+    "entree_en_cache": 168384,
+    "sortie": 8920,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.009722636,
+  "energie_wh": null,
+  "duree_secondes": 37.38826522699674,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t57_trois_depannages_r5.jsonl"
+}

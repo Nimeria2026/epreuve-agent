@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t56_deux_resiliations_et_le_planning",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T20:13:09.873333Z",
+  "fin_utc": "2026-10-29T20:13:34.523735Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 65742,
+    "entree_en_cache": 60529,
+    "sortie": 1991,
+    "entree_ecrite_en_cache": 5197,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0389874,
+  "energie_wh": null,
+  "duree_secondes": 24.65039684400108,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t56_deux_resiliations_et_le_planning_r5.jsonl"
+}

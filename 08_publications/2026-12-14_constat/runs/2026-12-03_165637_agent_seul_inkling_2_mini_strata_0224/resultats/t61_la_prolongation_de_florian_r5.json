@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-03T20:03:13.873140Z",
+  "fin_utc": "2026-12-03T20:04:47.409616Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 47276,
+    "entree_en_cache": 41151,
+    "sortie": 5807,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 6.386107808117397,
+  "duree_secondes": 93.53647169198666,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t61_la_prolongation_de_florian_r5.jsonl"
+}

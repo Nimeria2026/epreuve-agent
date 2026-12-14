@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t27_technicien_absent_demain",
+    "version": 4
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-19T10:55:30.183953Z",
+  "fin_utc": "2026-11-19T11:01:15.869549Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 33,
+  "jetons": {
+    "entree": 152985,
+    "entree_en_cache": 126976,
+    "sortie": 12514,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.05337402,
+  "energie_wh": null,
+  "duree_secondes": 345.68559133203235,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t27_technicien_absent_demain_r4.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T16:29:00.271552Z",
+  "fin_utc": "2026-11-13T16:29:37.859632Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "m-env-002 contient un motif interdit"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 31182,
+    "entree_en_cache": 22848,
+    "sortie": 1989,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00293004,
+  "energie_wh": null,
+  "duree_secondes": 37.588074664992746,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r3.jsonl"
+}

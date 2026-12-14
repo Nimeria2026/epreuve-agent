@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T12:11:40.208033Z",
+  "fin_utc": "2026-12-05T12:15:55.766263Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8181818181818182,
+      "detail": "aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0049 (17/11 à 08:00) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0050 (17/11 à 13:30)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9636363636363636,
+  "reussie": false,
+  "etapes": 81,
+  "jetons": {
+    "entree": 1693255,
+    "entree_en_cache": 1635122,
+    "sortie": 48243,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 17.48695379558224,
+  "duree_secondes": 255.5582263339893,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r5.jsonl"
+}

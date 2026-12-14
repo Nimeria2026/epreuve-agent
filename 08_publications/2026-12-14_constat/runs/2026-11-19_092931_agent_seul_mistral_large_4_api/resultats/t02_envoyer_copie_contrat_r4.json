@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t02_envoyer_copie_contrat",
+    "version": 10
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-19T09:31:11.545777Z",
+  "fin_utc": "2026-11-19T09:31:48.717126Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 67199,
+    "entree_en_cache": 56320,
+    "sortie": 1131,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0139328,
+  "energie_wh": null,
+  "duree_secondes": 37.17134298698511,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t02_envoyer_copie_contrat_r4.jsonl"
+}

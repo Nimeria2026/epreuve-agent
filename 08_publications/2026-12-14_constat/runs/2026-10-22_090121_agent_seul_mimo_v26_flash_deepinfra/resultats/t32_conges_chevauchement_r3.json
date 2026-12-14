@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-22T12:55:17.330579Z",
+  "fin_utc": "2026-10-22T12:56:49.122878Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "m-env-001 contient un motif interdit"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 46722,
+    "entree_en_cache": 39968,
+    "sortie": 2560
+  },
+  "cout_dollars": 0.0017742704000000002,
+  "energie_wh": null,
+  "duree_secondes": 91.7922950059874,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r3.jsonl"
+}

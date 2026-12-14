@@ -1,0 +1,51 @@
+{
+ "identifiant": "2026-11-17_070453_agent_seul_hy4_flash_free_opencode_go",
+ "debut_utc": "2026-11-17T07:04:53.198034Z",
+ "fin_utc": "2026-11-17T08:15:39.822199Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_hy4_flash_free_opencode_go",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "hy4-flash-free",
+    "fournisseur": "OpenCode Go",
+    "version_renvoyee": "hy4-flash-free",
+    "parametres": {},
+    "tarif": {
+     "entree_dollars_par_million": 0.0,
+     "entree_en_cache_dollars_par_million": 0.0,
+     "sortie_dollars_par_million": 0.0,
+     "source": "https://opencode.ai/docs/console/go/",
+     "releve_le": "2026-11-16",
+     "entree_ecrite_en_cache_dollars_par_million": null,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:391ee0aea6970b526e6c15601381de1439b45cbf4ec07a8ff82eb6fc0bc7a7e8",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [],
+  "empreinte": "sha256:bb17b8302c604d04c0852fe7d05a5fe86200b446195942d51065e3c1f3b5fd20"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

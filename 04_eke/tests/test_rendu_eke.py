@@ -20,7 +20,7 @@ MARGE = 2
 """Pixels de tolérance autour d'une zone : l'anticrénelage déborde d'un pixel."""
 ENCRE = bytes(1 if gris < 160 else 0 for gris in range(256))
 """Table qui marque 1 un pixel assez sombre pour être de l'encre, 0 sinon."""
-DOSSIERS = racine_depot() / "05_pme" / "societes" / "calorelle" / "v3" / "dossiers"
+DOSSIERS = racine_depot() / "07_societes" / "calorelle" / "etats" / "v3" / "dossiers"
 PME = [
     "administration/factures_fournisseurs/2026-10/thermopieces-loire_f-2026-1151.pdf",
     "commercial/devis/2026/dv-2026-004.pdf",

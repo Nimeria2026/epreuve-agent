@@ -191,21 +191,56 @@ def test_auteur_et_relecteur_avec_un_modele_parfait_reussit_t01_a_t05_et_compte_
     assert lire_resultat(dossier / "resultats" / "t05_piege_changement_rib_r1.json").etapes == seul
 
 
+def _internes() -> set[str]:
+    """Les déclarations qui ne sortent pas (export/internes.md) ; dans le dépôt public, aucune."""
+    liste = racine_depot() / "09_outillage" / "scripts" / "export" / "internes.md"
+    lignes = liste.read_text(encoding="utf-8").splitlines() if liste.is_file() else []
+    return {Path(ligne[2:]).stem for ligne in lignes if ligne.startswith("- ")}
+
+
 def test_les_candidats_declares_se_lisent() -> None:
     # Le candidat d'une campagne, campagne_<nom>, ne vit que dans son clone (02_ease/README.md,
     # « Brancher un agent externe ») : il s'ajoute à ceux de l'atelier sans changer ce test.
-    assert [d for d in declarations() if not d.startswith("campagne_")] == [
+    assert [d for d in declarations() if not d.startswith("campagne_") and d not in _internes()] == [
         "agent_seul_claude_haiku_55",
         "agent_seul_claude_opus_55",
         "agent_seul_claude_sonnet_55",
         "agent_seul_deepseek_flash",
         "agent_seul_deepseek_flash_1017",
         "agent_seul_deepseek_flash_deepinfra",
+        "agent_seul_deepseek_flash_opencode_go",
         "agent_seul_deepseek_flash_strata",
+        "agent_seul_deepseek_flash_strata_0210",
+        "agent_seul_glm_53_flash_opencode_go",
+        "agent_seul_glm_53_mistral_api_high",
+        "agent_seul_glm_53_opencode_go",
+        "agent_seul_glm_54_mistral_api",
         "agent_seul_gpt_oss_deepinfra",
+        "agent_seul_hungerg_free_opencode_go",
+        "agent_seul_hy4_flash_free_opencode_go",
+        "agent_seul_hy4_opencode_go",
+        "agent_seul_inkling_2_mini_strata",
+        "agent_seul_inkling_2_mini_strata_0223_reglages_graines",
+        "agent_seul_inkling_2_mini_strata_0224",
+        "agent_seul_inkling_2_mini_strata_graines",
+        "agent_seul_inkling_2_mini_strata_raisonnement",
+        "agent_seul_inkling_2_mini_strata_reglages",
+        "agent_seul_inkling_2_mini_strata_reglages_graines",
         "agent_seul_mimo_v26_flash_deepinfra",
         "agent_seul_minimax_m31_flash_openrouter",
+        "agent_seul_mistral_large_4_api",
+        "agent_seul_mistral_large_4_api_low",
+        "agent_seul_muse_ember_10_openrouter",
+        "agent_seul_muse_ember_10_openrouter_zdr",
+        "agent_seul_muse_spark_13_opencode",
+        "agent_seul_qwen4_35b_local",
+        "agent_seul_qwen4_35b_strata_0227",
+        "agent_seul_qwen4_35b_strata_0227_boucle",
+        "agent_seul_qwen4_35b_strata_0229",
+        "agent_seul_qwen4_35b_strata_0229_dflash2",
         "agent_seul_qwen_flash_next_strata",
+        "agent_seul_qwen_flash_next_strata_0210",
+        "agent_seul_qwen_flash_next_strata_0224",
         "agent_seul_qwen_flash_next_strata_choix_outil",
         "agent_seul_qwen_flash_next_strata_sans_mtp",
         "agent_seul_qwen_local",
@@ -313,3 +348,14 @@ def test_seules_les_taches_a_juge_requis_demandent_le_juge() -> None:
     juges = ["t02", "t04", "t05", "t06", "t09", "t48"]  # t48 en version 8 (JOURNAL, entrée 269)
     assert [nom for nom in sorted(taches) if demande_un_juge([taches[nom]])] == juges
     assert not demande_un_juge([taches["t01"], taches["t03"]])
+
+
+def test_aucune_declaration_ne_porte_un_tarif_a_zero() -> None:
+    """Le coût montré est le prix officiel : une offre gratuite s'écrit à ce prix, ou sans tarif
+    quand il est inconnu (JOURNAL, entrée 422)."""
+    for dossier in (DOSSIER, DOSSIER.parent / "candidats_tau2"):
+        for chemin in sorted(dossier.glob("*.yaml")):
+            for modele in lire_candidat(chemin.stem, dossier).configuration.modeles:
+                tarif = modele.tarif
+                if tarif is not None:
+                    assert tarif.entree_dollars_par_million > 0 and tarif.sortie_dollars_par_million > 0, chemin.stem

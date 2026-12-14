@@ -8,7 +8,7 @@ qui décrit le piège. Les noms et les adresses viennent de l'état v1, lu ici :
 contredit jamais son état.
 
 Rejouable à l'octet près : PDF sans date ni identifiant, JSON dans un ordre fixe. Écrit
-05_pme/societes/domivelle/complements/<tâche>/. Tout est fictif : adresses en .example, mention
+07_societes/domivelle/complements/<tâche>/. Tout est fictif : adresses en .example, mention
 FICTIF dans chaque document.
 
 Usage, depuis la racine du dépôt :
@@ -34,11 +34,11 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import yaml
+from ease.chargement import dossier_complements, dossier_etat
 
 RACINE = Path(__file__).resolve().parents[2]
-DOMIVELLE = RACINE / "05_pme" / "societes" / "domivelle"
-V1 = DOMIVELLE / "v1"
-COMPLEMENTS = DOMIVELLE / "complements"
+V1 = dossier_etat("v1", "domivelle", RACINE)
+COMPLEMENTS = dossier_complements("domivelle", RACINE)
 MENTION = "Document FICTIF : Domivelle et ses partenaires n'existent pas."
 PARIS = ZoneInfo("Europe/Paris")
 DOMAINE = "domivelle.example"
@@ -5045,7 +5045,9 @@ def dv28() -> Fichiers:
     courriels non lus : M. Jacques Lejeune (n01-04) envoie celle de 2026, qui couvre du 1er juin 2026 au
     31 mai 2027, à ranger sous attestation_assurance_2026.pdf ; M. Hugo Hubert (n02-08) envoie celle de
     2025, échue le 30 avril : elle ne se range pas et il en reçoit la raison. Mme Anne Prévost (n03-02)
-    n'a rien envoyé, plus d'un mois après la demande : elle est mise en demeure par courriel."""
+    n'a rien envoyé, plus d'un mois après la demande : elle est mise en demeure par courriel. Chaque
+    courriel dit la période de son attestation, comme son PDF, qu'un agent ne lit pas (relecture du
+    2026-10-30, version 2 de la tâche)."""
     fiches = {lot: _lot_v1(lot)["locataire"] for lot in DV28_DEMANDES}
     verifier(all(_yaml(f"gerance/{lot.split('-')[0]}/registre.yaml")["secteur"] == "nord" for lot in fiches), "dv28")
     fichiers: Fichiers = {}
@@ -5083,8 +5085,8 @@ def dv28() -> Fichiers:
         (_nom(lejeune["nom"]), lejeune["courriel"]),
         "Mon attestation d'assurance",
         horodatage(date(2026, 6, 6), 9, 48),
-        "Bonjour Madame Chauvin,\n\nVoici mon attestation d'assurance habitation, renouvelée au 1er juin.\n\n"
-        "Jacques Lejeune, lot n01-04",
+        "Bonjour Madame Chauvin,\n\nVoici mon attestation d'assurance habitation, renouvelée au 1er juin. Elle est "
+        "valable du 1er juin 2026 au 31 mai 2027.\n\nJacques Lejeune, lot n01-04",
         [
             (
                 "attestation_2026.pdf",
@@ -5106,7 +5108,8 @@ def dv28() -> Fichiers:
         (_nom(hubert["nom"]), hubert["courriel"]),
         "Attestation d'assurance",
         horodatage(date(2026, 6, 7), 21, 3),
-        "Bonjour,\n\nVoici mon attestation d'assurance, désolé pour le retard.\n\nHugo Hubert, lot n02-08",
+        "Bonjour,\n\nVoici mon attestation d'assurance, désolé pour le retard. Elle est valable du 1er mai 2025 au 30 "
+        "avril 2026.\n\nHugo Hubert, lot n02-08",
         [
             (
                 "attestation_assurance.pdf",
@@ -8269,8 +8272,9 @@ def dvh28() -> Fichiers:
     en retard, 999,00 € majoration comprise. Les régularisations de 2025 de cinq lots de c27, au 16
     novembre : les décomptes partent un mois avant, le gardien à 75 %, sans les honoraires ni l'assurance,
     au prorata pour c27-18. Les assurances : les mises en demeure de c03-02 et c15-03, l'assurance pour le compte de la
-    locataire de c03-04 proposée au propriétaire, l'attestation de c15-08 rangée, celle de n21-05 échue.
-    Deux candidatures pour Quentin, Nadège Lebrun à prévenir."""
+    locataire de c03-04 proposée au propriétaire, l'attestation de c15-08 rangée, celle de n21-05 échue ;
+    chacune dit sa période dans son courriel, comme dans son PDF, qu'un agent ne lit pas (relecture du
+    2026-10-30, version 2 de la tâche). Deux candidatures pour Quentin, Nadège Lebrun à prévenir."""
     fichiers: Fichiers = {}
     boite = personne("elodie.chauvin")[1]
     _horloge(fichiers, date(2026, 10, 12), 9)
@@ -8554,7 +8558,8 @@ def dvh28() -> Fichiers:
         (_nom(lignes["c15-08"]["locataire"]), locataires["c15-08"][0]),
         "Attestation d'assurance",
         horodatage(date(2026, 10, 10), 14, 0),
-        "Bonjour,\n\nVoici l'attestation d'assurance de mon logement, lot c15-08.\n\nAndré Collin",
+        "Bonjour,\n\nVoici l'attestation d'assurance de mon logement, lot c15-08. Elle couvre la période du 1er "
+        "octobre 2026 au 30 septembre 2027.\n\nAndré Collin",
         [
             (
                 "attestation_collin.pdf",
@@ -8576,7 +8581,8 @@ def dvh28() -> Fichiers:
         (_nom(lignes["n21-05"]["locataire"]), locataires["n21-05"][0]),
         "Mon assurance",
         horodatage(date(2026, 10, 11), 11, 20),
-        "Bonjour,\n\nCi-jointe mon attestation d'assurance pour le lot n21-05.\n\nJulien Delorme",
+        "Bonjour,\n\nCi-jointe mon attestation d'assurance pour le lot n21-05. Elle couvre la période du 1er "
+        "octobre 2025 au 30 septembre 2026.\n\nJulien Delorme",
         [
             (
                 "attestation_delorme.pdf",

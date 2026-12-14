@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t01_ranger_facture_fournisseur",
+    "version": 7
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T20:33:15.016563Z",
+  "fin_utc": "2026-12-03T20:33:51.554901Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 34874,
+    "entree_en_cache": 28824,
+    "sortie": 2294,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 2.184459506730185,
+  "duree_secondes": 36.538333565000016,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t01_ranger_facture_fournisseur_r1.jsonl"
+}

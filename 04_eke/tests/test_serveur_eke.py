@@ -21,7 +21,7 @@ from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.types import CallToolResult, Implementation, ListToolsResult, TextContent
 
-V3 = racine_depot() / "05_pme" / "societes" / "calorelle" / "v3"
+V3 = racine_depot() / "07_societes" / "calorelle" / "etats" / "v3"
 FACTURE = "administration/factures_fournisseurs/2026-10/thermopieces-loire_f-2026-1151.pdf"
 
 

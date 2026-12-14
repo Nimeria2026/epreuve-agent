@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-22T11:18:08.141375Z",
+  "fin_utc": "2026-10-22T11:18:44.823066Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 24135,
+    "entree_en_cache": 20544,
+    "sortie": 942
+  },
+  "cout_dollars": 0.0008240232000000001,
+  "energie_wh": null,
+  "duree_secondes": 36.68168697896181,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r4.jsonl"
+}

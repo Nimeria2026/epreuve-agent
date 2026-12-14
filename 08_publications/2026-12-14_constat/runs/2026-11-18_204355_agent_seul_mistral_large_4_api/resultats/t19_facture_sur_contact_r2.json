@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-18T22:31:10.312413Z",
+  "fin_utc": "2026-11-18T22:31:30.660422Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 25037,
+    "entree_en_cache": 18688,
+    "sortie": 715,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.007253959999999999,
+  "energie_wh": null,
+  "duree_secondes": 20.348005568026565,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r2.jsonl"
+}

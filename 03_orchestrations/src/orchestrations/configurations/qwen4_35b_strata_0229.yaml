@@ -1,0 +1,13 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: qwen4-35b-a3b-ud-iq4_xs
+adresse: http://127.0.0.1:30006/v1
+cle_env: null
+parametres:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+raisonnement_renvoye: reasoning_content
+delai_appel_secondes: 3600
+tours_max: 60

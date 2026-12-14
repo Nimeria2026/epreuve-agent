@@ -14,7 +14,7 @@ from types import ModuleType
 from typing import Any
 
 import pytest
-from ease.chargement import racine_depot
+from ease.chargement import dossier_prive, racine_depot
 
 SCRIPTS = racine_depot() / "09_outillage" / "scripts"
 
@@ -44,7 +44,7 @@ class Chiffreur:
 
 
 def _atelier(racine: Path) -> Path:
-    prive = racine / "07_taches" / "prive"
+    prive = racine / "07_societes" / "prive"
     (prive / "dure").mkdir(parents=True)
     (prive / "x01_cachee.yaml").write_text("tâche cachée\n", encoding="utf-8")
     (prive / "dure" / "x02_cachee.yaml").write_text("tranche cachée\n", encoding="utf-8")
@@ -66,7 +66,7 @@ def _atelier(racine: Path) -> Path:
 
 def test_un_dossier_s_archive_toujours_aux_memes_octets(tmp_path: Path) -> None:
     racine = _atelier(tmp_path)
-    dossier = racine / "07_taches" / "prive" / "dure"
+    dossier = racine / "07_societes" / "prive" / "dure"
     premiere = COFFRE.archive_reproductible(dossier)
     assert COFFRE.archive_reproductible(dossier) == premiere
     (dossier / "x02_cachee.yaml").write_text("tranche cachée, corrigée\n", encoding="utf-8")
@@ -82,16 +82,16 @@ def test_seul_ce_qui_change_se_rechiffre_et_rien_ne_s_efface(tmp_path: Path) -> 
     assert sorted(p.name for p in coffre.iterdir()) == ["00001.age", "00002.age", "00003.age", "00004.age", "index.age"]
     index = json.loads((racine / "99_local" / "coffre" / "index.json").read_text(encoding="utf-8"))
     assert sorted(index) == [
-        "07_taches/prive/dure",
-        "07_taches/prive/x01_cachee.yaml",
+        "07_societes/prive/dure",
+        "07_societes/prive/x01_cachee.yaml",
         "99_local/juge/verdicts.json",
         "99_local/runs/2026-10-21_120000_ref_a",
     ]
     assert chiffrer.appels == 5
     bilan = COFFRE.mettre_a_jour(racine, chiffrer)
     assert (bilan.nouveaux, bilan.changes, bilan.inchanges, chiffrer.appels) == (0, 0, 4, 5)
-    (racine / "07_taches" / "prive" / "x01_cachee.yaml").write_text("tâche cachée, v2\n", encoding="utf-8")
-    numero = index["07_taches/prive/x01_cachee.yaml"]["numero"]
+    (racine / "07_societes" / "prive" / "x01_cachee.yaml").write_text("tâche cachée, v2\n", encoding="utf-8")
+    numero = index["07_societes/prive/x01_cachee.yaml"]["numero"]
     bilan = COFFRE.mettre_a_jour(racine, chiffrer)
     assert (bilan.changes, bilan.inchanges, chiffrer.appels) == (1, 3, 7)
     texte = (coffre / f"{numero:05d}.age").read_bytes()
@@ -177,14 +177,14 @@ def test_la_sauvegarde_va_en_archives_dans_un_dossier_chiffre_d_une_cle_montee(t
     ecrits = sorted(p.relative_to(clair).as_posix() for p in clair.rglob("*") if p.is_file())
     assert ecrits == [
         ".derniere_sauvegarde",
-        "07_taches/prive/dure.tar.gz",
-        "07_taches/prive/x01_cachee.yaml",
+        "07_societes/prive/dure.tar.gz",
+        "07_societes/prive/x01_cachee.yaml",
         "99_local/juge.tar.gz",
         "99_local/runs/2026-10-21_120000_ref_a.tar.gz",
         "cle_age_poa.txt",
         "index.json",
     ]
-    with tarfile.open(clair / "07_taches/prive/dure.tar.gz") as archive:
+    with tarfile.open(clair / "07_societes/prive/dure.tar.gz") as archive:
         assert archive.getnames() == ["dure", "dure/x02_cachee.yaml"]
     assert sorted(p.name for p in cle.iterdir()) == [SAUVEGARDE.CHIFFRE]
     shutil.rmtree(racine / "99_local" / "runs" / "2026-10-21_120000_ref_a")
@@ -197,3 +197,61 @@ def test_la_sauvegarde_va_en_archives_dans_un_dossier_chiffre_d_une_cle_montee(t
     with tarfile.open(clair / "99_local/juge.tar.gz") as archive:
         assert "juge/neufs.json" in archive.getnames()
     assert not list(Path(tempfile.gettempdir()).glob("poa_sauvegarde_*"))
+
+
+def test_une_copie_de_travail_liee_sauvegarde_dans_son_propre_dossier_chiffre(tmp_path: Path) -> None:
+    # Méthode de la fusion de la v2, §2 : l'atelier et une copie liée (git worktree, son .git est un
+    # fichier) n'écrivent jamais sous les mêmes noms ; chacune a son dossier chiffré et son index.
+    atelier = _atelier(tmp_path / "Nimeria_poa")
+    copie = _atelier(tmp_path / "Nimeria_poa_v2")
+    (copie / ".git").write_text("gitdir: /ailleurs/.git/worktrees/Nimeria_poa_v2\n", encoding="utf-8")
+    assert SAUVEGARDE.dossier_chiffre(atelier) == SAUVEGARDE.CHIFFRE
+    assert SAUVEGARDE.dossier_chiffre(copie) == "Nimeria_poa_v2_chiffre"
+    cle, age = tmp_path / "cle", tmp_path / "poa.txt"
+    cle.mkdir()
+    age.write_text("CLE-PRIVEE-FICTIVE\n", encoding="utf-8")
+    for racine in (atelier, copie):
+        faux = FauxGocryptfs()
+        SAUVEGARDE.sauvegarder(racine, cle, True, _monte, faux.creer, faux.ouvrir, faux.fermer, age)
+    assert sorted(p.name for p in cle.iterdir()) == [SAUVEGARDE.CHIFFRE, "Nimeria_poa_v2_chiffre"]
+    for nom in (SAUVEGARDE.CHIFFRE, "Nimeria_poa_v2_chiffre"):
+        assert (cle / nom / "clair" / "index.json").is_file()
+
+
+def test_le_dossier_prive_du_coffre_et_de_la_sauvegarde_est_celui_d_ease() -> None:
+    """ADR 0019, commit 10 : ces scripts n'importent pas ease, leur chemin des cachées doit être le sien."""
+    assert racine_depot() / COFFRE.PRIVE == dossier_prive()
+    assert racine_depot() / SAUVEGARDE.PRIVE == dossier_prive()
+
+
+def test_les_entrees_de_l_ancien_chemin_passent_au_nouveau_sans_rechiffrer(tmp_path: Path) -> None:
+    """Un coffre fait avant le déplacement des cachées : ses entrées sous 07_taches/prive/ gardent leur
+    numéro sous 07_societes/prive/, rien ne se rechiffre, et l'ancien chemin reste noté."""
+    racine = _atelier(tmp_path)
+    chiffrer = Chiffreur()
+    COFFRE.mettre_a_jour(racine, chiffrer, "2026-10-26T10:00:00+00:00")
+    local = racine / "99_local" / "coffre" / "index.json"
+    index = json.loads(local.read_text(encoding="utf-8"))
+    ancien = {c.replace("07_societes/prive", "07_taches/prive"): e for c, e in index.items()}
+    local.write_text(json.dumps(ancien), encoding="utf-8")
+    appels = chiffrer.appels
+    bilan = COFFRE.mettre_a_jour(racine, chiffrer, "2026-11-13T10:00:00+00:00")
+    assert (bilan.nouveaux, bilan.changes, bilan.inchanges, bilan.absents, bilan.renommes) == (0, 0, 4, 0, 2)
+    assert chiffrer.appels == appels + 1  # l'index seul
+    apres = json.loads(local.read_text(encoding="utf-8"))
+    assert {c: e["numero"] for c, e in apres.items()} == {c: e["numero"] for c, e in index.items()}
+    assert apres["07_societes/prive/dure"]["ancien_chemin"] == "07_taches/prive/dure"
+    assert not any(c.startswith("07_taches/") for c in apres)
+
+
+def test_le_coffre_et_la_sauvegarde_refusent_des_cachees_restees_a_l_ancien_chemin(tmp_path: Path) -> None:
+    """Avant leur déplacement à la main, les cachées seraient dites disparues du coffre et sautées par la
+    sauvegarde, sans rien dire : les deux refusent (ADR 0019, commit 10)."""
+    racine = _atelier(tmp_path)
+    shutil.move(racine / "07_societes" / "prive", racine / "07_taches" / "prive")
+    with pytest.raises(COFFRE.CoffreImpossible, match="encore dans 07_taches/prive"):
+        COFFRE.mettre_a_jour(racine, Chiffreur())
+    with pytest.raises(SAUVEGARDE.SauvegardeImpossible, match="encore dans 07_taches/prive"):
+        SAUVEGARDE.dossier_prive_deplace(racine)
+    (racine / "07_societes" / "prive").mkdir(parents=True)
+    SAUVEGARDE.dossier_prive_deplace(racine)

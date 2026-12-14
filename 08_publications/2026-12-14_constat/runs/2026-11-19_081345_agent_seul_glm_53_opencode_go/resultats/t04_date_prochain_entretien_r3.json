@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t04_date_prochain_entretien",
+    "version": 13
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-19T08:31:16.607530Z",
+  "fin_utc": "2026-11-19T08:32:18.323756Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 55782,
+    "entree_en_cache": 44160,
+    "sortie": 728,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.030955600000000003,
+  "energie_wh": null,
+  "duree_secondes": 61.716221108916216,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t04_date_prochain_entretien_r3.jsonl"
+}

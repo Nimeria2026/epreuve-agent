@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t51_deux_pompes_a_chaleur",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T20:37:46.708578Z",
+  "fin_utc": "2026-10-29T20:38:35.800679Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 28,
+  "jetons": {
+    "entree": 169544,
+    "entree_en_cache": 150778,
+    "sortie": 3560,
+    "entree_ecrite_en_cache": 18742,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.19516160000000002,
+  "energie_wh": null,
+  "duree_secondes": 49.092098016997625,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t51_deux_pompes_a_chaleur_r5.jsonl"
+}

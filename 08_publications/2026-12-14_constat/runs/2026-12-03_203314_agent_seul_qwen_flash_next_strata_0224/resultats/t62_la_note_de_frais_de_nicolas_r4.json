@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t62_la_note_de_frais_de_nicolas",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-04T02:35:44.153164Z",
+  "fin_utc": "2026-12-04T02:36:12.681633Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 8,
+  "jetons": {
+    "entree": 17419,
+    "entree_en_cache": 13028,
+    "sortie": 2043,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.8061317566717887,
+  "duree_secondes": 28.528465528001107,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t62_la_note_de_frais_de_nicolas_r4.jsonl"
+}

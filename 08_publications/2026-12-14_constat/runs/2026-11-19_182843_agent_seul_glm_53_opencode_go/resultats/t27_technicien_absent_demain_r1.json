@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-19_182843_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t27_technicien_absent_demain",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-19T19:16:50.005745Z",
+  "fin_utc": "2026-11-19T19:18:07.147743Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 27,
+  "jetons": {
+    "entree": 98922,
+    "entree_en_cache": 86848,
+    "sortie": 5749,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.06477968,
+  "energie_wh": null,
+  "duree_secondes": 77.14199395698961,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t27_technicien_absent_demain_r1.jsonl"
+}

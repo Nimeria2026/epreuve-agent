@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResultatEpreuve",
+  "description": "Un passage du candidat sur une épreuve de synthèse, pour une répétition (cadrage du moteur des séquences du 2026-10-31). Chaque séquence jouée a son résultat de tâche, au contrat resultat_execution, dans resultats/<tâche>_r<répétition>.json du run ; celui-ci dit leur enchaînement, l'arrivée posée avant chacune, et le bilan, lu sur l'épreuve entière.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run",
+    "epreuve",
+    "repetition",
+    "sequences",
+    "bilan",
+    "erreur_technique",
+    "plafond_atteint",
+    "reprises",
+    "reussie"
+  ],
+  "properties": {
+    "run": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-z0-9_]+$",
+      "description": "Le run, nommé comme son dossier."
+    },
+    "epreuve": { "$ref": "#/$defs/ReferenceEpreuve" },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "sequences": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/SequenceEnchainee" },
+      "description": "Les séquences jouées, dans l'ordre ; moins que celles de l'épreuve si une erreur technique l'a interrompue, ou si son plafond de coût l'a arrêtée."
+    },
+    "bilan": {
+      "anyOf": [
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ControleBilan" } },
+        { "type": "null" }
+      ],
+      "description": "Les contrôles du bilan, lus sur l'état du début de l'épreuve et celui de la fin de la dernière séquence ; null sans bilan, ou si l'épreuve s'est interrompue."
+    },
+    "erreur_technique": {
+      "type": "boolean",
+      "description": "Une panne, et non un échec de l'agent, a interrompu l'épreuve : elle se reprend entière et ne compte pas."
+    },
+    "plafond_atteint": {
+      "type": "boolean",
+      "description": "Le coût cumulé a passé le plafond de l'épreuve entre deux séquences : elle s'est arrêtée là, les séquences non jouées comptent zéro heure juste (cadrage du moteur, §9.2)."
+    },
+    "reprises": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Les essais tombés en panne avant celui-ci, gardés dans pannes/ du run (cadrage du moteur, §9.1) ; 0 pour un essai venu du premier coup."
+    },
+    "reussie": {
+      "type": "boolean",
+      "description": "Chaque séquence réussie et, s'il y en a un, chaque contrôle du bilan à son score plein."
+    }
+  },
+  "$defs": {
+    "ReferenceEpreuve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifiant", "version"],
+      "properties": {
+        "identifiant": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "SequenceEnchainee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tache", "version", "cas", "arrivees"],
+      "properties": {
+        "tache": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "version": { "type": "integer", "minimum": 1 },
+        "cas": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "uniqueItems": true,
+          "description": "Les cas d'arrivée retenus avant la séquence, comptés à partir de 1 dans la liste des arrivées de la séquence, un par groupe où un cas était vrai, dans l'ordre des groupes ; vide pour la première séquence."
+        },
+        "arrivees": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "description": "Les compléments posés avant la séquence, dans l'ordre où ils se sont posés ; vide si rien ne s'est posé."
+        }
+      }
+    },
+    "ControleBilan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numero", "famille", "poids", "score", "detail"],
+      "description": "Le score d'un contrôle du bilan, comme celui d'un contrôle de tâche (resultat_execution, ResultatControle).",
+      "properties": {
+        "numero": { "type": "integer", "minimum": 1 },
+        "famille": {
+          "type": "string",
+          "enum": ["resultat", "absence_effet_de_bord", "respect_des_regles", "budget", "contenu", "provenance"]
+        },
+        "poids": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "detail": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] }
+      }
+    }
+  }
+}

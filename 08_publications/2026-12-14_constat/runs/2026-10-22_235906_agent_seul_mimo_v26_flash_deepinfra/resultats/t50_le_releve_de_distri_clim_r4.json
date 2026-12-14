@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-22_235906_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-23T00:25:01.126684Z",
+  "fin_utc": "2026-10-23T00:26:02.450783Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 55010,
+    "entree_en_cache": 45248,
+    "sortie": 3239
+  },
+  "cout_dollars": 0.0024002944000000004,
+  "energie_wh": null,
+  "duree_secondes": 61.32409306400223,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t50_le_releve_de_distri_clim_r4.jsonl"
+}

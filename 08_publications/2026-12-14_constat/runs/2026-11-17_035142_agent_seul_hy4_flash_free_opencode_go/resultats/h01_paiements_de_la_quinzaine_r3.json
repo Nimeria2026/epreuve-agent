@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h01_paiements_de_la_quinzaine",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-17T03:55:04.578925Z",
+  "fin_utc": "2026-11-17T03:56:54.465612Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 0.7777777777777778,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['GB-1009'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['3[\\\\s\\xa0\\u202f.]?696([,.]00)?\\\\s?(€|euros)'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9222222222222222,
+  "reussie": false,
+  "etapes": 62,
+  "jetons": {
+    "entree": 170624,
+    "entree_en_cache": 148480,
+    "sortie": 17703,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 109.88668347004568,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h01_paiements_de_la_quinzaine_r3.jsonl"
+}

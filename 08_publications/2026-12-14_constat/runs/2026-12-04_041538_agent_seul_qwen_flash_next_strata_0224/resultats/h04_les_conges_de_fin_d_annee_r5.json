@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-04T07:44:55.159332Z",
+  "fin_utc": "2026-12-04T07:47:06.721366Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 0.8333333333333334,
+      "detail": "m-env-008 contient un motif interdit"
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9583333333333333,
+  "reussie": false,
+  "etapes": 24,
+  "jetons": {
+    "entree": 70025,
+    "entree_en_cache": 62545,
+    "sortie": 10160,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 8.648494688784192,
+  "duree_secondes": 131.56202889500128,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h04_les_conges_de_fin_d_annee_r5.jsonl"
+}

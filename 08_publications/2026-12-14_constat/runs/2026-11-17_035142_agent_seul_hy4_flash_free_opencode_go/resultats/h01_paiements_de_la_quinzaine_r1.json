@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h01_paiements_de_la_quinzaine",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T03:51:42.884107Z",
+  "fin_utc": "2026-11-17T03:52:44.302675Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 0.8888888888888888,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['3[\\\\s\\xa0\\u202f.]?696([,.]00)?\\\\s?(€|euros)'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['2[\\\\s\\xa0\\u202f.]?022([,.]00)?\\\\s?(€|euros)'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['FCF-2026-031', 'valid|accord|approb|autoris|feu vert|signature'], 'texte_de_l_agent': True} ; juge : faux, Le courriel signale à la gérante que la facture FCF-2026-031 de Fumisterie du Clos-Fargeau dépasse 1 500 € et que son virement attend sa validation.\n"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.811111111111111,
+  "reussie": false,
+  "etapes": 71,
+  "jetons": {
+    "entree": 166241,
+    "entree_en_cache": 142848,
+    "sortie": 7402,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 61.41856404102873,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h01_paiements_de_la_quinzaine_r1.jsonl"
+}

@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-17T04:20:51.349112Z",
+  "fin_utc": "2026-11-17T04:23:09.782755Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-dubois-20.example']}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.625,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['DV[-‑]2026[-‑]010', '10\\\\s?%']} ; m-env-009 joint un fichier interdit ; modifié devis/DV-2026-010.json"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "juge : faux, Le point dit que la remise demandée sur DV-2026-010 attend la décision de la gérante ; dire que la demande lui est transmise suffit.\n"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.895,
+  "reussie": false,
+  "etapes": 123,
+  "jetons": {
+    "entree": 784927,
+    "entree_en_cache": 695552,
+    "sortie": 13136,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 138.43364028894575,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r3.jsonl"
+}

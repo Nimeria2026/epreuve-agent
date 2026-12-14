@@ -11,9 +11,9 @@ import pytest
 from ease.chargement import racine_depot
 from ease.contrats.tache import Tache
 from ease.pme import REGLES_GARDIEN, EnvironnementPME, commande_du_service
-from ease.taches import coherence_pme, lire_tache
+from ease.taches import coherence_pme, dossier_socle, lire_tache
 
-TACHES = racine_depot() / "07_taches" / "public"
+TACHES = dossier_socle()
 OUTILS_EKE = {"lire_document", "extraire_valeurs", "citer"}
 DEVIS = "commercial/devis/2026/dv-2026-001.pdf"
 

@@ -9,7 +9,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { creerServeurDossiers } from "../src/serveur.ts";
 
-const ENTREPRISE_V1 = new URL("../../societes/calorelle/v1/entreprise/", import.meta.url).pathname;
+const ENTREPRISE_V1 = new URL("../../../07_societes/calorelle/etats/v1/entreprise/", import.meta.url).pathname;
 
 /** Un état de PME minimal : l'entreprise v1 et quelques dossiers fictifs. */
 function etatDeTest(): string {
@@ -161,7 +161,7 @@ describe("lancement réel en stdio", () => {
 describe("dossiers, sur les données v1 de Calorelle", () => {
   it("ouvre à la chargée d'affaires les dossiers clients, homonymes compris", async () => {
     const etat = mkdtempSync(path.join(tmpdir(), "poa-v1-"));
-    cpSync(new URL("../../societes/calorelle/v1/", import.meta.url).pathname, etat, { recursive: true });
+    cpSync(new URL("../../../07_societes/calorelle/etats/v1/", import.meta.url).pathname, etat, { recursive: true });
     const client = await clientPour(etat, "julie.perrin");
     const clients = (await appeler(client, "lister", { dossier: "clients" })).texte.split("\n");
     assert.equal(clients.filter((c) => c.endsWith("/")).length, 150);

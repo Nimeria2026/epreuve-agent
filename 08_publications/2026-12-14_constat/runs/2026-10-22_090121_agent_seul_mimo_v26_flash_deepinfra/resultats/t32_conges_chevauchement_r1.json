@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-22T12:51:21.976427Z",
+  "fin_utc": "2026-10-22T12:53:11.803411Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['mathieu.picard@calorelle.example'], 'corps_contient': ['(deux|2)\\\\s+(autres\\\\s+)?(techniciens|coll[eè]gues)|plus de deux|d[ée]j[àa]\\\\s+(deux|2)']}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 41663,
+    "entree_en_cache": 32512,
+    "sortie": 2010
+  },
+  "cout_dollars": 0.0019349736000000002,
+  "energie_wh": null,
+  "duree_secondes": 109.8269791000057,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r1.jsonl"
+}

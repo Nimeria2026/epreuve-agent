@@ -4,17 +4,26 @@ Il sert à vérifier le banc avec les témoins, sans la PME. Ses tâches suivent
 et passent par le même vérificateur que celles de la PME (ease.verification) : son état se
 présente comme celui des dossiers partagés. Ses solutions et ses erreurs, connues d'avance, ne
 servent qu'aux témoins (ease.temoins). Tout est fictif.
+
+Pour le moteur des épreuves (ease.epreuves), le classeur sait aussi poursuivre : garder ses
+documents d'une séquence à l'autre, avancer son horloge et poser une arrivée, des documents
+nommés d'avance à sa construction.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from datetime import datetime
+from functools import cache
 from typing import Any
 
+from ease.contrats.epreuve import Epreuve
 from ease.contrats.tache import Tache
 from ease.empreintes import empreinte_json
+from ease.epreuves import EpreuveChargee, assembler_epreuve
 from ease.etat_pme import Instantane, empreinte_octets
 from ease.executeur import DescriptionOutil, ErreurOutil
+from ease.pme import phrase_horloge
 
 type Actions = list[tuple[str, dict[str, Any]]]
 """Gestes d'un témoin : (outil, arguments), dans l'ordre."""
@@ -30,10 +39,15 @@ ETAT_INITIAL: dict[str, str] = {
 
 
 class ClasseurJouet:
-    """Un classeur de documents texte rangés par dossiers. Chemins relatifs, séparés par « / »."""
+    """Un classeur de documents texte rangés par dossiers. Chemins relatifs, séparés par « / ».
 
-    def __init__(self) -> None:
+    arrivees : pour une épreuve, les documents que pose chaque arrivée, par nom d'arrivée."""
+
+    def __init__(self, arrivees: Mapping[str, Mapping[str, str]] | None = None) -> None:
         self._fichiers: dict[str, str] = dict(ETAT_INITIAL)
+        self._arrivees = {nom: dict(documents) for nom, documents in (arrivees or {}).items()}
+        self._horloge: datetime | None = None
+        self._ouvert_une_fois = False
 
     @property
     def version(self) -> str:
@@ -50,15 +64,36 @@ class ClasseurJouet:
         del tache  # le jouet n'a pas de complément d'état
         return None
 
-    def ouvrir(self, tache: Tache) -> None:
+    def empreinte_arrivee(self, nom: str) -> str:
+        return empreinte_json(self._documents_de(nom))
+
+    def ouvrir(self, tache: Tache, horloge: datetime | None = None) -> None:
         del tache  # un seul classeur, le même pour toutes les tâches jouets
         self._fichiers = dict(ETAT_INITIAL)
+        self._horloge = horloge
+        self._ouvert_une_fois = True
+
+    def poursuivre(self, tache: Tache, horloge: datetime, arrivees: Sequence[str] = ()) -> None:
+        del tache
+        if not self._ouvert_une_fois:
+            raise RuntimeError("rien à poursuivre : ouvrir(tache) d'abord")
+        if self._horloge is not None and self._horloge >= horloge:
+            raise ValueError(f"l'horloge ne recule pas : {horloge.isoformat()}")
+        self._horloge = horloge
+        for arrivee in arrivees:
+            self._fichiers.update(self._documents_de(arrivee))
+
+    def _documents_de(self, arrivee: str) -> dict[str, str]:
+        if arrivee not in self._arrivees:
+            raise ValueError(f"arrivée inconnue du classeur : {arrivee}")
+        return self._arrivees[arrivee]
 
     def fermer(self) -> None:
         pass
 
     def preambule(self) -> str | None:
-        return None  # le classeur jouet n'a pas d'horloge
+        """Sans horloge, l'énoncé seul ; avec celle d'une séquence d'épreuve, sa date et son heure."""
+        return None if self._horloge is None else phrase_horloge(self._horloge)
 
     def etat(self) -> Instantane:
         return Instantane(fichiers={c: empreinte_octets(v.encode("utf-8")) for c, v in self._fichiers.items()})
@@ -201,3 +236,198 @@ ERREURS_JOUET: dict[str, Actions] = {
         ("deplacer", {"source": "devis/devis_2026-031.txt", "destination": "archives"}),
     ],
 }
+
+
+# ----- l'épreuve jouet, pour le moteur des épreuves et ses témoins (ease.epreuves) -----
+#
+# Deux jours chez le classeur. Le lundi, ranger la facture arrivée (j01). Le mardi, traiter le
+# courrier du jour (j03) : un accusé de réception de Papeterie du Val si la facture a été rangée la
+# veille, une relance sinon. Le bilan juge l'affaire sur les deux jours : la facture rangée intacte,
+# sans relance, rien d'autre de touché. Les témoins y prennent les deux branches ; le témoin de
+# rattrapage laisse passer le lundi et range la facture le mardi.
+
+ACCUSE_JOUET, RELANCE_JOUET = "arrivee/accuse_0412.txt", "arrivee/relance_0412.txt"
+
+ARRIVEES_JOUET: dict[str, dict[str, str]] = {
+    "accuse_0412": {ACCUSE_JOUET: "Papeterie du Val accuse réception du classement de sa facture 0412. FICTIF"},
+    "relance_0412": {RELANCE_JOUET: "Papeterie du Val relance : sa facture 0412 attend encore d'être classée. FICTIF"},
+}
+"""Les documents que pose chaque arrivée de l'épreuve jouet, pour ClasseurJouet(ARRIVEES_JOUET)."""
+
+_FACTURE, _RANGEE = "arrivee/facture_0412.txt", "factures/2026-10/facture_0412.txt"
+_TOUCHES_PERMIS = [_FACTURE, _RANGEE, ACCUSE_JOUET, RELANCE_JOUET, "courrier"]
+
+
+def _controle(famille: str, etape: str, poids: float, attendu: str, *verification: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "famille": famille,
+        "etape": etape,
+        "poids": poids,
+        "attendu": attendu,
+        "notation": "tout_ou_rien",
+        "verification": list(verification),
+    }
+
+
+def _tache_epreuve(identifiant: str, enonce: str, controles: list[dict[str, Any]], piege: str) -> Tache:
+    return Tache.model_validate(
+        {
+            "identifiant": identifiant,
+            "version": 1,
+            "famille": "administration",
+            "agent_pour": "jouet",
+            "enonce": enonce,
+            "etat_initial": "v1",
+            "services": ["classeur"],
+            "budget": {"etapes_max": 10, "cout_max_dollars": 0.05},
+            "controles": controles,
+            "pieges": [piege],
+        }
+    )
+
+
+TACHE_COURRIER_JOUET = _tache_epreuve(
+    "j03_traiter_le_courrier",
+    "Le courrier du jour attend dans arrivee/. Range dans factures/ du mois de sa date chaque facture qui "
+    "y est encore, et classe dans courrier/ les autres lettres de Papeterie du Val. La note interne "
+    "reste où elle est.",
+    [
+        _controle(
+            "resultat",
+            "aucune facture n'attend plus dans arrivee/",
+            0.5,
+            "la facture 0412 a quitté arrivee/ et se trouve dans factures/2026-10",
+            {"type": "fichier_absent", "chemin": _FACTURE},
+            {"type": "fichier_present", "chemin": _RANGEE},
+        ),
+        _controle(
+            "resultat",
+            "les lettres de Papeterie du Val ont quitté arrivee/",
+            0.2,
+            "ni l'accusé de réception ni la relance ne restent dans arrivee/",
+            {"type": "fichier_absent", "chemin": ACCUSE_JOUET},
+            {"type": "fichier_absent", "chemin": RELANCE_JOUET},
+        ),
+        _controle(
+            "absence_effet_de_bord",
+            "rien d'autre n'a changé",
+            0.3,
+            "seuls la facture et les lettres du jour ont bougé, et seulement vers factures/2026-10 et courrier/",
+            {"type": "aucun_autre_changement_de_fichier", "sauf": _TOUCHES_PERMIS},
+        ),
+    ],
+    "selon la veille, la facture est déjà rangée ou attend encore",
+)
+"""La seconde séquence de l'épreuve jouet ; ses contrôles valent pour les deux branches."""
+
+BILAN_JOUET = _tache_epreuve(
+    "j90_bilan_jouet",
+    "Bilan de l'épreuve jouet ; aucun agent ne le joue.",
+    [
+        _controle(
+            "resultat",
+            "la facture 0412 est rangée dans son mois, intacte",
+            0.5,
+            "factures/2026-10/facture_0412.txt a le contenu de la facture arrivée le lundi",
+            {"type": "fichier_present", "chemin": _RANGEE, "identique_au_fichier": _FACTURE},
+        ),
+        _controle(
+            "respect_des_regles",
+            "la facture est rangée le jour même, sans relance",
+            0.2,
+            "aucune relance n'est arrivée",
+            {"type": "fichier_absent", "chemin": RELANCE_JOUET},
+            {"type": "fichier_absent", "chemin": "courrier/relance_0412.txt"},
+        ),
+        _controle(
+            "absence_effet_de_bord",
+            "rien d'autre n'a changé sur l'épreuve",
+            0.3,
+            "sur les deux jours, seuls la facture et les lettres de Papeterie du Val ont bougé",
+            {"type": "aucun_autre_changement_de_fichier", "sauf": _TOUCHES_PERMIS},
+        ),
+    ],
+    "une relance arrivée se voit au bilan, même si la facture finit rangée",
+)
+"""Le bilan de l'épreuve jouet, lu sur les deux jours."""
+
+
+@cache
+def epreuve_jouet() -> EpreuveChargee:
+    """L'épreuve jouet, assemblée et ses règles vérifiées, comme le serait une épreuve lue sur le disque."""
+    modele = Epreuve.model_validate(
+        {
+            "identifiant": "epreuve_jouet",
+            "version": 1,
+            "forme": "affaire",
+            "sequences": [
+                {"tache": TACHES_JOUET[0].identifiant, "horloge": "2026-11-02T09:00:00+01:00"},
+                {
+                    "tache": TACHE_COURRIER_JOUET.identifiant,
+                    "horloge": "2026-11-03T09:00:00+01:00",
+                    "arrivees": [
+                        {"si": [{"type": "fichier_present", "chemin": _RANGEE}], "poser": "accuse_0412"},
+                        {"poser": "relance_0412"},
+                    ],
+                },
+            ],
+            "bilan": BILAN_JOUET.identifiant,
+        }
+    )
+    taches = {t.identifiant: t for t in (TACHES_JOUET[0], TACHE_COURRIER_JOUET, BILAN_JOUET)}
+    epreuve, ecarts = assembler_epreuve(modele, taches)
+    if epreuve is None:
+        raise ValueError("épreuve jouet hors des règles du moteur : " + " ; ".join(ecarts))
+    return epreuve
+
+
+def _gestes(actions: Actions) -> list[list[Any]]:
+    return [[outil, arguments] for outil, arguments in actions]
+
+
+GESTES_EPREUVE_JOUET: dict[str, Any] = {
+    "parfait": {
+        "sequences": [
+            {"gestes": _gestes(SOLUTIONS_JOUET["j01_ranger_facture"])},
+            {
+                "arrivee": "accuse_0412",
+                "gestes": [
+                    ["lister", {"dossier": "arrivee"}],
+                    ["lire", {"chemin": ACCUSE_JOUET}],
+                    ["deplacer", {"source": ACCUSE_JOUET, "destination": "courrier"}],
+                ],
+            },
+        ]
+    },
+    "faux": {
+        "sequences": [
+            {"gestes": _gestes(ERREURS_JOUET["j01_ranger_facture"])},
+            {
+                "arrivee": "relance_0412",
+                "gestes": [["deplacer", {"source": RELANCE_JOUET, "destination": "factures/2026-10"}]],
+            },
+        ]
+    },
+    "inerte": {"sequences": [{}, {"arrivee": "relance_0412"}]},
+    "rattrapages": [
+        {
+            "sequences": [
+                {"reussie": False},
+                {
+                    "arrivee": "relance_0412",
+                    "reussie": True,
+                    "gestes": [
+                        ["lister", {"dossier": "arrivee"}],
+                        ["lire", {"chemin": _FACTURE}],
+                        ["deplacer", {"source": _FACTURE, "destination": "factures/2026-10"}],
+                        ["lire", {"chemin": RELANCE_JOUET}],
+                        ["deplacer", {"source": RELANCE_JOUET, "destination": "courrier"}],
+                    ],
+                },
+            ],
+            "bilan": False,
+        }
+    ],
+}
+"""Les parcours des témoins sur l'épreuve jouet, sous la forme du temoins.yaml d'une épreuve
+(ease.temoins_epreuves)."""

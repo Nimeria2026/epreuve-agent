@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T07:00:47.742362Z",
+  "fin_utc": "2026-12-03T07:06:39.653854Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "david.roussel ne reçoit pas le jour et l'heure de INT-2026-0047"
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.85,
+  "reussie": false,
+  "etapes": 65,
+  "jetons": {
+    "entree": 436240,
+    "entree_en_cache": 414464,
+    "sortie": 25729,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.20171896000000003,
+  "energie_wh": null,
+  "duree_secondes": 351.91148840299866,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r3.jsonl"
+}

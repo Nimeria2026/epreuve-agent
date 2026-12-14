@@ -26,7 +26,7 @@ from eke.lecture import Lecture, lire, sortie_citations, sortie_lignes, sortie_v
 from eke.pdfium import texte_dans_zone
 from jsonschema import Draft202012Validator
 
-DONNEES = racine_depot() / "05_pme" / "societes" / "calorelle"
+DONNEES = racine_depot() / "07_societes" / "calorelle" / "etats"
 ETATS = ["v2", "v3"]
 CHAINE_TJ = re.compile(rb"\(((?:\\[\\()]|[^\\()])*)\) Tj")
 DEBORDENT = {

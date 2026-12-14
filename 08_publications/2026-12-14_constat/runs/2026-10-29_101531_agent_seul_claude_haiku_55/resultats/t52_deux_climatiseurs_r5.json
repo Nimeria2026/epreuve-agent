@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t52_deux_climatiseurs",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T11:52:09.280652Z",
+  "fin_utc": "2026-10-29T11:52:41.958110Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 30,
+  "jetons": {
+    "entree": 205554,
+    "entree_en_cache": 183321,
+    "sortie": 5268,
+    "entree_ecrite_en_cache": 22207,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.007245684999999999,
+  "energie_wh": null,
+  "duree_secondes": 32.67745354800172,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t52_deux_climatiseurs_r5.jsonl"
+}

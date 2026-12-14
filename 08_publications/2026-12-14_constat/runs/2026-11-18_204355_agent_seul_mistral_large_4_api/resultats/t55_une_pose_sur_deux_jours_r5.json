@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t55_une_pose_sur_deux_jours",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-19T01:42:39.506669Z",
+  "fin_utc": "2026-11-19T01:45:06.966882Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 0.0,
+      "detail": "INT-2026-0040 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-12T08:00:00+01:00 ; INT-2026-0041 : commence le 2026-11-10T13:30:00+01:00, avant le 2026-11-12T08:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['agnes.robin@courriel.example'], 'corps_contient': ['12 novembre|jeudi 12|12/11', '13 novembre|vendredi 13|13/11'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 32,
+  "jetons": {
+    "entree": 125147,
+    "entree_en_cache": 101376,
+    "sortie": 7055,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.038551520000000006,
+  "energie_wh": null,
+  "duree_secondes": 147.4602080549812,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t55_une_pose_sur_deux_jours_r5.jsonl"
+}

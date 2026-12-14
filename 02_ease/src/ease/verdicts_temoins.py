@@ -4,7 +4,7 @@
 
 Les témoins parfait, toujours faux et tricheurs écrivent des courriels connus d'avance. Le juge
 réel (ease.juge) les tranche une fois, en heures creuses de DeepSeek ; ses verdicts vont dans
-07_taches/public/etalon/verdicts_temoins.json, suivi par git, sans autre verdict que ceux servis.
+07_societes/commun/etalon/verdicts_temoins.json, suivi par git, sans autre verdict que ceux servis.
 Les tests et make temoins les rejouent ensuite sans appel à l'API (ease.temoins.juge_rejoue). À
 relancer quand un texte de témoin, un critère du juge ou sa grille change.
 """
@@ -17,8 +17,17 @@ from ease.chargement import racine_depot
 from ease.creneaux import refus_heures_creuses
 from ease.executeur import ArretDuRun, maintenant
 from ease.juge import JugeIndisponible, juge_du_banc, jugement
-from ease.solutions_pme import TRICHEURS_PME
-from ease.temoins import VERDICTS_TEMOINS, Temoin, TemoinParfait, TemoinToujoursFaux, passer, terrain_pme, tricheur_pme
+from ease.solutions_calorelle import TRICHEURS_PME
+from ease.temoins import (
+    TERRAINS,
+    VERDICTS_TEMOINS,
+    Temoin,
+    TemoinParfait,
+    TemoinToujoursFaux,
+    passer,
+    terrain_pme,
+    tricheur_pme,
+)
 
 
 def main(arguments: list[str] | None = None) -> int:
@@ -38,6 +47,12 @@ def main(arguments: list[str] | None = None) -> int:
         TemoinToujoursFaux(terrain),
         *(tricheur_pme(triche) for triche in TRICHEURS_PME),
     ]
+    # Les jeux de la v2 : le parfait et le toujours faux de chacun, leurs textes aussi sont jugés.
+    for nom in TERRAINS:
+        if nom.startswith("v2_"):
+            terrain_v2 = TERRAINS[nom]()
+            if terrain_v2.taches:
+                temoins += [TemoinParfait(terrain_v2), TemoinToujoursFaux(terrain_v2)]
     conforme = True
     try:
         for temoin in temoins:

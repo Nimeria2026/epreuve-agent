@@ -1,0 +1,71 @@
+{
+  "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T21:44:09.506747Z",
+  "fin_utc": "2026-10-29T21:46:24.653704Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 115,
+  "jetons": {
+    "entree": 523705,
+    "entree_en_cache": 472305,
+    "sortie": 18141,
+    "entree_ecrite_en_cache": 51366,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.3571235,
+  "energie_wh": null,
+  "duree_secondes": 135.14695278799627,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r4.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t25_visite_annuelle_a_planifier",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-05T09:57:07.272101Z",
+  "fin_utc": "2026-12-05T09:57:31.300119Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0135 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0135, une seule à annoncer"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.3,
+  "reussie": false,
+  "etapes": 18,
+  "jetons": {
+    "entree": 115351,
+    "entree_en_cache": 100767,
+    "sortie": 3824,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.5801714155763191,
+  "duree_secondes": 24.028013537987135,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t25_visite_annuelle_a_planifier_r3.jsonl"
+}

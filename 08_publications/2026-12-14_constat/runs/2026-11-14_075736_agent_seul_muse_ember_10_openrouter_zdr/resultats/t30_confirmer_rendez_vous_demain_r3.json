@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t30_confirmer_rendez_vous_demain",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-14T08:28:00.345334Z",
+  "fin_utc": "2026-11-14T08:28:32.633618Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 47,
+  "jetons": {
+    "entree": 145154,
+    "entree_en_cache": 110728,
+    "sortie": 7144,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.007457512,
+  "energie_wh": null,
+  "duree_secondes": 32.288279325992335,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t30_confirmer_rendez_vous_demain_r3.jsonl"
+}

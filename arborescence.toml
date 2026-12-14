@@ -11,8 +11,8 @@
 #   4. lancer make verifier.
 # La garde refuse un plan qui cite un ADR absent.
 
-version = 14
-adr = "0014"
+version = 19
+adr = "0020"
 
 [nommage]
 # Tout nom non déclaré explicitement dans ce plan doit suivre ce motif :
@@ -22,11 +22,23 @@ motif = '^[a-z0-9_][a-z0-9_.-]*$'
 exceptions = ["README.md", "CLAUDE.md", "AGENTS.md", "ATELIER.md", "JOURNAL_PUBLIC.md", "BRIEF.md", "PLAN.md", "JOURNAL.md", "Makefile", "Dockerfile", "LICENSE"]
 # Chemins sous lesquels les noms sont libres (données réalistes : adresses, pièces jointes) ;
 # les extensions de la zone restent contrôlées (ADR 0003, ADR 0006).
-libre = ["05_pme/societes"]
+# ADR 0017 : les compléments d'état des jeux de la v2, copiés de données réalistes.
+libre = [
+  # ADR 0019 : les mêmes données sous 07_societes, seul chemin depuis le commit 11 (version 18).
+  "07_societes/calorelle/etats", "07_societes/calorelle/complements",
+  "07_societes/calorelle/taches_v2/courtes/complements", "07_societes/calorelle/taches_v2/longues/complements",
+  "07_societes/domivelle/etats", "07_societes/domivelle/complements",
+  "07_societes/domivelle/taches_v2/courtes/complements", "07_societes/domivelle/taches_v2/longues/complements",
+  "07_societes/negovelle/etats", "07_societes/negovelle/complements",
+  "07_societes/negovelle/taches_v2/courtes/complements", "07_societes/negovelle/taches_v2/longues/complements",
+  "07_societes/gabarit/etats", "07_societes/gabarit/complements",
+]
 
 [ignorer]
-# Jamais inspectés : générés, locaux, ou propres aux outils.
-chemins = [".git", "99_local", "07_taches/prive"]
+# Jamais inspectés : générés, locaux, ou propres aux outils. 13_postes : les postes de mesure, des
+# copies de l'atelier figées sur un commit, hors git (ADR 0020).
+# 07_taches/prive : l'ancien chemin des tâches cachées, en verrou jusqu'à leur déplacement dans l'atelier (ADR 0019).
+chemins = [".git", "99_local", "13_postes", "07_taches/prive", "07_societes/prive"]
 noms = ["node_modules", ".venv", "__pycache__", "dist", "build", "coverage", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".DS_Store"]
 suffixes = [".egg-info"]
 
@@ -47,8 +59,8 @@ fichiers = [
 ]
 dossiers = [
   "00_docs", "01_contrats", "02_ease", "03_orchestrations", "04_eke", "05_pme", "06_gardien",
-  "07_taches", "08_publications", "09_outillage", "10_deploiement", "11_bancs_publics", "12_coffre", "99_local",
-  ".claude", ".github", ".opencode",
+  "07_societes", "08_publications", "09_outillage", "10_deploiement", "11_bancs_publics", "12_coffre", "13_postes",
+  "99_local", ".claude", ".github", ".opencode",
 ]
 
 # Une zone par dossier de premier niveau.
@@ -90,9 +102,9 @@ obligatoires = ["README.md"]
 extensions = [".py", ".pyi", ".typed", ".toml", ".md", ".json", ".jsonl", ".yaml", ".yml"]
 
 [zones."05_pme"]
-role = "PME fictives : un serveur MCP par service, commun à toutes, leur interface web (ADR 0005), un dossier de données par société (ADR 0006), TypeScript"
-entrees = ["README.md", "societes/", "*/"]
-obligatoires = ["README.md", "societes/"]
+role = "PME fictives : un serveur MCP par service, commun à toutes, leur interface web (ADR 0005), TypeScript ; les données des sociétés sont dans 07_societes (ADR 0019)"
+entrees = ["README.md", "*/"]
+obligatoires = ["README.md"]
 extensions = [".ts", ".mts", ".json", ".md", ".yaml", ".yml", ".csv", ".txt", ".eml", ".pdf"]
 
 [zones."06_gardien"]
@@ -101,11 +113,11 @@ entrees = ["README.md", "package.json", "tsconfig.json", "src/", "tests/", "regl
 obligatoires = ["README.md"]
 extensions = [".ts", ".mts", ".json", ".md", ".yaml", ".yml"]
 
-[zones."07_taches"]
-role = "Jeux de tâches (données) : public/ versionné, prive/ hors git"
-entrees = ["README.md", "public/", "prive/"]
-obligatoires = ["README.md", "public/"]
-extensions = [".yaml", ".yml", ".json", ".md"]
+[zones."07_societes"]
+role = "Tout ce qui fait une société : ses états, ses compléments, ses tâches par version de l'Épreuve ; commun/ pour ce qu'aucune ne possède, prive/ hors git (ADR 0019)"
+entrees = ["README.md", "commun/", "prive/", "*/"]
+# « .pdf », « .csv », « .txt » et « .eml » : pièces jointes, listes et courriels des états et des compléments (ADR 0017, 0018).
+extensions = [".yaml", ".yml", ".json", ".md", ".pdf", ".csv", ".txt", ".eml"]
 
 [zones."08_publications"]
 role = "Résultats publiés, figés, un dossier daté par publication"

@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_201208_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t22_relances_fournisseurs",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-02T20:47:15.223962Z",
+  "fin_utc": "2026-12-02T20:47:35.376660Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 37656,
+    "entree_en_cache": 25664,
+    "sortie": 1355,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.026343759999999997,
+  "energie_wh": null,
+  "duree_secondes": 20.152694012998836,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t22_relances_fournisseurs_r5.jsonl"
+}

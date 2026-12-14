@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t38_devis_au_dela_de_10000",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T19:19:25.920024Z",
+  "fin_utc": "2026-12-03T19:21:20.962457Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 26,
+  "jetons": {
+    "entree": 288506,
+    "entree_en_cache": 273752,
+    "sortie": 6556,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 7.877720080252294,
+  "duree_secondes": 115.04242994300148,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t38_devis_au_dela_de_10000_r3.jsonl"
+}

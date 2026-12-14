@@ -2,7 +2,7 @@
 
 Règle 3 du BRIEF : la réussite se juge sur l'état final, lu directement, sans passer par MCP ni
 par l'agent. Un instantané garde l'empreinte de chaque fichier partagé, chaque courriel rangé
-dans sa boîte et l'empreinte de chaque pièce jointe.
+dans sa boîte, l'empreinte de chaque pièce jointe et le texte des pièces jointes lisibles.
 """
 
 from __future__ import annotations
@@ -47,6 +47,7 @@ class Instantane:
 
     fichiers : chemin relatif aux dossiers partagés, puis empreinte du contenu ;
     pieces : chemin relatif à la messagerie (pieces/<courriel>/<nom>), puis empreinte ;
+    pieces_textes : même chemin, puis le texte des pièces lisibles (csv, json, md, txt, yaml) ;
     facturation : chemin relatif à la facturation (factures/<numero>.json, avoirs/<numero>.json,
     devis/<numero>.json, tarif.json), puis empreinte ;
     planning : chemin relatif au planning (horaires.yaml, techniciens/<id>.json,
@@ -59,6 +60,9 @@ class Instantane:
     fichiers: Mapping[str, str] = field(default_factory=lambda: {})
     courriels: tuple[CourrielRange, ...] = ()
     pieces: Mapping[str, str] = field(default_factory=lambda: {})
+    pieces_textes: Mapping[str, str] = field(default_factory=lambda: {})
+    """Le texte des pièces jointes lisibles, par chemin relatif à la messagerie : une commande
+    jointe en CSV se lit ainsi comme le corps d'un courriel."""
     facturation: Mapping[str, str] = field(default_factory=lambda: {})
     avoirs: tuple[Avoir, ...] = ()
     """Les avoirs de la facturation, lus selon leur contrat, par numéro croissant."""
@@ -108,6 +112,20 @@ def _empreintes(racine: Path, prefixe: str = "") -> dict[str, str]:
     }
 
 
+TEXTES_PIECES = frozenset({".csv", ".json", ".md", ".txt", ".yaml", ".yml"})
+"""Les pièces jointes dont le texte se lit pour les contrôles, une commande en CSV par exemple."""
+
+
+def _textes_pieces(racine: Path, prefixe: str = "") -> dict[str, str]:
+    if not racine.is_dir():
+        return {}
+    return {
+        prefixe + chemin.relative_to(racine).as_posix(): chemin.read_text(encoding="utf-8", errors="replace")
+        for chemin in sorted(racine.rglob("*"))
+        if chemin.is_file() and chemin.suffix.lower() in TEXTES_PIECES
+    }
+
+
 STATUT_BLOQUE = re.compile(r'^statut: "?bloque"?\s*$', re.MULTILINE)
 """La ligne de statut d'une fiche client bloquée, telle que l'écrivent le générateur de l'état et le
 service des ventes (bloquer_client) : lue sans charger les 350 fiches en YAML."""
@@ -147,6 +165,7 @@ def capturer(etat: Path) -> Instantane:
         fichiers=_empreintes(etat / "dossiers"),
         courriels=tuple(courriels),
         pieces=_empreintes(etat / "messagerie" / "pieces", prefixe="pieces/"),
+        pieces_textes=_textes_pieces(etat / "messagerie" / "pieces", prefixe="pieces/"),
         facturation=_empreintes(etat / "facturation"),
         avoirs=tuple(
             Avoir.model_validate_json(chemin.read_text(encoding="utf-8"))

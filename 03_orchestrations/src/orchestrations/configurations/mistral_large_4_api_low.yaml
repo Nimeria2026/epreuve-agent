@@ -1,0 +1,10 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: mistral-large-4-0
+adresse: https://api.mistral.ai/v1
+cle_env: MISTRAL_API_KEY
+parametres:
+  reasoning_effort: low
+raisonnement_renvoye: reasoning_content
+delai_appel_secondes: 600
+tours_max: 60

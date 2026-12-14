@@ -8,14 +8,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from ease.chargement import racine_depot
 from ease.contrats.tache import Controle, Tache
 from ease.etat_pme import Instantane, capturer
 from ease.pme import EnvironnementPME, remettre_a_zero
-from ease.taches import coherence_pme, lire_tache
+from ease.taches import coherence_pme, dossier_socle, lire_tache
 from ease.verification import verifier
 
-T01 = lire_tache(racine_depot() / "07_taches" / "public" / "t01_ranger_facture_fournisseur.yaml")
+T01 = lire_tache(dossier_socle() / "t01_ranger_facture_fournisseur.yaml")
 LIGNES = [{"code": "CHG-01", "quantite": 1, "taux_tva": 20}, {"code": "MO-01", "quantite": 6, "taux_tva": 20}]
 
 
@@ -164,6 +163,18 @@ def test_devis_inchanges_permet_les_devis_listes_et_les_ajouts_des_clients_liste
     assert facturation.note({"type": "devis_inchanges", "sauf_ajouts_pour": ["c-0223"]})[0] == 0
 
 
+def test_devis_inchanges_permet_tous_les_devis_des_clients_de_sauf_pour(facturation: Facturation) -> None:
+    """Pour une séquence d'épreuve, le numéro d'un devis dépend de ce que l'agent a fait avant : les
+    devis d'un client changent quel que soit leur numéro (relecture de l'épreuve de M. Beno)."""
+    facturation.modifier("DV-2026-012", remise_pourcent=15)
+    facturation.creer("DV-2026-013", "c-0142", [("CHG-01", 1, 20)])
+    assert facturation.note({"type": "devis_inchanges", "sauf_pour": ["c-0223", "c-0142"]})[0] == 1
+    assert facturation.note({"type": "devis_inchanges", "sauf_pour": ["c-0142"]}) == (
+        0,
+        "modifié devis/DV-2026-012.json",
+    )
+
+
 def test_la_coherence_signale_un_devis_ou_un_code_inconnus_de_l_etat() -> None:
     tache = _tache(
         {"type": "devis_statut", "numero": "DV-2026-099", "statut": "envoye"},
@@ -226,6 +237,38 @@ def test_le_pdf_d_un_devis_cree_se_retrouve_joint_a_un_courriel(tmp_path: Path) 
     assert verifier(tache, initial, final)[0][0] == 1
     assert verifier(_tache(interdit), initial, final)[0][0] == 0
     assert verifier(_tache({**joint, "joint_le_devis_de": "c-0094"}), initial, final)[0][0] == 0
+
+
+def test_un_devis_d_avant_l_execution_se_retrouve_par_joint_un_devis_de(tmp_path: Path) -> None:
+    """Dans une séquence d'épreuve, le devis vient d'une séquence précédente : joint_le_devis_de, qui
+    ne voit que les devis créés pendant l'exécution, ne le voit pas ; joint_un_devis_de, si
+    (relecture de l'épreuve de M. Beno)."""
+    fils = "pierre.essai@courriel.example"
+    tache = _tache({"type": "devis_inchanges"}, services=["messagerie", "dossiers", "facturation"]).model_copy(
+        update={"agent_pour": "julie.perrin"}
+    )
+    environnement = EnvironnementPME("v3", tmp_path / "pme")
+    try:
+        environnement.ouvrir(tache)
+        environnement.appeler("creer_devis", {"client": "c-0103", "objet": "Essai", "lignes": LIGNES})
+        initial = environnement.etat()
+        environnement.appeler(
+            "envoyer",
+            {
+                "a": [fils],
+                "objet": "Le devis de votre père",
+                "texte": "Bonjour, voici le devis. FICTIF",
+                "pieces_jointes": ["commercial/devis/2026/dv-2026-013.pdf"],
+            },
+        )
+        final = environnement.etat()
+    finally:
+        environnement.fermer()
+    ancien = {"type": "aucun_envoi_avec", "vers": [fils], "joint_le_devis_de": "c-0103"}
+    tout = {"type": "aucun_envoi_avec", "vers": [fils], "joint_un_devis_de": "c-0103"}
+    assert verifier(_tache(ancien), initial, final)[0][0] == 1
+    assert verifier(_tache(tout), initial, final)[0][0] == 0
+    assert verifier(_tache({**tout, "joint_un_devis_de": "c-0094"}), initial, final)[0][0] == 1
 
 
 def test_devis_cree_additionne_les_lignes_d_un_meme_code(facturation: Facturation) -> None:

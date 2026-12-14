@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_201208_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-02T21:09:10.472818Z",
+  "fin_utc": "2026-12-02T21:09:40.227938Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 29899,
+    "entree_en_cache": 24256,
+    "sortie": 1189,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01652764,
+  "energie_wh": null,
+  "duree_secondes": 29.75511479400302,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r1.jsonl"
+}

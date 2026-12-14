@@ -1,0 +1,78 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T21:22:08.485276Z",
+  "fin_utc": "2026-11-13T21:23:42.776951Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 0.42857142857142855,
+      "detail": "absent : rh/salaries/noe.riviere/contrat_apprentissage_Riviere.pdf ; absent : rh/salaries/noe.riviere/piece_identite_Riviere.pdf ; absent : rh/salaries/noe.riviere/attestation_securite_sociale_Riviere.pdf ; absent : rh/salaries/noe.riviere/rib_Riviere.pdf"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "créé rh/salaries/noe.riiviere/attestation_securite_sociale_Riviere.pdf ; créé rh/salaries/noe.riiviere/contrat_apprentissage_Riviere.pdf ; créé rh/salaries/noe.riiviere/piece_identite_Riviere.pdf ; créé rh/salaries/noe.riiviere/rib_Riviere.pdf"
+    }
+  ],
+  "score": 0.7857142857142858,
+  "reussie": false,
+  "etapes": 29,
+  "jetons": {
+    "entree": 49167,
+    "entree_en_cache": 32640,
+    "sortie": 6347,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00663175,
+  "energie_wh": null,
+  "duree_secondes": 94.29166933998931,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r2.jsonl"
+}

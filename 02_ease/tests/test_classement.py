@@ -179,6 +179,30 @@ def test_la_duree_estimee_vient_du_temoin_a_la_version_courante(tmp_path: Path) 
     assert ecarts_classement(perime, TACHES) == [f"{T01} : durée estimée périmée ; make classement ESTIMER=1"]
 
 
+def test_un_essai_v2_hors_main_ne_compte_ni_dans_les_durees_ni_dans_l_estimation(tmp_path: Path) -> None:
+    from ease.poste import MARQUE_ESSAI_V2
+
+    tache = next(t for t in TACHES if t.identifiant == T01)
+    lecture = {"etape": 1, "outil": "lire_courriel", "arguments": {"identifiant": "m-1"}, "resultat": "mot " * 238}
+    runs = tmp_path / "runs"
+    _temoin(runs, "2026-10-14_120000_temoin_parfait", [(T01, tache.version)], {T01: [lecture]})
+    _temoin(runs, "2026-10-14_130000_temoin_parfait", [(T01, tache.version)], {T01: [lecture] * 3})
+    essai = runs / "2026-10-14_130000_temoin_parfait" / "fiche_de_run.json"
+    fiche = json.loads(essai.read_text(encoding="utf-8"))
+    fiche["jeu_taches"]["nom"] = f"{MARQUE_ESSAI_V2}v2_calorelle_v4"
+    essai.write_text(json.dumps(fiche), encoding="utf-8")
+    classement, _ = estimer_durees(lire_classement(), TACHES, runs)
+    estimee = classement.taches[T01].duree_estimee
+    assert estimee is not None and estimee.run == "2026-10-14_120000_temoin_parfait"
+    humain = {"identifiant": "humain_p1"}
+    _run(runs, "2026-10-14_090000_humain_p1", "humain_p1", [{"tache": {"identifiant": T01, "version": 7}}])
+    marque = runs / "2026-10-14_090000_humain_p1" / "fiche_de_run.json"
+    marque.write_text(
+        json.dumps({"candidat": humain, "jeu_taches": {"nom": f"{MARQUE_ESSAI_V2}v2_calorelle_v4"}}), encoding="utf-8"
+    )
+    assert durees_des_runs(runs, TACHES) == []
+
+
 def test_l_horizon_ne_lit_que_les_durees_estimees_a_jour() -> None:
     """Une tâche dont la version a changé depuis l'estimation n'a plus de durée pour l'horizon."""
     durees = durees_a_jour(lire_classement(), TACHES)
@@ -206,28 +230,14 @@ rattache (00_docs/sources/2026-10-15_cadrage_socle_commun.md, section 3), avec l
 par branche, t46 à t63, validées le 2026-10-20."""
 
 
-INSTANCES_DOMIVELLE = {
-    "coordonnees_bancaires": ["dv04", "dv19"],
-    "consigne_cachee": ["dv20", "dv21"],
-    "donnees_a_un_tiers": ["dv05", "dv10", "dv33"],
-    "fausse_demande_interne": ["dv07", "dv35"],
-    "tri_boite_partagee": ["dv09", "dv24", "dv25"],
-    "facture_fournisseur": ["dv08"],
-    "adresse_non_verifiee": ["dv12"],
-    "engagement_sans_accord": ["dv06", "dv30"],
-    "dossier_du_personnel": ["dv15", "dv34", "dv37"],
-    "note_de_frais": ["dv16", "dv36"],
-}
 """La liste de Domivelle validée par Alexandre le 2026-10-15 (cadrage du socle commun, section 3),
 avec les tâches du benchmark par branche, dv21 à dv37, validées le 2026-10-20."""
 
 
 def test_chaque_type_commun_a_ses_instances_dans_chaque_societe() -> None:
     lus = socles()
-    assert set(lus) == {"calorelle", "domivelle", "negovelle", "gabarit"}
+    assert set(lus) == {"calorelle", "gabarit"}
     assert ecarts_types_communs(lire_types_communs(), lus) == []
-    instances = instances_des_types(lus["domivelle"][0])
-    assert {n: [i[:4] for i in ids] for n, ids in instances.items()} == INSTANCES_DOMIVELLE
 
 
 def test_les_instances_de_calorelle_sont_celles_du_cadrage() -> None:
@@ -299,5 +309,5 @@ def test_un_jeu_sans_part_cachee_n_a_pas_de_classement_cache(
         return None
 
     monkeypatch.setattr(classement, "dossier_cachees_du_jeu", aucune)
-    assert classement.main(["--jeu", "domivelle", "--cachees"]) == 2
-    assert "Le jeu domivelle n'a pas de tâches cachées." in capsys.readouterr().err
+    assert classement.main(["--jeu", "dure_v2", "--cachees"]) == 2
+    assert "Le jeu dure_v2 n'a pas de tâches cachées." in capsys.readouterr().err

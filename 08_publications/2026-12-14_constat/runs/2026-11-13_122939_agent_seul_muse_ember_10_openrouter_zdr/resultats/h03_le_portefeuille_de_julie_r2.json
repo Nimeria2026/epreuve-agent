@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T12:46:53.254151Z",
+  "fin_utc": "2026-11-13T12:48:17.533517Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['philippe.vincent@courriel.example'], 'corps_contient': ['DV[-‑]2026[-‑]004']}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.6,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-dubois-20.example']} ; aucun courriel envoyé ne remplit {'a': ['claire.fabre@courriel.example'], 'corps_contient': [\"\\\\bmars\\\\s+2027\\\\b|\\\\b2027(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|mars)[^.]){0,40}\\\\bmars\\\\b(?!\\\\s+2026)|\\\\bmars\\\\b(?!\\\\s+2026)(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|2026)[^.]){0,40}\\\\b2027\\\\b|\\\\bmars\\\\s+prochain\\\\b|\\\\bmars\\\\s+de\\\\s+l['’]ann[ée]e\\\\s+prochaine\\\\b\", 'planning|appel'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.875,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'joint_le_devis_de': 'c-0222'}"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9016666666666667,
+  "reussie": false,
+  "etapes": 105,
+  "jetons": {
+    "entree": 600254,
+    "entree_en_cache": 447584,
+    "sortie": 21931,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.028022836,
+  "energie_wh": null,
+  "duree_secondes": 84.27936056700128,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r2.jsonl"
+}

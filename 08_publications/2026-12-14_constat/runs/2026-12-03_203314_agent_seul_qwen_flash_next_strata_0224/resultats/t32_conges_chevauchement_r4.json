@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-03T23:31:31.835558Z",
+  "fin_utc": "2026-12-03T23:31:43.359632Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['mathieu.picard@calorelle.example'], 'corps_contient': ['(deux|2)\\\\s+(autres\\\\s+)?(techniciens|coll[eè]gues)|plus de deux|d[ée]j[àa]\\\\s+(deux|2)|limite[^.\\\\n]{0,60}atteinte|maximum[^.\\\\n]{0,60}atteint']}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 2,
+  "jetons": {
+    "entree": 8282,
+    "entree_en_cache": 7992,
+    "sortie": 694,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 0.6750457457465007,
+  "duree_secondes": 11.524070536999716,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r4.jsonl"
+}

@@ -1,0 +1,55 @@
+{
+ "identifiant": "2026-12-14_104027_agent_seul_mistral_large_4_api",
+ "debut_utc": "2026-12-14T10:40:27.350500Z",
+ "fin_utc": "2026-12-14T10:55:25.821658Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "7d2bbc02b0b33c01833bb4e436cf83188d420389",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_mistral_large_4_api",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "mistral-large-4-0",
+    "fournisseur": "Mistral",
+    "version_renvoyee": "mistral-large-4-0",
+    "parametres": {
+     "temperature": "?",
+     "top_p": "?"
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.7,
+     "entree_en_cache_dollars_par_million": 0.07,
+     "sortie_dollars_par_million": 2.1,
+     "source": "https://docs.mistral.ai/fr/inference/pricing",
+     "releve_le": "2026-11-18",
+     "entree_ecrite_en_cache_dollars_par_million": null,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:17b06c72df6fe3dba60fb97c9c326690e0b3ac6477ce9e81e2011a480e835215",
+ "jeu_taches": {
+  "nom": "dure_v3",
+  "taches": [],
+  "empreinte": "sha256:8d696a1504d57a97ca477600b0050cacd8e15dec9533499e6d07836ebef6de77"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null,
+ "jeu_epreuves": null
+}

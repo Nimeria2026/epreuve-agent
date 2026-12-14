@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-02T22:51:58.475253Z",
+  "fin_utc": "2026-12-02T22:52:23.500690Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 9,
+  "jetons": {
+    "entree": 31416,
+    "entree_en_cache": 25856,
+    "sortie": 1407,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.675670711997505,
+  "duree_secondes": 25.025433508999413,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r4.jsonl"
+}

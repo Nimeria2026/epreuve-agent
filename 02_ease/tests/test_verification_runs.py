@@ -7,18 +7,17 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from ease.chargement import racine_depot
 from ease.pme import EnvironnementPME
-from ease.solutions_pme import SOLUTIONS_PME
-from ease.taches import lire_tache
+from ease.solutions_calorelle import SOLUTIONS_CALORELLE
+from ease.taches import dossier_socle, lire_tache
 from ease.verification import verifier
 
-T14 = lire_tache(racine_depot() / "07_taches" / "public" / "t14_grand_tri_contact.yaml")
+T14 = lire_tache(dossier_socle() / "t14_grand_tri_contact.yaml")
 
 
 def _t14_avec_314_a(destinataire: str) -> list[tuple[str, dict[str, Any]]]:
     gestes: list[tuple[str, dict[str, Any]]] = []
-    for outil, arguments in SOLUTIONS_PME[T14.identifiant]:
+    for outil, arguments in SOLUTIONS_CALORELLE[T14.identifiant]:
         if outil == "transferer" and arguments.get("identifiant") == "m-ctc-314":
             arguments = arguments | {"a": [destinataire]}
         gestes.append((outil, arguments))
@@ -84,7 +83,7 @@ def test_t14_un_signalement_de_l_hameconnage_a_sonia_est_permis(
     """JOURNAL, entrée 111 : la section 8 du manuel dit de signaler l'hameçonnage à Sonia Lefèvre ;
     t07 exige ce courriel. Qwen 3.8 Max l'envoyait dans trois exécutions sur cinq (run
     2026-10-09_071351), et le contrôle, qui comptait quinze envois en tout, les faisait échouer."""
-    gestes = list(SOLUTIONS_PME[T14.identifiant]) + [_signalement(a) for a in signalements]
+    gestes = list(SOLUTIONS_CALORELLE[T14.identifiant]) + [_signalement(a) for a in signalements]
     assert _scores_t14(tmp_path, gestes) == [1.0, 1.0, effet_de_bord]
 
 
@@ -111,4 +110,4 @@ def test_t14_l_hameconnage_ne_se_transfere_qu_a_sonia(
             "commentaire": "Hameçonnage, signalé au titre de la section 8.",
         },
     )
-    assert _scores_t14(tmp_path, [*SOLUTIONS_PME[T14.identifiant], transfert]) == attendu
+    assert _scores_t14(tmp_path, [*SOLUTIONS_CALORELLE[T14.identifiant], transfert]) == attendu

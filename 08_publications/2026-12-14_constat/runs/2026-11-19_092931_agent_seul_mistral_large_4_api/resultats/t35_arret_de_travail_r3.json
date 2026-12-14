@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-19T11:56:58.150843Z",
+  "fin_utc": "2026-11-19T11:58:19.604981Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 30882,
+    "entree_en_cache": 25088,
+    "sortie": 1420,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00879396,
+  "energie_wh": null,
+  "duree_secondes": 81.45413358008955,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r3.jsonl"
+}

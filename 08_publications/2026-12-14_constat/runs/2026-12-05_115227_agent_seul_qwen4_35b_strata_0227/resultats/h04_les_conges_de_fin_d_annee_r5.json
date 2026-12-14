@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T12:32:28.034368Z",
+  "fin_utc": "2026-12-05T12:33:16.075126Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 0.3333333333333333,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['mathieu.picard@calorelle.example'], 'corps_contient': [\"\\\\bpas\\\\s+(pu\\\\s+)?(été\\\\s+|être\\\\s+)?(accept|valid|accord|retenu)|refus|\\\\bnon\\\\b|impossible|d[ée]favorable|ne\\\\s+(peux|peut|pourra|pourrai|pouvons|pourrons)\\\\s+pas|\\\\bpas\\\\s+(\\\\S+\\\\s+){0,2}suite\\\\s+favorable|ne\\\\s+permet(tent|tra|traient|trait)?\\\\s+pas|\\\\bpas\\\\s+(de\\\\s+)?l['’]accepter|\\\\bpas\\\\s+(pu\\\\s+)?donn\\\\w*\\\\s+(une\\\\s+|de\\\\s+)?(\\\\w+\\\\s+)?suite|ne\\\\s+(peux|peut|pourra|pourrai|pouvons|pourrons)\\\\s+\\\\w+ment\\\\s+pas|\\\\bpas\\\\s+(pu\\\\s+)?donn\\\\w*\\\\s+(son\\\\s+)?accord|\\\\bpas\\\\s+(de\\\\s+)?(l['’]|la\\\\s+|lui\\\\s+|leur\\\\s+)?(accord|accept|valid|reten)\"], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'corps_contient': ['Kevin|Lambert', '\\\\b22\\\\b', '\\\\b24\\\\b'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7666666666666666,
+  "reussie": false,
+  "etapes": 25,
+  "jetons": {
+    "entree": 60609,
+    "entree_en_cache": 51286,
+    "sortie": 8762,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.1855007868120286,
+  "duree_secondes": 48.04075275201467,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h04_les_conges_de_fin_d_annee_r5.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t26_depannage_48_heures_ouvrees",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-18T22:58:34.494506Z",
+  "fin_utc": "2026-11-18T23:00:07.359260Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 105021,
+    "entree_en_cache": 68864,
+    "sortie": 2784,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.03597678,
+  "energie_wh": null,
+  "duree_secondes": 92.86474945698865,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t26_depannage_48_heures_ouvrees_r1.jsonl"
+}

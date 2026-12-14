@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-16_223654_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "t47_un_message_vocal_pour_deux_demandes",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-17T01:05:32.462421Z",
+  "fin_utc": "2026-11-17T01:06:24.152102Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 21,
+  "jetons": {
+    "entree": 134322,
+    "entree_en_cache": 119808,
+    "sortie": 5055,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 51.689676696958486,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t47_un_message_vocal_pour_deux_demandes_r5.jsonl"
+}

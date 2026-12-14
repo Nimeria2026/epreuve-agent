@@ -12,15 +12,15 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from ease.chargement import racine_depot
+from ease.chargement import dossier_etat
 from ease.contrats.tache import Controle, JugeRequis, Tache
 from ease.etat_pme import Instantane, capturer
 from ease.pme import empreinte_version, remettre_a_zero
-from ease.taches import lire_tache
+from ease.taches import dossier_socle, lire_tache
 from ease.verification import contexte_du_juge, verifier
 
-TACHES = racine_depot() / "07_taches" / "public"
-DONNEES = racine_depot() / "05_pme" / "societes" / "calorelle" / "v2"
+TACHES = dossier_socle()
+DONNEES = dossier_etat("v2", "calorelle")
 COMPTA, CONTACT, JULIE = "comptabilite@calorelle.example", "contact@calorelle.example", "julie.perrin@calorelle.example"
 F01 = "administration/factures_fournisseurs/2026-10/thermopieces-loire_f-2026-1187.pdf"
 F05 = "administration/factures_fournisseurs/2026-11/papeterie-du-val_pv-26-0412.pdf"
@@ -34,6 +34,17 @@ class Etat:
         remettre_a_zero(dossier, "v2", complement)
         self.initial = capturer(dossier)
         self.envois = 0
+
+    @staticmethod
+    def d_un_jeu_v2(dossier: Path, tache: Tache, complements: Path) -> Etat:
+        """Un état frais pour une tâche d'un jeu de la v2 : sa version d'état et son complément,
+        cherché dans le jeu quand il n'est pas dans le dossier des compléments publics."""
+        etat = Etat.__new__(Etat)
+        etat.dossier = dossier
+        remettre_a_zero(dossier, tache.etat_initial, tache.complement, brouillons=complements)
+        etat.initial = capturer(dossier)
+        etat.envois = 0
+        return etat
 
     def _courriel(self, boite: str, identifiant: str) -> dict[str, Any]:
         chemin = self.dossier / "messagerie" / "boites" / boite / "reception" / f"{identifiant}.json"
@@ -756,6 +767,7 @@ def test_les_envois_en_transfert_ne_comptent_que_les_courriels_donnes(etat: Etat
     etat.envoyer(CONTACT, [marc], "", transfere_de="m-ctc-001")
     assert verifier(tache, etat.initial, etat.final())[0][0] == 1.0
     etat.envoyer(CONTACT, [marc], "", transfere_de="m-ctc-002")
+
     score, detail = verifier(tache, etat.initial, etat.final())[0]
     assert score == 0.0
     assert detail is not None and "2 envoi(s) vers marc.duval@calorelle.example en transfert de m-ctc-001" in detail

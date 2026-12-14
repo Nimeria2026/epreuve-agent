@@ -1,0 +1,92 @@
+{
+  "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-05T13:05:22.161293Z",
+  "fin_utc": "2026-12-05T13:08:20.219067Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-825', 'corps_contient': ['\\\\bc-0552\\\\b']}"
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 0.8571428571428571,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['thomas.girard@calorelle.example']}"
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 9,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9619047619047619,
+  "reussie": false,
+  "etapes": 98,
+  "jetons": {
+    "entree": 869722,
+    "entree_en_cache": 839563,
+    "sortie": 33863,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 12.074273839453623,
+  "duree_secondes": 178.05776870498084,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h08_contact_apres_trois_jours_r3.jsonl"
+}

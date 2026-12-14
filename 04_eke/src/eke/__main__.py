@@ -2,7 +2,7 @@
 
 Depuis la racine du dépôt :
 
-    uv run --all-packages python -m eke --etat 05_pme/societes/calorelle/v3 --pour patrick.roux
+    uv run --all-packages python -m eke --etat 07_societes/calorelle/etats/v3 --pour patrick.roux
 
 Il attend un client MCP sur son entrée standard ; EASE, le gardien ou un agent le lancent comme
 les serveurs de la PME. Code de sortie 2 si la personne n'est pas dans l'organigramme ou si le

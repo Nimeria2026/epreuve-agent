@@ -1,0 +1,65 @@
+{
+ "identifiant": "2026-10-30_032858_agent_seul_claude_opus_55",
+ "debut_utc": "2026-10-30T03:28:58.744383Z",
+ "fin_utc": "2026-10-30T03:31:26.002389Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_claude_opus_55",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "claude-opus-5-5",
+    "fournisseur": "Anthropic",
+    "version_renvoyee": "claude-opus-5-5",
+    "parametres": {
+     "max_tokens": 128000.0,
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    "tarif": {
+     "entree_dollars_par_million": 4.0,
+     "entree_en_cache_dollars_par_million": 0.2,
+     "sortie_dollars_par_million": 20.0,
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "releve_le": "2026-10-29",
+     "entree_ecrite_en_cache_dollars_par_million": 5.0,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:8e2550faad650f7f52e042e3a6e87642614c46024472ed45007ec89940bdfd53",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t61_la_prolongation_de_florian",
+    "version": 3,
+    "empreinte_complement": "sha256:e3fee7300061be44a6ed40367438be484d200e2d3b7df02acfe885fcc2bce73d"
+   }
+  ],
+  "empreinte": "sha256:13ea557a544e2ffa355abd5ea4fd4ed555a7ea05f89552d424d88c407ac80787"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": {
+  "version": "2",
+  "empreinte": "sha256:f73dc852143231dfd2e89794d4f65f244cb0a81d5e2d5283611dc5428618547f"
+ },
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null
+}

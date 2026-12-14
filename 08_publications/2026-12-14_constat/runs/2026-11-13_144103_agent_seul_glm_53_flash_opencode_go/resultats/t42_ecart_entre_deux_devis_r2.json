@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t42_ecart_entre_deux_devis",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T17:04:15.695987Z",
+  "fin_utc": "2026-11-13T17:04:55.902758Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 73356,
+    "entree_en_cache": 57664,
+    "sortie": 1265,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.004716219999999999,
+  "energie_wh": null,
+  "duree_secondes": 40.20676364300016,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t42_ecart_entre_deux_devis_r2.jsonl"
+}

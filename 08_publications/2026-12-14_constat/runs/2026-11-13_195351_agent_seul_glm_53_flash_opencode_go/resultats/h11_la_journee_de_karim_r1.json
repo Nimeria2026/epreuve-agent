@@ -1,0 +1,85 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h11_la_journee_de_karim",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T22:11:12.951359Z",
+  "fin_utc": "2026-11-13T22:13:07.504135Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "0 devis créé(s) pour c-0586 (aucun), 1 attendu(s) ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@commune-du-val-mauvoir-586.example'], 'joint_le_devis_de': 'c-0586'}"
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.85,
+  "reussie": false,
+  "etapes": 50,
+  "jetons": {
+    "entree": 189035,
+    "entree_en_cache": 162112,
+    "sortie": 8187,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01299531,
+  "energie_wh": null,
+  "duree_secondes": 114.55277188698528,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h11_la_journee_de_karim_r1.jsonl"
+}

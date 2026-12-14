@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t42_ecart_entre_deux_devis",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T20:08:31.226901Z",
+  "fin_utc": "2026-10-29T20:09:13.205807Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 148690,
+    "entree_en_cache": 127632,
+    "sortie": 2660,
+    "entree_ecrite_en_cache": 21034,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.1839924,
+  "energie_wh": null,
+  "duree_secondes": 41.9789009429951,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t42_ecart_entre_deux_devis_r1.jsonl"
+}

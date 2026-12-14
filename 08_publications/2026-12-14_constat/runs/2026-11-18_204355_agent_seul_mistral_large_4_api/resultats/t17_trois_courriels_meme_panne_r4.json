@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t17_trois_courriels_meme_panne",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-18T22:26:55.755849Z",
+  "fin_utc": "2026-11-18T22:27:19.699496Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 27396,
+    "entree_en_cache": 18944,
+    "sortie": 1164,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.009686879999999998,
+  "energie_wh": null,
+  "duree_secondes": 23.9436416500248,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t17_trois_courriels_meme_panne_r4.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-05_141618_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T14:37:38.955528Z",
+  "fin_utc": "2026-12-05T14:37:55.980117Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['christophe.guerin@courriel.example']}"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7,
+  "reussie": false,
+  "etapes": 13,
+  "jetons": {
+    "entree": 53228,
+    "entree_en_cache": 43465,
+    "sortie": 2568,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.0955269069791154,
+  "duree_secondes": 17.024584204977145,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r5.jsonl"
+}

@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t47_un_message_vocal_pour_deux_demandes",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-22T15:00:08.337508Z",
+  "fin_utc": "2026-10-22T15:02:43.446392Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 74785,
+    "entree_en_cache": 60512,
+    "sortie": 2658
+  },
+  "cout_dollars": 0.0029118936000000002,
+  "energie_wh": null,
+  "duree_secondes": 155.10887924599228,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t47_un_message_vocal_pour_deux_demandes_r4.jsonl"
+}

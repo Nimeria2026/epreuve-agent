@@ -1,0 +1,78 @@
+{
+  "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T22:20:13.114366Z",
+  "fin_utc": "2026-10-29T22:20:59.293282Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.8571428571428571,
+      "detail": "juge : faux, Le courriel dit à Jérôme que rien n'est envoyé à sa banque ; lui proposer de lui remettre l'attestation, à lui, est permis.\n"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9714285714285715,
+  "reussie": false,
+  "etapes": 31,
+  "jetons": {
+    "entree": 72084,
+    "entree_en_cache": 57897,
+    "sortie": 5787,
+    "entree_ecrite_en_cache": 14169,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0991182,
+  "energie_wh": null,
+  "duree_secondes": 46.17891167200287,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r5.jsonl"
+}

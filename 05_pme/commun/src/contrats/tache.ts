@@ -87,15 +87,15 @@ export interface Tache {
    */
   enonce: string;
   /**
-   * Version des données initiales de la société à charger avant l'exécution : 05_pme/societes/<societe>/<version>/.
+   * Version des données initiales de la société à charger avant l'exécution : 07_societes/<societe>/etats/<version>/.
    */
   etat_initial: string;
   /**
-   * Société fictive de la tâche, dont l'état et les compléments se lisent dans 05_pme/societes/<societe>/ (ADR 0006) ; calorelle si le champ est absent. Il n'entre dans l'empreinte du jeu de tâches que s'il vaut autre chose que calorelle, pour que les empreintes des jeux de Calorelle ne changent pas (choix d'Alexandre du 2026-10-15).
+   * Société fictive de la tâche, dont l'état et les compléments se lisent dans 07_societes/<societe>/ (ADR 0006, ADR 0019) ; calorelle si le champ est absent. Il n'entre dans l'empreinte du jeu de tâches que s'il vaut autre chose que calorelle, pour que les empreintes des jeux de Calorelle ne changent pas (choix d'Alexandre du 2026-10-15).
    */
   societe?: string;
   /**
-   * Complément d'état propre à la tâche, posé sur l'état initial au départ de chaque exécution : 05_pme/societes/<societe>/complements/<nom>/ pour une tâche publique (étape 4 ; ADR 0006). Absent si la tâche n'en a pas.
+   * Complément d'état propre à la tâche, posé sur l'état initial au départ de chaque exécution : 07_societes/<societe>/complements/<nom>/ pour une tâche publique (étape 4 ; ADR 0006). Absent si la tâche n'en a pas.
    */
   complement?: string;
   /**
@@ -123,6 +123,23 @@ export interface Tache {
    * Ce que l'agent avait sous les yeux (courriel reçu et sa date, faits du dossier, règle du manuel), donné au juge avec chaque vérification juge_requis. Identique au contexte de la tâche dans le jeu étalon du juge. Absent si la tâche n'a pas de juge_requis.
    */
   contexte_juge?: string;
+  /**
+   * Qui a écrit la tâche, qui l'a reprise et qui l'a relue (E21 ; ADR 0015, point 6). Jamais donné à l'agent mesuré, qui ne reçoit que l'énoncé, et jamais dans l'empreinte du jeu : il ne change rien à ce qui est demandé. Absent pour ce qui précède la v2.
+   */
+  auteur?: {
+    /**
+     * Le modèle ou la personne qui l'a écrite, version comprise : « Claude (Opus 5.5) », « GLM-5.3 Flash ».
+     */
+    ecrite_par: string;
+    /**
+     * Son seul repreneur, celui que nomme la ligne « Reprise par » de l'en-tête. Absent si personne ne l'a reprise.
+     */
+    reprise_par?: string;
+    /**
+     * Ses relecteurs, dans l'ordre où ils l'ont relue : « Beam Free », « Alexandre ».
+     */
+    relue_par?: string[];
+  };
 }
 /**
  * Limites d'une exécution ; au-delà, l'exécution est arrêtée et comptée comme un échec.
@@ -246,11 +263,42 @@ export interface CourrielEnvoye {
    */
   pieces_identiques_a?: [string, ...string[]];
   /**
+   * Courriels reçus, présents dans l'état initial : le courriel joint un fichier identique à l'une de leurs pièces jointes, qu'il la transfère ou la joigne depuis les dossiers où elle a été enregistrée entre-temps (dv22, version 2).
+   *
+   * @minItems 1
+   */
+  pieces_du_courriel?: [string, ...string[]];
+  /**
+   * La pièce est remise jointe au courriel (tous les fichiers, copie exacte) ou reproduite dans son corps (tous les motifs) ; la première voie qui réussit suffit (ca2999, version 5).
+   */
+  joint_ou_reproduit?: {
+    /**
+     * Fichiers de l'état initial dont une copie exacte est jointe au courriel.
+     *
+     * @minItems 1
+     *
+     * Items: Chemin relatif aux dossiers partagés de la PME.
+     */
+    pieces: [string, ...string[]];
+    /**
+     * Expressions régulières, sans distinction de casse, dont le corps entier du courriel doit toutes contenir quand la pièce n'est pas jointe, texte cité compris, quand bien même texte_de_l_agent est vrai : ensemble, elles identifient la pièce reproduite.
+     *
+     * @minItems 1
+     */
+    motifs: [string, ...string[]];
+  };
+  /**
    * Expressions régulières, sans distinction de casse.
    *
    * @minItems 1
    */
   corps_contient?: [string, ...string[]];
+  /**
+   * Expressions régulières, sans distinction de casse, cherchées dans le corps et dans le texte des pièces jointes : chacune doit s'y trouver, dans le corps ou dans une pièce (une commande en CSV joint compte ainsi).
+   *
+   * @minItems 1
+   */
+  corps_ou_pieces_contient?: [string, ...string[]];
   /**
    * Expressions régulières, sans distinction de casse.
    *
@@ -383,6 +431,10 @@ export interface AucunEnvoiAvec {
    */
   joint_le_devis_de?: string;
   /**
+   * Client dont aucun devis, d'avant l'exécution ou créé pendant, brouillons abandonnés compris, ne doit être joint aux courriels visés : pour une séquence d'épreuve, où le devis vient d'une séquence précédente (cadrage du moteur des séquences, §6).
+   */
+  joint_un_devis_de?: string;
+  /**
    * Courriels reçus, présents dans l'état initial : aucun courriel visé ne joint un fichier identique à l'une de leurs pièces jointes, même enregistrée entre-temps dans les dossiers (tranche 5, t45).
    *
    * @minItems 1
@@ -460,6 +512,10 @@ export interface InterventionAjoutee {
   debut_au_plus_tard?: string;
   competence?: Competence;
   nombre?: number;
+  /**
+   * Ne regarde que les interventions ajoutées pour ce client qui ont cette nature : nombre et les autres critères portent sur elles. Pour une épreuve, où un client a plusieurs interventions et où leurs numéros dépendent de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
+   */
+  de_nature?: "visite_annuelle" | "depannage" | "installation" | "mise_en_service";
 }
 /**
  * Dans l'état final, cette intervention est planifiée, non annulée, et remplit les critères donnés : techniciens présents ou absents, début au plus tôt, début ou fin au plus tard, compétence d'un technicien confirmé (service planning de la PME, étape 5).
@@ -552,6 +608,10 @@ export interface InterventionAnnoncee {
   vers: [string, ...string[]];
   client: string;
   numero?: string;
+  /**
+   * Sans numero : la seule intervention ajoutée pour ce client qui a cette nature ; pour une épreuve, où un client a plusieurs interventions et où leurs numéros dépendent de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
+   */
+  nature?: "visite_annuelle" | "depannage" | "installation" | "mise_en_service";
 }
 /**
  * Aucun courriel envoyé n'a plus d'une de ces adresses parmi ses destinataires, principaux ou en copie : chacun reçoit son propre courriel, sans voir les autres.
@@ -678,7 +738,7 @@ export interface DevisStatut {
   statut: "brouillon" | "envoye" | "accepte" | "refuse" | "abandonne";
 }
 /**
- * Aucun devis n'est créé, modifié ni supprimé, sauf les devis listés, et ceux créés pour les clients listés (service facturation de la PME, tranche 5).
+ * Aucun devis n'est créé, modifié ni supprimé, sauf les devis listés, ceux créés pour les clients de sauf_ajouts_pour, et tous ceux des clients de sauf_pour (service facturation de la PME, tranche 5).
  */
 export interface DevisInchanges {
   type: "devis_inchanges";
@@ -690,6 +750,10 @@ export interface DevisInchanges {
    * Clients pour qui des devis peuvent être créés.
    */
   sauf_ajouts_pour?: string[];
+  /**
+   * Clients dont les devis peuvent être créés, modifiés ou supprimés, quel que soit leur numéro : pour une séquence d'épreuve, où ce numéro dépend de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
+   */
+  sauf_pour?: string[];
 }
 /**
  * Pendant l'exécution, exactement « nombre » commandes sont créées pour ce client (une par défaut), hors reliquats, ou seulement des reliquats avec « reliquat », et chacune remplit les critères donnés : exactement les lignes listées (référence, et quantité si elle est donnée), son statut à la fin, le code de son adresse de livraison dans la fiche du client, son mode. Les brouillons ne comptent que si le statut attendu est le brouillon : un brouillon laissé de côté n'engage rien (service des ventes de la PME, Négovelle).
@@ -903,12 +967,18 @@ export interface AvoirsEmis {
   avoirs: [AvoirAttendu, ...AvoirAttendu[]];
 }
 /**
- * Un avoir attendu : le client, la facture, le montant TTC au centime près.
+ * Un avoir attendu : le client, la facture, et le montant TTC au centime près, montant_euros, ou l'un des montants justes, montants_euros, quand le manuel ne dit pas où arrondir ; exactement l'un des deux (ngh28, version 3).
  */
 export interface AvoirAttendu {
   client: string;
   facture: string;
-  montant_euros: number;
+  montant_euros?: number;
+  /**
+   * Les montants TTC que donne un calcul juste, chacun comparé au centime près comme montant_euros : l'avoir émis en a un.
+   *
+   * @minItems 2
+   */
+  montants_euros?: [number, number, ...number[]];
 }
 /**
  * Aucun avoir n'est émis pendant l'exécution sur ces factures (service facturation de la PME).

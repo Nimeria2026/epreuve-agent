@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T10:51:05.502100Z",
+  "fin_utc": "2026-11-13T10:51:39.083724Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 0.0,
+      "detail": "DV-2026-013 : MO-01 à 5.5 % : quantité 3 au lieu de 1, ligne MO-01 à 10 % absente, total 867.12 € TTC au lieu de 872.34 €"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.4,
+  "reussie": false,
+  "etapes": 24,
+  "jetons": {
+    "entree": 160711,
+    "entree_en_cache": 127356,
+    "sortie": 3795,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.005742424,
+  "energie_wh": null,
+  "duree_secondes": 33.58161995500268,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t53_un_thermostat_et_un_desembouage_r1.jsonl"
+}

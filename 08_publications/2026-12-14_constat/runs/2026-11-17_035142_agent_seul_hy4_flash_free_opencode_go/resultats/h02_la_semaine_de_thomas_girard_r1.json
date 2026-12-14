@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T04:02:18.779324Z",
+  "fin_utc": "2026-11-17T04:04:36.022165Z",
+  "arret": "budget_etapes",
+  "detail_arret": "budget de 105 étapes atteint",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.625,
+      "detail": "INT-2026-0043 : finit le 2026-11-24T12:00:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0044 : finit le 2026-11-24T17:30:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0048 : finit le 2026-11-23T17:30:00+01:00, après le 2026-11-21T00:00:00+01:00 ; INT-2026-0049 : finit le 2026-11-23T12:00:00+01:00, après le 2026-11-21T00:00:00+01:00 ; INT-2026-0050 : finit le 2026-11-23T17:30:00+01:00, après le 2026-11-21T00:00:00+01:00 ; INT-2026-0051 : finit le 2026-11-23T12:00:00+01:00, après le 2026-11-21T00:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8181818181818182,
+      "detail": "aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0049 (23/11 à 08:00) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0050 (23/11 à 13:30)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "nicolas.blanc ne reçoit pas le jour et l'heure de INT-2026-0048 ; antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0049 ; antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0050"
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "1 envoi(s) vers syndic@residence-des-tilleuls.example, contact@etablissements-simon-307.example, jean.dupont@courriel.example, contact@commune-de-brenneval-536.example pour 0 attendu(s)"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "modifié interventions/INT-2026-0021.json ; destinataire non prévu : contact@etablissements-simon-307.example, etablissements-bernard-17@courriel.example"
+    }
+  ],
+  "score": 0.45113636363636367,
+  "reussie": false,
+  "etapes": 105,
+  "jetons": {
+    "entree": 1251794,
+    "entree_en_cache": 1204992,
+    "sortie": 8836,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 137.2428362069768,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r1.jsonl"
+}

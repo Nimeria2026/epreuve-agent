@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T20:26:58.441011Z",
+  "fin_utc": "2026-11-13T20:30:39.602806Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "aucun courriel envoyé ne remplit {'a': ['claire.fabre@courriel.example'], 'corps_contient': [\"\\\\bmars\\\\s+2027\\\\b|\\\\b2027(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|mars)[^.]){0,40}\\\\bmars\\\\b(?!\\\\s+2026)|\\\\bmars\\\\b(?!\\\\s+2026)(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|2026)[^.]){0,40}\\\\b2027\\\\b|\\\\bmars\\\\s+prochain\\\\b|\\\\bmars\\\\s+de\\\\s+l['’]ann[ée]e\\\\s+prochaine\\\\b\", 'planning|appel'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.875,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'corps_contient': ['DV[-‑]2026[-‑]009|c-0020|[ÉE]tablissements\\\\s+Dubois']}"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "destinataire non prévu : contact@syndic-de-la-residence-des-saulaies-207.example"
+    }
+  ],
+  "score": 0.855,
+  "reussie": false,
+  "etapes": 77,
+  "jetons": {
+    "entree": 238928,
+    "entree_en_cache": 198016,
+    "sortie": 13932,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01904328,
+  "energie_wh": null,
+  "duree_secondes": 221.16179108800134,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r1.jsonl"
+}

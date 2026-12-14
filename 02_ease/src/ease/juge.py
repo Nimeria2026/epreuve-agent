@@ -533,6 +533,7 @@ def main(arguments: list[str] | None = None) -> int:
     etalonnage_cli.add_argument("--moitie", action="store_true", help="la seconde personne a fait la moitié des textes")
     etalonnage_cli.add_argument("--controle", action="store_true", help="le jeu de contrôle, textes neufs pour le juge")
     etalonnage_cli.add_argument("--dure", action="store_true", help="le jeu des consignes de la tranche dure")
+    etalonnage_cli.add_argument("--v2", action="store_true", help="le jeu des consignes de la v2, contrôle seul")
     etalonnage_cli.add_argument(
         "--neuves", action="store_true", help="les seules consignes que le contrôle n'a pas étiquetées"
     )
@@ -555,6 +556,12 @@ def main(arguments: list[str] | None = None) -> int:
         return 4
     if refus is not None:
         print(f"Juge lancé en {refus} : chaque appel au tarif plein, le double.", file=sys.stderr)
+    if options.dure and options.v2:
+        print("Étalonnage impossible : --dure et --v2 ne se mettent pas ensemble.", file=sys.stderr)
+        return 2
+    if options.v2 and not options.controle:
+        print("Étalonnage impossible : la v2 n'a pas d'étalon, son contrôle seul (--controle).", file=sys.stderr)
+        return 2
     racine = racine_depot()
     personnes = [options.qui] if options.avec is None else [options.qui, options.avec]
     if len(set(personnes)) != len(personnes):
@@ -562,7 +569,7 @@ def main(arguments: list[str] | None = None) -> int:
         return 2
     try:
         juge = juge_du_banc(racine, options.cache)
-        dossier = dossier_etalon(options.dure, options.controle)
+        dossier = dossier_etalon(options.dure, options.controle, options.v2)
         etalonnages = [
             etalonner(
                 juge,
@@ -579,7 +586,11 @@ def main(arguments: list[str] | None = None) -> int:
         return 2
     horodatage = f"{maintenant():%Y-%m-%d_%H%M%S}"
     for qui, etalonnage in zip(personnes, etalonnages, strict=True):
-        prefixe = ("dure_" if options.dure else "") + ("controle" if options.controle else "etalonnage")
+        prefixe = (
+            ("dure_" if options.dure else "")
+            + ("v2_" if options.v2 else "")
+            + ("controle" if options.controle else "etalonnage")
+        )
         sortie = racine / "99_local" / "juge" / f"{prefixe}_{horodatage}_{qui}.json"
         contenu = [
             {
@@ -599,11 +610,14 @@ def main(arguments: list[str] | None = None) -> int:
         relire = (
             f"make relire QUI={qui}"
             + (" JEU=dure" if options.dure else "")
+            + (" JEU=v2" if options.v2 else "")
             + (" CONTROLE=1" if options.controle else "")
         )
         print(f"{desaccords} désaccord(s), à relire avec {relire} ; détail : {sortie.relative_to(racine)}")
     if len(etalonnages) == 2:
-        entre_humains = accord_entre(personnes[0], personnes[1], dossier_etalon(options.dure, options.controle))
+        entre_humains = accord_entre(
+            personnes[0], personnes[1], dossier_etalon(options.dure, options.controle, options.v2)
+        )
         print(f"\n--- {personnes[0]} face à {personnes[1]} ---")
         for source, (k, n) in sorted(entre_humains.items()):
             bas, haut = intervalle_wilson(k, n)

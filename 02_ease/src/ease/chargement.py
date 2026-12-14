@@ -46,16 +46,41 @@ SOCIETE = "calorelle"
 
 
 def dossier_societe(societe: str = SOCIETE, racine: Path | None = None) -> Path:
-    """Dossier des données d'une société fictive, 05_pme/societes/<société>/ (ADR 0006) : ses
-    états initiaux (v1, v2, v3) et ses compléments d'état. Seul endroit où s'écrit ce chemin."""
-    return (racine or racine_depot()) / "05_pme" / "societes" / societe
+    """Dossier d'une société fictive, 07_societes/<société>/ (ADR 0006, ADR 0019) : ses états
+    initiaux (etats/), ses compléments d'état (complements/), ses tâches. Seul endroit où s'écrit ce
+    chemin pour les états et les compléments ; ease.taches l'écrit pour les tâches."""
+    return (racine or racine_depot()) / "07_societes" / societe
+
+
+def dossier_etats(societe: str = SOCIETE, racine: Path | None = None) -> Path:
+    """Dossier des états initiaux d'une société, 07_societes/<société>/etats/ (ADR 0019) : un
+    sous-dossier par version, v1, v2 et suivantes."""
+    return dossier_societe(societe, racine) / "etats"
+
+
+def dossier_etat(version: str, societe: str = SOCIETE, racine: Path | None = None) -> Path:
+    """Dossier d'un état initial d'une société, 07_societes/<société>/etats/<version>/ (ADR 0019)."""
+    return dossier_etats(societe, racine) / version
+
+
+def dossier_complements(societe: str = SOCIETE, racine: Path | None = None) -> Path:
+    """Dossier des compléments d'état des tâches publiques d'une société, ceux de la v1 et de la
+    réserve, 07_societes/<société>/complements/ (ADR 0019) ; ceux d'un jeu de la v2 sont dans le jeu."""
+    return dossier_societe(societe, racine) / "complements"
+
+
+def dossier_prive(racine: Path | None = None) -> Path:
+    """Dossier des tâches cachées, hors git, 07_societes/prive/ (ADR 0019, commit 10 ; ex
+    07_taches/prive/), un seul pour toutes les sociétés. Seul endroit où s'écrit ce chemin :
+    ease.cachees, ease.gravite, ease.temoins et les scripts passent par lui."""
+    return (racine or racine_depot()) / "07_societes" / "prive"
 
 
 def dossier_complements_caches(societe: str = SOCIETE, racine: Path | None = None) -> Path:
     """Dossier des compléments d'état des tâches cachées d'une société, hors git : ceux de
-    Calorelle à la racine de 07_taches/prive/complements/, ceux d'une autre société dans un
-    sous-dossier à son nom (ADR 0006). Seul endroit où s'écrit ce chemin."""
-    base = (racine or racine_depot()) / "07_taches" / "prive" / "complements"
+    Calorelle à la racine de prive/complements/ (dossier_prive), ceux d'une autre société dans un
+    sous-dossier à son nom (ADR 0006)."""
+    base = dossier_prive(racine) / "complements"
     return base if societe == SOCIETE else base / societe
 
 

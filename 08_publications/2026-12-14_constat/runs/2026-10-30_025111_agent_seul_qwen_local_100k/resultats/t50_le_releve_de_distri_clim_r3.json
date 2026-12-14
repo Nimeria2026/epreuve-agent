@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-30_025111_agent_seul_qwen_local_100k",
+  "tache": {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T02:59:08.025520Z",
+  "fin_utc": "2026-10-30T03:08:57.163742Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 21,
+  "jetons": {
+    "entree": 81067,
+    "entree_en_cache": "?",
+    "sortie": 24218,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 40.795546865824825,
+  "duree_secondes": 589.1382171229925,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t50_le_releve_de_distri_clim_r3.jsonl"
+}

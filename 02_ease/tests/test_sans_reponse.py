@@ -15,10 +15,10 @@ from ease.contrats.tache import Tache
 from ease.donnees_publication import _rassembler_tout  # pyright: ignore[reportPrivateUsage]
 from ease.rapport import RapportImpossible
 from ease.sans_reponse import DETAIL, a_refaire, bilan, cas_du_lot
-from ease.taches import lire_taches
+from ease.taches import dossier_socle, lire_taches
 
 EXEMPLES = racine_depot() / "01_contrats" / "exemples"
-TACHES = lire_taches(racine_depot() / "07_taches" / "public")
+TACHES = lire_taches(dossier_socle())
 T01, T02 = TACHES[0], TACHES[1]
 CANDIDAT = "agent_essai"
 SANS_REPONSE = f"{DETAIL} : pas de réponse en 600 s (ReadTimeout)"

@@ -18,10 +18,20 @@
 # Codes de refus : 2 programme introuvable, 4 carte déjà occupée, 5 port déjà pris, 6 Strata ou son
 # préréglage différents de leur fiche (02_ease/src/ease/moteurs/strata_flash_next.md), 7 mémoire vive
 # insuffisante.
+# POA_STRATA_PRESET choisit le préréglage : flash-next (ci-dessus, Strata 0.2.4.2, celui du constat de
+# novembre) ou flash-next-0224 (Strata 0.2.24, mêmes choix ; make strata-0224, fiche
+# strata_flash_next_0224.md).
 set -euo pipefail
 
 STRATA="${POA_STRATA:-strata}"
-PRESET=flash-next
+PRESET="${POA_STRATA_PRESET:-flash-next}"
+case "$PRESET" in
+  flash-next|flash-next-0224) ;;
+  *)
+    echo "REFUS : préréglage inconnu : $PRESET (connus : flash-next, flash-next-0224)." >&2
+    exit 2
+    ;;
+esac
 PORT=30001
 MEMOIRE_LIBRE_MIN_MIO=23000  # relevé du 2026-10-25 : le moteur occupe 23 803 Mio de la carte
 # Le moteur réserve une zone de 46 Gio de mémoire vive pour les experts, et son réglage du 2026-10-24
@@ -42,7 +52,7 @@ CHOIX=(
 
 command -v "$STRATA" >/dev/null 2>&1 || { echo "REFUS : programme introuvable : $STRATA (POA_STRATA)" >&2; exit 2; }
 # Garde 0 : Strata et son préréglage tels que les dit la fiche (02_ease/src/ease/moteurs/).
-python3 "$(dirname "$0")/verifier_strata.py" || exit 6
+python3 "$(dirname "$0")/verifier_strata.py" "$PRESET" || exit 6
 "$STRATA" launch "${CHOIX[@]}" --plan
 
 if [ "${1:-}" != "--lancer" ]; then

@@ -4,7 +4,7 @@ pas (ADR 0008 ; cadrage du dépôt public et de l'organisation, section 9 ; JOUR
     make coffre
 
 Les morceaux, un par entrée :
-- chaque entrée de premier niveau de 07_taches/prive/, les tâches cachées ;
+- chaque entrée de premier niveau de 07_societes/prive/, les tâches cachées ;
 - chaque entrée de 99_local/juge/, les verdicts du juge ;
 - chaque run entier d'une publication qui a des tâches non publiées (08_publications/*/manifeste.json).
 Un dossier devient une archive tar.gz reproductible : mêmes fichiers, mêmes octets.
@@ -29,12 +29,17 @@ import shutil
 import subprocess
 import sys
 import tarfile
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 COFFRE = "12_coffre"
+PRIVE = "07_societes/prive"
+"""Le dossier des tâches cachées, celui d'ease.chargement.dossier_prive (ADR 0019, commit 10) : ce script
+n'importe pas ease, test_coffre.py vérifie qu'ils disent le même."""
+ANCIEN_PRIVE = "07_taches/prive"
+"""Son chemin d'avant l'ADR 0019 : les entrées de l'index qui le portent passent sous PRIVE (renommer_anciens)."""
 INDEX_LOCAL = Path("99_local") / "coffre" / "index.json"
 
 Chiffreur = Callable[[bytes], bytes]
@@ -50,6 +55,7 @@ class Bilan:
     changes: int = 0
     inchanges: int = 0
     absents: int = 0
+    renommes: int = 0
 
 
 def archive_reproductible(dossier: Path) -> bytes:
@@ -77,7 +83,7 @@ def _contenu(chemin: Path) -> Callable[[], bytes]:
 def morceaux(racine: Path) -> dict[str, Callable[[], bytes]]:
     """Les morceaux du coffre, par chemin dans l'atelier, chacun avec de quoi lire son contenu."""
     trouves: dict[str, Callable[[], bytes]] = {}
-    for dossier in (racine / "07_taches" / "prive", racine / "99_local" / "juge"):
+    for dossier in (racine / PRIVE, racine / "99_local" / "juge"):
         if dossier.is_dir():
             for chemin in sorted(dossier.iterdir()):
                 trouves[chemin.relative_to(racine).as_posix()] = _contenu(chemin)
@@ -118,10 +124,29 @@ def chiffreur_age(cle: str) -> Chiffreur:
     return chiffrer
 
 
+def renommer_anciens(index: dict[str, dict[str, object]], presents: Collection[str]) -> int:
+    """Les entrées de l'index sous l'ancien chemin des tâches cachées passent sous le nouveau, quand le
+    morceau y est et que l'index ne l'a pas déjà : son numéro et son empreinte le suivent, il n'est pas
+    chiffré une seconde fois s'il n'a pas changé (ADR 0019, commit 10). L'entrée garde l'ancien chemin
+    dans « ancien_chemin ». Rend le nombre d'entrées renommées."""
+    renommees = 0
+    for ancien in sorted(c for c in index if c.startswith(f"{ANCIEN_PRIVE}/")):
+        nouveau = PRIVE + ancien.removeprefix(ANCIEN_PRIVE)
+        if nouveau in presents and nouveau not in index:
+            index[nouveau] = {**index.pop(ancien), "ancien_chemin": ancien}
+            renommees += 1
+    return renommees
+
+
 def mettre_a_jour(racine: Path, chiffrer: Chiffreur, maintenant: str | None = None) -> Bilan:
     """Chiffre les morceaux nouveaux ou changés, marque les absents, réécrit l'index s'il a changé."""
     date = maintenant or datetime.now(UTC).isoformat(timespec="seconds")
     coffre, local = racine / COFFRE, racine / INDEX_LOCAL
+    if (racine / ANCIEN_PRIVE).is_dir() and not (racine / PRIVE).is_dir():
+        raise CoffreImpossible(
+            f"les tâches cachées sont encore dans {ANCIEN_PRIVE}/ ; les déplacer dans {PRIVE}/ (ADR 0019), "
+            "sinon le coffre les dirait disparues"
+        )
     if not local.is_file() and (coffre / "index.age").is_file():
         raise CoffreImpossible(
             f"l'index en clair manque ({INDEX_LOCAL}) ; le déchiffrer d'abord : "
@@ -131,6 +156,7 @@ def mettre_a_jour(racine: Path, chiffrer: Chiffreur, maintenant: str | None = No
     suivant = max((int(str(e["numero"])) for e in index.values()), default=0) + 1
     bilan = Bilan()
     presents = morceaux(racine)
+    bilan.renommes = renommer_anciens(index, presents)
     for chemin, lire in presents.items():
         donnees = lire()
         empreinte = f"sha256:{hashlib.sha256(donnees).hexdigest()}"
@@ -152,7 +178,7 @@ def mettre_a_jour(racine: Path, chiffrer: Chiffreur, maintenant: str | None = No
         if chemin not in presents and "absent_depuis" not in entree:
             entree["absent_depuis"] = date
             bilan.absents += 1
-    if bilan.nouveaux or bilan.changes or bilan.absents or not (coffre / "index.age").is_file():
+    if bilan.nouveaux or bilan.changes or bilan.absents or bilan.renommes or not (coffre / "index.age").is_file():
         texte = json.dumps(index, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_text(texte, encoding="utf-8")
@@ -170,9 +196,9 @@ def main(arguments: list[str] | None = None) -> int:
         return 2
     print(
         f"Coffre : {bilan.nouveaux} morceau(x) nouveau(x), {bilan.changes} changé(s), {bilan.inchanges} inchangé(s), "
-        f"{bilan.absents} disparu(s) de l'atelier."
+        f"{bilan.absents} disparu(s) de l'atelier, {bilan.renommes} passé(s) au nouveau chemin des tâches cachées."
     )
-    if bilan.nouveaux or bilan.changes or bilan.absents:
+    if bilan.nouveaux or bilan.changes or bilan.absents or bilan.renommes:
         print(f"À commiter : {COFFRE}/ ; la copie en ligne attend la poussée.")
     return 0
 

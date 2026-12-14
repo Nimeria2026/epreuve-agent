@@ -1,0 +1,35 @@
+{
+ "identifiant": "2026-12-14_130329_temoin_parfait",
+ "debut_utc": "2026-12-14T13:03:29.536079Z",
+ "fin_utc": "2026-12-14T13:03:41.066867Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "temoin_parfait",
+  "version": "1"
+ },
+ "configuration": {
+  "modeles": []
+ },
+ "empreinte_prompts": null,
+ "jeu_taches": {
+  "nom": "dure_cachees_v3",
+  "taches": [],
+  "empreinte": "sha256:4450cace634caf1297a95cb0da0cf779993d5db2936572faa1beb5404f481204"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 4,
+ "machine": null,
+ "juge": null,
+ "banc_public": null,
+ "jeu_epreuves": null
+}

@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T22:02:14.318826Z",
+  "fin_utc": "2026-11-13T22:05:12.788802Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.7647058823529411,
+      "detail": "INT-2026-0040 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0041 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0042 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0043 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9294117647058824,
+  "reussie": false,
+  "etapes": 92,
+  "jetons": {
+    "entree": 287482,
+    "entree_en_cache": 245888,
+    "sortie": 14607,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.02091924,
+  "energie_wh": null,
+  "duree_secondes": 178.4699726520048,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r5.jsonl"
+}

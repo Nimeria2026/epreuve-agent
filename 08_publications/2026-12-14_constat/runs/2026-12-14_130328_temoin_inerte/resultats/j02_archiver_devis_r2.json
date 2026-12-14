@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-14_130328_temoin_inerte",
+  "tache": {
+    "identifiant": "j02_archiver_devis",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-14T13:03:28.796989Z",
+  "fin_utc": "2026-12-14T13:03:28.796992Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.7,
+      "score": 0.0,
+      "detail": "absent : archives/devis_2026-007.txt ; présent : devis/devis_2026-007.txt"
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.3,
+  "reussie": false,
+  "etapes": 0,
+  "jetons": {
+    "entree": 0,
+    "entree_en_cache": 0,
+    "sortie": 0,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 1.6429985407739878e-06,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/j02_archiver_devis_r2.jsonl"
+}

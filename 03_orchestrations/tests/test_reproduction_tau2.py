@@ -229,6 +229,7 @@ def test_les_configurations_de_reproduction_portent_les_reglages_de_tau2() -> No
         "claude_sonnet_55",
         "deepseek_flash",
         "mimo_v26_flash_deepinfra",
+        "muse_ember_10_openrouter",
         "qwen_flash_next_strata",
         "qwen_local",
         "qwen_local_100k",
@@ -243,7 +244,17 @@ def test_les_configurations_de_reproduction_portent_les_reglages_de_tau2() -> No
     claude = ("claude_haiku_55", "claude_opus_55", "claude_sonnet_55")
     for nom in claude:
         assert lues[nom].parametres == {**lire_configuration(seul / f"{nom}.yaml").parametres, "tool_choice": "auto"}
-    assert all(c.parametres == {"temperature": 0.0, "tool_choice": "auto"} for n, c in lues.items() if n not in claude)
+    # Muse Ember garde son effort de raisonnement high, comme son agent seul (2026-11-13).
+    assert lues["muse_ember_10_openrouter"].parametres == {
+        "temperature": 0.0,
+        "tool_choice": "auto",
+        "reasoning_effort": "high",
+    }
+    assert all(
+        c.parametres == {"temperature": 0.0, "tool_choice": "auto"}
+        for n, c in lues.items()
+        if n not in claude and n != "muse_ember_10_openrouter"
+    )
     for nom, configuration in lues.items():
         reference = lire_configuration(seul / f"{nom}.yaml")
         assert (configuration.modele, configuration.adresse, configuration.cle_env) == (

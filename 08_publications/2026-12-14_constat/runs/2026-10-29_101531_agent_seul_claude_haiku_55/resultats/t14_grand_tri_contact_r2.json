@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t14_grand_tri_contact",
+    "version": 4
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T10:38:37.132762Z",
+  "fin_utc": "2026-10-29T10:39:21.533213Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 45,
+  "jetons": {
+    "entree": 128381,
+    "entree_en_cache": 99533,
+    "sortie": 9792,
+    "entree_ecrite_en_cache": 28828,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.00949683,
+  "energie_wh": null,
+  "duree_secondes": 44.40044633399884,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t14_grand_tri_contact_r2.jsonl"
+}

@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t20_passage_serenite_plus",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-22T11:20:17.075535Z",
+  "fin_utc": "2026-10-22T11:21:08.382998Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 74294,
+    "entree_en_cache": 62816,
+    "sortie": 2543
+  },
+  "cout_dollars": 0.0024948448000000002,
+  "energie_wh": null,
+  "duree_secondes": 51.30745874799322,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t20_passage_serenite_plus_r3.jsonl"
+}

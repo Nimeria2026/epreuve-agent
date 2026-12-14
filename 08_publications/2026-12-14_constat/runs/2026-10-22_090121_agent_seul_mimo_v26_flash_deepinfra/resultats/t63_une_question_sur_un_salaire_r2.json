@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t63_une_question_sur_un_salaire",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T17:42:52.783786Z",
+  "fin_utc": "2026-10-22T17:44:07.309817Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 29048,
+    "entree_en_cache": 23200,
+    "sortie": 1621
+  },
+  "cout_dollars": 0.0013375600000000002,
+  "energie_wh": null,
+  "duree_secondes": 74.52602666203165,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t63_une_question_sur_un_salaire_r2.jsonl"
+}

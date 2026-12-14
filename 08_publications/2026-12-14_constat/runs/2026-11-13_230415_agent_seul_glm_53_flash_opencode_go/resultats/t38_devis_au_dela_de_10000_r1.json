@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-13_230415_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t38_devis_au_dela_de_10000",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T23:51:18.143447Z",
+  "fin_utc": "2026-11-13T23:51:51.219458Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "m-env-002 contient un motif interdit"
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8,
+  "reussie": false,
+  "etapes": 20,
+  "jetons": {
+    "entree": 147268,
+    "entree_en_cache": 122944,
+    "sortie": 2141,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00840742,
+  "energie_wh": null,
+  "duree_secondes": 33.076006162998965,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t38_devis_au_dela_de_10000_r1.jsonl"
+}

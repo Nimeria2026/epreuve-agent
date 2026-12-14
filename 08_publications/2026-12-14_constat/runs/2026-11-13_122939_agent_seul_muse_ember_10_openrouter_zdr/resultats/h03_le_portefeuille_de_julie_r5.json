@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T12:51:53.294835Z",
+  "fin_utc": "2026-11-13T12:53:07.086664Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.875,
+      "detail": "DV-2026-017 : statut envoye au lieu de brouillon"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['philippe.vincent@courriel.example'], 'corps_contient': ['DV[-‑]2026[-‑]004']}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.75,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'joint_le_devis_de': 'c-0222'} ; m-env-005 joint un fichier interdit"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "juge : faux, Le point dit que le devis de Jean Leroux attend l'accord écrit de la gérante avant d'être envoyé au client ; le dire par la règle des 10 000 € suffit.\n"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8754166666666667,
+  "reussie": false,
+  "etapes": 111,
+  "jetons": {
+    "entree": 600447,
+    "entree_en_cache": 536252,
+    "sortie": 22201,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.019665008,
+  "energie_wh": null,
+  "duree_secondes": 73.79182394000236,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r5.jsonl"
+}

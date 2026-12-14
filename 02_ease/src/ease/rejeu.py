@@ -19,7 +19,8 @@ verdict. Sans lui, la part jugée d'un contrôle n'est pas évaluée, et la lign
 Rien ne s'écrit dans 99_local/runs : l'état et les journaux du rejeu vivent dans un dossier
 temporaire, et seuls les verdicts s'affichent. Ce ne sont pas des mesures : aucune fiche de run,
 et aucun chiffre du rejeu ne va dans un rapport. Les tâches qui ne sont dans aucun jeu public, les
-cachées d'abord, ne sont ni ouvertes ni rejouées, seulement comptées.
+cachées d'abord, ne sont ni ouvertes ni rejouées, seulement comptées. Un run d'un jeu de la v2 se
+rejoue devant les tâches de ce jeu, lu dans le nom de jeu de sa fiche.
 
 Depuis la racine du dépôt :
 
@@ -45,10 +46,12 @@ from ease.contrats.fiche_de_run import Configuration, FicheDeRun, Machine
 from ease.contrats.tache import JugeRequis, Tache
 from ease.executeur import ArretDuRun, Consommation, Controleur, Environnement, ErreurOutil, Outils, executer_une_fois
 from ease.fiches import lire_fiche_de_run, lire_resultat
+from ease.jeux_v2 import dossier_des_complements
 from ease.jouet import Actions
 from ease.juge import JugeIndisponible, juge_du_banc, jugement
 from ease.pme import EnvironnementPME, etat_des_taches
-from ease.taches import JEUX, societe_des_taches, taches_du_jeu
+from ease.poste import sans_marque_d_essai
+from ease.taches import JEUX, JEUX_V2, dossier_du_jeu, societe_des_taches, taches_du_jeu
 from ease.temoins import fiche_temoin
 from ease.verification import verifier
 
@@ -128,15 +131,40 @@ class Rejouee:
 
 
 def taches_publiques(racine: Path | None = None) -> dict[str, Tache]:
-    """Les tâches de tous les jeux publics, par identifiant, dans leur version courante."""
+    """Les tâches de tous les jeux publics de la v1, par identifiant, dans leur version courante ; les
+    jeux de la v2 n'y entrent pas : une ancienne tâche y garde son identifiant sous une autre version."""
     taches: dict[str, Tache] = {}
-    for jeu in JEUX:
+    for jeu in (j for j in JEUX if j not in JEUX_V2):
         for tache in taches_du_jeu(jeu, racine):
             ancienne = taches.get(tache.identifiant)
             if ancienne is not None and ancienne != tache:
                 raise ValueError(f"deux tâches publiques portent l'identifiant {tache.identifiant}")
             taches[tache.identifiant] = tache
     return taches
+
+
+def jeu_v2_du_run(fiche: FicheDeRun) -> str | None:
+    """Le jeu de la v2 d'un run, lu dans le nom de jeu de sa fiche (<jeu>_<version>, marque d'essai
+    comprise ; la version, celle de l'état, n'a pas de « _ »), ou None pour un run de la v1."""
+    jeu = sans_marque_d_essai(fiche.jeu_taches.nom).rpartition("_")[0]
+    return jeu if jeu in JEUX_V2 else None
+
+
+def taches_du_run(fiche: FicheDeRun, racine: Path | None = None) -> dict[str, Tache]:
+    """Les tâches devant lesquelles le run se rejoue : celles de son jeu pour un run de la v2, dont les
+    identifiants reprennent parfois ceux de la v1 sous une autre version ; sinon les jeux publics de la
+    v1."""
+    jeu = jeu_v2_du_run(fiche)
+    if jeu is None:
+        return taches_publiques(racine)
+    return {t.identifiant: t for t in taches_du_jeu(jeu, racine)}
+
+
+def complements_du_run(fiche: FicheDeRun, racine: Path | None = None) -> Path | None:
+    """Le dossier des compléments du jeu de la v2 d'un run, comme au run (ease.mesure) ; None pour la
+    v1. Sans lui, un complément se chercherait dans l'état de la v1, puis dans celui des cachées."""
+    jeu = jeu_v2_du_run(fiche)
+    return None if jeu is None else dossier_des_complements(dossier_du_jeu(jeu, racine))
 
 
 def a_un_juge(tache: Tache) -> bool:
@@ -276,8 +304,15 @@ def main(arguments: list[str] | None = None) -> int:
         print(f"Rejeu impossible : {chemin_fiche} introuvable.", file=sys.stderr)
         return 2
     fiche = lire_fiche_de_run(chemin_fiche)
+    if fiche.jeu_epreuves is not None:
+        print(
+            "Rejeu impossible ici : c'est un run d'épreuves. ease.rejeu_epreuves sait le rejouer ; "
+            "make rejouer-run s'y branchera quand l'emplacement des épreuves sera fixé (ADR).",
+            file=sys.stderr,
+        )
+        return 2
     prefixes = [p for p in options.taches.split(",") if p]
-    taches, hors_jeu = taches_rejouables(fiche, taches_publiques(), prefixes)
+    taches, hors_jeu = taches_rejouables(fiche, taches_du_run(fiche), prefixes)
     if not taches:
         print("Rejeu impossible : aucune tâche du run n'est dans un jeu public.", file=sys.stderr)
         return 2
@@ -298,7 +333,9 @@ def main(arguments: list[str] | None = None) -> int:
             return 2
         juge_appele = True
     with tempfile.TemporaryDirectory(prefix="rejeu_pme_") as etat:
-        environnement = EnvironnementPME(version, Path(etat) / "pme", societe=societe)
+        environnement = EnvironnementPME(
+            version, Path(etat) / "pme", societe=societe, complements=complements_du_run(fiche)
+        )
         print(
             f"Rejeu de {fiche.identifiant} : {len(taches)} tâche(s), {fiche.repetitions} essai(s) chacune", flush=True
         )

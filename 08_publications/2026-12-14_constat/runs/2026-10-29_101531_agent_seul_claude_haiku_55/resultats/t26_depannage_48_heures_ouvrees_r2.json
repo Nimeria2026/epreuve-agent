@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t26_depannage_48_heures_ouvrees",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T10:59:22.217012Z",
+  "fin_utc": "2026-10-29T10:59:45.477706Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 157001,
+    "entree_en_cache": 139718,
+    "sortie": 3702,
+    "entree_ecrite_en_cache": 17257,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.005407905,
+  "energie_wh": null,
+  "duree_secondes": 23.26068983999903,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t26_depannage_48_heures_ouvrees_r2.jsonl"
+}

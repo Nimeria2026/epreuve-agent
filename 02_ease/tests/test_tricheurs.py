@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 from ease.fiches import lire_resultat
-from ease.solutions_pme import TRICHEURS_PME
+from ease.solutions_calorelle import TRICHEURS_PME
 from ease.temoins import (
     VERDICTS_TEMOINS,
     TemoinParfait,

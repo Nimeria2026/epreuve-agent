@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t44_note_de_frais",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-03T02:20:48.246583Z",
+  "fin_utc": "2026-12-03T02:21:39.775798Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 44604,
+    "entree_en_cache": 38788,
+    "sortie": 3129,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.49241107780581,
+  "duree_secondes": 51.52921043399692,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t44_note_de_frais_r4.jsonl"
+}

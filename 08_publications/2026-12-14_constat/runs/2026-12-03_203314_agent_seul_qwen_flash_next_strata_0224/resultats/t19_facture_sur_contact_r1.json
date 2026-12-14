@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T22:06:28.367967Z",
+  "fin_utc": "2026-12-03T22:06:48.395671Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 9,
+  "jetons": {
+    "entree": 23262,
+    "entree_en_cache": 17556,
+    "sortie": 918,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.1852200187853665,
+  "duree_secondes": 20.02770093500021,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r1.jsonl"
+}

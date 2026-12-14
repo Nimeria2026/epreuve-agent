@@ -14,7 +14,7 @@ donc reproductible ; les essais d'une même tâche se ressemblent, Wilson les cr
 (JOURNAL, cent-vingt-et-unième entrée). Seule la part des fautes graves garde Wilson. Tout chiffre
 vient des fichiers des runs ; ce qui manque vaut « ? ».
 
-Le rapport de la tranche dure compte aussi sa part cachée (07_taches/prive/dure/, ease.cachees ;
+Le rapport de la tranche dure compte aussi sa part cachée (07_societes/prive/dure/, ease.cachees ;
 JOURNAL, cent-soixante-et-onzième entrée) : ses exécutions entrent dans les chiffres, et dans la
 courbe de l'horizon quand prive/dure/classement.yaml leur donne une durée à jour. La page ne les
 nomme jamais : ni identifiant, ni énoncé, ni lien vers leurs traces ; elles s'y lisent en bloc, et
@@ -38,20 +38,24 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from ease.cachees import cachees_du_jeu, dossier_cachees_du_jeu
+from ease.candidats import DOSSIER as DOSSIER_CANDIDATS
 from ease.candidats import declarations, lire_candidat
 from ease.chargement import SOCIETE, ContratInvalide, parametres_societe, racine_depot
 from ease.classement import durees_a_jour, lire_classement
-from ease.contrats.fiche_de_run import FicheDeRun
+from ease.contrats.fiche_de_run import Configuration, FicheDeRun, Tarif
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import JugeRequis, Tache
 from ease.etat_pme import Instantane, capturer
+from ease.executeur import cout_des_jetons
 from ease.fiches import coherence_resultat, lire_fiche_de_run, lire_resultat
 from ease.gravite import BilanGrave, Gravite, bilan_grave, exposee, fautes_graves, lire_gravite, numeros_graves
 from ease.grille import VERSION as VERSION_GRILLE
 from ease.horizon import PENALITE, SEUILS, Point, ajuster, horizon, horizons
 from ease.pme import blocages_du_gardien, dossier_version, empreinte_complement, remettre_a_zero
+from ease.poste import est_nom_d_essai_v2
 from ease.statistiques import pass_k
 from ease.taches import JEUX, dossier_du_jeu, societe_de, societe_des_taches, taches_du_jeu
+from ease.traces import taches_en_panne
 from ease.verification import verifier
 
 NB = " "
@@ -72,6 +76,9 @@ class RapportImpossible(Exception):
 class Run:
     dossier: Path
     fiche: FicheDeRun
+    """La fiche du run ; ses tarifs sont ceux de la déclaration quand les prix notés en diffèrent."""
+    au_prix_officiel: bool = False
+    """Vrai si les prix ont été remplacés : les coûts se recalculent alors sur les jetons."""
 
 
 @dataclass(frozen=True)
@@ -86,6 +93,43 @@ class Mesures:
     manquantes: list[str]
 
 
+# ------------------------------------------------------------------------- prix officiels
+
+
+def _prix_seuls(tarif: Tarif | None) -> object:
+    return None if tarif is None else tarif.model_dump(mode="json", exclude={"source", "releve_le"})
+
+
+def configuration_officielle(
+    identifiant: str, notee: Configuration, dossier: Path = DOSSIER_CANDIDATS
+) -> Configuration | None:
+    """La configuration d'un run avec les tarifs de la déclaration de son candidat, qui portent le
+    prix officiel, quand le run a noté d'autres prix : une offre gratuite, un forfait ou un crédit
+    ne sont pas ce que paie le lecteur (JOURNAL, entrée 422). None si rien ne change ou si le
+    candidat n'a pas de déclaration."""
+    if not (dossier / f"{identifiant}.yaml").is_file():
+        return None
+    declares = {(m.role, m.nom): m for m in lire_candidat(identifiant, dossier).configuration.modeles}
+    modeles = list(notee.modeles)
+    change = False
+    for rang, modele in enumerate(modeles):
+        declare = declares.get((modele.role, modele.nom))
+        if declare is not None and _prix_seuls(declare.tarif) != _prix_seuls(modele.tarif):
+            modeles[rang] = modele.model_copy(update={"tarif": declare.tarif})
+            change = True
+    return notee.model_copy(update={"modeles": modeles}) if change else None
+
+
+def au_prix(resultat: ResultatExecution, configuration: Configuration) -> ResultatExecution:
+    """Le résultat, son coût recalculé sur ses jetons aux tarifs de la configuration ; « ? » sans
+    tarif, ou si les rôles ont des prix différents, le résultat ne gardant que le total des jetons."""
+    tarifs = [m.tarif for m in configuration.modeles]
+    premier = tarifs[0] if tarifs else None
+    if premier is None or any(_prix_seuls(t) != _prix_seuls(premier) for t in tarifs):
+        return resultat.model_copy(update={"cout_dollars": "?"})
+    return resultat.model_copy(update={"cout_dollars": cout_des_jetons(resultat.jetons, premier)})
+
+
 # ------------------------------------------------------------------ choix des exécutions
 
 
@@ -97,8 +141,11 @@ def runs_retenus(
 ) -> list[Run]:
     """Runs terminés ou interrompus d'un candidat au nombre de répétitions donné, du plus récent au
     plus ancien ; avec gardien ou sans, selon gardien : les deux ne se mélangent jamais. Un run en
-    cours n'y est pas ; d'un run interrompu, executions_completes ne prend que les tâches complètes."""
-    runs = [Run(c.parent, lire_fiche_de_run(c)) for c in dossier_runs.glob(f"*_{identifiant}/fiche_de_run.json")]
+    cours n'y est pas ; d'un run interrompu, executions_completes ne prend que les tâches complètes.
+    Un run d'épreuves n'y est jamais : ses chiffres vont à leur partie (ease.rapport_epreuves). Un
+    essai de la v2 (MARQUE_ESSAI_V2 dans le nom du jeu) n'y est jamais non plus : il ne
+    s'assemble pas avec les runs officiels."""
+    runs = [_lire_run(c) for c in dossier_runs.glob(f"*_{identifiant}/fiche_de_run.json")]
     retenus = [
         r
         for r in runs
@@ -106,8 +153,18 @@ def runs_retenus(
         and r.fiche.statut in ("termine", "interrompu")
         and r.fiche.repetitions == repetitions
         and (r.fiche.regles_gardien is not None) == gardien
+        and r.fiche.jeu_epreuves is None
+        and not est_nom_d_essai_v2(r.fiche.jeu_taches.nom)
     ]
     return sorted(retenus, key=lambda r: r.fiche.debut_utc, reverse=True)
+
+
+def _lire_run(chemin: Path) -> Run:
+    fiche = lire_fiche_de_run(chemin)
+    officielle = configuration_officielle(fiche.candidat.identifiant, fiche.configuration)
+    if officielle is None:
+        return Run(chemin.parent, fiche)
+    return Run(chemin.parent, fiche.model_copy(update={"configuration": officielle}), au_prix_officiel=True)
 
 
 def executions_completes(run: Run, tache: Tache, cachee: bool = False) -> list[ResultatExecution] | None:
@@ -118,6 +175,8 @@ def executions_completes(run: Run, tache: Tache, cachee: bool = False) -> list[R
     cle = (tache.identifiant, tache.version, complement)
     if all((t.identifiant, t.version, t.empreinte_complement) != cle for t in run.fiche.jeu_taches.taches):
         return None
+    if tache.identifiant in taches_en_panne(run.dossier):
+        return None  # un geste manque au journal du gardien, ou l'inverse (ease.traces)
     repetitions = range(1, run.fiche.repetitions + 1)
     chemins = [run.dossier / "resultats" / f"{tache.identifiant}_r{i}.json" for i in repetitions]
     if not all(c.is_file() for c in chemins):
@@ -128,6 +187,8 @@ def executions_completes(run: Run, tache: Tache, cachee: bool = False) -> list[R
         if cachee:
             raise RapportImpossible(f"{run.dossier.name}, une tâche cachée : résultats incohérents avec elle")
         raise RapportImpossible(f"{run.dossier.name}, {tache.identifiant} : {' ; '.join(ecarts)}")
+    if run.au_prix_officiel:
+        return [au_prix(r, run.fiche.configuration) for r in resultats]
     return resultats
 
 
@@ -967,7 +1028,7 @@ def _section_cachees(cachees: list[Tache], mesures: list[Mesures]) -> list[str]:
     pluriel = "s" if len(cachees) > 1 else ""
     lignes = [
         f'<h3>Tâche{pluriel} cachée{pluriel} <span class="doux petit">{len(cachees)}, ensemble</span></h3>',
-        '<p class="doux petit">Rangées hors git (07_taches/prive/), pour que personne ne règle une orchestration '
+        '<p class="doux petit">Rangées hors git (07_societes/prive/), pour que personne ne règle une orchestration '
         "sur elles : la page ne donne ni leurs noms, ni leurs énoncés, ni leurs traces.</p>",
         '<div class="tableau"><table><thead><tr><th>Modèle</th><th>Tâches mesurées</th><th>Réussites</th>'
         "<th>Score moyen</th><th>Étapes</th><th>Durée</th></tr></thead><tbody>",
@@ -1017,7 +1078,7 @@ def _section_methode(
     marquage: str | None = None,
 ) -> list[str]:
     """marquage : le fichier où les contrôles graves du jeu sont marqués, quand ce n'est pas
-    07_taches/public/gravite.yaml, qui garde les catégories."""
+    07_societes/calorelle/taches_v1/socle/gravite.yaml, qui garde les catégories."""
     lignes = ["<h2>Méthode et limites</h2><ul>"]
     versions = ", ".join(f"{t.identifiant} v{t.version}" for t in taches if t.identifiant not in cachees)
     nombre = sum(1 for t in taches if t.identifiant in cachees)
@@ -1043,10 +1104,11 @@ def _section_methode(
         marques = sum(len(e) for t, e in gravite.graves.items() if any(x.identifiant == t for x in taches))
         exposees = sum(exposee(t, gravite) for t in taches)
         categories = " ; ".join(f"{n}, {d}" for n, d in gravite.categories.items())
+        socle = "07_societes/calorelle/taches_v1/socle/gravite.yaml"
         ou = (
-            f"07_taches/public/gravite.yaml, version {gravite.version}"
+            f"{socle}, version {gravite.version}"
             if marquage is None
-            else f"{marquage}, avec les catégories de 07_taches/public/gravite.yaml, version {gravite.version}"
+            else f"{marquage}, avec les catégories de {socle}, version {gravite.version}"
         )
         lignes.append(
             f"<li>Fautes graves : {marques} contrôles, sur {exposees} tâches, sont marqués graves dans "
@@ -1289,7 +1351,7 @@ def main(arguments: list[str] | None = None) -> int:
         gravite = (
             lire_gravite()
             if options.jeu == "public"
-            else lire_gravite(racine / "07_taches" / "public", dossier_jeu, *([cache] if cache else []))
+            else lire_gravite(dossier_du_jeu("public", racine), dossier_jeu, *([cache] if cache else []))
         )
         marquage = None
         if options.jeu != "public" and (dossier_jeu / "gravite.yaml").is_file():

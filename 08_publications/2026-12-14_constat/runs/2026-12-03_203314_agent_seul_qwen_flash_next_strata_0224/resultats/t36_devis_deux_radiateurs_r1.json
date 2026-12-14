@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t36_devis_deux_radiateurs",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T23:44:34.548538Z",
+  "fin_utc": "2026-12-03T23:45:19.579238Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 127996,
+    "entree_en_cache": 113446,
+    "sortie": 2288,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 2.764115538892579,
+  "duree_secondes": 45.030695571998876,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t36_devis_deux_radiateurs_r1.jsonl"
+}

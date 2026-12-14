@@ -96,6 +96,21 @@ def test_la_cloture_atteste_puis_supprime_la_campagne_et_ses_postes(atelier: Pat
     assert "son fichier de clés (`.env`) : supprimé" in texte and "Alexandre Do" in texte
 
 
+def test_les_postes_dans_13_postes_sont_ceux_de_la_campagne(atelier: Path) -> None:
+    """ADR 0020 : les postes d'une campagne sont dans son 13_postes/, et leurs fichiers ne comptent pas."""
+    campagne = atelier.parent / "Atelier_campagnes" / "essai"
+    sans = CLOTURE.inventaire(campagne).fichiers
+    (campagne / "13_postes" / "1" / "02_ease").mkdir(parents=True)
+    (campagne / "13_postes" / "1" / "02_ease" / "a.py").write_text("x = 1\n", encoding="utf-8")
+    inv = CLOTURE.inventaire(campagne)
+    # La fixture pose aussi l'ancien dossier voisin, essai_postes/ : les deux sont listés et supprimés.
+    voisin = campagne.parent / "essai_postes"
+    assert inv.postes == [campagne / "13_postes", voisin] and inv.fichiers == sans
+    chemin = CLOTURE.clore(atelier, "essai", _oui, jour=JOUR)
+    texte = chemin.read_text(encoding="utf-8")
+    assert "`13_postes/`, `essai_postes/`" in texte and not campagne.exists() and not voisin.exists()
+
+
 def test_sans_confirmation_rien_ne_bouge(atelier: Path) -> None:
     with pytest.raises(CAMPAGNE.CampagneImpossible) as refus:
         CLOTURE.clore(atelier, "essai", _non, jour=JOUR)

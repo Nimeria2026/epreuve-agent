@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t26_depannage_48_heures_ouvrees",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-02T23:06:11.476181Z",
+  "fin_utc": "2026-12-02T23:06:48.146924Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 20,
+  "jetons": {
+    "entree": 111449,
+    "entree_en_cache": 96384,
+    "sortie": 2064,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.04366636,
+  "energie_wh": null,
+  "duree_secondes": 36.670739199995296,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t26_depannage_48_heures_ouvrees_r2.jsonl"
+}

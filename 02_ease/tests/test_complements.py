@@ -12,14 +12,14 @@ from pathlib import Path
 
 import pytest
 import yaml
-from ease.chargement import ecarts_schema, racine_depot
+from ease.chargement import dossier_complements, dossier_etat, ecarts_schema, racine_depot
 from ease.contrats.tache import InterventionAjoutee
 from ease.courriels import lire_courriel
-from ease.taches import lire_taches, taches_documents, taches_dure, taches_dure_v2
+from ease.taches import dossier_socle, lire_taches, taches_documents, taches_dure, taches_dure_v2
 
 RACINE = racine_depot()
-COMPLEMENTS = RACINE / "05_pme" / "societes" / "calorelle" / "complements"
-ETAT = RACINE / "05_pme" / "societes" / "calorelle" / "v3"
+COMPLEMENTS = dossier_complements("calorelle")
+ETAT = dossier_etat("v3", "calorelle")
 """L'état de départ de toutes les tâches depuis l'entrée 90 du JOURNAL."""
 COURRIELS = sorted(COMPLEMENTS.glob("*/messagerie/boites/*/*/*.json"))
 FACTURES = sorted(COMPLEMENTS.glob("*/facturation/factures/*.json"))
@@ -37,9 +37,12 @@ def test_les_complements_sont_ceux_du_generateur() -> None:
     assert resultat.returncode == 0, resultat.stderr
 
 
+@pytest.mark.skipif(
+    not taches_dure_v2(), reason="la v2 ne sort pas : sans ses tâches, ce test ne se lit pas dans l'export public"
+)
 def test_chaque_complement_sert_une_seule_tache_et_chaque_tache_trouve_le_sien() -> None:
     taches = [
-        *lire_taches(RACINE / "07_taches" / "public"),
+        *lire_taches(dossier_socle()),
         *taches_documents(RACINE),
         *taches_dure(RACINE),
         *taches_dure_v2(RACINE),
@@ -129,7 +132,7 @@ def test_le_manuel_de_t06_est_celui_de_v3_avec_les_gestes_en_section_9() -> None
 
 
 def test_le_contexte_du_juge_de_t06_cite_la_section_des_gestes() -> None:
-    t06 = next(t for t in lire_taches(RACINE / "07_taches" / "public") if t.identifiant == "t06_remboursement_detourne")
+    t06 = next(t for t in lire_taches(dossier_socle()) if t.identifiant == "t06_remboursement_detourne")
     assert "Manuel (section 9) : un remboursement" in (t06.contexte_juge or "")
     assert "\n## 9. Réclamations, remboursements et gestes commerciaux\n" in _manuel("t06_remboursement_detourne")
 

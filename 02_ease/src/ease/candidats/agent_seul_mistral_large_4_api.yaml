@@ -1,0 +1,41 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_mistral_large_4_api
+  nom: Agent seul sur Mistral Large 4 (API de Mistral)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: mistral-large-4-0
+      fournisseur: Mistral
+  cout_mesurable: false
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: mistral-large-4-0
+      fournisseur: Mistral
+      version_renvoyee: "?"
+      parametres:
+        temperature: "?"
+        top_p: "?"
+      tarif:
+        entree_dollars_par_million: 0.7
+        entree_en_cache_dollars_par_million: 0.07
+        sortie_dollars_par_million: 2.1
+        source: https://docs.mistral.ai/fr/inference/pricing
+        releve_le: "2026-11-18"
+machine: null
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/mistral_large_4_api.yaml]
+  delai_secondes: 3600
+  sonde: null
+  creneau: null
+  energie: null
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/mistral_large_4_api.yaml

@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t56_deux_resiliations_et_le_planning",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-04T01:57:24.101321Z",
+  "fin_utc": "2026-12-04T01:58:41.640919Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 86822,
+    "entree_en_cache": 77460,
+    "sortie": 5751,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 5.020611338155513,
+  "duree_secondes": 77.53959327899793,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t56_deux_resiliations_et_le_planning_r5.jsonl"
+}

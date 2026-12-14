@@ -44,8 +44,19 @@ ALIAS = {
     "HA": "agent_seul_claude_haiku_55",
     "SO": "agent_seul_claude_sonnet_55",
     "OP": "agent_seul_claude_opus_55",
+    "GF": "agent_seul_glm_53_flash_opencode_go",
+    "G3": "agent_seul_glm_53_opencode_go",
+    "G4": "agent_seul_glm_54_mistral_api",
+    "HY": "agent_seul_hy4_flash_free_opencode_go",
+    "ML": "agent_seul_mistral_large_4_api",
+    "ME": "agent_seul_muse_ember_10_openrouter_zdr",
+    "F2": "agent_seul_qwen_flash_next_strata_0224",
+    "IN": "agent_seul_inkling_2_mini_strata_0224",
+    "Q4": "agent_seul_qwen4_35b_strata_0227",
 }
-"""Les noms courts des modèles mesurés dans un renvoi ; MiMo et Claude pour le constat de novembre."""
+"""Les noms courts des modèles mesurés dans un renvoi ; MiMo et Claude pour le constat de novembre, les
+neuf suivants pour celui de décembre (FN, Flash-Next sous Strata 0.2.4.2, reste celui de novembre ; F2 est
+sa ligne sous Strata 0.2.24)."""
 
 SUPPOSE = "suppose"
 """La clé des suppositions : ce que les textes affirment sans nombre, contrôlé sur les données."""

@@ -1,5 +1,6 @@
 """Clôt une campagne : écrit l'attestation de suppression, puis supprime le dossier de la campagne
-et ses postes de mesure (cadrage des interventions, section 5 et annexe D ; JOURNAL, entrée 316).
+et ses postes de mesure (cadrage des interventions, section 5 et annexe D ; JOURNAL, entrée 316 ;
+les postes dans son 13_postes/, ADR 0020, et ceux d'avant, à côté d'elle, <nom>_postes/).
 
     make cloture NOM=<nom>
 
@@ -36,7 +37,7 @@ class Inventaire:
     """Ce que la clôture supprime, et ce que la fiche de la campagne en dit."""
 
     campagne: Path
-    postes: Path | None
+    postes: list[Path]
     fichiers: int
     runs: list[str]
     rapports: list[str]
@@ -47,20 +48,24 @@ class Inventaire:
 
 
 def inventaire(campagne: Path) -> Inventaire:
-    postes = campagne.parent / f"{campagne.name}_postes"
+    # Les postes d'une campagne sont dans son 13_postes/ (ADR 0020) ; avant, à côté d'elle, <nom>_postes/ :
+    # les deux se suppriment quand les deux existent.
+    postes = [p for p in (campagne / "13_postes", campagne.parent / f"{campagne.name}_postes") if p.is_dir()]
     local = campagne / "99_local"
     runs = sorted(p.name for p in (local / "runs").glob("*") if p.is_dir()) if (local / "runs").is_dir() else []
     rapports = (
         sorted(p.name for p in (local / "rapports").glob("*") if p.is_file()) if (local / "rapports").is_dir() else []
     )
-    fichiers = sum(1 for p in campagne.rglob("*") if p.is_file() and ".git" not in p.relative_to(campagne).parts)
+    fichiers = sum(
+        1 for p in campagne.rglob("*") if p.is_file() and not {".git", "13_postes"} & set(p.relative_to(campagne).parts)
+    )
     fiches = sorted((campagne / "00_docs" / "sources").glob(f"*_campagne_{campagne.name}.md"))
     texte = fiches[-1].read_text(encoding="utf-8") if fiches else ""
     entreprise = re.search(r"^\| Entreprise \| (.*?) \|$", texte, re.MULTILINE)
     ouverture = re.search(r"Ouverte le (\d{4}-\d{2}-\d{2}) par `make campagne`, depuis le commit `(\w+)`", texte)
     return Inventaire(
         campagne=campagne,
-        postes=postes if postes.is_dir() else None,
+        postes=postes,
         fichiers=fichiers,
         runs=runs,
         rapports=rapports,
@@ -89,7 +94,7 @@ def attestation(nom: str, jour: datetime.date, inv: Inventaire) -> str:
     def liste(noms: list[str]) -> str:
         return ", ".join(f"`{n}`" for n in noms) if noms else "aucun"
 
-    postes = f"`{inv.postes.name}/`" if inv.postes is not None else "aucun"
+    postes = ", ".join(f"`{p.name}/`" for p in inv.postes) or "aucun"
     return f"""# Attestation de suppression
 
 Campagne `{nom}`, menée pour {inv.entreprise}. Ouverte le {inv.ouverture} depuis le commit `{inv.commit}`
@@ -126,7 +131,7 @@ def clore(atelier: Path, nom: str, confirmer: Callable[[str], bool], jour: datet
     if not campagne.is_dir():
         raise CampagneImpossible(f"la campagne n'existe pas : {campagne}", 3)
     inv = inventaire(campagne)
-    dossiers = [campagne] + ([inv.postes] if inv.postes is not None else [])
+    dossiers = [campagne] + [p for p in inv.postes if campagne not in p.parents]
     if run_en_cours(dossiers):
         raise CampagneImpossible("un run tourne dans la campagne ou ses postes ; attendre sa fin", 4)
     jour = jour or datetime.date.today()

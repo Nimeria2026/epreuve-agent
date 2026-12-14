@@ -44,6 +44,8 @@ from orchestrations.modele import (
     lire_usage,
     palier_depasse,
     raisonnement,
+    raisonnement_en_champ,
+    texte_du_contenu,
 )
 
 CONSIGNE = Path(__file__).parent / "consignes" / "agent_seul.md"
@@ -180,11 +182,12 @@ async def boucle(
         if appels:
             tour["tool_calls"] = appels
         pensee = raisonnement(message)
-        if configuration.raisonnement_renvoye and pensee:
-            tour[configuration.raisonnement_renvoye] = pensee
+        en_champ = raisonnement_en_champ(message)
+        if configuration.raisonnement_renvoye and en_champ:
+            tour[configuration.raisonnement_renvoye] = en_champ
         messages.append(tour)
         raconter(recit(bilan.appels_modele, pensee, contenu, appels, fin=fin_du_tour(reponse)))
-        if not appels and not (isinstance(contenu, str) and contenu.strip()):
+        if not appels and not texte_du_contenu(contenu).strip():
             raconter(f"tour vide, champs du message : {champs(message)}")
         if not appels and tour_coupe_par_le_contexte(reponse, configuration):
             # Sans plafond de sortie demandé, vLLM laisse le tour écrire jusqu'à remplir le contexte,
@@ -222,8 +225,9 @@ def recit(
     lignes = [f"--- {tour} ---" if role is None else f"--- {role}, {tour} ---"]
     if pensee:
         lignes += ["raisonnement :", pensee.strip()]
-    if isinstance(contenu, str) and contenu.strip():
-        lignes += ["réponse :", contenu.strip()]
+    reponse = texte_du_contenu(contenu).strip()
+    if reponse:
+        lignes += ["réponse :", reponse]
     for appel in appels:
         fonction = cast(dict[str, Any], appel.get("function") or {})
         lignes.append(f"appel : {fonction.get('name', '')}({fonction.get('arguments', '')})")

@@ -1,0 +1,272 @@
+[
+ {
+  "run": "2026-10-09_220655_agent_seul_qwen_local",
+  "taches": 18,
+  "essais": 90,
+  "reussis": 87
+ },
+ {
+  "run": "2026-10-20_144636_agent_seul_qwen_local",
+  "taches": 2,
+  "essais": 10,
+  "reussis": 10
+ },
+ {
+  "run": "2026-10-21_010546_agent_seul_qwen_local_100k",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 6
+ },
+ {
+  "run": "2026-10-21_125500_agent_seul_deepseek_flash_1017",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 98
+ },
+ {
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 14
+ },
+ {
+  "run": "2026-10-21_161848_agent_seul_deepseek_flash_1017",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 14
+ },
+ {
+  "run": "2026-10-21_211431_agent_seul_deepseek_flash_1017",
+  "taches": 1,
+  "essais": 5,
+  "reussis": 5
+ },
+ {
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 98
+ },
+ {
+  "run": "2026-10-23_110332_agent_seul_qwen_local_100k",
+  "taches": 1,
+  "essais": 5,
+  "reussis": 5
+ },
+ {
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 99
+ },
+ {
+  "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 6
+ },
+ {
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 100
+ },
+ {
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 100
+ },
+ {
+  "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 9
+ },
+ {
+  "run": "2026-10-29_222644_agent_seul_claude_opus_55",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 14
+ },
+ {
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 99
+ },
+ {
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 2
+ },
+ {
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 91
+ },
+ {
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 5
+ },
+ {
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 6
+ },
+ {
+  "run": "2026-11-17_070453_agent_seul_hy4_flash_free_opencode_go",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 86
+ },
+ {
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 94
+ },
+ {
+  "run": "2026-11-19_035633_agent_seul_mistral_large_4_api",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 8
+ },
+ {
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 97
+ },
+ {
+  "run": "2026-11-19_144316_agent_seul_glm_53_opencode_go",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 7
+ },
+ {
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 96
+ },
+ {
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "taches": 20,
+  "essais": 0,
+  "reussis": 0
+ },
+ {
+  "run": "2026-12-03_044832_agent_seul_glm_54_mistral_api",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 99
+ },
+ {
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 11
+ },
+ {
+  "run": "2026-12-03_074107_agent_seul_inkling_2_mini_strata_0224",
+  "taches": 3,
+  "essais": 0,
+  "reussis": 0
+ },
+ {
+  "run": "2026-12-03_151433_agent_seul_inkling_2_mini_strata_0224",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 5
+ },
+ {
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 96
+ },
+ {
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 14
+ },
+ {
+  "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+  "taches": 20,
+  "essais": 100,
+  "reussis": 95
+ },
+ {
+  "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+  "taches": 3,
+  "essais": 15,
+  "reussis": 10
+ },
+ {
+  "run": "2026-12-14_103717_agent_seul_mistral_large_4_api",
+  "taches": 1,
+  "essais": 5,
+  "reussis": 5
+ },
+ {
+  "run": "2026-12-14_104027_agent_seul_mistral_large_4_api",
+  "taches": 1,
+  "essais": 5,
+  "reussis": 4
+ },
+ {
+  "run": "2026-12-14_130329_temoin_inerte",
+  "taches": 3,
+  "essais": 12,
+  "reussis": 0
+ },
+ {
+  "run": "2026-12-14_130329_temoin_parfait",
+  "taches": 3,
+  "essais": 12,
+  "reussis": 12
+ },
+ {
+  "run": "2026-12-14_130329_temoin_toujours_faux",
+  "taches": 3,
+  "essais": 12,
+  "reussis": 0
+ },
+ {
+  "run": "2026-12-14_130329_temoin_une_fois_sur_deux",
+  "taches": 3,
+  "essais": 12,
+  "reussis": 6
+ },
+ {
+  "run": "2026-12-14_130330_temoin_inerte",
+  "taches": 20,
+  "essais": 80,
+  "reussis": 0
+ },
+ {
+  "run": "2026-12-14_130330_temoin_une_fois_sur_deux",
+  "taches": 20,
+  "essais": 80,
+  "reussis": 40
+ },
+ {
+  "run": "2026-12-14_130332_temoin_parfait",
+  "taches": 20,
+  "essais": 80,
+  "reussis": 80
+ },
+ {
+  "run": "2026-12-14_130332_temoin_toujours_faux",
+  "taches": 20,
+  "essais": 80,
+  "reussis": 0
+ }
+]

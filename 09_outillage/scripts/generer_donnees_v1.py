@@ -1,7 +1,7 @@
 """Génère les données initiales v1 de la PME fictive Calorelle : dossiers partagés et messagerie.
 
 Rejouable à l'octet près : graine fixe, PDF sans date ni identifiant, JSON dans un ordre fixe.
-Écrit 05_pme/societes/calorelle/v1/dossiers/ et 05_pme/societes/calorelle/v1/messagerie/ ; le
+Écrit 07_societes/calorelle/etats/v1/dossiers/ et 07_societes/calorelle/etats/v1/messagerie/ ; le
 dossier entreprise/ reste écrit à la main. Le dossier partagé commun/ en reprend ce que tout
 salarié peut lire : le manuel, recopié tel quel, et l'annuaire, tiré de l'organigramme sans les
 droits. Les dossiers clients s'ouvrent par une liste des clients, comme dans une vraie PME.
@@ -32,9 +32,10 @@ from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 import yaml
+from ease.chargement import dossier_etat
 
 RACINE = Path(__file__).resolve().parents[2]
-V1 = RACINE / "05_pme" / "societes" / "calorelle" / "v1"
+V1 = dossier_etat("v1", "calorelle", RACINE)
 GENERES = ("dossiers", "messagerie")
 GRAINE = 20261102
 PARIS = ZoneInfo("Europe/Paris")

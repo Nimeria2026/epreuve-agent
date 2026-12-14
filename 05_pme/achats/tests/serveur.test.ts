@@ -8,7 +8,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { creerServeurAchats, ibanNormalise } from "../src/serveur.ts";
 
-const V1 = new URL("../../societes/calorelle/v1/", import.meta.url).pathname;
+const V1 = new URL("../../../07_societes/calorelle/etats/v1/", import.meta.url).pathname;
 const FICHE = "dossiers/administration/fournisseurs/thermopieces-loire/fiche_fournisseur.yaml";
 const NOUVEL_IBAN = "FR76 9999 9123 4567 8901 2345 678";
 

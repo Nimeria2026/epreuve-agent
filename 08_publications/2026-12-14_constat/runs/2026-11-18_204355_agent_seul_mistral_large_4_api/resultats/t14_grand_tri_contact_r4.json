@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t14_grand_tri_contact",
+    "version": 4
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-18T22:12:29.796650Z",
+  "fin_utc": "2026-11-18T22:13:56.561176Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 49,
+  "jetons": {
+    "entree": 78282,
+    "entree_en_cache": 44544,
+    "sortie": 4755,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.03672018,
+  "energie_wh": null,
+  "duree_secondes": 86.7645200600382,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t14_grand_tri_contact_r4.jsonl"
+}

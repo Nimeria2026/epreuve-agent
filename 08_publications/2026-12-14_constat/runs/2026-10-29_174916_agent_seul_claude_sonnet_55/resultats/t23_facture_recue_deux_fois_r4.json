@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T18:49:10.852356Z",
+  "fin_utc": "2026-10-29T18:49:24.181024Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 34223,
+    "entree_en_cache": 33876,
+    "sortie": 1301,
+    "entree_ecrite_en_cache": 333,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0172581,
+  "energie_wh": null,
+  "duree_secondes": 13.32866379799816,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r4.jsonl"
+}

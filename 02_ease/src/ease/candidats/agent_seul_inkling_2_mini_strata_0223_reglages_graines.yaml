@@ -1,0 +1,43 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_inkling_2_mini_strata_0223_reglages_graines
+  nom: Agent seul sur Inkling-2-Mini (SQ-20 v2, Strata 0.2.23), réglages de la source et une graine par répétition
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: inkling-2-mini-sq-20
+      fournisseur: local
+  cout_mesurable: false
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: inkling-2-mini-sq-20
+      fournisseur: local
+      version_renvoyee: "?"
+      parametres:
+        temperature: 1.0
+        top_p: 1.0
+        top_k: 0
+        min_p: 0.0
+      tarif: null
+machine:
+  systeme: Ubuntu 24.04
+  processeur: AMD Ryzen 9 7950X3D
+  carte_graphique: NVIDIA GeForce RTX 3090
+  service_modele: Strata 0.2.23 (moteur inkling2 0.1.71), DFlash 2, un créneau, contexte de 131 072 jetons
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/inkling_2_mini_strata_0223_reglages_graines.yaml]
+  delai_secondes: 7200
+  sonde: http://127.0.0.1:30003/v1/models
+  creneau: null
+  energie: nvidia_smi
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/inkling_2_mini_strata_0223_reglages_graines.yaml
+    - 02_ease/src/ease/moteurs/strata_inkling_2_mini_sq20_0223.json

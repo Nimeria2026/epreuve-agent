@@ -1,0 +1,62 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t55_une_pose_sur_deux_jours",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-22T15:55:08.344274Z",
+  "fin_utc": "2026-10-22T16:01:04.820707Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 0.0,
+      "detail": "INT-2026-0043 : nature mise_en_service au lieu de installation"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.65,
+  "reussie": false,
+  "etapes": 25,
+  "jetons": {
+    "entree": 138283,
+    "entree_en_cache": 116192,
+    "sortie": 13995
+  },
+  "cout_dollars": 0.007336677600000001,
+  "energie_wh": null,
+  "duree_secondes": 356.4764277469949,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t55_une_pose_sur_deux_jours_r1.jsonl"
+}

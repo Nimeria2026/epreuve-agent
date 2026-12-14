@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-19T09:51:26.443631Z",
+  "fin_utc": "2026-11-19T09:51:41.575035Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 8,
+  "jetons": {
+    "entree": 14179,
+    "entree_en_cache": 9216,
+    "sortie": 481,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01146076,
+  "energie_wh": null,
+  "duree_secondes": 15.131400078069419,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r3.jsonl"
+}

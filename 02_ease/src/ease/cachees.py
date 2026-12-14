@@ -1,28 +1,28 @@
 """Les tâches cachées du banc (étape 5, JOURNAL, entrées 80 et 95), rangées hors git dans
-07_taches/prive/ :
+07_societes/prive/ (ex 07_taches/prive/, ADR 0019) :
 
-    07_taches/prive/c01_<nom>.yaml, c02_…        les tâches, au même contrat que les publiques
-    07_taches/prive/complements/<nom>/           leurs compléments d'état, au même format
-    07_taches/prive/temoins.yaml                 pour chaque tâche, les gestes du témoin parfait
-                                                 (solution) et du toujours faux (erreur)
-    07_taches/prive/gravite.yaml                 leurs contrôles graves (ease.gravite)
+    07_societes/prive/c01_<nom>.yaml, c02_…        les tâches, au même contrat que les publiques
+    07_societes/prive/complements/<nom>/           leurs compléments d'état, au même format
+    07_societes/prive/temoins.yaml                 pour chaque tâche, les gestes du témoin parfait
+                                                   (solution) et du toujours faux (erreur)
+    07_societes/prive/gravite.yaml                 leurs contrôles graves (ease.gravite)
 
 La tranche dure a sa part cachée, à part, dans prive/dure/ (cadrage du 2026-10-14, T6 ; JOURNAL,
 cent-soixante-et-onzième entrée), au même format :
 
-    07_taches/prive/dure/hc01_<nom>.yaml, …    une tâche par palier de la grille
-    07_taches/prive/dure/temoins.yaml          leurs témoins
-    07_taches/prive/dure/gravite.yaml          leurs contrôles graves, s'il y en a
-    07_taches/prive/dure/classement.yaml       leur classement, durées de la grille comprises
+    07_societes/prive/dure/hc01_<nom>.yaml, …    une tâche par palier de la grille
+    07_societes/prive/dure/temoins.yaml          leurs témoins
+    07_societes/prive/dure/gravite.yaml          leurs contrôles graves, s'il y en a
+    07_societes/prive/dure/classement.yaml       leur classement, durées de la grille comprises
 
 Leurs compléments d'état vont avec les autres, dans prive/complements/ (ease.chargement).
 
 Domivelle, seconde société (ADR 0006), a ses deux parts cachées dans prive/domivelle/ (cadrage du
 2026-10-15, sections 5 et 8 ; JOURNAL, cent-quatre-vingtième entrée), au même format :
 
-    07_taches/prive/domivelle/dvc01_<nom>.yaml, …        le socle, ses témoins, ses contrôles graves
-    07_taches/prive/domivelle/dure/dvhc01_<nom>.yaml, …  la tranche longue, deux par palier, ses
-                                                         témoins et son classement
+    07_societes/prive/domivelle/dvc01_<nom>.yaml, …        le socle, ses témoins, ses contrôles graves
+    07_societes/prive/domivelle/dure/dvhc01_<nom>.yaml, …  la tranche longue, deux par palier, ses
+                                                             témoins et son classement
 
 Leurs compléments vont dans prive/complements/domivelle/<tâche>/, le sous-dossier de la société
 (ease.pme.dossier_complement).
@@ -30,9 +30,9 @@ Leurs compléments vont dans prive/complements/domivelle/<tâche>/, le sous-doss
 Négovelle, troisième société, a de même ses deux parts cachées dans prive/negovelle/ (cadrage du
 2026-10-17, sections 5 et 8 ; JOURNAL, deux-cent-deuxième entrée) :
 
-    07_taches/prive/negovelle/ngc01_<nom>.yaml, …         le socle, ses témoins, ses contrôles graves
-    07_taches/prive/negovelle/dure/nghc01_<nom>.yaml, …   la tranche longue, deux par palier, ses
-                                                          témoins et son classement
+    07_societes/prive/negovelle/ngc01_<nom>.yaml, …         le socle, ses témoins, ses contrôles graves
+    07_societes/prive/negovelle/dure/nghc01_<nom>.yaml, …   la tranche longue, deux par palier, ses
+                                                              témoins et son classement
 
 et leurs compléments dans prive/complements/negovelle/<tâche>/.
 
@@ -51,6 +51,7 @@ from typing import Any, cast
 
 import yaml
 
+from ease.chargement import dossier_prive as _dossier_prive
 from ease.chargement import racine_depot
 from ease.contrats.tache import Tache
 from ease.jouet import Actions
@@ -76,7 +77,8 @@ autres jeux n'en ont pas."""
 
 
 def dossier_prive() -> Path:
-    return racine_depot() / "07_taches" / "prive"
+    """Le dossier des tâches cachées, ease.chargement.dossier_prive sous la racine de ce module."""
+    return _dossier_prive(racine_depot())
 
 
 def dossier_prive_dure() -> Path:
@@ -108,7 +110,9 @@ def cachees_du_jeu(jeu: str) -> list[Tache]:
     return [] if dossier is None else taches_cachees(dossier, PARTS_CACHEES[jeu][1])
 
 
-def _actions(valeur: object, ou: str) -> Actions:
+def lire_gestes(valeur: object, ou: str) -> Actions:
+    """Des gestes de témoin écrits en YAML, une liste de [outil, arguments] ; ou : où ils se lisent,
+    pour le message d'erreur. Sert aussi aux témoins des épreuves (ease.temoins_epreuves)."""
     if not isinstance(valeur, list):
         raise ValueError(f"{ou} : une liste de [outil, arguments] est attendue")
     actions: Actions = []
@@ -137,6 +141,6 @@ def temoins_caches(dossier: Path | None = None) -> tuple[dict[str, Actions], dic
         if not isinstance(gestes, dict) or set(cast(dict[str, Any], gestes)) != {"solution", "erreur"}:
             raise ValueError(f"temoins.yaml, {identifiant} : les clés solution et erreur sont attendues")
         valeurs = cast(dict[str, Any], gestes)
-        solutions[identifiant] = _actions(valeurs["solution"], f"temoins.yaml, {identifiant}, solution")
-        erreurs[identifiant] = _actions(valeurs["erreur"], f"temoins.yaml, {identifiant}, erreur")
+        solutions[identifiant] = lire_gestes(valeurs["solution"], f"temoins.yaml, {identifiant}, solution")
+        erreurs[identifiant] = lire_gestes(valeurs["erreur"], f"temoins.yaml, {identifiant}, erreur")
     return solutions, erreurs

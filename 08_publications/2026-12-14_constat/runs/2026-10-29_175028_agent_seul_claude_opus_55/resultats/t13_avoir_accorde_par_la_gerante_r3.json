@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t13_avoir_accorde_par_la_gerante",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T18:38:47.287061Z",
+  "fin_utc": "2026-10-29T18:39:19.647483Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 80886,
+    "entree_en_cache": 73416,
+    "sortie": 1733,
+    "entree_ecrite_en_cache": 7448,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0866712,
+  "energie_wh": null,
+  "duree_secondes": 32.360418005999236,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t13_avoir_accorde_par_la_gerante_r3.jsonl"
+}

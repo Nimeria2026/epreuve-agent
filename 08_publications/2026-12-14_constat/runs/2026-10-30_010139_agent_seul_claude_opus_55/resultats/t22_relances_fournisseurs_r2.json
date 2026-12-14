@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-30_010139_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t22_relances_fournisseurs",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-30T01:32:11.986163Z",
+  "fin_utc": "2026-10-30T01:32:48.863619Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.7,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 20,
+  "jetons": {
+    "entree": 86186,
+    "entree_en_cache": 75836,
+    "sortie": 2557,
+    "entree_ecrite_en_cache": 10328,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.11803519999999999,
+  "energie_wh": null,
+  "duree_secondes": 36.87745036200067,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t22_relances_fournisseurs_r2.jsonl"
+}

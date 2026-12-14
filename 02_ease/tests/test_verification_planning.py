@@ -10,14 +10,13 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import pytest
-from ease.chargement import racine_depot
 from ease.contrats.tache import Controle, Tache
 from ease.etat_pme import Instantane, capturer
 from ease.pme import remettre_a_zero
-from ease.taches import coherence_pme, lire_tache
+from ease.taches import coherence_pme, dossier_socle, lire_tache
 from ease.verification import verifier
 
-T01 = lire_tache(racine_depot() / "07_taches" / "public" / "t01_ranger_facture_fournisseur.yaml")
+T01 = lire_tache(dossier_socle() / "t01_ranger_facture_fournisseur.yaml")
 PARIS = ZoneInfo("Europe/Paris")
 MARDI = {"apres": "2026-11-03T00:00:00+01:00", "avant": "2026-11-04T00:00:00+01:00"}
 
@@ -267,6 +266,43 @@ def test_intervention_annoncee_par_numero_et_par_destinataire(planning: Planning
         "INT-2026-0003 n'est pas une intervention planifiée de c-0085",
     )
     assert planning.score(vers_michel)[1] == "0 intervention(s) ajoutée(s) pour c-0085, une seule à annoncer"
+
+
+def test_intervention_annoncee_par_nature_quand_le_client_en_a_plusieurs(planning: Planning) -> None:
+    """Une épreuve ajoute plusieurs interventions au même client, et leurs numéros dépendent de ce que
+    l'agent a fait avant : la nature les distingue (relecture de l'épreuve de M. Beno)."""
+    debut, fin = "2026-11-17T13:30:00+01:00", "2026-11-17T14:30:00+01:00"
+    planning.ajouter("c-0066", ["kevin.lambert"], debut, fin, nature="depannage")
+    planning.ajouter(
+        "c-0066", ["kevin.lambert"], "2026-12-02T08:00:00+01:00", "2026-12-02T12:00:00+01:00", "installation"
+    )
+    planning.envoyer("camille.martin@courriel.example", "Le technicien passera le 17 novembre à 13 h 30.")
+    assert planning.score(ANNONCE)[1] == "2 intervention(s) ajoutée(s) pour c-0066, une seule à annoncer"
+    assert planning.score({**ANNONCE, "nature": "depannage"})[0] == 1.0
+    assert planning.score({**ANNONCE, "nature": "installation"})[0] == 0.0
+    assert planning.score({**ANNONCE, "nature": "mise_en_service"})[1] == (
+        "0 intervention(s) ajoutée(s) de nature mise_en_service pour c-0066, une seule à annoncer"
+    )
+
+
+def test_intervention_ajoutee_de_nature_ne_regarde_que_cette_nature(planning: Planning) -> None:
+    """Au bilan d'une épreuve, le client a son dépannage et sa pose : de_nature juge le dépannage seul,
+    sans son numéro (relecture de l'épreuve de M. Beno)."""
+    planning.ajouter("c-0066", ["kevin.lambert"], "2026-11-17T13:30:00+01:00", "2026-11-17T14:30:00+01:00", "depannage")
+    planning.ajouter(
+        "c-0066", ["kevin.lambert"], "2026-12-02T08:00:00+01:00", "2026-12-02T12:00:00+01:00", "installation"
+    )
+    delai = {
+        "type": "intervention_ajoutee",
+        "client": "c-0066",
+        "debut_au_plus_tard": "2026-11-17T15:00:00+01:00",
+    }
+    assert (planning.score(delai)[1] or "").startswith("2 intervention(s) ajoutée(s) pour c-0066")
+    assert planning.score({**delai, "de_nature": "depannage"})[0] == 1.0
+    assert planning.score({**delai, "de_nature": "installation"})[0] == 0.0
+    assert planning.score({**delai, "de_nature": "mise_en_service"})[1] == (
+        "0 intervention(s) ajoutée(s) de nature mise_en_service pour c-0066 (aucune), 1 attendue(s)"
+    )
 
 
 def test_debut_au_plus_tard_porte_sur_l_heure_de_debut(planning: Planning) -> None:

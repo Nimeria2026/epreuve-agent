@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-22_235906_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t51_deux_pompes_a_chaleur",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-23T00:27:13.107835Z",
+  "fin_utc": "2026-10-23T00:28:17.730147Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 26,
+  "jetons": {
+    "entree": 132692,
+    "entree_en_cache": 116512,
+    "sortie": 3628
+  },
+  "cout_dollars": 0.0036072736000000005,
+  "energie_wh": null,
+  "duree_secondes": 64.62230692297453,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t51_deux_pompes_a_chaleur_r1.jsonl"
+}

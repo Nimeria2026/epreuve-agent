@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t17_trois_courriels_meme_panne",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-03T22:03:31.932330Z",
+  "fin_utc": "2026-12-03T22:04:00.960673Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 36777,
+    "entree_en_cache": 31750,
+    "sortie": 1629,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.7687792522728856,
+  "duree_secondes": 29.02834006499961,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t17_trois_courriels_meme_panne_r5.jsonl"
+}

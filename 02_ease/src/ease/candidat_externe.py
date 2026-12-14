@@ -189,13 +189,16 @@ class CandidatExterne:
                 *("--mcp", relais.url, "--enonce", str(fichier_enonce), "--sortie", str(fichier_sortie)),
                 *(("--mcp-lecture", relais.url_lecture) if lancement.acces_lecture else ()),
             ]
+            variables = dict(lancement.variables)
+            if outils.repetition is not None:
+                variables["POA_REPETITION"] = str(outils.repetition)
             with log.open("wb") as flux:
                 processus = subprocess.Popen(
                     commande,
                     cwd=lancement.repertoire or racine_depot(),
                     stdout=flux,
                     stderr=subprocess.STDOUT,
-                    env=os.environ | dict(lancement.variables),
+                    env=os.environ | variables,
                 )
                 interruption = _attendre(processus, outils, lancement.delai_secondes)
             sortie = self._lire_sortie(fichier_sortie)

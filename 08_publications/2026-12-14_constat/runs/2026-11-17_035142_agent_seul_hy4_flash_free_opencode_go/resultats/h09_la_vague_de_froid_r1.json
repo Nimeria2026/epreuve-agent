@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T05:37:33.349288Z",
+  "fin_utc": "2026-11-17T05:40:17.229093Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.8823529411764706,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0043 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0032 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 0.8823529411764706,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0043, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0032, une seule à annoncer"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8823529411764706,
+      "detail": "aucune intervention ajoutée pour c-0043 ; aucune intervention ajoutée pour c-0032"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9117647058823529,
+  "reussie": false,
+  "etapes": 132,
+  "jetons": {
+    "entree": 1253381,
+    "entree_en_cache": 1206016,
+    "sortie": 12794,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 163.87980047200108,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r1.jsonl"
+}

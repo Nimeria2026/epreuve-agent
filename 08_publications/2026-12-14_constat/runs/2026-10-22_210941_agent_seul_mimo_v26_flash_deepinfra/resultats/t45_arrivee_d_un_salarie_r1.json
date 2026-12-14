@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_210941_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t45_arrivee_d_un_salarie",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-22T23:31:52.732244Z",
+  "fin_utc": "2026-10-22T23:32:28.096449Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 38006,
+    "entree_en_cache": 31840,
+    "sortie": 2365
+  },
+  "cout_dollars": 0.0016145920000000002,
+  "energie_wh": null,
+  "duree_secondes": 35.364197911985684,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t45_arrivee_d_un_salarie_r1.jsonl"
+}

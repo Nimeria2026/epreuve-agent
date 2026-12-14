@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-03_074107_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "h10_les_chantiers_acceptes",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T13:30:35.732700Z",
+  "fin_utc": "2026-12-03T13:30:53.257204Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0427 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0376 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0347 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0376, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0427, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0347, une seule à annoncer"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0376, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0427, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0347, une seule à annoncer"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.4,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 51662,
+    "entree_en_cache": 43186,
+    "sortie": 721,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.1340200562659934,
+  "duree_secondes": 17.524500403000275,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h10_les_chantiers_acceptes_r1.jsonl"
+}

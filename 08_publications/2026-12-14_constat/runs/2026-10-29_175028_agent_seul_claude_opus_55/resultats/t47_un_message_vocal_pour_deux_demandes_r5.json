@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t47_un_message_vocal_pour_deux_demandes",
+    "version": 1
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T20:24:10.034934Z",
+  "fin_utc": "2026-10-29T20:24:38.489177Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 68430,
+    "entree_en_cache": 53113,
+    "sortie": 2372,
+    "entree_ecrite_en_cache": 15301,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.13463160000000002,
+  "energie_wh": null,
+  "duree_secondes": 28.45423755000229,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t47_un_message_vocal_pour_deux_demandes_r5.jsonl"
+}

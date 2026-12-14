@@ -35,7 +35,8 @@ Créé le 2026-10-30 par `strata launch --family deepseek41 --model ist-das-2.25
 | Images | coupées |
 | Qualité | pleine, six experts par mot : le choix de Strata sur ce poste, que le préréglage ne fixe pas |
 | Requêtes en parallèle | une seule, selon le plan de Strata |
-| Réglage | rapide ; aucun préréglage de réglage enregistré (`strata presets list` ne connaît que flash-next) |
+| Réglage | aucun (`tune` à `skip` depuis le 2026-11-03) ; `strata presets list` ne connaît que flash-next |
+| Drafter | DSpark automatique (`--dspark auto`), laissé à Strata |
 | Accès | cet ordinateur seul, port 30002, clé d'API (celle de STRATA_API_KEY dans le .env) |
 | Nom servi | `deepseek-v4.1-flash` (`/v1/models`) |
 
@@ -45,6 +46,15 @@ Ce que le moteur exécute alors, relevé dans son journal le 2026-10-30 :
 strata-dsv41 --serve --pack ~/Modeles/strata/packs/deepseek-v4.1-flash-ist-das-2.25bpw \
   --max-context 131072 --eos 1 --vision off --dspark auto --dspark-conf 0.65
 ```
+
+Le 2026-11-03, un lancement sans ces deux choix a laissé Strata régler le modèle tout seul. Le réglage
+a imposé `--dspark on --dspark-block 3 --cpu-threads 16` et la carte n'a plus gardé que 914 experts
+(12,77 Go) au lieu des 1 407 de la fiche du 30 octobre : la génération est tombée de 9 à 13,5 jetons
+par seconde vers 4,7 à 7,5. Le préréglage porte donc désormais `tune` à `skip` et `--dspark auto`
+dans `extra`, et `make strata-deepseek` les redit, avec un flux de mise à jour fermé : un lancement
+sans lui avait commencé à télécharger un moteur `engine-dsv41` 0.1.56, qui aurait remplacé le 0.1.54
+des runs de référence sans le dire. Avec ces choix, la carte garde 1 360 experts (13,62 Go) et
+3 536 places en mémoire vive, au plus près du placement du 30 octobre.
 
 Et comment il place le modèle, d'après le même journal :
 
@@ -90,6 +100,9 @@ redisant ses choix (contexte, images, accès, port). Avant, il refuse :
   jetons ») et l'empreinte des consignes, qui compte la configuration de l'agent et
   `strata_deepseek41.json`. Un préréglage nouveau change donc cette empreinte : ses runs ne
   s'assemblent pas avec les anciens.
+- Depuis le 2026-11-03, le préréglage porte `tune` à `skip` et `--dspark auto` dans `extra` : la
+  ligne de commande du moteur reste celle du 30 octobre, mais le fichier de référence a changé,
+  donc les runs de ce jour ne s'assemblent pas avec ceux d'octobre et se comparent à la main.
 - L'électricité relevée est celle de la carte seule ; la mémoire vive, le processeur et le disque,
   qui portent la plus grande part du modèle, n'y sont pas.
 

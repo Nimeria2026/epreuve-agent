@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 DOSSIER_GARDE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DOSSIER_GARDE))
@@ -51,8 +52,11 @@ class TestLignes(unittest.TestCase):
         self.assertTrue(vs.dans_le_perimetre("00_docs/sources/note.md"))
         self.assertTrue(vs.dans_le_perimetre("02_ease/src/ease/textes/constat.yaml"))
         self.assertFalse(vs.dans_le_perimetre("02_ease/src/ease/publier.py"))
-        self.assertFalse(vs.dans_le_perimetre("07_taches/public/t01.yaml"))
-        self.assertFalse(vs.dans_le_perimetre("05_pme/societes/calorelle/courriel.md"))
+        self.assertFalse(vs.dans_le_perimetre("07_societes/calorelle/taches_v1/socle/t01_essai.yaml"))
+        self.assertFalse(
+            vs.dans_le_perimetre("07_societes/calorelle/taches_v2/courtes/complements/ca2901_essai/README.md")
+        )
+        self.assertFalse(vs.dans_le_perimetre("05_pme/messagerie/notes.md"))
 
     def test_les_lignes_ajoutees_d_un_diff(self) -> None:
         diff = "@@ -3,0 +4,2 @@\n+a\n+b\n@@ -10 +12 @@\n-x\n+y\n@@ -20,2 +21,0 @@\n-z\n-w\n"
@@ -60,6 +64,13 @@ class TestLignes(unittest.TestCase):
 
 
 class TestIndex(unittest.TestCase):
+    def setUp(self) -> None:
+        # Dans un crochet git (avant poussée), GIT_DIR vise le vrai dépôt : le dépôt temporaire du test s'isole.
+        propre = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        patch = mock.patch.dict(os.environ, propre, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def test_seules_comptent_les_lignes_ajoutees_des_textes(self) -> None:
         with tempfile.TemporaryDirectory() as temporaire:
             racine = Path(temporaire)
@@ -71,9 +82,9 @@ class TestIndex(unittest.TestCase):
                 "Une nouvelle entrée !\nUne ancienne entrée — tolérée.\n", encoding="utf-8"
             )
             (racine / "code.py").write_text("x = 1 if a != b else 2  # —\n", encoding="utf-8")
-            (racine / "07_taches").mkdir()
-            (racine / "07_taches" / "t01.md").write_text("Merci beaucoup !\n", encoding="utf-8")
-            _git(racine, "add", "JOURNAL.md", "code.py", "07_taches/t01.md")
+            (racine / "07_societes").mkdir()
+            (racine / "07_societes" / "t01.md").write_text("Merci beaucoup !\n", encoding="utf-8")
+            _git(racine, "add", "JOURNAL.md", "code.py", "07_societes/t01.md")
             self.assertEqual(vs.ecarts_indexes(racine), ["JOURNAL.md:1 : point d'exclamation (Une nouvelle entrée !)"])
             (racine / "JOURNAL.md").write_text(
                 "Une nouvelle entrée.\nUne ancienne entrée — tolérée.\n", encoding="utf-8"

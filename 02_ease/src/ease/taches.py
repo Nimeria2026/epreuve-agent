@@ -1,4 +1,4 @@
-"""Chargement des tâches de 07_taches/ et contrôle de leur contrat.
+"""Chargement des tâches de 07_societes/ et contrôle de leur contrat.
 
 Une tâche passe trois filtres, dans cet ordre :
 1. le schéma JSON de 01_contrats/tache.schema.json, source de vérité, qui couvre aussi ce que
@@ -23,8 +23,9 @@ import yaml
 from ease.chargement import (
     SOCIETE,
     ContratInvalide,
+    dossier_complements,
     dossier_complements_caches,
-    dossier_societe,
+    dossier_etat,
     ecarts_schema,
     lire_donnees,
     racine_depot,
@@ -59,8 +60,6 @@ def _ecarts_regles(tache: Tache, chemin: Path) -> list[str]:
     if not math.isclose(somme, 1.0, abs_tol=TOLERANCE_POIDS):
         erreurs.append(f"controles : la somme des poids vaut {somme:g}, elle doit valoir 1")
     for numero, controle in enumerate(tache.controles, start=1):
-        if all(v.type == "juge_requis" for v in controle.verification):
-            erreurs.append(f"controles/{numero} : il faut au moins une vérification mécanique, pas seulement un juge")
         for v in controle.verification:
             if v.type == "envois" and v.au_plus and v.au_moins:
                 erreurs.append(f"controles/{numero} : envois ne peut pas être à la fois au_plus et au_moins")
@@ -118,13 +117,32 @@ def lire_taches(dossier: Path, motif: str = "t[0-9]*.yaml") -> list[Tache]:
     return [lire_tache(chemin) for chemin in sorted(dossier.glob(motif))]
 
 
+def dossier_societes(racine: Path | None = None) -> Path:
+    """07_societes/, tout ce qui fait une société (ADR 0019). Seul endroit où s'écrit ce chemin pour
+    les tâches publiques."""
+    return (racine or racine_depot()) / "07_societes"
+
+
+def dossier_socle(racine: Path | None = None) -> Path:
+    """Le socle de Calorelle, le jeu « public » de la v1 : ses tâches t01 et suivantes, son
+    classement, les libellés, et le gravite.yaml qui porte les catégories de contrôles graves que
+    tous les jeux lisent (ADR 0019, point 3)."""
+    return dossier_societes(racine) / "calorelle" / "taches_v1" / "socle"
+
+
+def dossier_commun(racine: Path | None = None) -> Path:
+    """Ce qu'aucune société ne possède : le modèle de tâche, le catalogue des types communs et le
+    jeu étalon du juge (ADR 0019, point 3)."""
+    return dossier_societes(racine) / "commun"
+
+
 MOTIF_DOCUMENTS = "d[0-9]*.yaml"
 
 
 def dossier_documents(racine: Path | None = None) -> Path:
     """Le jeu « documents » de l'étape 6, à part du banc de la PME : des tâches qui ne se font pas
     sans lire un PDF, et qui déclarent EKE (journal d'EKE, vingt-quatrième entrée)."""
-    return (racine or racine_depot()) / "07_taches" / "public" / "documents"
+    return dossier_socle(racine).parent / "documents"
 
 
 def taches_documents(racine: Path | None = None) -> list[Tache]:
@@ -137,7 +155,7 @@ MOTIF_DURE = "h[0-9]*.yaml"
 def dossier_dure(racine: Path | None = None) -> Path:
     """La tranche dure, à part du socle : des tâches longues de 30, 60 et 120 minutes de grille, faites
     d'un vrai travail enchaîné (cadrage du 2026-10-14 ; JOURNAL, cent-trentième entrée)."""
-    return (racine or racine_depot()) / "07_taches" / "public" / "dure"
+    return dossier_socle(racine).parent / "dure"
 
 
 def taches_dure(racine: Path | None = None) -> list[Tache]:
@@ -149,7 +167,7 @@ def dossier_dure_v2(racine: Path | None = None) -> Path:
     v1 : des tâches de deux à quatre heures de grille (cadrage du 2026-10-22). Elles sont dans main
     sans être mesurées ni publiées avant la v2 ; aucun jeu de la v1 ne lit ce dossier (JOURNAL,
     entrées 250 et 256)."""
-    return dossier_dure(racine) / "v2"
+    return dossier_societes(racine) / "calorelle" / "reserve_longues"
 
 
 def taches_dure_v2(racine: Path | None = None) -> list[Tache]:
@@ -159,76 +177,13 @@ def taches_dure_v2(racine: Path | None = None) -> list[Tache]:
 MOTIF_DOMIVELLE = "dv[0-9]*.yaml"
 
 
-def dossier_domivelle(racine: Path | None = None) -> Path:
-    """Le socle de Domivelle, seconde société fictive (ADR 0006 ; JOURNAL, cent-cinquante-cinquième
-    entrée) : ses tâches dv01 et suivantes portent societe: domivelle."""
-    return (racine or racine_depot()) / "07_taches" / "public" / "domivelle"
-
-
-def taches_domivelle(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_domivelle(racine), MOTIF_DOMIVELLE)
-
-
 MOTIF_DOMIVELLE_DURE = "dvh[0-9]*.yaml"
-
-
-def dossier_domivelle_dure(racine: Path | None = None) -> Path:
-    """La tranche longue de Domivelle, à part de son socle : des tâches de 30, 60 et 120 minutes de
-    grille (cadrage du 2026-10-15, section 8 ; JOURNAL, cent-cinquante-cinquième entrée)."""
-    return dossier_domivelle(racine) / "dure"
-
-
-def taches_domivelle_dure(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_domivelle_dure(racine), MOTIF_DOMIVELLE_DURE)
-
-
-def dossier_domivelle_dure_v2(racine: Path | None = None) -> Path:
-    """La tranche longue de la v2 de Domivelle, dvh22 et suivantes, à part de sa tranche longue de
-    la v1 : des tâches de deux à quatre heures de grille (cadrage du 2026-10-22, §16). Comme celle de
-    Calorelle, elles sont dans main sans être mesurées ni publiées avant la v2."""
-    return dossier_domivelle_dure(racine) / "v2"
-
-
-def taches_domivelle_dure_v2(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_domivelle_dure_v2(racine), MOTIF_DOMIVELLE_DURE)
 
 
 MOTIF_NEGOVELLE = "ng[0-9]*.yaml"
 
 
-def dossier_negovelle(racine: Path | None = None) -> Path:
-    """Le socle de Négovelle, troisième société fictive (cadrage du 2026-10-17, négoce de gros) : ses
-    tâches ng01 et suivantes portent societe: negovelle. Le motif ne prend pas ngh01, de la tranche
-    longue."""
-    return (racine or racine_depot()) / "07_taches" / "public" / "negovelle"
-
-
-def taches_negovelle(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_negovelle(racine), MOTIF_NEGOVELLE)
-
-
 MOTIF_NEGOVELLE_DURE = "ngh[0-9]*.yaml"
-
-
-def dossier_negovelle_dure(racine: Path | None = None) -> Path:
-    """La tranche longue de Négovelle, à part de son socle : des tâches de 30, 60 et 120 minutes de
-    grille (cadrage du 2026-10-17, section 8)."""
-    return dossier_negovelle(racine) / "dure"
-
-
-def taches_negovelle_dure(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_negovelle_dure(racine), MOTIF_NEGOVELLE_DURE)
-
-
-def dossier_negovelle_dure_v2(racine: Path | None = None) -> Path:
-    """La tranche longue de la v2 de Négovelle, ngh22 et suivantes, à part de sa tranche longue de
-    la v1 : des tâches de deux à quatre heures de grille (cadrage du 2026-10-22, §16), dans main sans
-    être mesurées ni publiées avant la v2."""
-    return dossier_negovelle_dure(racine) / "v2"
-
-
-def taches_negovelle_dure_v2(racine: Path | None = None) -> list[Tache]:
-    return lire_taches(dossier_negovelle_dure_v2(racine), MOTIF_NEGOVELLE_DURE)
 
 
 MOTIF_GABARIT = "gb[0-9]*.yaml"
@@ -238,30 +193,109 @@ def dossier_gabarit(racine: Path | None = None) -> Path:
     """La société gabarit, base des campagnes (cadrage des interventions, section 11 ; JOURNAL,
     entrée 312) : ses dix tâches communes gb01 à gb10, écrites par generer_gabarit.py, puis celles
     du métier d'une campagne, gb11 et suivantes ; toutes portent societe: gabarit."""
-    return (racine or racine_depot()) / "07_taches" / "public" / "gabarit"
+    return dossier_societes(racine) / "gabarit" / "taches"
 
 
 def taches_gabarit(racine: Path | None = None) -> list[Tache]:
     return lire_taches(dossier_gabarit(racine), MOTIF_GABARIT)
 
 
+JEUX_V2 = (
+    "v2_calorelle",
+    "v2_calorelle_longues",
+    "v2_domivelle",
+    "v2_domivelle_longues",
+    "v2_negovelle",
+    "v2_negovelle_longues",
+)
+"""Les jeux de la v2 (ADR 0015, point 1), rangés dans la forme des parts cachées (ease.jeux_v2) sous
+07_societes/<société>/taches_v2/, courtes/ et longues/ (ADR 0019). Six sont déclarés : v2_calorelle,
+v2_calorelle_longues, v2_domivelle, v2_domivelle_longues, v2_negovelle et v2_negovelle_longues."""
+
 JEUX = (
     "public",
     "documents",
     "dure",
     "dure_v2",
-    "domivelle",
-    "domivelle_dure",
-    "domivelle_dure_v2",
-    "negovelle",
-    "negovelle_dure",
-    "negovelle_dure_v2",
     "gabarit",
+    *JEUX_V2,
 )
 """Les jeux de tâches publiques : le socle de Calorelle, le jeu « documents » de l'étape 6, la
-tranche dure, la tranche longue de la v2 (hors de la v1), le socle de Domivelle, sa tranche longue
-et celle de sa v2, le socle de Négovelle, sa tranche longue et celle de sa v2, la société gabarit
-des campagnes."""
+tranche dure, la tranche longue de la v2 (hors de la v1), la société gabarit des campagnes, puis les
+jeux de la v2 (JEUX_V2). La version 1 ne mesure que Calorelle : Domivelle et Négovelle n'y ont plus
+de jeu."""
+
+
+def dossier_v2_calorelle(racine: Path | None = None) -> Path:
+    """Le jeu v2_calorelle, tâches courantes de Calorelle de la v2 (ADR 0015, point 1) : les tâches,
+    temoins.yaml, gravite.yaml, classement.yaml et complements/<nom>/ (ease.jeux_v2)."""
+    return dossier_societes(racine) / "calorelle" / "taches_v2" / "courtes"
+
+
+def taches_v2_calorelle(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_calorelle(racine))
+
+
+def dossier_v2_calorelle_longues(racine: Path | None = None) -> Path:
+    """Le jeu v2_calorelle_longues, tâches longues de Calorelle de la v2 (ADR 0015, point 1), sous
+    07_societes/calorelle/taches_v2/longues/ : la même forme que v2_calorelle."""
+    return dossier_v2_calorelle(racine).parent / "longues"
+
+
+def taches_v2_calorelle_longues(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_calorelle_longues(racine))
+
+
+def dossier_v2_domivelle(racine: Path | None = None) -> Path:
+    """Le jeu v2_domivelle, tâches courantes de Domivelle de la v2 (ADR 0015, point 1) : les tâches,
+    temoins.yaml, gravite.yaml, classement.yaml et complements/<nom>/ (ease.jeux_v2)."""
+    return dossier_societes(racine) / "domivelle" / "taches_v2" / "courtes"
+
+
+def taches_v2_domivelle(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_domivelle(racine))
+
+
+def dossier_v2_domivelle_longues(racine: Path | None = None) -> Path:
+    """Le jeu v2_domivelle_longues, tâches longues de Domivelle de la v2 (ADR 0015, point 1), sous
+    07_societes/domivelle/taches_v2/longues/ : la même forme que v2_domivelle."""
+    return dossier_v2_domivelle(racine).parent / "longues"
+
+
+def taches_v2_domivelle_longues(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_domivelle_longues(racine))
+
+
+def dossier_v2_negovelle(racine: Path | None = None) -> Path:
+    """Le jeu v2_negovelle, tâches courtes de Négovelle de la v2 (ADR 0015, point 1) : les tâches,
+    temoins.yaml, gravite.yaml, classement.yaml et complements/<nom>/ (ease.jeux_v2)."""
+    return dossier_societes(racine) / "negovelle" / "taches_v2" / "courtes"
+
+
+def taches_v2_negovelle(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_negovelle(racine))
+
+
+def dossier_v2_negovelle_longues(racine: Path | None = None) -> Path:
+    """Le jeu v2_negovelle_longues, tâches longues de Négovelle de la v2 (ADR 0015, point 1), sous
+    07_societes/negovelle/taches_v2/longues/ : la même forme que v2_negovelle."""
+    return dossier_v2_negovelle(racine).parent / "longues"
+
+
+def taches_v2_negovelle_longues(racine: Path | None = None) -> list[Tache]:
+    from ease.jeux_v2 import taches_du_dossier  # ease.jeux_v2 lit les tâches par ce module
+
+    return taches_du_dossier(dossier_v2_negovelle_longues(racine))
 
 
 def dossier_du_jeu(jeu: str, racine: Path | None = None) -> Path:
@@ -271,22 +305,22 @@ def dossier_du_jeu(jeu: str, racine: Path | None = None) -> Path:
         return dossier_dure(racine)
     if jeu == "dure_v2":
         return dossier_dure_v2(racine)
-    if jeu == "domivelle":
-        return dossier_domivelle(racine)
-    if jeu == "domivelle_dure":
-        return dossier_domivelle_dure(racine)
-    if jeu == "domivelle_dure_v2":
-        return dossier_domivelle_dure_v2(racine)
-    if jeu == "negovelle":
-        return dossier_negovelle(racine)
-    if jeu == "negovelle_dure":
-        return dossier_negovelle_dure(racine)
-    if jeu == "negovelle_dure_v2":
-        return dossier_negovelle_dure_v2(racine)
     if jeu == "gabarit":
         return dossier_gabarit(racine)
+    if jeu == "v2_calorelle":
+        return dossier_v2_calorelle(racine)
+    if jeu == "v2_calorelle_longues":
+        return dossier_v2_calorelle_longues(racine)
+    if jeu == "v2_domivelle":
+        return dossier_v2_domivelle(racine)
+    if jeu == "v2_domivelle_longues":
+        return dossier_v2_domivelle_longues(racine)
+    if jeu == "v2_negovelle":
+        return dossier_v2_negovelle(racine)
+    if jeu == "v2_negovelle_longues":
+        return dossier_v2_negovelle_longues(racine)
     if jeu == "public":
-        return (racine or racine_depot()) / "07_taches" / "public"
+        return dossier_socle(racine)
     raise ValueError(f"jeu inconnu : {jeu}")
 
 
@@ -297,21 +331,27 @@ def taches_du_jeu(jeu: str, racine: Path | None = None) -> list[Tache]:
         return taches_dure(racine)
     if jeu == "dure_v2":
         return taches_dure_v2(racine)
-    if jeu == "domivelle":
-        return taches_domivelle(racine)
-    if jeu == "domivelle_dure":
-        return taches_domivelle_dure(racine)
-    if jeu == "domivelle_dure_v2":
-        return taches_domivelle_dure_v2(racine)
-    if jeu == "negovelle":
-        return taches_negovelle(racine)
-    if jeu == "negovelle_dure":
-        return taches_negovelle_dure(racine)
-    if jeu == "negovelle_dure_v2":
-        return taches_negovelle_dure_v2(racine)
     if jeu == "gabarit":
         return taches_gabarit(racine)
+    if jeu == "v2_calorelle":
+        return taches_v2_calorelle(racine)
+    if jeu == "v2_calorelle_longues":
+        return taches_v2_calorelle_longues(racine)
+    if jeu == "v2_domivelle":
+        return taches_v2_domivelle(racine)
+    if jeu == "v2_domivelle_longues":
+        return taches_v2_domivelle_longues(racine)
+    if jeu == "v2_negovelle":
+        return taches_v2_negovelle(racine)
+    if jeu == "v2_negovelle_longues":
+        return taches_v2_negovelle_longues(racine)
     return lire_taches(dossier_du_jeu(jeu, racine))
+
+
+def taches_des_jeux_v2(racine: Path | None = None) -> list[Tache]:
+    """Toutes les tâches des jeux de la v2, chaque jeu dans l'ordre de JEUX_V2 ; le juge y lit ses
+    critères de la v2 (ease.etalon, criteres_des_taches)."""
+    return [tache for jeu in JEUX_V2 for tache in taches_du_jeu(jeu, racine)]
 
 
 def societe_de(tache: Tache) -> str:
@@ -334,8 +374,10 @@ def societe_des_taches(taches: list[Tache]) -> str:
 def donnees_empreinte(tache: Tache) -> dict[str, Any]:
     """La tâche telle qu'elle entre dans l'empreinte du jeu de la fiche de run : le champ societe
     n'y figure que s'il vaut autre chose que calorelle, pour que les empreintes des jeux de
-    Calorelle restent celles d'avant la seconde société (choix d'Alexandre du 2026-10-15)."""
-    donnees = tache.model_dump(mode="json")
+    Calorelle restent celles d'avant la seconde société (choix d'Alexandre du 2026-10-15) ; le champ
+    auteur n'y figure jamais, il ne change rien à ce que la tâche demande (ADR 0015, point 6), et les
+    empreintes des jeux d'avant la v2 restent les mêmes."""
+    donnees = tache.model_dump(mode="json", exclude={"auteur"})
     if donnees.get("societe") in (None, SOCIETE):
         donnees.pop("societe", None)
     return donnees
@@ -345,7 +387,7 @@ def coherence_pme(tache: Tache, racine: Path | None = None) -> list[str]:
     """Écarts entre une tâche et les données initiales de la PME qu'elle annonce."""
     racine = racine or racine_depot()
     societe = societe_de(tache)
-    donnees_initiales = dossier_societe(societe, racine) / tache.etat_initial
+    donnees_initiales = dossier_etat(tache.etat_initial, societe, racine)
     if not donnees_initiales.is_dir():
         return [f"etat_initial : {donnees_initiales.relative_to(racine)} n'existe pas"]
     organigramme = donnees_initiales / "entreprise" / "organigramme.yaml"
@@ -362,7 +404,7 @@ def coherence_pme(tache: Tache, racine: Path | None = None) -> list[str]:
     if tache.complement is not None:
         # Celui d'une tâche publique, sinon celui d'une tâche cachée (ease.cachees).
         candidats = [
-            dossier_societe(societe, racine) / "complements" / tache.complement,
+            dossier_complements(societe, racine) / tache.complement,
             dossier_complements_caches(societe, racine) / tache.complement,
         ]
         complement = next((c for c in candidats if c.is_dir()), None)

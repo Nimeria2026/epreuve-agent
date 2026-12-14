@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-05T09:52:14.545887Z",
+  "fin_utc": "2026-12-05T09:52:30.571509Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 48185,
+    "entree_en_cache": 40786,
+    "sortie": 2696,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.0284414222314116,
+  "duree_secondes": 16.02561876201071,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r1.jsonl"
+}

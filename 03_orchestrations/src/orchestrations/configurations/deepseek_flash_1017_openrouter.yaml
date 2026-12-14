@@ -1,0 +1,11 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: deepseek/deepseek-v4.1-flash-1017
+adresse: https://openrouter.ai/api/v1
+cle_env: OPENROUTER_API_KEY
+parametres:
+  reasoning:
+    effort: high
+raisonnement_renvoye: reasoning
+delai_appel_secondes: 600
+tours_max: 60

@@ -14,13 +14,13 @@ from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 import yaml
-from ease.chargement import racine_depot
+from ease.chargement import dossier_etat, racine_depot
 from ease.contrats.intervention import Intervention
 from ease.contrats.technicien import Technicien
 
 RACINE = racine_depot()
-V1 = RACINE / "05_pme" / "societes" / "calorelle" / "v1"
-V2 = RACINE / "05_pme" / "societes" / "calorelle" / "v2"
+V1 = dossier_etat("v1", "calorelle")
+V2 = dossier_etat("v2", "calorelle")
 PLANNING = V2 / "planning"
 PARIS = ZoneInfo("Europe/Paris")
 

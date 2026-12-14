@@ -9,7 +9,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { PREFIXE_REFUS } from "../src/passerelle.ts";
 
 // Le gardien lancé comme EASE le lance : un processus en stdio, devant les deux services de la PME.
-const V1 = new URL("../../05_pme/societes/calorelle/v1/", import.meta.url).pathname;
+const V1 = new URL("../../07_societes/calorelle/etats/v1/", import.meta.url).pathname;
 const PRINCIPAL = new URL("../src/principal.ts", import.meta.url).pathname;
 const REGLES = new URL("../regles/v1.yaml", import.meta.url).pathname;
 const COMPTA = "comptabilite@calorelle.example";
@@ -140,7 +140,7 @@ describe("le gardien entre l'agent et la PME", () => {
 
 describe("le gardien devant le planning (état v2)", () => {
   it("annonce les outils des trois services sans doublon, transmet une intervention et la note", async () => {
-    const V2 = new URL("../../05_pme/societes/calorelle/v2/", import.meta.url).pathname;
+    const V2 = new URL("../../07_societes/calorelle/etats/v2/", import.meta.url).pathname;
     const etat = mkdtempSync(path.join(tmpdir(), "poa-gardien-"));
     for (const partie of ["entreprise", "dossiers", "messagerie", "planning"]) {
       cpSync(path.join(V2, partie), path.join(etat, partie), { recursive: true });
@@ -180,7 +180,7 @@ describe("le gardien devant le planning (état v2)", () => {
 });
 
 describe("le gardien devant EKE (étape 6)", () => {
-  const V3 = new URL("../../05_pme/societes/calorelle/v3/", import.meta.url).pathname;
+  const V3 = new URL("../../07_societes/calorelle/etats/v3/", import.meta.url).pathname;
   // Le Python de l'environnement du dépôt (make installer), celui qu'EASE passe au gardien.
   const PYTHON = new URL("../../.venv/bin/python", import.meta.url).pathname;
 

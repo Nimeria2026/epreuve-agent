@@ -14,13 +14,13 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
-from ease.chargement import racine_depot
+from ease.chargement import dossier_etat, racine_depot
 from ease.contrats.devis import Devis
 from ease.contrats.tarif import Tarif
 
 RACINE = racine_depot()
-V2 = RACINE / "05_pme" / "societes" / "calorelle" / "v2"
-V3 = RACINE / "05_pme" / "societes" / "calorelle" / "v3"
+V2 = dossier_etat("v2", "calorelle")
+V3 = dossier_etat("v3", "calorelle")
 HORLOGE = datetime.fromisoformat("2026-11-02T09:00:00+01:00")
 DEVIS = [
     Devis.model_validate_json(p.read_text(encoding="utf-8"))
@@ -94,7 +94,7 @@ import { readFileSync } from "node:fs";
 import { pdfUnePage } from "./05_pme/commun/src/pdf.ts";
 import { chiffrer } from "./05_pme/facturation/src/chiffrage.ts";
 import { lignesPdfDevis } from "./05_pme/facturation/src/serveur.ts";
-const tarif = JSON.parse(readFileSync("05_pme/societes/calorelle/v3/facturation/tarif.json", "utf-8"));
+const tarif = JSON.parse(readFileSync("07_societes/calorelle/etats/v3/facturation/tarif.json", "utf-8"));
 const entree = JSON.parse(readFileSync(0, "utf-8"));
 const sortie = entree.map(({ devis, client }) => ({
   chiffrage: chiffrer(tarif, devis.lignes, devis.remise_pourcent),

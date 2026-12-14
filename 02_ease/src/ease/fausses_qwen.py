@@ -2,6 +2,7 @@
 
     python -m ease.fausses_qwen [--forcer] [--taches t06,t09]
     python -m ease.fausses_qwen --dure [--taches h07]   # make fausses-qwen JEU=dure
+    python -m ease.fausses_qwen --v2 [--taches ca2999]  # make fausses-qwen JEU=v2
 
 Le jeu de contrôle du juge manque de réponses fausses : les modèles réussissent presque tout. Ni
 Claude, qui a écrit les premières et réglé les critères dessus, ni DeepSeek, qui sert de juge, ne
@@ -30,7 +31,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
-from ease.etalon import CONTROLE, CONTROLE_DURE, PAR_TACHE_FAUSSES, Critere, enonces_des_taches, lire_criteres
+from ease.etalon import (
+    CONTROLE,
+    CONTROLE_DURE,
+    CONTROLE_V2,
+    PAR_TACHE_FAUSSES,
+    Critere,
+    enonces_des_taches,
+    lire_criteres,
+)
 
 ADRESSE = "http://127.0.0.1:30100/v1/chat/completions"
 MODELE = "qwen3.8-27b-w4a16"
@@ -149,8 +158,12 @@ def main(arguments: list[str] | None = None) -> int:
     analyse.add_argument("--forcer", action="store_true", help="réécrit fausses_qwen.json")
     analyse.add_argument("--taches", help="ces tâches seulement, par préfixe : t06,t09")
     analyse.add_argument("--dure", action="store_true", help="le contrôle des consignes de la tranche dure")
+    analyse.add_argument("--v2", action="store_true", help="le contrôle des consignes des jeux de la v2")
     options = analyse.parse_args(arguments)
-    controle = CONTROLE_DURE if options.dure else CONTROLE
+    if options.dure and options.v2:
+        print("--dure et --v2 ne se mettent pas ensemble.", file=sys.stderr)
+        return 2
+    controle = CONTROLE_DURE if options.dure else CONTROLE_V2 if options.v2 else CONTROLE
     taches: set[str] | None = None
     if options.taches:
         prefixes = [p.strip() for p in str(options.taches).split(",") if p.strip()]
@@ -171,7 +184,10 @@ def main(arguments: list[str] | None = None) -> int:
         return 4
     ici = controle.relative_to(controle.parents[1])
     print(f"{len(gardees)} réponse(s) fausse(s) écrite(s) par Qwen dans {ici}/fausses_qwen.json.")
-    print("Ne les lis pas avant de les étiqueter : make etiqueter CONTROLE=1" + (" JEU=dure." if options.dure else "."))
+    print(
+        "Ne les lis pas avant de les étiqueter : make etiqueter CONTROLE=1"
+        + (" JEU=dure." if options.dure else " JEU=v2." if options.v2 else ".")
+    )
     return 0
 
 

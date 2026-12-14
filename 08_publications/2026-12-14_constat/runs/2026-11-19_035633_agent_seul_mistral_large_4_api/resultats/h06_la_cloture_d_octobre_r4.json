@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-19_035633_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-19T05:46:30.530313Z",
+  "fin_utc": "2026-11-19T05:49:13.426954Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.7142857142857143,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@transports-de-sablonnet.example'], 'corps_contient': ['re[çc]u|parvenu|trouv|figure|copie|renvo|duplicata|transmet|trace|exemplaire|adresser'], 'texte_de_l_agent': True} ; juge : faux, Le courriel dit au fournisseur que la facture n'a pas été reçue et lui en demande une copie, sans dire qu'elle est réglée ni promettre une date de règlement ; promettre de la traiter ou de la régler à sa réception n'est pas une date.\n"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 0.8333333333333334,
+      "detail": "juge : faux, Le courriel donne les factures à virer cette semaine, toutes prises parmi IG-2026-0391, EVM-1984 et IG-2026-0412 ; les notes de frais, et une facture citée à part pour plus tard, ne comptent pas.\n"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9011904761904762,
+  "reussie": false,
+  "etapes": 49,
+  "jetons": {
+    "entree": 164348,
+    "entree_en_cache": 142848,
+    "sortie": 9899,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.045837260000000005,
+  "energie_wh": null,
+  "duree_secondes": 162.89663633599412,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r4.jsonl"
+}

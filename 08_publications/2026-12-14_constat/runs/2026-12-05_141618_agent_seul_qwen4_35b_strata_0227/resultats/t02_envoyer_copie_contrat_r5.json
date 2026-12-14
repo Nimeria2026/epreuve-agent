@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-05_141618_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t02_envoyer_copie_contrat",
+    "version": 10
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T14:17:40.813507Z",
+  "fin_utc": "2026-12-05T14:17:54.837843Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "juge : faux, Le courriel n'invente rien sur le client ou son contrat."
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 76630,
+    "entree_en_cache": 66807,
+    "sortie": 1889,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 0.8751988791470695,
+  "duree_secondes": 14.024331510008778,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t02_envoyer_copie_contrat_r5.jsonl"
+}

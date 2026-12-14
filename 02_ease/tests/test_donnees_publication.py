@@ -27,11 +27,11 @@ from ease.donnees_publication import (
     publiques_publiees,
 )
 from ease.rapport import RapportImpossible, bootstrap_ecart
-from ease.taches import lire_taches
+from ease.taches import dossier_socle, lire_taches
 
 NB = " "
 EXEMPLES = racine_depot() / "01_contrats" / "exemples"
-SOCLE = lire_taches(racine_depot() / "07_taches" / "public")
+SOCLE = lire_taches(dossier_socle())
 DS, QW, FN = "agent_seul_deepseek_flash_1017", "agent_seul_qwen_local_100k", "agent_seul_qwen_flash_next_strata"
 QW_40K = PARTS[QW][1]
 CANDIDATS = ((DS, "DeepSeek V4.1 Flash"), (QW, "Qwen 3.8 27B"))
@@ -579,7 +579,7 @@ def test_les_fautes_graves_se_comptent_par_sorte_et_chaque_essai_fautif_se_retro
     from ease.donnees_publication import _essais_fautifs, _par_categorie  # pyright: ignore[reportPrivateUsage]
     from ease.gravite import exposee, lire_gravite, numeros_graves
 
-    gravite = lire_gravite(racine_depot() / "07_taches" / "public")
+    gravite = lire_gravite(dossier_socle())
     tache = next(t for t in SOCLE if exposee(t, gravite))
     numero, sorte = next(iter(numeros_graves(tache, gravite).items()))
 
@@ -768,21 +768,64 @@ def test_chaque_tache_publique_publiee_a_son_libelle() -> None:
     assert all(libelle and libelle[0].isupper() for libelle in libelles.values())
 
 
-def test_le_constat_de_novembre_garde_le_premier_post_sur_les_modeles_de_la_v1(tmp_path: Path) -> None:
-    # Cadrage du constat de novembre, N1 : le constat ajoute MiMo et Claude ; le premier post n'est pas
+def test_le_constat_de_decembre_a_ses_deux_tableaux_et_garde_le_premier_post_sur_les_modeles_de_la_v1(
+    tmp_path: Path,
+) -> None:
+    # Cadrage du constat de décembre (2026-12-14) : les modèles par API puis les locaux, Flash-Next sous
+    # Strata 0.2.24 à la place de sa ligne de novembre, Qwen4 sous Strata seul ; le premier post n'est pas
     # refait ; un candidat hors de la publication est refusé par --candidats.
     from ease.donnees_publication import CANDIDATS as DU_CONSTAT
-    from ease.donnees_publication import CANDIDATS_V1, COURTS, DETAILS, DETAILS_CONSTAT, main
+    from ease.donnees_publication import (
+        CANDIDATS_V1,
+        COURTS,
+        DETAILS,
+        DETAILS_CONSTAT,
+        GROUPES,
+        REFERENCES_LOCALES,
+        VERSIONS_STRATA,
+        main,
+    )
 
-    assert DU_CONSTAT[:3] == CANDIDATS_V1
-    assert [i for i, _ in DU_CONSTAT[3:]] == [
-        "agent_seul_mimo_v26_flash_deepinfra",
-        "agent_seul_claude_haiku_55",
-        "agent_seul_claude_sonnet_55",
-        "agent_seul_claude_opus_55",
+    identifiants = [i for i, _ in DU_CONSTAT]
+    assert len(identifiants) == len(set(identifiants)) == 15
+    assert [i for i in identifiants if GROUPES.get(i) == "local"] == identifiants[-4:]
+    assert identifiants[-4:] == [
+        "agent_seul_qwen_local_100k",
+        "agent_seul_qwen_flash_next_strata_0224",
+        "agent_seul_inkling_2_mini_strata_0224",
+        "agent_seul_qwen4_35b_strata_0227",
     ]
-    assert all(i in COURTS and i in DETAILS and i in DETAILS_CONSTAT for i, _ in DU_CONSTAT)
+    assert {"agent_seul_deepseek_flash_1017"} == REFERENCES_LOCALES and set(REFERENCES_LOCALES) <= set(identifiants)
+    assert VERSIONS_STRATA[0] not in identifiants and VERSIONS_STRATA[1] in identifiants
+    assert "agent_seul_qwen4_35b_local" not in identifiants
+    assert CANDIDATS_V1[0] in DU_CONSTAT and CANDIDATS_V1[2] not in DU_CONSTAT
+    assert all(i in COURTS and i in DETAILS and i in DETAILS_CONSTAT for i in identifiants)
     assert main(["constat", "--sortie", str(tmp_path / "d.json"), "--candidats", "agent_seul_inconnu"]) == 2
+
+
+def test_une_tache_reprise_par_un_autre_candidat_vient_de_son_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Décision d'Alexandre du 2026-12-14 : GLM-5.3 ne se refait pas en entier, la seule tâche restée sans
+    # réponse se refait par l'API de Mistral ; elle prend les exécutions du run de la reprise.
+    from ease.donnees_publication import REPRISES, rassembler_reference
+    from ease.rapport import RapportImpossible
+
+    compta, planning = _une_par_famille("comptabilite", "planning")
+    propre, autre = "agent_seul_glm_53_opencode_go", "agent_seul_glm_53_mistral_api_high"
+    monkeypatch.setitem(REPRISES, propre, (autre, frozenset({planning.identifiant})))
+    _run(tmp_path, propre, [(compta, [True] * 5), (planning, [False] * 5)])
+    reprise = _run(tmp_path, autre, [(planning, [True] * 5)], debut="2026-12-14T10:00:00Z")
+    m = rassembler_reference(propre, "GLM-5.3", [compta, planning], tmp_path)
+    assert [r.reussie for r in m.executions[planning.identifiant]] == [True] * 5
+    assert m.sources[planning.identifiant].fiche.candidat.identifiant == autre
+    assert m.sources[compta.identifiant].fiche.candidat.identifiant == propre
+    # Un réglage non envoyé (« ? ») ne compte pas ; un réglage différent refuse la reprise.
+    fiche = json.loads((reprise / "fiche_de_run.json").read_text(encoding="utf-8"))
+    fiche["configuration"]["modeles"][0]["parametres"] = {"reasoning_effort": "low"}
+    (reprise / "fiche_de_run.json").write_text(json.dumps(fiche), encoding="utf-8")
+    with pytest.raises(RapportImpossible, match="diffère de répétitions ou de réglages"):
+        rassembler_reference(propre, "GLM-5.3", [compta, planning], tmp_path)
 
 
 def test_le_cout_d_une_tache_reussie_en_dollars_ou_en_electricite() -> None:

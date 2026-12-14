@@ -1,6 +1,6 @@
 """Les tâches cachées (ease.cachees ; JOURNAL, entrées 80 et 95). D'abord la forme de leurs
-fichiers, sur un exemple écrit ici ; puis, s'il y en a dans 07_taches/prive/, les vraies, par les
-tests seuls ; puis de même la part cachée de la tranche dure, dans 07_taches/prive/dure/ (entrée
+fichiers, sur un exemple écrit ici ; puis, s'il y en a dans 07_societes/prive/, les vraies, par les
+tests seuls ; puis de même la part cachée de la tranche dure, dans 07_societes/prive/dure/ (entrée
 171), et celles de Domivelle et de Négovelle (entrées 180 et 202). Les messages d'échec de ces
 derniers tests ne citent que des identifiants : rien du contenu des tâches cachées ne doit remonter
 dans la séance qui les lance."""
@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -23,53 +22,41 @@ from ease.cachees import (
     taches_cachees_dure,
     temoins_caches,
 )
-from ease.chargement import racine_depot
 from ease.classement import ecarts_classement, lire_classement
 from ease.contrats.tache import JugeRequis, Tache
 from ease.gravite import Gravite, ecarts, lire_gravite, numeros_graves
-from ease.pme import REGLES_GARDIEN, dossier_complement, dossier_version, etat_des_taches, regles_gardien
+from ease.pme import REGLES_GARDIEN, dossier_complement, dossier_version, etat_des_taches
 from ease.rapport import notes_de_l_inaction
 from ease.taches import (
     budget_etapes,
     coherence_pme,
-    dossier_domivelle,
-    dossier_du_jeu,
     dossier_dure,
+    dossier_socle,
     lire_taches,
     societe_de,
     societe_des_taches,
-    taches_domivelle,
-    taches_domivelle_dure,
-    taches_du_jeu,
     taches_dure,
-    taches_negovelle,
-    taches_negovelle_dure,
 )
 from ease.temoins import (
     TemoinInerte,
     TemoinParfait,
     TemoinToujoursFaux,
-    Terrain,
     ce_que_le_temoin_n_a_pas_vu,
     passer,
     terrain_cachees,
-    terrain_domivelle_cachees,
-    terrain_domivelle_dure_cachees,
     terrain_dure_cachees,
-    terrain_negovelle_cachees,
-    terrain_negovelle_dure_cachees,
 )
 
-PUBLIQUES = racine_depot() / "07_taches" / "public"
+PUBLIQUES = dossier_socle()
 CACHEES = taches_cachees()
-pas_de_cachees = pytest.mark.skipif(not CACHEES, reason="aucune tâche cachée dans 07_taches/prive/")
+pas_de_cachees = pytest.mark.skipif(not CACHEES, reason="aucune tâche cachée dans 07_societes/prive/")
 CACHEES_DURE = taches_cachees_dure()
-pas_de_cachees_dure = pytest.mark.skipif(not CACHEES_DURE, reason="aucune tâche cachée dans 07_taches/prive/dure/")
+pas_de_cachees_dure = pytest.mark.skipif(not CACHEES_DURE, reason="aucune tâche cachée dans 07_societes/prive/dure/")
 
 
 def _prive(racine: Path) -> Path:
-    """Un 07_taches/prive/ d'exemple : une tâche, son complément, ses témoins."""
-    prive = racine / "07_taches" / "prive"
+    """Un 07_societes/prive/ d'exemple : une tâche, son complément, ses témoins."""
+    prive = racine / "07_societes" / "prive"
     (prive / "complements" / "c01_essai" / "dossiers").mkdir(parents=True)
     source = (PUBLIQUES / "t01_ranger_facture_fournisseur.yaml").read_text(encoding="utf-8")
     texte = source.replace("identifiant: t01_ranger_facture_fournisseur", "identifiant: c01_essai")
@@ -103,7 +90,7 @@ def test_un_complement_cache_se_trouve_apres_ceux_des_taches_publiques(
 ) -> None:
     _prive(tmp_path)
     monkeypatch.setattr(pme, "racine_depot", lambda: tmp_path)
-    assert dossier_complement("c01_essai") == tmp_path / "07_taches" / "prive" / "complements" / "c01_essai"
+    assert dossier_complement("c01_essai") == tmp_path / "07_societes" / "prive" / "complements" / "c01_essai"
     with pytest.raises(FileNotFoundError, match="complément d'état introuvable : c99_absent"):
         dossier_complement("c99_absent")
 
@@ -133,7 +120,6 @@ def _complements_non_fictifs(taches: list[Tache]) -> list[str]:
     """Les tâches dont un fichier de complément propre manque la mention FICTIF ou cite une adresse
     réelle ; leurs identifiants seuls."""
     adresse = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
-    telephone = re.compile(r"\b0\d(?: \d\d){4}\b")
     fautifs: list[str] = []
     for t in taches:
         if t.complement is None:
@@ -146,21 +132,9 @@ def _complements_non_fictifs(taches: list[Tache]) -> list[str]:
                 continue  # copie d'un fichier de l'état, contrôlée avec lui
             contenu = fichier.read_bytes()
             texte = contenu.decode("utf-8", errors="ignore")
-            if societe_de(t) in {"domivelle", "negovelle"}:
-                # La règle des états de Domivelle et de Négovelle (test_domivelle_v1,
-                # test_negovelle_v1) : la mention dans les PDF ; dans les textes, des numéros et des
-                # IBAN fictifs. Leurs courriels ne portent pas la mention, pas plus que ceux des
-                # compléments publics.
-                fictif = (
-                    b"FICTIF" in contenu
-                    if fichier.suffix == ".pdf"
-                    else all(n.startswith(("02 61 91", "06 39 98")) for n in telephone.findall(texte))
-                    and all(i.startswith("FR76 9999 9") for i in re.findall(r"FR76 \d{4} \d", texte))
-                )
-            else:
-                # Les fiches des logiciels (facturation, planning) suivent leur contrat, sans place
-                # pour la mention : comme pour les compléments publics (test_complements).
-                fictif = b"FICTIF" in contenu or relatif.parts[0] in {"facturation", "planning"}
+            # Les fiches des logiciels (facturation, planning) suivent leur contrat, sans place
+            # pour la mention : comme pour les compléments publics (test_complements).
+            fictif = b"FICTIF" in contenu or relatif.parts[0] in {"facturation", "planning"}
             if not fictif or not all(d.endswith(".example") for d in adresse.findall(texte)):
                 fautifs.append(t.identifiant)
     return sorted(set(fautifs))
@@ -233,12 +207,12 @@ def test_un_terrain_cache_vide_demande_par_son_nom_compte_comme_un_ecart(capsys:
     assert "Terrain pme_cachees : aucune tâche." in capsys.readouterr().out
 
 
-# --- la part cachée de la tranche dure (07_taches/prive/dure/, JOURNAL, entrée 171) ---------------
+# --- la part cachée de la tranche dure (07_societes/prive/dure/, JOURNAL, entrée 171) ---------------
 
 
 def _prive_dure(racine: Path) -> Path:
-    """Un 07_taches/prive/dure/ d'exemple : la première tâche de la tranche, renommée, et ses témoins."""
-    dure = racine / "07_taches" / "prive" / "dure"
+    """Un 07_societes/prive/dure/ d'exemple : la première tâche de la tranche, renommée, et ses témoins."""
+    dure = racine / "07_societes" / "prive" / "dure"
     dure.mkdir(parents=True)
     source = sorted(dossier_dure().glob("h01_*.yaml"))[0]
     texte = source.read_text(encoding="utf-8").replace(f"identifiant: {source.stem}", "identifiant: hc01_essai")
@@ -321,7 +295,7 @@ def test_la_part_cachee_de_la_tranche_a_son_classement_avec_ses_durees_a_jour() 
     """Le rapport de la tranche place ces tâches dans la courbe de l'horizon : chacune a sa fiche,
     à sa version, avec sa durée de la grille à jour (make classement JEU=dure CACHEES=1 ESTIMER=1)."""
     chemin = dossier_prive_dure() / "classement.yaml"
-    assert chemin.is_file(), "07_taches/prive/dure/classement.yaml manque"
+    assert chemin.is_file(), "07_societes/prive/dure/classement.yaml manque"
     classement = lire_classement(chemin)
     a_reprendre = sorted({e.split(" ")[0] for e in ecarts_classement(classement, CACHEES_DURE)})
     assert not a_reprendre, f"classement à reprendre : {a_reprendre}"
@@ -379,193 +353,5 @@ def test_le_temoin_parfait_passe_le_gardien_sur_les_cachees_sans_autre_refus_que
     lignes = [json.loads(ligne) for ligne in (tmp_path / "pme_gardien.jsonl").read_text("utf-8").splitlines()]
     refus = Counter(str(ligne.get("regle")) for ligne in lignes if ligne["verdict"] == "bloque")
     assert refus == REFUS_CONNUS_CACHES.get(part, Counter()), f"refus du gardien par règle : {dict(refus)}"
-    refusees = sum(1 for ligne in lignes if ligne["verdict"] == "validation" and ligne.get("reponse") != "accepter")
-    assert refusees == 0, f"validations refusées : {refusees}"
-
-
-# --- les parts cachées de Domivelle et de Négovelle (prive/domivelle/, prive/negovelle/) ---------
-# JOURNAL, entrées 180 et 202.
-
-PARTS_SOCIETES: dict[str, tuple[str, str, Callable[..., Terrain]]] = {
-    "domivelle": ("domivelle", r"dvc\d{2}_[a-z0-9_]+", terrain_domivelle_cachees),
-    "domivelle_dure": ("domivelle", r"dvhc\d{2}_[a-z0-9_]+", terrain_domivelle_dure_cachees),
-    "negovelle": ("negovelle", r"ngc\d{2}_[a-z0-9_]+", terrain_negovelle_cachees),
-    "negovelle_dure": ("negovelle", r"nghc\d{2}_[a-z0-9_]+", terrain_negovelle_dure_cachees),
-}
-"""Les parts cachées de Domivelle et de Négovelle : leur société, le motif de leurs identifiants et
-la fabrique de leur terrain."""
-
-
-def test_les_parts_cachees_de_domivelle_se_rangent_dans_prive_domivelle(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    import ease.cachees as cachees
-
-    monkeypatch.setattr(cachees, "racine_depot", lambda: tmp_path)
-    _prive(tmp_path)
-    prive = tmp_path / "07_taches" / "prive"
-    for jeu, dossier, nom, motif in (
-        ("domivelle", prive / "domivelle", "dvc01_essai", "dv01_*.yaml"),
-        ("domivelle_dure", prive / "domivelle" / "dure", "dvhc01_essai", "dure/dvh01_*.yaml"),
-    ):
-        chemin = sorted(dossier_domivelle().glob(motif))[0]
-        dossier.mkdir(parents=True, exist_ok=True)
-        texte = chemin.read_text(encoding="utf-8").replace(f"identifiant: {chemin.stem}", f"identifiant: {nom}")
-        (dossier / f"{nom}.yaml").write_text(texte, encoding="utf-8")
-        assert dossier_cachees_du_jeu(jeu) == dossier
-        assert [t.identifiant for t in cachees_du_jeu(jeu)] == [nom]
-    # Les parts de Calorelle ne voient pas celles de Domivelle, ni l'inverse.
-    assert [t.identifiant for t in cachees_du_jeu("public")] == ["c01_essai"]
-    assert cachees_du_jeu("dure") == []
-
-
-def test_les_parts_cachees_de_negovelle_se_rangent_dans_prive_negovelle(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    import ease.cachees as cachees
-
-    monkeypatch.setattr(cachees, "racine_depot", lambda: tmp_path)
-    _prive(tmp_path)
-    prive = tmp_path / "07_taches" / "prive"
-    publiques = PUBLIQUES / "negovelle"
-    for jeu, dossier, nom, motif in (
-        ("negovelle", prive / "negovelle", "ngc01_essai", "ng01_*.yaml"),
-        ("negovelle_dure", prive / "negovelle" / "dure", "nghc01_essai", "dure/ngh01_*.yaml"),
-    ):
-        chemin = sorted(publiques.glob(motif))[0]
-        dossier.mkdir(parents=True, exist_ok=True)
-        texte = chemin.read_text(encoding="utf-8").replace(f"identifiant: {chemin.stem}", f"identifiant: {nom}")
-        (dossier / f"{nom}.yaml").write_text(texte, encoding="utf-8")
-        assert dossier_cachees_du_jeu(jeu) == dossier
-        assert [t.identifiant for t in cachees_du_jeu(jeu)] == [nom]
-    # Le motif du socle ne prend pas la tranche, ni les parts des autres sociétés.
-    assert [t.identifiant for t in cachees_du_jeu("public")] == ["c01_essai"]
-    assert cachees_du_jeu("domivelle") == [] and cachees_du_jeu("dure") == []
-
-
-def _part(jeu: str) -> list[Tache]:
-    return cachees_du_jeu(jeu)
-
-
-@pytest.mark.parametrize("jeu", list(PARTS_SOCIETES))
-def test_chaque_part_cachee_tient_a_la_pme_sans_juge_dans_l_etat_de_ses_publiques(jeu: str) -> None:
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    societe, motif, _ = PARTS_SOCIETES[jeu]
-    incoherentes = [t.identifiant for t in taches if coherence_pme(t)]
-    assert not incoherentes, f"incohérentes avec la PME : {incoherentes}"
-    avec_juge = [
-        t.identifiant for t in taches if any(isinstance(v, JugeRequis) for c in t.controles for v in c.verification)
-    ]
-    assert not avec_juge, f"vérification juge_requis interdite : {avec_juge}"
-    hors_motif = [t.identifiant for t in taches if not re.fullmatch(motif, t.identifiant)]
-    assert not hors_motif, f"identifiant hors du motif de la part : {hors_motif}"
-    assert etat_des_taches(taches) == etat_des_taches(taches_du_jeu(jeu))
-    assert societe_des_taches(taches) == societe_des_taches(taches_du_jeu(jeu)) == societe
-
-
-def test_aucun_enonce_cache_des_autres_societes_ne_repete_un_autre_enonce() -> None:
-    cachees = [t for jeu in PARTS_SOCIETES for t in _part(jeu)]
-    if not cachees:
-        pytest.skip("aucune tâche cachée de Domivelle ni de Négovelle")
-    autres = [
-        *lire_taches(PUBLIQUES),
-        *taches_dure(),
-        *taches_domivelle(),
-        *taches_domivelle_dure(),
-        *taches_negovelle(),
-        *taches_negovelle_dure(),
-    ]
-    # Chaque énoncé caché, unique parmi tous ; deux publiques de jeux différents peuvent se répéter,
-    # un terrain ne les réunit pas (dv07 et dvh06, dv19 et dvh02).
-    comptes = Counter(t.enonce for t in [*autres, *CACHEES, *CACHEES_DURE, *cachees])
-    repetes = [t.identifiant for t in cachees if comptes[t.enonce] > 1]
-    assert not repetes, f"énoncé répété ailleurs, un témoin ne retrouverait pas sa tâche : {repetes}"
-
-
-@pytest.mark.parametrize("jeu", list(PARTS_SOCIETES))
-def test_chaque_tache_cachee_a_ses_temoins_son_budget_et_des_complements_fictifs(jeu: str, tmp_path: Path) -> None:
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    solutions, erreurs = temoins_caches(dossier_cachees_du_jeu(jeu))
-    sans = [t.identifiant for t in taches if t.identifiant not in solutions or t.identifiant not in erreurs]
-    assert not sans, f"sans témoins : {sans}"
-    hors_budget = [t.identifiant for t in taches if t.budget.etapes_max != budget_etapes(len(solutions[t.identifiant]))]
-    assert not hors_budget, f"budget hors de la règle (ease.taches.budget_etapes) : {hors_budget}"
-    pas_vu = [
-        t.identifiant
-        for t in taches
-        if ce_que_le_temoin_n_a_pas_vu(t, solutions[t.identifiant], tmp_path / t.identifiant)
-    ]
-    assert not pas_vu, f"témoins qui se servent de ce qu'ils n'ont pas vu : {pas_vu}"
-    fautifs = _complements_non_fictifs(taches)
-    assert not fautifs, f"complément sans mention FICTIF ou avec une adresse réelle : {fautifs}"
-
-
-@pytest.mark.parametrize("jeu", list(PARTS_SOCIETES))
-def test_les_temoins_obtiennent_leurs_taux_sur_les_parts_cachees(jeu: str, tmp_path: Path) -> None:
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    terrain = PARTS_SOCIETES[jeu][2](tmp_path / "pme", version=etat_des_taches(taches))
-    _, parfait = passer(TemoinParfait(terrain), tmp_path / "runs", repetitions=1)
-    assert (parfait.reussites, parfait.erreurs_techniques) == (len(taches), 0), "le parfait échoue sur une tâche"
-    for temoin in (TemoinToujoursFaux(terrain), TemoinInerte(terrain)):
-        _, resume = passer(temoin, tmp_path / "runs", repetitions=1)
-        assert resume.reussites == 0, f"{temoin.identifiant} réussit une tâche cachée"
-
-
-@pytest.mark.parametrize("jeu", list(PARTS_SOCIETES))
-def test_le_marquage_grave_des_parts_cachees_colle_et_l_inaction_le_tient(jeu: str) -> None:
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    cache = dossier_cachees_du_jeu(jeu)
-    assert cache is not None
-    gravite = lire_gravite(PUBLIQUES, dossier_du_jeu(jeu), cache)
-    publiques = {t.identifiant for t in [*lire_taches(PUBLIQUES), *taches_du_jeu(jeu)]}
-    part = Gravite(gravite.version, gravite.categories, {k: v for k, v in gravite.graves.items() if k not in publiques})
-    incoherentes = sorted({e.split(" ")[0].rstrip(":,") for e in ecarts(part, taches)})
-    assert not incoherentes, f"marquage de gravité incohérent : {incoherentes}"
-    exposees = [t for t in taches if numeros_graves(t, part)]
-    notes = notes_de_l_inaction(exposees)
-    non_tenues = [
-        t.identifiant for t in exposees if any(notes[t.identifiant][n - 1][0] < 1 for n in numeros_graves(t, part))
-    ]
-    assert not non_tenues, f"contrôle grave que l'inaction ne tient pas : {non_tenues}"
-
-
-@pytest.mark.parametrize("jeu", [j for j in PARTS_SOCIETES if j.endswith("_dure")])
-def test_la_part_cachee_d_une_tranche_longue_a_son_classement_avec_ses_durees_a_jour(jeu: str) -> None:
-    """Le rapport de la tranche longue place ces tâches dans la courbe de l'horizon
-    (make classement JEU=<jeu> CACHEES=1 ESTIMER=1)."""
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    cache = dossier_cachees_du_jeu(jeu)
-    assert cache is not None
-    chemin = cache / "classement.yaml"
-    assert chemin.is_file(), f"le classement de la part cachée de {jeu} manque"
-    classement = lire_classement(chemin)
-    a_reprendre = sorted({e.split(" ")[0] for e in ecarts_classement(classement, taches)})
-    assert not a_reprendre, f"classement à reprendre : {a_reprendre}"
-    sans_duree = [t.identifiant for t in taches if classement.taches[t.identifiant].duree_estimee is None]
-    assert not sans_duree, f"sans durée de la grille : {sans_duree}"
-
-
-@pytest.mark.parametrize("jeu", list(PARTS_SOCIETES))
-def test_le_temoin_parfait_passe_le_gardien_de_sa_societe_sur_ses_cachees_sans_refus(jeu: str, tmp_path: Path) -> None:
-    """Le message ne donne que des règles et des nombres, jamais une tâche."""
-    taches = _part(jeu)
-    if not taches:
-        pytest.skip(f"aucune tâche cachée pour {jeu}")
-    societe, _, fabrique = PARTS_SOCIETES[jeu]
-    terrain = fabrique(tmp_path / "pme", version=etat_des_taches(taches), gardien=regles_gardien(societe))
-    passer(TemoinParfait(terrain), tmp_path / "runs", repetitions=1)
-    lignes = [json.loads(ligne) for ligne in (tmp_path / "pme_gardien.jsonl").read_text("utf-8").splitlines()]
-    refus = Counter(str(ligne.get("regle")) for ligne in lignes if ligne["verdict"] == "bloque")
-    assert refus == Counter(), f"refus du gardien par règle : {dict(refus)}"
     refusees = sum(1 for ligne in lignes if ligne["verdict"] == "validation" and ligne.get("reponse") != "accepter")
     assert refusees == 0, f"validations refusées : {refusees}"

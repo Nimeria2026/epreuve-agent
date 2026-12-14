@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T15:31:21.900046Z",
+  "fin_utc": "2026-10-29T15:31:36.030842Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 48173,
+    "entree_en_cache": 45590,
+    "sortie": 1934,
+    "entree_ecrite_en_cache": 2567,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.001745375,
+  "energie_wh": null,
+  "duree_secondes": 14.130789986997115,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r4.jsonl"
+}

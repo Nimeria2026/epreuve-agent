@@ -1,0 +1,78 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-04T08:47:14.959151Z",
+  "fin_utc": "2026-12-04T08:48:59.014634Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 38,
+  "jetons": {
+    "entree": 101002,
+    "entree_en_cache": 91813,
+    "sortie": 7498,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 6.5654681299809265,
+  "duree_secondes": 104.05547954099893,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r2.jsonl"
+}

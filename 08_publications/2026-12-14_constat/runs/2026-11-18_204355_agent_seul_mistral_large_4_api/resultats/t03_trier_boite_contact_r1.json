@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-18T20:49:46.571664Z",
+  "fin_utc": "2026-11-18T20:50:27.853582Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 28,
+  "jetons": {
+    "entree": 52882,
+    "entree_en_cache": 31232,
+    "sortie": 2435,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.022454739999999997,
+  "energie_wh": null,
+  "duree_secondes": 41.281913183047436,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r1.jsonl"
+}

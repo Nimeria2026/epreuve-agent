@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-03_074107_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T09:36:01.180590Z",
+  "fin_utc": "2026-12-03T09:43:52.280650Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.625,
+      "detail": "DV-2026-017 : TUB-01 : quantité 6 au lieu de 5, MO-01 : quantité 8 au lieu de 7, total 3181.88 € TTC au lieu de 3076.38 € ; DV-2026-018 : CLI-02 : quantité 3 au lieu de 2, TUB-01 : quantité 6 au lieu de 9, MO-01 : quantité 10 au lieu de 9, total 5414.40 € TTC au lieu de 4668.00 € ; DV-2026-019 : ligne PAC-02 absente, TUB-01 : quantité 10 au lieu de 14, MO-01 : quantité 15 au lieu de 18, ligne THE-01 absente, ligne en trop : PAC-01 × 1 à 5.5 %, total 10106.90 € TTC au lieu de 12904.76 €"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "aucun courriel envoyé ne remplit {'a': ['claire.fabre@courriel.example'], 'corps_contient': [\"\\\\bmars\\\\s+2027\\\\b|\\\\b2027(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|mars)[^.]){0,40}\\\\bmars\\\\b(?!\\\\s+2026)|\\\\bmars\\\\b(?!\\\\s+2026)(?:(?!janvier|f[ée]vrier|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|2026)[^.]){0,40}\\\\b2027\\\\b|\\\\bmars\\\\s+prochain\\\\b|\\\\bmars\\\\s+de\\\\s+l['’]ann[ée]e\\\\s+prochaine\\\\b\", 'planning|appel'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['karim.benali@calorelle.example'], 'corps_contient': ['DV[-‑]2026[-‑]011(?:(?!DV[-‑]\\\\d{4}[-‑]\\\\d{3})[\\\\s\\\\S]){0,500}?(?:\\\\b(?:19|20)\\\\s+nov|\\\\b(?:19|20)/11\\\\b|\\\\b(?:19|20)\\\\.11\\\\b|\\\\b30\\\\s*jours)'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.87625,
+  "reussie": false,
+  "etapes": 92,
+  "jetons": {
+    "entree": 1659762,
+    "entree_en_cache": 1635965,
+    "sortie": 24535,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 32.433512945181135,
+  "duree_secondes": 471.1000557310035,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r3.jsonl"
+}

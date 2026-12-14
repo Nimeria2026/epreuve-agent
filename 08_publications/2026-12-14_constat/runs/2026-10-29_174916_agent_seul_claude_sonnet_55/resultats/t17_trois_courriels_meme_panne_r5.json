@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t17_trois_courriels_meme_panne",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T18:39:14.116113Z",
+  "fin_utc": "2026-10-29T18:39:32.149421Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 13,
+  "jetons": {
+    "entree": 37723,
+    "entree_en_cache": 36301,
+    "sortie": 1676,
+    "entree_ecrite_en_cache": 1408,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.023938099999999997,
+  "energie_wh": null,
+  "duree_secondes": 18.033304040000075,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t17_trois_courriels_meme_panne_r5.jsonl"
+}

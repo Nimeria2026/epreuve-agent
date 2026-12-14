@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["05_pme/**", "06_gardien/**", "!05_pme/societes", "!**/src/contrats"]
+    "includes": ["05_pme/**", "06_gardien/**", "!**/src/contrats"]
   },
   "formatter": {
     "enabled": true,

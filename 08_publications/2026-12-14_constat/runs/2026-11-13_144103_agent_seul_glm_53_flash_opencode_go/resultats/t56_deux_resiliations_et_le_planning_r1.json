@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t56_deux_resiliations_et_le_planning",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T18:04:27.390973Z",
+  "fin_utc": "2026-11-13T18:04:58.558411Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 8,
+  "jetons": {
+    "entree": 40382,
+    "entree_en_cache": 27200,
+    "sortie": 1465,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0035258000000000004,
+  "energie_wh": null,
+  "duree_secondes": 31.16743313400366,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t56_deux_resiliations_et_le_planning_r1.jsonl"
+}

@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T07:32:14.016994Z",
+  "fin_utc": "2026-12-03T07:35:55.073473Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.875,
+      "detail": "0 devis créé(s) pour c-0156 (aucun), 1 attendu(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['laurent.blanchard@courriel.example'], 'joint_le_devis_de': 'c-0156'}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9354166666666667,
+  "reussie": false,
+  "etapes": 117,
+  "jetons": {
+    "entree": 461994,
+    "entree_en_cache": 435328,
+    "sortie": 14322,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.16129512,
+  "energie_wh": null,
+  "duree_secondes": 221.05647520800994,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r3.jsonl"
+}

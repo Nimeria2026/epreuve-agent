@@ -4,7 +4,7 @@ d'un outil qu'elle ne classe pas (JOURNAL, cent-vingt-cinquième entrée)."""
 from __future__ import annotations
 
 import pytest
-from ease.chargement import dossier_societe
+from ease.chargement import dossier_etats
 from ease.grille import (
     MANUEL,
     MOTIFS_BALAYES,
@@ -92,7 +92,7 @@ def test_les_listes_de_domivelle_se_balaient_sans_toucher_a_calorelle() -> None:
         assert balaye(chemin), chemin
     assert not balaye("commun/pieces_exigibles.md")
     assert not balaye("coproprietes/cp21/proces_verbal_2026-05-12.md")
-    calorelle = dossier_societe()
+    calorelle = dossier_etats()
     touches = [
         str(f.relative_to(etat / "dossiers"))
         for etat in calorelle.glob("v*")

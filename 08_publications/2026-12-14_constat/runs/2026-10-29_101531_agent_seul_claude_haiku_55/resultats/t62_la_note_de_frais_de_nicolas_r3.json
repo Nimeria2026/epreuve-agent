@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t62_la_note_de_frais_de_nicolas",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T12:14:54.718159Z",
+  "fin_utc": "2026-10-29T12:15:08.952487Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 31760,
+    "entree_en_cache": 24363,
+    "sortie": 2333,
+    "entree_ecrite_en_cache": 7383,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.002334405,
+  "energie_wh": null,
+  "duree_secondes": 14.234323128999677,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t62_la_note_de_frais_de_nicolas_r3.jsonl"
+}

@@ -1,0 +1,64 @@
+{
+  "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T22:05:28.545717Z",
+  "fin_utc": "2026-10-29T22:06:49.198049Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 46,
+  "jetons": {
+    "entree": 166814,
+    "entree_en_cache": 152970,
+    "sortie": 10686,
+    "entree_ecrite_en_cache": 13820,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.156755,
+  "energie_wh": null,
+  "duree_secondes": 80.65232841700345,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r2.jsonl"
+}

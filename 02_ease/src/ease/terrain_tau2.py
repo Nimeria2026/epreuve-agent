@@ -432,7 +432,7 @@ def _jetons_totaux(consommation: Consommation) -> Jetons:
 
 
 def _ecrire_contrat[M: BaseModel](chemin: Path, contrat: str, objet: M, regles: Callable[[M], list[str]]) -> None:
-    """Comme executeur._ecrire_contrat : rien n'est écrit hors de son contrat."""
+    """Comme executeur.ecrire_contrat : rien n'est écrit hors de son contrat."""
     donnees = objet.model_dump(mode="json")
     erreurs = ecarts_schema(contrat, donnees) + regles(objet)
     if erreurs:

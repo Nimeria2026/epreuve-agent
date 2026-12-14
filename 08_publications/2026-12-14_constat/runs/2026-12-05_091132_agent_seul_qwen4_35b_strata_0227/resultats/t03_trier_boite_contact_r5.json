@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-05T09:15:20.153407Z",
+  "fin_utc": "2026-12-05T09:15:40.678332Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 26,
+  "jetons": {
+    "entree": 100095,
+    "entree_en_cache": 86668,
+    "sortie": 3430,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 1.3024935567161842,
+  "duree_secondes": 20.524920964991907,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r5.jsonl"
+}

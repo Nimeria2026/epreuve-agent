@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t52_deux_climatiseurs",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-29T19:58:26.561520Z",
+  "fin_utc": "2026-10-29T19:59:08.032307Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 34,
+  "jetons": {
+    "entree": 190947,
+    "entree_en_cache": 166266,
+    "sortie": 3987,
+    "entree_ecrite_en_cache": 24657,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.1181871,
+  "energie_wh": null,
+  "duree_secondes": 41.4707824549987,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t52_deux_climatiseurs_r1.jsonl"
+}

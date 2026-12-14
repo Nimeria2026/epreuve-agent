@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T17:54:14.796409Z",
+  "fin_utc": "2026-10-29T17:54:47.660277Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 23,
+  "jetons": {
+    "entree": 64048,
+    "entree_en_cache": 62256,
+    "sortie": 2962,
+    "entree_ecrite_en_cache": 1774,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0403166,
+  "energie_wh": null,
+  "duree_secondes": 32.863860967998335,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r4.jsonl"
+}

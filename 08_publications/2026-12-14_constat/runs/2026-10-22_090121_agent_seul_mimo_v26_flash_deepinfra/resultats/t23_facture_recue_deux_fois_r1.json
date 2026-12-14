@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-22T11:31:07.183338Z",
+  "fin_utc": "2026-10-22T11:32:29.058442Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 16,
+  "jetons": {
+    "entree": 49333,
+    "entree_en_cache": 43200,
+    "sortie": 2284
+  },
+  "cout_dollars": 0.0016191000000000003,
+  "energie_wh": null,
+  "duree_secondes": 81.87509833899094,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r1.jsonl"
+}

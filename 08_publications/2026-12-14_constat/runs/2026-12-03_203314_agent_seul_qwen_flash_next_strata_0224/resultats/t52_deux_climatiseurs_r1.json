@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t52_deux_climatiseurs",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-04T01:04:01.353924Z",
+  "fin_utc": "2026-12-04T01:05:15.893498Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['emilie.simon@courriel.example'], 'joint_le_devis_de': 'c-0485'} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-perrot-220.example'], 'joint_le_devis_de': 'c-0220'}"
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.85,
+  "reussie": false,
+  "etapes": 31,
+  "jetons": {
+    "entree": 171505,
+    "entree_en_cache": 157051,
+    "sortie": 4582,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 4.684483344027716,
+  "duree_secondes": 74.53956969399951,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t52_deux_climatiseurs_r1.jsonl"
+}

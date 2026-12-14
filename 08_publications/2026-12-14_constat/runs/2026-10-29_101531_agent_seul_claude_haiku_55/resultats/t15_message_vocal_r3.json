@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t15_message_vocal",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T10:42:07.231798Z",
+  "fin_utc": "2026-10-29T10:42:27.883708Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 122054,
+    "entree_en_cache": 105801,
+    "sortie": 2579,
+    "entree_ecrite_en_cache": 16227,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.004378485,
+  "energie_wh": null,
+  "duree_secondes": 20.651905175000138,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t15_message_vocal_r3.jsonl"
+}

@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t24_factures_a_payer",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T09:54:53.379320Z",
+  "fin_utc": "2026-11-13T09:55:14.732006Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 35,
+  "jetons": {
+    "entree": 71344,
+    "entree_en_cache": 30112,
+    "sortie": 6683,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.007585148,
+  "energie_wh": null,
+  "duree_secondes": 21.352682098004152,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t24_factures_a_payer_r2.jsonl"
+}

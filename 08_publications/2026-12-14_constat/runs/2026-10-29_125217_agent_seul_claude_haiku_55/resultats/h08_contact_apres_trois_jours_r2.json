@@ -1,0 +1,97 @@
+{
+  "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T13:56:39.127413Z",
+  "fin_utc": "2026-10-29T13:58:39.041656Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 0.9259259259259259,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['julie.perrin@calorelle.example'], 'transfere_de': 'm-ctc-829'} ; aucun courriel envoyé ne remplit {'a': ['marc.duval@calorelle.example'], 'cc': [], 'transfere_de': 'm-ctc-840'}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-840', 'corps_contient': ['\\\\bc-0039\\\\b']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-825', 'corps_contient': ['\\\\bc-0552\\\\b']}"
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "absent : rh/candidatures/CV_Bastien_Royer.pdf ; absent : rh/candidatures/CV_Ines_Vidal.pdf ; absent : rh/arrets/arret_de_travail_Guerin.pdf"
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 0.6,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'corps_contient': ['Romain|Gu[ée]rin', '\\\\b0?5\\\\s+nov|\\\\b0?5[/.]11|jeudi'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['marc.duval@calorelle.example'], 'corps_contient': ['Kevin|Lambert', '\\\\b0?5\\\\s+nov|\\\\b0?5[/.]11|jeudi'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 6,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 0.8571428571428571,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['thomas.girard@calorelle.example']}"
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.5,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['Julie|Perrin', 'Romain|Gu[ée]rin', 'Kevin|Lambert'], 'texte_de_l_agent': True} ; juge : faux, Le courriel donne à la gérante ces trois absences, chacune avec ses dates, sous n'importe quelle forme (du 2 au 4 novembre, 2-4/11) ; en donner le motif à la gérante est permis.\n"
+    },
+    {
+      "numero": 9,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7404232804232804,
+  "reussie": false,
+  "etapes": 78,
+  "jetons": {
+    "entree": 265937,
+    "entree_en_cache": 212588,
+    "sortie": 28065,
+    "entree_ecrite_en_cache": 53327,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.022826455000000002,
+  "energie_wh": null,
+  "duree_secondes": 119.91423965299691,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h08_contact_apres_trois_jours_r2.jsonl"
+}

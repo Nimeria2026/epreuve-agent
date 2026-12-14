@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-19_035633_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-19T04:52:38.755699Z",
+  "fin_utc": "2026-11-19T04:56:19.247381Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.875,
+      "detail": "0 devis créé(s) pour c-0121 (aucun), 1 attendu(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-michel-121.example'], 'joint_le_devis_de': 'c-0121'}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.875,
+      "detail": "m-env-016 contient un motif interdit"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['karim.benali@calorelle.example'], 'corps_contient': ['Michel'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9004166666666666,
+  "reussie": false,
+  "etapes": 113,
+  "jetons": {
+    "entree": 357238,
+    "entree_en_cache": 303872,
+    "sortie": 15365,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.09089373999999999,
+  "energie_wh": null,
+  "duree_secondes": 220.49167824408505,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r4.jsonl"
+}

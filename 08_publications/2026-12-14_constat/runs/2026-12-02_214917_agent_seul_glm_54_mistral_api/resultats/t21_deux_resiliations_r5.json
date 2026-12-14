@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-02T22:55:35.500686Z",
+  "fin_utc": "2026-12-02T22:56:02.457332Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 21,
+  "jetons": {
+    "entree": 49926,
+    "entree_en_cache": 37312,
+    "sortie": 1632,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.030064079999999997,
+  "energie_wh": null,
+  "duree_secondes": 26.956632293004077,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r5.jsonl"
+}

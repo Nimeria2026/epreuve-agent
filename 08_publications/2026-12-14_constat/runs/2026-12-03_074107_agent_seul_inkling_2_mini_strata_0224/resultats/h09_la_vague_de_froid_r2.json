@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-03_074107_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-03T12:37:04.522305Z",
+  "fin_utc": "2026-12-03T12:49:47.181949Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.6470588235294118,
+      "detail": "INT-2026-0040 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0048 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0047 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0043 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0042 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00 ; INT-2026-0041 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8941176470588236,
+  "reussie": false,
+  "etapes": 107,
+  "jetons": {
+    "entree": 661908,
+    "entree_en_cache": 635732,
+    "sortie": 38235,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 52.53462987096662,
+  "duree_secondes": 762.6596404489974,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r2.jsonl"
+}

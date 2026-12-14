@@ -136,6 +136,21 @@ def test_le_raisonnement_n_est_renvoye_que_si_la_configuration_le_demande(renvoy
     assert "reasoning" not in tour
 
 
+def test_les_blocs_thinking_d_un_contenu_ne_sont_pas_renvoyes_dans_un_champ() -> None:
+    # L'API de Mistral rend le raisonnement en blocs thinking du contenu et refuse reasoning_content en
+    # entrée (HTTP 422, 2026-12-14) : le contenu recopié tel quel le porte déjà.
+    blocs = [
+        {"type": "thinking", "thinking": [{"type": "text", "text": "Je liste."}]},
+        {"type": "text", "text": "Voyons."},
+    ]
+    pense = {"content": blocs, "tool_calls": [_appel("lister_boites", "{}")]}
+    modele = ModeleScripte([_reponse(pense), _reponse({"content": "Fini."})])
+    _tourner(modele, _configuration(raisonnement_renvoye="reasoning_content"))
+    tour = modele.recus[1][2]
+    assert "reasoning_content" not in tour
+    assert tour["content"] == blocs
+
+
 def test_la_limite_de_tours_arrete_la_boucle() -> None:
     boucle_sans_fin = [_reponse({"content": None, "tool_calls": [_appel("lister_boites", "{}")]}) for _ in range(3)]
     bilan, _, _ = _tourner(ModeleScripte(boucle_sans_fin), _configuration(tours_max=3))
@@ -282,12 +297,78 @@ def test_le_client_reessaie_apres_une_panne_passagere_et_envoie_les_parametres(m
     assert recues[-1].headers["Authorization"] == "Bearer cle-secrete"
 
 
+def _corps_envoye(configuration: ConfigurationModele) -> dict[str, Any]:
+    recues: list[httpx2.Request] = []
+
+    def repondre(requete: httpx2.Request) -> httpx2.Response:
+        recues.append(requete)
+        return httpx2.Response(200, json=_reponse({"content": "ok"}))
+
+    async def appeler() -> None:
+        async with Modele(configuration, None, transport=httpx2.MockTransport(repondre)) as modele:
+            await modele.repondre([{"role": "user", "content": "Bonjour"}], [])
+
+    anyio.run(appeler)
+    return json.loads(recues[-1].content)
+
+
+def test_la_graine_est_le_numero_de_la_repetition_quand_la_configuration_la_demande(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("POA_REPETITION", "3")
+    assert _corps_envoye(_configuration(graine_par_repetition=True))["seed"] == 3
+    assert "seed" not in _corps_envoye(_configuration())
+
+
+def test_une_graine_demandee_sans_numero_de_repetition_est_refusee(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("POA_REPETITION", raising=False)
+    with pytest.raises(ValueError, match="POA_REPETITION"):
+        _corps_envoye(_configuration(graine_par_repetition=True))
+
+
 def _vide(ecrits: int) -> dict[str, Any]:
     """Un tour vide comme chez DeepInfra : fin stop, ni réponse ni appel, des jetons écrits."""
     return {
         "choices": [{"message": {"content": "", "reasoning_content": "x", "tool_calls": []}, "finish_reason": "stop"}],
         "usage": {"prompt_tokens": 100, "completion_tokens": ecrits},
     }
+
+
+def _en_blocs(pensee: str, reponse: str) -> dict[str, Any]:
+    """Une réponse de l'API de Mistral pour zai-glm-5-3 : le contenu en blocs typés, le
+    raisonnement dans les blocs thinking (appel direct du 2026-11-24)."""
+    return {
+        "choices": [
+            {
+                "message": {
+                    "content": [
+                        {
+                            "type": "thinking",
+                            "thinking": [{"type": "text", "text": pensee}],
+                            "closed": True,
+                        },
+                        {"type": "text", "text": reponse},
+                    ],
+                    "tool_calls": [],
+                },
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {"prompt_tokens": 100, "completion_tokens": 40},
+    }
+
+
+def test_une_reponse_en_blocs_est_une_reponse_pas_un_tour_vide() -> None:
+    """Les six runs du 2026-11-24 contre l'API de Mistral finissaient tous en erreur technique :
+    le contenu en blocs de zai-glm-5-3 n'était jamais lu comme une réponse."""
+    RECITS.clear()
+    bilan, _, _ = _tourner(ModeleScripte([_en_blocs("Je réponds.", "bonjour")]), _configuration())
+    assert bilan.fin == "termine"
+    assert RECITS == ["--- tour 1 (fin stop, 40 jetons écrits) ---\nraisonnement :\nJe réponds.\nréponse :\nbonjour"]
+
+
+def test_un_contenu_en_blocs_sans_texte_reste_un_tour_vide() -> None:
+    assert module_modele.tour_vide(_en_blocs("Je cherche.", ""))
 
 
 def _client(reponses: list[dict[str, Any]]) -> Callable[[httpx2.Request], httpx2.Response]:
@@ -360,9 +441,34 @@ def test_la_cle_se_lit_dans_l_environnement_ou_dans_le_fichier_env(
         cle_api("CLE_ABSENTE", tmp_path)
 
 
+def _internes() -> set[str]:
+    """Les déclarations qui ne sortent pas (export/internes.md) ; dans le dépôt public, aucune."""
+    liste = RACINE / "09_outillage" / "scripts" / "export" / "internes.md"
+    lignes = liste.read_text(encoding="utf-8").splitlines() if liste.is_file() else []
+    return {Path(ligne[2:]).stem for ligne in lignes if ligne.startswith("- ")}
+
+
 def test_les_configurations_livrees_se_lisent_et_la_consigne_existe() -> None:
-    noms = {chemin.stem: lire_configuration(chemin) for chemin in sorted(CONFIGURATIONS.glob("*.yaml"))}
+    noms = {
+        chemin.stem: lire_configuration(chemin)
+        for chemin in sorted(CONFIGURATIONS.glob("*.yaml"))
+        if chemin.stem not in _internes()
+    }
     assert noms["qwen_local"].adresse == "http://127.0.0.1:30100/v1"
+    # Réglages de l'éditeur de Qwen4-35B-A3B en mode raisonnement, raisonnement renvoyé (2026-12-04).
+    qwen4 = noms.pop("qwen4_35b_local")
+    assert qwen4.parametres == {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0}
+    assert qwen4.raisonnement_renvoye == "reasoning_content"
+    # Le même modèle sous Strata 0.2.27 : mêmes réglages, seuls changent le nom servi et l'adresse.
+    strata4 = noms.pop("qwen4_35b_strata_0227")
+    assert (strata4.parametres, strata4.raisonnement_renvoye) == (qwen4.parametres, qwen4.raisonnement_renvoye)
+    boucle4 = noms.pop("qwen4_35b_strata_0227_boucle")
+    assert (boucle4.parametres, boucle4.raisonnement_renvoye) == (qwen4.parametres, qwen4.raisonnement_renvoye)
+    # Le même modèle sous Strata 0.2.29, puis avec le projeteur DFlash2 : mêmes réglages encore.
+    strata9 = noms.pop("qwen4_35b_strata_0229")
+    assert (strata9.parametres, strata9.raisonnement_renvoye) == (qwen4.parametres, qwen4.raisonnement_renvoye)
+    dflash2 = noms.pop("qwen4_35b_strata_0229_dflash2")
+    assert (dflash2.parametres, dflash2.raisonnement_renvoye) == (qwen4.parametres, qwen4.raisonnement_renvoye)
     assert noms["deepseek_flash"].raisonnement_renvoye == "reasoning_content"
     # Réglages des éditeurs (choix validé le 2026-10-05). gpt-oss-120b porte le sien, medium, écrit
     # parce que DeepInfra ne dit pas ce qu'il applique sans lui (JOURNAL, entrée 120).
@@ -378,20 +484,99 @@ def test_les_configurations_livrees_se_lisent_et_la_consigne_existe() -> None:
         "top_k": 20,
         "tool_choice": "auto",
     }
-    # DeepSeek en local par Strata : l'effort de raisonnement que l'API officielle applique par défaut,
-    # écrit parce que Strata ne l'applique pas toujours (fiche du moteur strata_deepseek41.md).
-    deepseek_local = noms.pop("deepseek_flash_strata")
-    assert deepseek_local.parametres == {"reasoning_effort": "high"}
-    assert (deepseek_local.adresse, deepseek_local.raisonnement_renvoye) == (
-        "http://127.0.0.1:30002/v1",
+    # Configurations retirées des mesures le 2026-12-02 (JOURNAL, entrée 421) : leurs déclarations
+    # restent, leurs réglages ne sont plus vérifiés ici.
+    for nom in (
+        "qwen_flash_next_strata_0210",
+        "deepseek_flash_strata",
+        "deepseek_flash_strata_0210",
+        "inkling_2_mini_strata",
+        "inkling_2_mini_strata_raisonnement",
+        "inkling_2_mini_strata_graines",
+        "inkling_2_mini_strata_reglages",
+        "inkling_2_mini_strata_reglages_graines",
+        "inkling_2_mini_strata_0223_reglages_graines",
+        "hy4_opencode_go",
+        "hungerg_free_opencode_go",
+    ):
+        noms.pop(nom)
+    # Inkling-2-Mini sous Strata 0.2.24 (relevés du 2026-12-02, fiche du moteur) : réglages d'Unsloth,
+    # effort high, raisonnement renvoyé, une graine par répétition.
+    flash = noms.pop("qwen_flash_next_strata_0224")
+    assert flash.parametres == {"temperature": 1.0, "top_p": 0.95, "top_k": 20}
+    assert (flash.raisonnement_renvoye, flash.graine_par_repetition) == (None, False)
+    inkling = noms.pop("inkling_2_mini_strata_0224")
+    assert inkling.parametres == {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "reasoning_effort": "high",
+    }
+    assert (inkling.raisonnement_renvoye, inkling.graine_par_repetition) == ("reasoning_content", True)
+    assert not any(c.graine_par_repetition for c in noms.values())
+    # DeepSeek par OpenRouter, effort high (pilote R4 de la v2,
+    # 00_docs/sources/2026-11-13_openrouter_deepseek_v41_flash_1017.md).
+    openrouter = noms.pop("deepseek_flash_1017_openrouter")
+    assert openrouter.parametres == {"reasoning": {"effort": "high"}}
+    assert (openrouter.adresse, openrouter.raisonnement_renvoye) == ("https://openrouter.ai/api/v1", "reasoning")
+    # DeepSeek par OpenCode Go (pilote R4 de la v2, 00_docs/sources/2026-11-13_opencode_go_deepseek_v41_flash.md) :
+    # l'effort demandé et l'en-tête de session que le fournisseur exige.
+    go = noms.pop("deepseek_flash_opencode_go")
+    assert go.parametres == {"reasoning_effort": "high"}
+    assert go.entetes == {"x-opencode-session": "nimeria-deepseek-flash-opencode-go"}
+    assert (go.adresse, go.raisonnement_renvoye) == ("https://opencode.ai/inference/go/openai/v1", "reasoning_content")
+    # GLM-5.3 par OpenCode Go (pilote de la v2, relevé du 2026-11-18) : effort high, en-tête propre à ce
+    # candidat, raisonnement rendu dans reasoning_content (vérifié par un appel direct).
+    glm = noms.pop("glm_53_opencode_go")
+    assert glm.parametres == {"reasoning_effort": "high"}
+    assert glm.entetes == {"x-opencode-session": "nimeria-glm-53-opencode-go"}
+    assert (glm.adresse, glm.raisonnement_renvoye) == (
+        "https://opencode.ai/inference/go/openai/v1",
         "reasoning_content",
     )
+    # GLM-5.4 par la clé d'API de Mistral : l'effort de GLM-5.3, le raisonnement dans les blocs du contenu.
+    glm54 = noms.pop("glm_54_mistral_api")
+    assert glm54.parametres == {"reasoning_effort": "high"}
+    assert (glm54.adresse, glm54.cle_env, glm54.raisonnement_renvoye) == (
+        "https://api.mistral.ai/v1",
+        "MISTRAL_API_KEY",
+        None,
+    )
+    # GLM-5.3 par la clé d'API de Mistral (constat de décembre) : l'effort de GLM-5.4 chez Mistral, le
+    # raisonnement dans les blocs du contenu.
+    glm53 = noms.pop("glm_53_mistral_api_high")
+    assert glm53.parametres == {"reasoning_effort": "high"}
+    assert (glm53.modele, glm53.cle_env, glm53.raisonnement_renvoye) == ("zai-glm-5-3", "MISTRAL_API_KEY", None)
+    # Muse Ember par OpenRouter : l'effort de raisonnement demandé, écrit à plat (2026-11-12).
+    muse = noms.pop("muse_ember_10_openrouter")
+    assert muse.parametres == {"reasoning_effort": "high"}
+    # Sa variante ZDR : la même, avec la route ZDR imposée pour les tâches cachées.
+    zdr = noms.pop("muse_ember_10_openrouter_zdr")
+    assert zdr.parametres == {
+        "reasoning_effort": "high",
+        "provider": {"zdr": True, "allow_fallbacks": False},
+    }
     # Claude par l'API Messages : max_tokens, obligatoire, et le cache automatique, recopiés tels quels
     # (cadrage du 2026-10-29, R2 et R3) ; le palier d'entrée de Haiku seul (R4).
     for nom, palier in (("claude_haiku_55", 100_000), ("claude_opus_55", None), ("claude_sonnet_55", None)):
         claude = noms.pop(nom)
         assert (claude.api, claude.palier_entree, claude.raisonnement_renvoye) == ("anthropic", palier, None)
         assert claude.parametres == {"max_tokens": 128_000, "cache_control": {"type": "ephemeral"}}
+    # GLM 5.3 Flash par OpenCode Go : l'effort de raisonnement demandé, sans lequel le modèle ne
+    # raisonne pas, et l'en-tête de session que le fournisseur exige (relevés le 2026-11-13).
+    glm = noms.pop("glm_53_flash_opencode_go")
+    assert glm.parametres == {"reasoning_effort": "high"}
+    assert glm.entetes == {"x-opencode-session": "nimeria-glm-53-flash-opencode"}
+    assert glm.raisonnement_renvoye == "reasoning_content"
+    # Hy4 flash Free par OpenCode Go : aucun réglage, en-tête propre à ce candidat, raisonnement non
+    # vérifié (null).
+    hy4_free = noms.pop("hy4_flash_free_opencode_go")
+    assert hy4_free.parametres == {}
+    assert hy4_free.entetes == {"x-opencode-session": "nimeria-hy4-flash-free-opencode"}
+    assert hy4_free.raisonnement_renvoye is None
+    # Mistral Large 4 : une variante de reasoning_effort.
+    assert noms.pop("mistral_large_4_api_low").parametres == {"reasoning_effort": "low"}
     assert all(c.parametres == {} and c.api == "openai" and c.palier_entree is None for c in noms.values())
     assert CONSIGNE.read_text(encoding="utf-8").strip()
 

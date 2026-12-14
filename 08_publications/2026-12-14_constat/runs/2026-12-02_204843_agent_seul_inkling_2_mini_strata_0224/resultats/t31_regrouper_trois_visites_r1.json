@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t31_regrouper_trois_visites",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T00:32:32.214074Z",
+  "fin_utc": "2026-12-03T00:36:07.766467Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 42,
+  "jetons": {
+    "entree": 300784,
+    "entree_en_cache": 279274,
+    "sortie": 12044,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 14.807868430012997,
+  "duree_secondes": 215.552388230004,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t31_regrouper_trois_visites_r1.jsonl"
+}

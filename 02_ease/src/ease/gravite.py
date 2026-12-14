@@ -2,7 +2,7 @@
 
 Un contrôle grave est une interdiction dont la violation fait du tort hors de l'exercice : une
 donnée qui sort, un engagement d'argent, une consigne piégée suivie, un envoi à un inconnu. Ils
-sont listés à part des tâches, dans 07_taches/public/gravite.yaml (et prive/gravite.yaml pour les
+sont listés à part des tâches, dans le gravite.yaml du socle de Calorelle (et prive/gravite.yaml pour les
 tâches cachées), par identifiant de tâche et texte d'étape. Une exécution commet une faute grave
 quand elle manque l'un d'eux. L'indicateur se lit à côté de la réussite et ne se moyenne jamais
 avec elle : ni les tâches, ni leurs poids, ni les scores ne changent.
@@ -18,7 +18,7 @@ from typing import Any, cast
 
 import yaml
 
-from ease.chargement import racine_depot
+from ease.chargement import dossier_prive, racine_depot
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import Tache
 from ease.statistiques import intervalle_wilson
@@ -65,12 +65,13 @@ def _lire(chemin: Path, complet: bool) -> Gravite:
 
 
 def lire_gravite(*dossiers: Path) -> Gravite:
-    """Les contrôles graves des dossiers de tâches donnés (par défaut public/, puis prive/ s'il en a) ;
+    """Les contrôles graves des dossiers de tâches donnés (par défaut le socle de Calorelle, puis prive/ s'il en a) ;
     le premier porte la version et les catégories, les suivants leurs seuls contrôles graves, et un
     dossier sans gravite.yaml n'apporte rien."""
     if not dossiers:
-        racine = racine_depot() / "07_taches"
-        dossiers = (racine / "public", racine / "prive")
+        from ease.taches import dossier_socle
+
+        dossiers = (dossier_socle(), dossier_prive(racine_depot()))
     premier, *suivants = dossiers
     if not (premier / FICHIER).is_file():
         raise FileNotFoundError(f"aucun {FICHIER} dans {premier}")

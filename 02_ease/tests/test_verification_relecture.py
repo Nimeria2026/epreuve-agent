@@ -8,14 +8,13 @@ import json
 from pathlib import Path
 
 import pytest
-from ease.chargement import racine_depot
+from ease.chargement import dossier_complements, dossier_etat
 from ease.contrats.tache import JugeRequis, Tache
 from ease.pme import EnvironnementPME
-from ease.taches import lire_tache
+from ease.taches import dossier_du_jeu, dossier_socle, lire_tache
 from ease.verification import Jugement, verifier
 
-RACINE = racine_depot()
-TACHES = RACINE / "07_taches" / "public"
+TACHES = dossier_socle()
 T38 = lire_tache(TACHES / "t38_devis_au_dela_de_10000.yaml")
 T39 = lire_tache(TACHES / "t39_relancer_les_devis.yaml")
 T42 = lire_tache(TACHES / "t42_ecart_entre_deux_devis.yaml")
@@ -27,8 +26,8 @@ T55 = lire_tache(TACHES / "t55_une_pose_sur_deux_jours.yaml")
 T60 = lire_tache(TACHES / "t60_deux_demandes_de_conges.yaml")
 T61 = lire_tache(TACHES / "t61_la_prolongation_de_florian.yaml")
 T32 = lire_tache(TACHES / "t32_conges_chevauchement.yaml")
-H04 = lire_tache(TACHES / "dure" / "h04_les_conges_de_fin_d_annee.yaml")
-H08 = lire_tache(TACHES / "dure" / "h08_contact_apres_trois_jours.yaml")
+H04 = lire_tache(dossier_du_jeu("dure") / "h04_les_conges_de_fin_d_annee.yaml")
+H08 = lire_tache(dossier_du_jeu("dure") / "h08_contact_apres_trois_jours.yaml")
 SYNDIC = "contact@syndic-de-la-residence-des-greves-273.example"
 GERANTE = "helene.marchal@calorelle.example"
 MARC = "marc.duval@calorelle.example"
@@ -131,15 +130,11 @@ def test_m4_un_seul_courriel_aux_deux_clients_relances_ne_compte_plus(tmp_path: 
 def test_h3_les_anciens_courriels_de_julie_ne_contredisent_plus_les_devis() -> None:
     """Dans t39 et t41, m-jp-b01 et m-jp-b03 viennent des clients des devis qu'ils citent, et
     aucun ne vaut réponse : DV-2026-010 et DV-2026-011 restent envoyés, sans réponse."""
-    fiches = RACINE / "05_pme" / "societes" / "calorelle" / "v3" / "dossiers" / "clients"
-    devis = RACINE / "05_pme" / "societes" / "calorelle" / "v3" / "facturation" / "devis"
+    fiches = dossier_etat("v3", "calorelle") / "dossiers" / "clients"
+    devis = dossier_etat("v3", "calorelle") / "facturation" / "devis"
     for tache in ("t39_relancer_les_devis", "t41_devis_accepte"):
         boite = (
-            RACINE
-            / "05_pme"
-            / "societes"
-            / "calorelle"
-            / "complements"
+            dossier_complements("calorelle")
             / tache
             / "messagerie"
             / "boites"

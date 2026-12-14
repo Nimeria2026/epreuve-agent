@@ -378,7 +378,7 @@ def main(arguments: list[str] | None = None) -> int:
         return 3
     taches = taches_du_jeu(options.jeu)
     dossier = dossier_du_jeu(options.jeu)
-    public = racine / "07_taches" / "public"
+    public = dossier_du_jeu("public", racine)
     gravite = lire_gravite(public) if dossier == public else lire_gravite(public, dossier)
     try:
         mesures = [

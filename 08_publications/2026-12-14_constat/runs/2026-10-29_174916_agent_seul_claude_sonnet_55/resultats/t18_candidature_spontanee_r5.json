@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t18_candidature_spontanee",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T18:40:45.837532Z",
+  "fin_utc": "2026-10-29T18:41:01.566066Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 40558,
+    "entree_en_cache": 39790,
+    "sortie": 1365,
+    "entree_ecrite_en_cache": 754,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.019542,
+  "energie_wh": null,
+  "duree_secondes": 15.728529970998352,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t18_candidature_spontanee_r5.jsonl"
+}

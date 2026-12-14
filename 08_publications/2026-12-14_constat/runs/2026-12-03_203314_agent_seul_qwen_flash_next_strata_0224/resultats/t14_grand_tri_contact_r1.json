@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t14_grand_tri_contact",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T21:38:16.685988Z",
+  "fin_utc": "2026-12-03T21:41:51.764690Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 53,
+  "jetons": {
+    "entree": 394445,
+    "entree_en_cache": 373093,
+    "sortie": 14816,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 13.969904063786723,
+  "duree_secondes": 215.07869795999977,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t14_grand_tri_contact_r1.jsonl"
+}

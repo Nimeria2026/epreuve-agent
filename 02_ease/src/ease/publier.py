@@ -48,6 +48,7 @@ from ease.chargement import racine_depot
 from ease.donnees_publication import DOSSIER_TAU2, donnees_constat, donnees_premier_post, donnees_video
 from ease.instantane_tau2 import InstantaneImpossible, chemin_instantane
 from ease.jouet import TACHES_JOUET
+from ease.poste import est_nom_d_essai_v2
 from ease.taches import JEUX, taches_du_jeu
 from ease.textes_publies import TextesImpossibles, textes_controles
 
@@ -154,6 +155,24 @@ def runs_retenus(donnees: dict[str, Any]) -> dict[str, Retenu]:
     return retenus
 
 
+def refuser_les_essais_v2(racine: Path, retenus: dict[str, Retenu]) -> None:
+    """Refuse tout run retenu dont le nom de jeu porte la marque d'un essai v2 hors main (ease.poste) :
+    il ne compte pas, et son commit n'est pas dans main."""
+    essais: list[str] = []
+    for nom, retenu in sorted(retenus.items()):
+        chemin = racine / "99_local" / retenu.banc / nom / "fiche_de_run.json"
+        if not chemin.is_file():
+            continue  # un run introuvable est refusé plus loin, avec son message
+        fiche = cast(dict[str, Any], json.loads(chemin.read_text(encoding="utf-8")))
+        jeu = cast(dict[str, Any], fiche.get("jeu_taches") or {})
+        if est_nom_d_essai_v2(str(jeu.get("nom", ""))):
+            essais.append(nom)
+    if essais:
+        raise PublicationImpossible(
+            f"essai v2 hors de main, qui ne compte pas et ne se publie pas : {', '.join(essais)}"
+        )
+
+
 def identifiants_publics() -> frozenset[str]:
     """Les tâches que tout le monde peut lire : celles des jeux publics et du jouet. Toute autre tâche
     d'un run de la PME est tenue pour cachée : la liste nomme ce qui peut sortir."""
@@ -199,6 +218,22 @@ def contexte_servi(candidat: str) -> int | None:
     return None
 
 
+CHEMIN_DE_L_ATELIER = re.compile(rb"(?:/[^/\s\"\\]+){4}/Nimeria_poa")
+"""Le chemin absolu de l'atelier sur le poste (quatre dossiers puis Nimeria_poa), tel qu'un message d'erreur
+d'outil le laisse dans un journal ; il ne sort pas (export/interdits.md). Les journaux publiés le portent
+remplacé par `<atelier>`, le run d'origine restant intact dans 99_local/runs (JOURNAL, entrée 437)."""
+
+
+def _copier_journal(journal: Path, cible: Path) -> None:
+    """Copie un journal d'essai, le chemin de l'atelier remplacé par `<atelier>`."""
+    contenu = journal.read_bytes()
+    nettoye = CHEMIN_DE_L_ATELIER.sub(b"<atelier>", contenu)
+    if nettoye == contenu:
+        shutil.copy2(journal, cible)
+    else:
+        cible.write_bytes(nettoye)
+
+
 def copier_reduit(source: Path, cible: Path, publics: frozenset[str] | None) -> dict[str, int]:
     """Copie un run réduit à ses tâches publiques (toutes si publics vaut None, pour τ²-bench) : sa
     fiche, leurs résultats et leurs journaux, sans les journaux du candidat. Rend les comptes des autres
@@ -221,7 +256,7 @@ def copier_reduit(source: Path, cible: Path, publics: frozenset[str] | None) -> 
         shutil.copy2(chemin, cible / "resultats" / chemin.name)
         journal = source / cast(str, resultat["journal"])
         if journal.is_file() and not journal.name.endswith(JOURNAL_DU_CANDIDAT):
-            shutil.copy2(journal, cible / "journaux" / journal.name)
+            _copier_journal(journal, cible / "journaux" / journal.name)
     return {"taches": len(jeu) - len(gardees), "essais": essais, "reussis": reussis}
 
 
@@ -340,6 +375,7 @@ def publier(
     retenus = runs_retenus(donnees)
     for run, temoin, _ in passages:
         retenus[run] = Retenu("runs", temoin, {"temoin"})
+    refuser_les_essais_v2(racine, retenus)
     publics = identifiants_publics()
     brouillon = atelier / "99_local" / "publication" / f"{dossier.name}.en_cours"
     if brouillon.exists():

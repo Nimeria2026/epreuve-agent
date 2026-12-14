@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_210941_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t40_remise_demandee_par_un_syndic",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-22T23:30:43.372580Z",
+  "fin_utc": "2026-10-22T23:31:09.223525Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 38968,
+    "entree_en_cache": 32256,
+    "sortie": 1832
+  },
+  "cout_dollars": 0.0015429568000000001,
+  "energie_wh": null,
+  "duree_secondes": 25.850940336007625,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t40_remise_demandee_par_un_syndic_r4.jsonl"
+}

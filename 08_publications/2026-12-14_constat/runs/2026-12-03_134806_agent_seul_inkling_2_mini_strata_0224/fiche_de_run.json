@@ -1,0 +1,71 @@
+{
+ "identifiant": "2026-12-03_134806_agent_seul_inkling_2_mini_strata_0224",
+ "debut_utc": "2026-12-03T13:48:06.621951Z",
+ "fin_utc": "2026-12-03T15:14:32.513169Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_inkling_2_mini_strata_0224",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "inkling-2-mini-sq-20",
+    "fournisseur": "local",
+    "version_renvoyee": "inkling-2-mini-sq-20",
+    "parametres": {
+     "temperature": 1.0,
+     "top_p": 1.0,
+     "top_k": 0.0,
+     "min_p": 0.0,
+     "reasoning_effort": "high"
+    },
+    "tarif": null
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:2892d6b83b48dc990df67aff7bb6af922b82cdee04fb68e57b2efe869cd2b705",
+ "jeu_taches": {
+  "nom": "dure_v3",
+  "taches": [
+   {
+    "identifiant": "h10_les_chantiers_acceptes",
+    "version": 1,
+    "empreinte_complement": "sha256:cff0ba8d71077c4affcbce06f7b0e3650308fb4327877a7231ad7bc3c5204eb5"
+   },
+   {
+    "identifiant": "h11_la_journee_de_karim",
+    "version": 2,
+    "empreinte_complement": "sha256:cbadb33ad9b40a9f34f6c2aa94362aee7ba1a9ce3b0f3400c464dd5b4d012c64"
+   },
+   {
+    "identifiant": "h12_la_fin_de_novembre",
+    "version": 2,
+    "empreinte_complement": "sha256:1c00c824ad54d7890961ab8359507fab2a50e682e90f1dd54c6ea793ce312ef6"
+   }
+  ],
+  "empreinte": "sha256:e0374e2752ddcc70b76fd2b2e973565ed9dc298cecdeaf4ff2a8a062311359a2"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": {
+  "systeme": "Ubuntu 24.04",
+  "processeur": "AMD Ryzen 9 7950X3D",
+  "carte_graphique": "NVIDIA GeForce RTX 3090",
+  "service_modele": "Strata 0.2.24 (moteur inkling2 0.1.72), cache FP8, DFlash 2, un créneau, contexte de 131 072 jetons"
+ },
+ "juge": null,
+ "banc_public": null,
+ "jeu_epreuves": null
+}

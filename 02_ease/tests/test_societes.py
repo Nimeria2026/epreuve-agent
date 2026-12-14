@@ -1,4 +1,4 @@
-"""Plusieurs sociétés fictives dans 05_pme/societes/ (ADR 0006) : le champ societe d'une tâche,
+"""Plusieurs sociétés fictives dans 07_societes/ (ADR 0006, ADR 0019) : le champ societe d'une tâche,
 les paramètres d'une société, et Calorelle inchangée, empreintes comprises."""
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from ease.etat_pme import capturer
 from ease.pme import REGLES_GARDIEN, EnvironnementPME, dossier_version, regles_gardien
 from ease.taches import (
     donnees_empreinte,
+    dossier_socle,
     lire_taches,
     societe_de,
     societe_des_taches,
@@ -31,7 +32,7 @@ from ease.taches import (
 
 RACINE = racine_depot()
 TACHES_CALORELLE = [
-    *lire_taches(RACINE / "07_taches" / "public"),
+    *lire_taches(dossier_socle()),
     *taches_documents(),
     *taches_dure(),
     *taches_dure_v2(),
@@ -51,7 +52,7 @@ def test_empreinte_du_jeu_de_calorelle_inchangee() -> None:
     """Le champ societe ne compte pas pour Calorelle : l'empreinte d'un jeu est celle qu'il avait
     avant le champ, quand model_dump ne le portait pas (choix d'Alexandre du 2026-10-15)."""
     for tache in TACHES_CALORELLE:
-        sans_champ = {k: v for k, v in tache.model_dump(mode="json").items() if k != "societe"}
+        sans_champ = {k: v for k, v in tache.model_dump(mode="json").items() if k not in ("societe", "auteur")}
         assert donnees_empreinte(tache) == sans_champ
     explicite = [_autre(t, SOCIETE) for t in TACHES_CALORELLE]
     assert empreinte_json([donnees_empreinte(t) for t in explicite]) == empreinte_json(
@@ -80,11 +81,12 @@ def test_l_environnement_refuse_une_tache_d_une_autre_societe(tmp_path: Path) ->
 
 
 def test_chemins_par_societe() -> None:
-    caches = RACINE / "07_taches" / "prive" / "complements"
+    caches = RACINE / "07_societes" / "prive" / "complements"
     assert dossier_complements_caches() == caches
     assert dossier_complements_caches("domivelle") == caches / "domivelle"
     assert regles_gardien() == REGLES_GARDIEN == RACINE / "06_gardien" / "regles" / "v2.yaml"
     assert regles_gardien("domivelle") == RACINE / "06_gardien" / "regles" / "domivelle" / "v2.yaml"
+    assert regles_gardien("negovelle") == RACINE / "06_gardien" / "regles" / "negovelle" / "v2.yaml"
 
 
 def test_parametres_de_calorelle_par_defaut() -> None:

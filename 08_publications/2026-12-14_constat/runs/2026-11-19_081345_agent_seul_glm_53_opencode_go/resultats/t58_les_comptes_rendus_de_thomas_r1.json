@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t58_les_comptes_rendus_de_thomas",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-19T12:47:41.529319Z",
+  "fin_utc": "2026-11-19T12:48:25.212296Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 56680,
+    "entree_en_cache": 44992,
+    "sortie": 2499,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.03905672,
+  "energie_wh": null,
+  "duree_secondes": 43.6829721510876,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t58_les_comptes_rendus_de_thomas_r1.jsonl"
+}

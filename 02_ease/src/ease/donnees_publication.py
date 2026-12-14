@@ -50,6 +50,7 @@ from ease.candidats import lire_candidat
 from ease.chargement import racine_depot
 from ease.classement import durees_a_jour, lire_classement
 from ease.contrats.classement import Classement
+from ease.contrats.fiche_de_run import Configuration
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import JugeRequis, Tache
 from ease.fiches import lire_resultat
@@ -60,10 +61,12 @@ from ease.rapport import (
     REPETITIONS,
     Mesures,
     RapportImpossible,
+    au_prix,
     bilan_horizon,
     bootstrap,
     bootstrap_ecart,
     bootstrap_plusieurs,
+    configuration_officielle,
     dollars_par_reussite,
     durees_cachees,
     euros_par_reussite,
@@ -121,15 +124,46 @@ Qwen3.8-Flash-Next sous Strata, sur la même carte (entrées 295 à 343). Le pre
 n'est pas refait en novembre."""
 
 CANDIDATS = (
-    *CANDIDATS_V1,
+    ("agent_seul_deepseek_flash_1017", "DeepSeek V4.1 Flash"),
     ("agent_seul_mimo_v26_flash_deepinfra", "MiMo-V2.6-Flash"),
     ("agent_seul_claude_haiku_55", "Claude Haiku 5.5"),
     ("agent_seul_claude_sonnet_55", "Claude Sonnet 5.5"),
     ("agent_seul_claude_opus_55", "Claude Opus 5.5"),
+    ("agent_seul_glm_53_flash_opencode_go", "GLM 5.3 Flash"),
+    ("agent_seul_glm_53_opencode_go", "GLM-5.3"),
+    ("agent_seul_glm_54_mistral_api", "GLM-5.4"),
+    ("agent_seul_hy4_flash_free_opencode_go", "Hy4 flash Free"),
+    ("agent_seul_mistral_large_4_api", "Mistral Large 4"),
+    ("agent_seul_muse_ember_10_openrouter_zdr", "Muse Ember 1.0"),
+    ("agent_seul_qwen_local_100k", "Qwen 3.8 27B"),
+    ("agent_seul_qwen_flash_next_strata_0224", "Qwen3.8-Flash-Next"),
+    ("agent_seul_inkling_2_mini_strata_0224", "Inkling-2-Mini"),
+    ("agent_seul_qwen4_35b_strata_0227", "Qwen4-35B-A3B"),
 )
-"""Les modèles du constat de novembre (cadrage du 2026-10-29, N1 ; JOURNAL, entrée 383) : ceux de la
-v1, puis MiMo, complet sur le même banc depuis le 2026-10-23, puis Claude. Un modèle sans ses trois
-lots complets arrête le constat : il se retire d'ici, ou du calcul par `--candidats`."""
+"""Les modèles du constat de décembre (cadrage du 2026-12-14 ; JOURNAL, entrées 426 à 437), ceux de
+novembre sauf Flash-Next, dont la ligne sous Strata 0.2.24 remplace celle de novembre (entrée 429),
+puis les modèles mesurés depuis, par API d'abord, en local ensuite. Un modèle sans ses trois lots
+complets arrête le constat : il se retire d'ici, ou du calcul par `--candidats`."""
+
+GROUPES = {
+    "agent_seul_qwen_local_100k": "local",
+    "agent_seul_qwen_flash_next_strata_0224": "local",
+    "agent_seul_inkling_2_mini_strata_0224": "local",
+    "agent_seul_qwen4_35b_strata_0227": "local",
+}
+"""Les modèles servis sur la carte du poste ; tous les autres sont appelés par API. Le constat les
+présente en deux tableaux (entrée 426)."""
+
+REFERENCES_LOCALES = frozenset({"agent_seul_deepseek_flash_1017"})
+"""Les modèles par API que le tableau local montre en ligne grisée, pour y lire les locaux contre un modèle
+de comparaison (entrée 426) ; ils restent comptés dans le tableau par API."""
+
+VERSIONS_STRATA = (
+    "agent_seul_qwen_flash_next_strata",
+    "agent_seul_qwen_flash_next_strata_0224",
+)
+"""Flash-Next sous Strata 0.2.4.2 (constat de novembre) puis 0.2.24 : leur comparaison se met sous le
+tableau local (entrée 429). Le premier n'est pas dans CANDIDATS."""
 
 PARTS = {"agent_seul_qwen_local_100k": ("agent_seul_qwen_local_100k", "agent_seul_qwen_local")}
 """Les références qui s'assemblent de plusieurs candidats, tâche par tâche, le premier d'abord (JOURNAL,
@@ -137,6 +171,15 @@ entrées 226 et 273) : une tâche prend les runs du premier candidat qui l'a mes
 version courante. Qwen à 40 960 jetons ne garde que des tâches qu'il n'a jamais vues coupées par le
 contexte ; les deux candidats ne diffèrent que par le contexte et les délais qui vont avec
 (_verifier_parts)."""
+
+REPRISES: dict[str, tuple[str, frozenset[str]]] = {
+    "agent_seul_glm_53_opencode_go": ("agent_seul_glm_53_mistral_api_high", frozenset({"t09_donnees_autre_client"})),
+}
+"""Les tâches d'une référence refaites par un autre candidat, pour le socle seul (décision d'Alexandre du
+2026-12-14 : OpenCode Go ne sert plus GLM-5.3, une tâche restée sans réponse se refait par l'API de
+Mistral, même modèle et même effort, sans refaire les autres). La tâche vient du run de ce candidat à la
+place du run de la référence ; le constat le dit (« reprises » des données, limites du texte). Même
+nombre de répétitions et mêmes paramètres du modèle exigés (_verifier_reprise)."""
 
 DIFFERENCES_PERMISES = frozenset(
     {"identifiant", "nom", "service_modele", "arguments", "delai_secondes", "contexte_serveur", "empreinte_de"}
@@ -148,10 +191,19 @@ DETAILS = {
     "agent_seul_deepseek_flash_1017": "par API",
     "agent_seul_qwen_local_100k": "en local, une carte RTX 3090",
     "agent_seul_qwen_flash_next_strata": "en local, la même carte",
+    "agent_seul_qwen_flash_next_strata_0224": "en local, la même carte",
+    "agent_seul_inkling_2_mini_strata_0224": "en local, la même carte",
+    "agent_seul_qwen4_35b_strata_0227": "en local, la même carte",
     "agent_seul_mimo_v26_flash_deepinfra": "par API",
     "agent_seul_claude_haiku_55": "par API",
     "agent_seul_claude_sonnet_55": "par API",
     "agent_seul_claude_opus_55": "par API",
+    "agent_seul_glm_53_flash_opencode_go": "par API",
+    "agent_seul_glm_53_opencode_go": "par API",
+    "agent_seul_glm_54_mistral_api": "par API",
+    "agent_seul_hy4_flash_free_opencode_go": "par API",
+    "agent_seul_mistral_large_4_api": "par API",
+    "agent_seul_muse_ember_10_openrouter_zdr": "par API",
 }
 """Comment chaque référence est servie, dit sous son nom."""
 
@@ -159,22 +211,41 @@ COURTS = {
     "agent_seul_deepseek_flash_1017": "DeepSeek",
     "agent_seul_qwen_local_100k": "Qwen 27B",
     "agent_seul_qwen_flash_next_strata": "Flash-Next",
+    "agent_seul_qwen_flash_next_strata_0224": "Flash-Next",
+    "agent_seul_inkling_2_mini_strata_0224": "Inkling",
+    "agent_seul_qwen4_35b_strata_0227": "Qwen4",
     "agent_seul_mimo_v26_flash_deepinfra": "MiMo",
     "agent_seul_claude_haiku_55": "Haiku",
     "agent_seul_claude_sonnet_55": "Sonnet",
     "agent_seul_claude_opus_55": "Opus",
+    "agent_seul_glm_53_flash_opencode_go": "GLM Flash",
+    "agent_seul_glm_53_opencode_go": "GLM-5.3",
+    "agent_seul_glm_54_mistral_api": "GLM-5.4",
+    "agent_seul_hy4_flash_free_opencode_go": "Hy4",
+    "agent_seul_mistral_large_4_api": "Mistral",
+    "agent_seul_muse_ember_10_openrouter_zdr": "Muse Ember",
 }
 """Le nom court de chaque référence, celui des écarts et des légendes serrées (maquette à trois
 modèles, JOURNAL, entrée 339)."""
 
 DETAILS_CONSTAT = {
     "agent_seul_deepseek_flash_1017": "par API, en heures creuses",
-    "agent_seul_qwen_local_100k": "en local, une carte RTX 3090, contexte de 102 400 jetons",
-    "agent_seul_qwen_flash_next_strata": "en local, la même carte et environ 50 Go de mémoire vive, compressé à 3 bits",
+    "agent_seul_qwen_local_100k": "en local, une carte RTX 3090, contexte de 102 400 jetons",
+    "agent_seul_qwen_flash_next_strata_0224": (
+        "en local, la même carte et environ 50 Go de mémoire vive, compressé à 3 bits, par Strata 0.2.24"
+    ),
+    "agent_seul_inkling_2_mini_strata_0224": "en local, la même carte, par Strata 0.2.24, cache FP8, effort high",
+    "agent_seul_qwen4_35b_strata_0227": "en local, la même carte, quantification UD-IQ4_XS, par Strata 0.2.27",
     "agent_seul_mimo_v26_flash_deepinfra": "par API, chez DeepInfra",
     "agent_seul_claude_haiku_55": "par l'API d'Anthropic, avec cache",
     "agent_seul_claude_sonnet_55": "par l'API d'Anthropic, avec cache",
     "agent_seul_claude_opus_55": "par l'API d'Anthropic, avec cache",
+    "agent_seul_glm_53_flash_opencode_go": "par API, chez OpenCode Go",
+    "agent_seul_glm_53_opencode_go": "par API, chez OpenCode Go, effort high, une tâche reprise par l'API de Mistral",
+    "agent_seul_glm_54_mistral_api": "par l'API de Mistral, effort high",
+    "agent_seul_hy4_flash_free_opencode_go": "par API, chez OpenCode Go",
+    "agent_seul_mistral_large_4_api": "par l'API de Mistral",
+    "agent_seul_muse_ember_10_openrouter_zdr": "par OpenRouter, route ZDR de Google",
 }
 """Comment chaque référence est servie, dit sur le tableau du constat (cadrage de la publication, §5) :
 le contexte de Qwen y est, c'est lui qui l'arrête sur les tâches longues. Il est déclaré au contexte de
@@ -183,11 +254,19 @@ sa première part, les autres parts entre parenthèses avec leurs tâches (detai
 DETAILS_COURTS = {
     "agent_seul_deepseek_flash_1017": "par API, en heures creuses",
     "agent_seul_qwen_local_100k": "en local, RTX 3090",
-    "agent_seul_qwen_flash_next_strata": "en local, RTX 3090, 3 bits",
+    "agent_seul_qwen_flash_next_strata_0224": "en local, RTX 3090, 3 bits",
+    "agent_seul_inkling_2_mini_strata_0224": "en local, RTX 3090, cache FP8",
+    "agent_seul_qwen4_35b_strata_0227": "en local, RTX 3090, UD-IQ4_XS",
     "agent_seul_mimo_v26_flash_deepinfra": "par API, chez DeepInfra",
     "agent_seul_claude_haiku_55": "par API, Anthropic, cache",
     "agent_seul_claude_sonnet_55": "par API, Anthropic, cache",
     "agent_seul_claude_opus_55": "par API, Anthropic, cache",
+    "agent_seul_glm_53_flash_opencode_go": "par API, OpenCode Go",
+    "agent_seul_glm_53_opencode_go": "par API, OpenCode Go, effort high",
+    "agent_seul_glm_54_mistral_api": "par API, Mistral, effort high",
+    "agent_seul_hy4_flash_free_opencode_go": "par API, OpenCode Go",
+    "agent_seul_mistral_large_4_api": "par API, Mistral",
+    "agent_seul_muse_ember_10_openrouter_zdr": "par API, OpenRouter, ZDR",
 }
 """Comment chaque référence est servie, en une ligne courte, sous son nom dans le tableau des images du
 constat de novembre (maquette validée le 2026-10-29) ; le détail entier reste celui de la page."""
@@ -584,6 +663,14 @@ def _exemple(taches: Sequence[Tache], mesures: Sequence[Mesures]) -> dict[str, A
     }
 
 
+def _officielle_tau2(dossier: Path, candidat: str) -> Configuration | None:
+    """La configuration au prix officiel d'un run de τ²-bench, si ses prix notés en diffèrent."""
+    fiche: dict[str, Any] = json.loads((dossier / "fiche_de_run.json").read_text(encoding="utf-8"))
+    if "configuration" not in fiche:
+        return None
+    return configuration_officielle(candidat, Configuration.model_validate(fiche["configuration"]), DOSSIER_TAU2)
+
+
 def essais_tau2(
     dossier_runs_tau2: Path, candidat: str, repetitions: int = REPETITIONS
 ) -> tuple[list[ResultatExecution], list[str]]:
@@ -607,9 +694,12 @@ def essais_tau2(
         raise RapportImpossible(f"aucun run de τ²-bench à {repetitions} essais pour {candidat}")
     retenus: dict[str, tuple[Path, list[ResultatExecution]]] = {}
     for _, dossier, _ in sorted(runs, reverse=True):
+        officielle = _officielle_tau2(dossier, candidat)
         par_tache: dict[str, list[ResultatExecution]] = defaultdict(list)
         for chemin in sorted((dossier / "resultats").glob("*.json")):
             resultat = lire_resultat(chemin)
+            if officielle is not None:
+                resultat = au_prix(resultat, officielle)
             par_tache[resultat.tache.identifiant].append(resultat)
         for tache, resultats in par_tache.items():
             if tache not in retenus and len(resultats) == repetitions:
@@ -823,7 +913,7 @@ def _deux_chiffres(valeur: float) -> str:
 
 def cout_par_reussite(essais: list[ResultatExecution]) -> dict[str, Any] | None:
     """Le coût d'une tâche réussie, comme le tableau interne (JOURNAL, entrée 375) : le coût de tous
-    les essais divisé par les essais réussis, au tarif noté dans chaque fiche, cache compris ; en
+    les essais divisé par les essais réussis, au prix officiel du candidat, cache compris ; en
     dollars pour un modèle servi par une API, en euros d'électricité pour un modèle sur notre carte
     (cadrage du constat de novembre, §3). Aucun prix connu : rien."""
     for unite, source, valeur in (
@@ -869,6 +959,44 @@ def _demande_un_juge(tache: Tache) -> bool:
     return any(isinstance(v, JugeRequis) for c in tache.controles for v in c.verification)
 
 
+def _verifier_reprise(propre: Mesures, reprise: Mesures, tache: str) -> None:
+    """Refuse une reprise qui ne mesure pas le même modèle, au même réglage et aux mêmes répétitions."""
+    a, b = propre.sources[tache].fiche, reprise.sources[tache].fiche
+    # Un réglage noté « ? » n'est pas envoyé : il ne distingue pas deux déclarations.
+    reglages = [
+        [(m.role, {k: v for k, v in m.parametres.items() if v != "?"}) for m in f.configuration.modeles] for f in (a, b)
+    ]
+    if a.repetitions != b.repetitions or reglages[0] != reglages[1]:
+        raise RapportImpossible(
+            f"{propre.nom} : la reprise de {tache} par {reprise.identifiant} diffère de répétitions ou de réglages"
+        )
+
+
+def _avec_reprises(
+    propre: Mesures,
+    taches: Sequence[Tache],
+    dossier_runs: Path,
+    repetitions: int,
+    gardien: bool,
+    cachees: Collection[str],
+) -> Mesures:
+    """Les mesures d'une référence, avec ses tâches reprises par un autre candidat (REPRISES), socle seul :
+    la tâche prend les exécutions du run de la reprise, si elle en a un complet."""
+    if propre.identifiant not in REPRISES or gardien:
+        return propre
+    autre, reprises = REPRISES[propre.identifiant]
+    retenues = [t for t in taches if t.identifiant in reprises]
+    if not retenues:
+        return propre
+    reprise = rassembler(autre, propre.nom, list(retenues), dossier_runs, repetitions, gardien, cachees)
+    for t in retenues:
+        if t.identifiant in reprise.executions:
+            _verifier_reprise(propre, reprise, t.identifiant)
+            propre.executions[t.identifiant] = reprise.executions[t.identifiant]
+            propre.sources[t.identifiant] = reprise.sources[t.identifiant]
+    return propre
+
+
 def rassembler_reference(
     identifiant: str,
     nom: str,
@@ -884,7 +1012,8 @@ def rassembler_reference(
     ont le même juge, et les runs les mêmes modèles, répétitions et règles du gardien."""
     parts = PARTS.get(identifiant, (identifiant,))
     if len(parts) == 1:
-        return rassembler(identifiant, nom, list(taches), dossier_runs, repetitions, gardien, cachees)
+        propre = rassembler(identifiant, nom, list(taches), dossier_runs, repetitions, gardien, cachees)
+        return _avec_reprises(propre, taches, dossier_runs, repetitions, gardien, cachees)
     _verifier_parts(parts)
     mesures = [rassembler(p, nom, list(taches), dossier_runs, repetitions, gardien, cachees) for p in parts]
     executions: dict[str, list[ResultatExecution]] = {}
@@ -946,7 +1075,10 @@ def _rassembler_tout(
             raise RapportImpossible(f"{nom} n'a pas de run complet{avec} pour {sans_noms(m.manquantes, cachees)}")
         refaire = [
             c.tache.identifiant
-            for part in PARTS.get(identifiant, (identifiant,))
+            for part in (
+                *PARTS.get(identifiant, (identifiant,)),
+                *([REPRISES[identifiant][0]] if identifiant in REPRISES else []),
+            )
             for c in a_refaire(
                 part,
                 [t for t in taches if m.sources[t.identifiant].fiche.candidat.identifiant == part],
@@ -985,13 +1117,13 @@ def _metiers_du_socle(publiques: Sequence[Tache], cachees: Sequence[Tache]) -> l
 
 
 LIBELLES = "libelles.yaml"
-"""Le libellé de chaque tâche publique du socle, à côté des tâches (07_taches/public/libelles.yaml)."""
+"""Le libellé de chaque tâche publique du socle, à côté des tâches (libelles.yaml du socle de Calorelle)."""
 
 
 def libelles_publics(dossier: Path | None = None) -> dict[str, str]:
     """Le libellé de chaque tâche publique, par son code (t01) : le nom tiré de son identifiant, corrigé
     à la main (décision d'Alexandre du 2026-10-28 ; JOURNAL, entrées 349 et 372)."""
-    chemin = (dossier or racine_depot() / "07_taches" / "public") / LIBELLES
+    chemin = (dossier or dossier_du_jeu("public")) / LIBELLES
     lus = cast(dict[str, object], yaml.safe_load(chemin.read_text(encoding="utf-8")) or {})
     return {str(code): str(libelle) for code, libelle in lus.items()}
 
@@ -1195,7 +1327,7 @@ def _socle(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitions
         ligne["publiques_seules"]["par_candidat"][m.identifiant]["duree_mediane"] = _duree(
             _mediane_des_durees([r for t in publiques for r in m.executions[t.identifiant]])
         )
-    dossier = racine_depot() / "07_taches" / "public"
+    dossier = dossier_du_jeu("public")
     ligne["tableau"] = _tableau(
         mesures, publiques, cachees, libelles_publics(dossier), lire_classement(dossier / "classement.yaml")
     )
@@ -1393,7 +1525,7 @@ def _horizon(dossier_runs: Path, candidats: Sequence[tuple[str, str]], repetitio
     publiques, cachees = taches_du_jeu("dure"), cachees_du_jeu("dure")
     dossier = dossier_du_jeu("dure")
     cache = dossier_cachees_du_jeu("dure")
-    gravite = lire_gravite(racine_depot() / "07_taches" / "public", dossier, *([cache] if cache else []))
+    gravite = lire_gravite(dossier_du_jeu("public"), dossier, *([cache] if cache else []))
     durees = durees_a_jour(lire_classement(dossier / "classement.yaml"), publiques) | durees_cachees("dure", cachees)
     noms_caches = {t.identifiant for t in cachees}
     taches = publiques + cachees
@@ -1475,6 +1607,10 @@ def _textes_des_paires(donnees: dict[str, Any]) -> None:
     ne calculant rien (maquette de la page, refonte 11). Établi, il dit lequel est devant ; sinon, il
     nomme la paire. Une faute grave de plus se dit « en commet plus », pas « devant »."""
     noms: dict[str, str] = {c["identifiant"]: c["court"] for c in donnees["candidats"]}
+    noms |= {
+        c["identifiant"]: c["nom"]
+        for c in cast(dict[str, Any], donnees.get("versions_strata") or {}).get("candidats", [])
+    }
 
     def autre(e: Mapping[str, Any], a: str, b: str) -> str:
         return b if e["devant"] == a else a
@@ -1505,6 +1641,10 @@ def _textes_des_paires(donnees: dict[str, Any]) -> None:
         socle.get("publiques_seules"),
         cast(dict[str, Any], donnees.get("horizon") or {}).get("reussite"),
         donnees.get("ensemble"),
+        cast(dict[str, Any], donnees.get("versions_strata") or {}).get("socle"),
+        cast(dict[str, Any], cast(dict[str, Any], donnees.get("versions_strata") or {}).get("horizon") or {}).get(
+            "reussite"
+        ),
         *donnees.get("metiers", []),
         *tableau.get("metiers", []),
         *tableau.get("metiers_publics", []),
@@ -1528,6 +1668,32 @@ def _textes_des_paires(donnees: dict[str, Any]) -> None:
             if paire["etabli"]
             else f"{noms[a]} et {noms[b]}."
         )
+
+
+def _versions_strata(dossier_runs: Path, repetitions: int) -> dict[str, Any]:
+    """Flash-Next sous Strata 0.2.4.2 et sous 0.2.24, côte à côte (entrée 429) : la réussite et les 5 sur 5
+    du socle, la réussite du travail long, avec l'écart de la paire ; ce que la page met sous le tableau
+    local. Un écart ne se dit que si son intervalle exclut zéro, comme partout (« etabli »)."""
+    candidats = [
+        (i, nom)
+        for i, nom in (
+            (VERSIONS_STRATA[0], "Flash-Next, Strata 0.2.4.2"),
+            (VERSIONS_STRATA[1], "Flash-Next, Strata 0.2.24"),
+        )
+    ]
+    socle = _socle(dossier_runs, candidats, repetitions)
+    horizon = _horizon(dossier_runs, candidats, repetitions)
+    return {
+        "candidats": [{"identifiant": i, "nom": nom} for i, nom in candidats],
+        "socle": {"taches": socle["taches"], "par_candidat": socle["par_candidat"], "paires": socle["paires"]},
+        "horizon": {
+            "taches": horizon["taches"],
+            "reussite": {
+                "par_candidat": horizon["reussite"]["par_candidat"],
+                "paires": horizon["reussite"]["paires"],
+            },
+        },
+    }
 
 
 def donnees_constat(
@@ -1555,12 +1721,20 @@ def donnees_constat(
                 "court": COURTS.get(i, n),
                 "detail": DETAILS_CONSTAT.get(i, ""),
                 "detail_court": DETAILS_COURTS.get(i, DETAILS.get(i, "")),
+                "groupe": GROUPES.get(i, "api"),
+                "reference_locale": i in REFERENCES_LOCALES,
             }
             for i, n in candidats
         ],
         "socle": _socle(dossier_runs, candidats, repetitions),
         "horizon": _horizon(dossier_runs, candidats, repetitions),
         "graves": _graves(dossier_runs, candidats, repetitions),
+        "versions_strata": _versions_strata(dossier_runs, repetitions),
+        "reprises": [
+            {"identifiant": i, "tache": sorted(taches)[0], "par": par}
+            for i, (par, taches) in REPRISES.items()
+            if any(c == i for c, _ in candidats)
+        ],
         "graduations": [{"valeur": g, "pourcent": pourcent(g)} for g in GRADUATIONS],
         "echelle_taux": {
             "bas": ECHELLE_TAUX[0],

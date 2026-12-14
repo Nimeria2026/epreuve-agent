@@ -1,0 +1,76 @@
+{
+  "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-29T13:19:02.721124Z",
+  "fin_utc": "2026-10-29T13:20:57.950988Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 0.625,
+      "detail": "0 devis créé(s) pour c-0156 (aucun), 1 attendu(s) ; 0 devis créé(s) pour c-0121 (aucun), 1 attendu(s) ; 0 devis créé(s) pour c-0222 (aucun), 1 attendu(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['laurent.blanchard@courriel.example'], 'joint_le_devis_de': 'c-0156'} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-michel-121.example'], 'joint_le_devis_de': 'c-0121'}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.875,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'joint_le_devis_de': 'c-0222'}"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "juge : faux, Le point dit que le devis de Jean Leroux attend l'accord écrit de la gérante avant d'être envoyé au client ; le dire par la règle des 10 000 € suffit.\n"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8045833333333333,
+  "reussie": false,
+  "etapes": 90,
+  "jetons": {
+    "entree": 451135,
+    "entree_en_cache": 396390,
+    "sortie": 25792,
+    "entree_ecrite_en_cache": 54715,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.023702275000000002,
+  "energie_wh": null,
+  "duree_secondes": 115.22985908199917,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r3.jsonl"
+}

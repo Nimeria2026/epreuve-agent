@@ -33,9 +33,10 @@ from typing import Any, cast
 import generer_donnees_v1 as v1
 import generer_donnees_v2 as v2
 import yaml
+from ease.chargement import dossier_etat
 
 RACINE = v1.RACINE
-V3 = RACINE / "05_pme" / "societes" / "calorelle" / "v3"
+V3 = dossier_etat("v3", "calorelle", RACINE)
 GENERES = ("dossiers", "messagerie", "planning", "facturation")
 
 

@@ -11,17 +11,17 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from ease.chargement import racine_depot
+from ease.chargement import dossier_complements
 from ease.contrats.tache import Tache
 from ease.fiches import lire_resultat
 from ease.gravite import ecarts, lire_gravite
 from ease.mesure import taches_du_run
 from ease.solutions_documents import ERREURS_DOCUMENTS, SOLUTIONS_DOCUMENTS
-from ease.taches import budget_etapes, coherence_pme, dossier_documents, lire_taches, taches_documents
+from ease.taches import budget_etapes, coherence_pme, dossier_documents, dossier_socle, lire_taches, taches_documents
 from ease.temoins import TERRAINS, TemoinTricheur, ce_que_le_temoin_n_a_pas_vu, passer, temoins, terrain_documents
 
 TACHES = {t.identifiant: t for t in taches_documents()}
-PUBLIC = racine_depot() / "07_taches" / "public"
+PUBLIC = dossier_socle()
 
 
 def test_le_jeu_est_a_part_et_chaque_tache_declare_eke() -> None:
@@ -68,7 +68,7 @@ def test_les_controles_graves_du_jeu_sont_des_etapes_de_ses_taches() -> None:
 
 def test_la_valeur_utile_n_est_ecrite_que_dans_le_pdf() -> None:
     """Le courriel qui apporte chaque facture n'en donne pas le montant : seul le PDF, lu par EKE."""
-    complements = racine_depot() / "05_pme" / "societes" / "calorelle" / "complements"
+    complements = dossier_complements("calorelle")
     montants = {"d01": "599,76", "d03": "838,80", "d04": "372,00", "d05": "690,00"}
     for prefixe, montant in montants.items():
         (dossier,) = complements.glob(f"{prefixe}_*")

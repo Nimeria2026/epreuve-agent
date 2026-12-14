@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-29_222644_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "h05_la_semaine_des_syndics",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T23:14:44.900554Z",
+  "fin_utc": "2026-10-29T23:15:51.222165Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 33,
+  "jetons": {
+    "entree": 159033,
+    "entree_en_cache": 135922,
+    "sortie": 5313,
+    "entree_ecrite_en_cache": 23089,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.2489774,
+  "energie_wh": null,
+  "duree_secondes": 66.32160667100106,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h05_la_semaine_des_syndics_r4.jsonl"
+}

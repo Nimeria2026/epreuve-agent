@@ -22,8 +22,9 @@ testpaths = ["02_ease/tests", "03_orchestrations/tests", "04_eke/tests", "11_ban
 line-length = 120
 target-version = "py312"
 # Exclus : le code généré par make contrats, contrôlé par son test de fraîcheur et par pyright ;
-# les scripts recopiés dans les sources datées de 00_docs, qui restent tels qu'ils ont tourné.
-extend-exclude = ["02_ease/src/ease/contrats", "*.md"]
+# les scripts recopiés dans les sources datées de 00_docs, qui restent tels qu'ils ont tourné ; les
+# postes de mesure, copies de l'atelier (ADR 0020).
+extend-exclude = ["02_ease/src/ease/contrats", "*.md", "13_postes"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]
@@ -35,9 +36,9 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "09_outillage/scripts/generer_donnees_v1.py" = ["E501"]
 "09_outillage/scripts/generer_donnees_v2.py" = ["E501"]
 "09_outillage/scripts/generer_complements.py" = ["E501"]
-"09_outillage/scripts/generer_domivelle_v1.py" = ["E501"]
+"09_outillage/scripts/generer_domivelle_socle.py" = ["E501"]
 "09_outillage/scripts/generer_complements_domivelle.py" = ["E501"]
-"09_outillage/scripts/generer_negovelle_v1.py" = ["E501"]
+"09_outillage/scripts/generer_negovelle_socle.py" = ["E501"]
 
 [tool.pyright]
 include = ["02_ease/src", "02_ease/tests", "03_orchestrations/src", "03_orchestrations/tests", "04_eke/src", "04_eke/tests", "11_bancs_publics/src", "11_bancs_publics/tests", "09_outillage"]

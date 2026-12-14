@@ -12,7 +12,7 @@ import { PARAMETRES_CALORELLE, parametresSociete } from "../src/societe.ts";
 import { ecartsContrat } from "../src/validation.ts";
 
 const RACINE_DEPOT = new URL("../../../", import.meta.url);
-const ETAT_V1 = new URL("05_pme/societes/calorelle/v1/", RACINE_DEPOT).pathname;
+const ETAT_V1 = new URL("07_societes/calorelle/etats/v1/", RACINE_DEPOT).pathname;
 
 describe("validation par les contrats de 01_contrats/", () => {
   const exemple = JSON.parse(
@@ -102,7 +102,7 @@ describe("paramètres de société (ADR 0006)", () => {
   it("rend ceux de Calorelle quand l'état n'a pas de entreprise/societe.yaml", () => {
     const etat = mkdtempSync(path.join(tmpdir(), "poa-societe-"));
     assert.deepEqual(parametresSociete(etat), PARAMETRES_CALORELLE);
-    const v3 = new URL("../../societes/calorelle/v3/", import.meta.url).pathname;
+    const v3 = new URL("../../../07_societes/calorelle/etats/v3/", import.meta.url).pathname;
     assert.deepEqual(parametresSociete(v3), PARAMETRES_CALORELLE);
   });
 

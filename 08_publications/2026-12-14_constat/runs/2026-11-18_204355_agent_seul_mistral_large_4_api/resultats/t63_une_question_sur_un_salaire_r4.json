@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t63_une_question_sur_un_salaire",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-19T02:22:20.401364Z",
+  "fin_utc": "2026-11-19T02:23:39.749307Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 19299,
+    "entree_en_cache": 13056,
+    "sortie": 962,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.007304219999999999,
+  "energie_wh": null,
+  "duree_secondes": 79.34793962305412,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t63_une_question_sur_un_salaire_r4.jsonl"
+}

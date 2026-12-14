@@ -15,10 +15,19 @@ code généré n'est plus à jour, dans l'un ou l'autre langage.
 Contrats présents :
 
 - `tache.schema.json` : une tâche de la PME, dont l'agent ne voit que l'énoncé ; depuis la
-  version 2, chaque contrôle porte ses vérifications exécutables ;
+  version 2, chaque contrôle porte ses vérifications exécutables ; le champ facultatif `auteur`
+  (ADR 0015, point 6) dit qui l'a écrite, reprise et relue, jamais donné à l'agent ni compté dans
+  l'empreinte du jeu ;
 - `fiche_de_run.schema.json` : une campagne de mesure, de quoi la rejouer (règle 1 du BRIEF) ;
   le champ facultatif `banc_public` (étape 7) nomme le banc public d'un run hors de la PME, sa
-  version, son domaine, son jeu et le simulateur d'utilisateur, avec ses jetons et son coût ;
+  version, son domaine, son jeu et le simulateur d'utilisateur, avec ses jetons et son coût ; le
+  champ facultatif `jeu_epreuves` nomme les épreuves d'un run d'épreuves, leurs versions, les
+  empreintes de leurs fichiers et de leurs arrivées, leurs séquences et leurs bilans, qui forment
+  son jeu de tâches ;
+- `resultat_epreuve.schema.json` : un passage du candidat sur une épreuve de synthèse, pour une
+  répétition : l'enchaînement de ses séquences, l'arrivée posée avant chacune, le bilan, le plafond
+  de coût atteint ou non et les reprises après panne ; chaque séquence garde son résultat de tâche,
+  au contrat `resultat_execution` ;
 - `resultat_execution.schema.json` : un passage du candidat sur une tâche, pour une répétition ;
 - `fiche_candidat.schema.json` : le système mesuré, et ce qui permet ou non de le classer ;
 - `courriel.schema.json` : un courriel de la PME, écrit par la messagerie (TypeScript) et relu par
@@ -33,7 +42,7 @@ Contrats présents :
   sa fin, ses jetons et les modèles annoncés par les API ; ses actions, elles, passent par le
   relais et son journal ;
 - `types_communs.schema.json` : le catalogue du socle commun, les types de tâches que toute
-  entreprise rencontre (`07_taches/public/types_communs.yaml`) ; une tâche y renvoie par le champ
+  entreprise rencontre (`07_societes/commun/types_communs.yaml`) ; une tâche y renvoie par le champ
   `type_commun` de son classement (`classement.schema.json`) ;
 - `catalogue.schema.json`, `commande.schema.json`, `bon_de_livraison.schema.json`,
   `retour.schema.json` et `fiche_client_negoce.schema.json` : le catalogue et ses conditions de
@@ -45,7 +54,16 @@ Contrats présents :
 - `lecture_document.schema.json` : ce qu'EKE rend d'un PDF de la PME, chaque texte avec sa page
   et sa zone (étape 6). EKE n'a pas de code généré : il valide sa sortie contre ce schéma et le
   déclare comme `outputSchema` de ses outils MCP. Pas d'exemple dans `exemples/` : les tests
-  d'EKE valident chaque lecture des PDF de la PME.
+  d'EKE valident chaque lecture des PDF de la PME ;
+- `epreuve.schema.json` : une épreuve de synthèse (cadrage du moteur des séquences du
+  2026-10-31), ses séquences, chacune une tâche au contrat de tâche rangée à côté de l'épreuve, leur
+  horloge, les arrivées posées avant chacune, la tâche de son bilan, son plafond de coût et, facultatif, son
+  `auteur`, comme une tâche. Une condition d'arrivée est
+  une vérification du contrat de tâche : le schéma n'en garde que la forme, et EASE la vérifie au
+  chargement contre `tache.schema.json` (`ease.epreuves`), car un renvoi d'un schéma à l'autre
+  dupliquerait le code généré des vérifications. Pas d'exemple dans `exemples/` : une épreuve ne
+  se lit qu'avec ses tâches, et `02_ease/tests/test_epreuves.py` en écrit une, jouet, pour ses
+  tests.
 
 Convention commune : « ? » signifie inconnu, et le rapport le montre ; `null` signifie sans
 objet. Ce que JSON Schema ne sait pas exprimer (somme des poids, score recalculé, réussite,

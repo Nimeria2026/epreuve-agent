@@ -56,12 +56,12 @@ def atelier(tmp_path: Path) -> Path:
     )
     configuration = {"instructions": ["ATELIER.md"], "agent": {"title": {"model": "opencode/autre"}}}
     (racine / "opencode.json").write_text(json.dumps(configuration), encoding="utf-8")
-    (racine / ".gitignore").write_text(".env\n07_taches/prive/\n99_local/\n", encoding="utf-8")
+    (racine / ".gitignore").write_text(".env\n07_societes/prive/\n99_local/\n", encoding="utf-8")
     _git("add", ".", dans=racine)
     _git("commit", "--quiet", "-m", "premier", dans=racine)
     (racine / ".env").write_text("CLE=fictive\n", encoding="utf-8")
-    (racine / "07_taches" / "prive").mkdir(parents=True)
-    (racine / "07_taches" / "prive" / "c01_secret.yaml").write_text("secret\n", encoding="utf-8")
+    (racine / "07_societes" / "prive").mkdir(parents=True)
+    (racine / "07_societes" / "prive" / "c01_secret.yaml").write_text("secret\n", encoding="utf-8")
     return racine
 
 
@@ -74,7 +74,7 @@ def test_la_campagne_est_un_clone_prive_hors_de_l_atelier(atelier: Path) -> None
     assert _git("rev-parse", "HEAD~1", dans=campagne) == commit
     assert _git("status", "--porcelain", dans=campagne) == ""
     assert not (campagne / ".env").exists()
-    assert not (campagne / "07_taches" / "prive").exists()
+    assert not (campagne / "07_societes" / "prive").exists()
 
 
 def test_la_fiche_porte_les_regles_et_les_annexes(atelier: Path) -> None:

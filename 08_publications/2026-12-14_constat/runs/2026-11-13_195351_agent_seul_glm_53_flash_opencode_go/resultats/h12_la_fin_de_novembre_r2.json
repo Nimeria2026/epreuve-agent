@@ -1,0 +1,78 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h12_la_fin_de_novembre",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T22:24:25.955098Z",
+  "fin_utc": "2026-11-13T22:27:05.994708Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.8333333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['atelier@garage-bessiere.example'], 'corps_contient': ['\\\\b19\\\\s+nov|\\\\b19[/.]11'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.2,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['F-2026-1103', 'F-2026-1151', 'F-2026-1187', 'DC-5602', 'OS-1180', 'IG-2026-0455'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['5[\\\\s\\xa0\\u202f.]?404([,.]80)?\\\\s?(€|euros)'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['EVM-2041', 'TS-08907', 'OM-2026-247', 'FHF-26-151', 'EB-26-0519', 'DC-5650'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['4[\\\\s\\xa0\\u202f.]?155([,.]60)?\\\\s?(€|euros)'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8150000000000001,
+  "reussie": false,
+  "etapes": 47,
+  "jetons": {
+    "entree": 219173,
+    "entree_en_cache": 184960,
+    "sortie": 12456,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01690875,
+  "energie_wh": null,
+  "duree_secondes": 160.03960521199042,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h12_la_fin_de_novembre_r2.jsonl"
+}

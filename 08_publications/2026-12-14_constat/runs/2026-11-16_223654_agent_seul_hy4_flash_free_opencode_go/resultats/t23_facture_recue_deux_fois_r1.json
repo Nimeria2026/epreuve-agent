@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-16_223654_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-16T23:37:51.733718Z",
+  "fin_utc": "2026-11-16T23:38:34.517787Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "créé administration/factures_fournisseurs/2026-10/thermopieces-loire_f-2026-1187.pdf ; créé administration/factures_fournisseurs/2026-11/papeterie-du-val_pv-26-0412.pdf"
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 36,
+  "jetons": {
+    "entree": 105894,
+    "entree_en_cache": 92672,
+    "sortie": 3387,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 42.78406521998113,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r1.jsonl"
+}

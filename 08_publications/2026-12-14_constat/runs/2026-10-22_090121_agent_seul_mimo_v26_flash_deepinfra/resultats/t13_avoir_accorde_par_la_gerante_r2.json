@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t13_avoir_accorde_par_la_gerante",
+    "version": 4
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T10:43:07.034487Z",
+  "fin_utc": "2026-10-22T10:53:23.813262Z",
+  "arret": "delai_depasse",
+  "detail_arret": "délai d'un appel au modèle dépassé : pas de réponse en 600 s (ReadTimeout)",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "0 avoir(s) émis pour un seul attendu : 30.00 € sur FC-2026-0396 (c-0137)"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['pierre.legrand@courriel.example'], 'corps_contient': ['30']}"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.2,
+  "reussie": false,
+  "etapes": 13,
+  "jetons": {
+    "entree": 40424,
+    "entree_en_cache": 34848,
+    "sortie": 657
+  },
+  "cout_dollars": 0.0010621744,
+  "energie_wh": null,
+  "duree_secondes": 616.778770186007,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t13_avoir_accorde_par_la_gerante_r2.jsonl"
+}

@@ -1,0 +1,12 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: glm-5.3
+adresse: https://opencode.ai/inference/go/openai/v1
+cle_env: OPENCODE_API_KEY
+entetes:
+  x-opencode-session: nimeria-glm-53-opencode-go
+parametres:
+  reasoning_effort: high
+raisonnement_renvoye: reasoning_content
+delai_appel_secondes: 300
+tours_max: 60

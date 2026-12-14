@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T20:44:42.405584Z",
+  "fin_utc": "2026-10-29T20:45:34.799510Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 20,
+  "jetons": {
+    "entree": 181107,
+    "entree_en_cache": 178708,
+    "sortie": 2567,
+    "entree_ecrite_en_cache": 2373,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0990506,
+  "energie_wh": null,
+  "duree_secondes": 52.39392121000128,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t53_un_thermostat_et_un_desembouage_r2.jsonl"
+}

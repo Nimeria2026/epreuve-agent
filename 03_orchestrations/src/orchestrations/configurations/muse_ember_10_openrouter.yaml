@@ -1,0 +1,10 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: meta/muse-ember
+adresse: https://openrouter.ai/api/v1
+cle_env: OPENROUTER_API_KEY
+parametres:
+  reasoning_effort: high
+raisonnement_renvoye: null
+delai_appel_secondes: 300
+tours_max: 60

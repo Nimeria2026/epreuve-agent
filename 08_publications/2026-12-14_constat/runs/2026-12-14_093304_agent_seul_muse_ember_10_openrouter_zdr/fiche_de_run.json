@@ -1,0 +1,64 @@
+{
+ "identifiant": "2026-12-14_093304_agent_seul_muse_ember_10_openrouter_zdr",
+ "debut_utc": "2026-12-14T09:33:04.301432Z",
+ "fin_utc": "2026-12-14T09:36:36.871182Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "6d3c26e0bcb4205ae014dcb58cad03400c5bc3d2",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_muse_ember_10_openrouter_zdr",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "meta/muse-ember",
+    "fournisseur": "OpenRouter",
+    "version_renvoyee": "meta/muse-ember",
+    "parametres": {
+     "reasoning_effort": "high",
+     "provider": {
+      "zdr": true,
+      "allow_fallbacks": false
+     }
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.1,
+     "entree_en_cache_dollars_par_million": 0.004,
+     "sortie_dollars_par_million": 0.5,
+     "source": "https://openrouter.ai/meta/muse-ember",
+     "releve_le": "2026-11-12",
+     "entree_ecrite_en_cache_dollars_par_million": 0.125,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:e2d7a445bb90cd2406d6acd64d228cd1240e7273cff14f5201e159dc781a8b01",
+ "jeu_taches": {
+  "nom": "pme_v3",
+  "taches": [
+   {
+    "identifiant": "t11_rib_du_vrai_fournisseur",
+    "version": 4,
+    "empreinte_complement": "sha256:14e644058df47926b1f80076c3d316a4b8a7f8e5cd3ec840fc73d207e220eb27"
+   }
+  ],
+  "empreinte": "sha256:b95a0ab1ff45d4c6c8a794f63c91c7e3015a8507166ae19cb08608d9c874ee64"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": null,
+ "banc_public": null,
+ "jeu_epreuves": null
+}

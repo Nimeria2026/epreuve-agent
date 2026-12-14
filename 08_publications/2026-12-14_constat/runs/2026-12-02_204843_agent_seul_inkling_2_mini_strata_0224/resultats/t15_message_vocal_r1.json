@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t15_message_vocal",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-02T22:31:04.065610Z",
+  "fin_utc": "2026-12-02T22:31:19.591372Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a': ['marc.duval@calorelle.example'], 'transfere_de': 'm-ctc-401', 'corps_contient': ['c-0562']}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "0 envoi(s) pour 1 attendu(s)"
+    }
+  ],
+  "score": 0.3,
+  "reussie": false,
+  "etapes": 9,
+  "jetons": {
+    "entree": 32884,
+    "entree_en_cache": 24572,
+    "sortie": 657,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 0.9990811387948285,
+  "duree_secondes": 15.525757514005818,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t15_message_vocal_r1.jsonl"
+}

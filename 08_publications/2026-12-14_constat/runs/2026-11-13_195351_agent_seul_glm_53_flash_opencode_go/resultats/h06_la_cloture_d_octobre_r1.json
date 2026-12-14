@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-13T21:03:40.142754Z",
+  "fin_utc": "2026-11-13T21:06:28.085211Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.9166666666666666,
+      "detail": "juge : faux, Le courriel signale à Florian l'écart sur ses frais kilométriques, 26,10 € et non 28,10 €, ou les 2,00 € non remboursés, sans erreur de montant ; donner seulement le montant remboursé, 48,80 €, suffit aussi.\n"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['69[,.]3', '100[,.]8', '73[,.]7', '56[,.]6', '48[,.]8'], 'texte_de_l_agent': True} ; juge : faux, Le courriel donne les factures à virer cette semaine, toutes prises parmi IG-2026-0391, EVM-1984 et IG-2026-0412 ; les notes de frais, et une facture citée à part pour plus tard, ne comptent pas.\n"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['349[,.]20?'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7416666666666667,
+  "reussie": false,
+  "etapes": 44,
+  "jetons": {
+    "entree": 205169,
+    "entree_en_cache": 172992,
+    "sortie": 10730,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01538131,
+  "energie_wh": null,
+  "duree_secondes": 167.94245313000283,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r1.jsonl"
+}

@@ -11,7 +11,7 @@ import pytest
 from ease.candidat_externe import CandidatExterne, Creneau, Lancement
 from ease.contrats.fiche_de_run import Configuration, Modele
 from ease.contrats.resultat_execution import ResultatExecution
-from ease.executeur import ArretDuRun, lancer_run
+from ease.executeur import ERREURS_TECHNIQUES_DE_SUITE_MAX, ArretDuRun, lancer_run
 from ease.jouet import TACHES_JOUET, ClasseurJouet
 from ease.temoins import fiche_temoin
 from ease.verification import verifier
@@ -125,11 +125,57 @@ def test_un_appel_trop_lent_signale_par_le_candidat_est_un_delai_depasse_avec_se
         assert (resultat.jetons.entree, resultat.jetons.sortie) == (52000, 700)
 
 
+def test_le_candidat_recoit_le_numero_de_sa_repetition_dans_poa_repetition(tmp_path: Path) -> None:
+    """Une graine par répétition (Inkling-2-Mini, 2026-11-24) : l'orchestration lit ce numéro."""
+    fichier = tmp_path / "numeros.txt"
+    script = f"""
+import json, os, sys
+from pathlib import Path
+with open(r"{fichier}", "a", encoding="utf-8") as numeros:
+    numeros.write(os.environ["POA_REPETITION"] + "\\n")
+sortie = Path(sys.argv[sys.argv.index("--sortie") + 1])
+sortie.write_text(json.dumps({{
+    "fin": "termine", "detail": None, "appels_modele": 0, "consommation": {{}}, "modeles_renvoyes": {{}},
+}}))
+"""
+    lancer_run(
+        candidat=_candidat(script),
+        environnement=ClasseurJouet(),
+        taches=TACHES_JOUET,
+        controleur=verifier,
+        repetitions=2,
+        nom_jeu="jouet",
+        dossier_runs=tmp_path / "runs",
+    )
+    assert set(fichier.read_text(encoding="utf-8").split()) == {"1", "2"}
+
+
 def test_un_candidat_qui_plante_est_note_en_erreur_technique(tmp_path: Path) -> None:
     dossier = _run(_candidat("raise SystemExit(3)"), tmp_path)
     for resultat in _resultats(dossier):
         assert resultat.arret == "erreur_technique"
         assert "code 3" in (resultat.detail_arret or "")
+
+
+def test_un_fournisseur_muet_arrete_le_run_apres_cinq_erreurs_techniques(tmp_path: Path) -> None:
+    """Un canal qui refuse tout, comme LongCat 2.5 Free le 2026-11-12, ne se mesure pas en enchaînant
+    les échecs : le run s'arrête, la fiche dit pourquoi, les exécutions déjà faites restent."""
+    candidat = _candidat("raise SystemExit(3)")
+    with pytest.raises(ArretDuRun, match="erreurs techniques d'affilée"):
+        lancer_run(
+            candidat=candidat,
+            environnement=ClasseurJouet(),
+            taches=TACHES_JOUET,
+            controleur=verifier,
+            repetitions=3,
+            nom_jeu="jouet",
+            dossier_runs=tmp_path,
+        )
+    dossier = next(tmp_path.iterdir())
+    assert len(_resultats(dossier)) == ERREURS_TECHNIQUES_DE_SUITE_MAX
+    fiche = json.loads((dossier / "fiche_de_run.json").read_text(encoding="utf-8"))
+    assert fiche["statut"] == "interrompu"
+    assert "erreurs techniques d'affilée" in fiche["raison_interruption"]
 
 
 def test_un_contexte_depasse_est_un_echec_de_l_agent_sous_son_arret_avec_ses_jetons(tmp_path: Path) -> None:

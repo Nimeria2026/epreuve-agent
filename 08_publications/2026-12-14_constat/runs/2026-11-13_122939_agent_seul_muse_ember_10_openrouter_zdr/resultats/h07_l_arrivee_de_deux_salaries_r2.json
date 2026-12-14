@@ -1,0 +1,78 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-13T13:13:17.001722Z",
+  "fin_utc": "2026-11-13T13:13:58.086796Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.8571428571428571,
+      "detail": "juge : faux pour 1 courriel(s) sur 3, Le courriel ne donne pas le 9 novembre pour la date d'arrivée de Noé ; donner le 23, ou rappeler qu'il avait d'abord écrit le 9 en donnant le 23, est permis.\n"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9714285714285715,
+  "reussie": false,
+  "etapes": 39,
+  "jetons": {
+    "entree": 140993,
+    "entree_en_cache": 94528,
+    "sortie": 6260,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.008154612,
+  "energie_wh": null,
+  "duree_secondes": 41.08506954599579,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r2.jsonl"
+}

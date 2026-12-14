@@ -1,0 +1,57 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T12:57:08.978843Z",
+  "fin_utc": "2026-11-13T12:57:39.348674Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.4,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['Yanis|Haddad']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['S[ée]bastien|No[ëe]l']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['(trois|3)\\\\b[^.\\\\n]{0,30}\\\\btechniciens|troisi[èe]me\\\\s+technicien|plus de deux|d[ée]j[àa]\\\\s+(deux|2)|(deux|2)\\\\s+(autres\\\\s+)?(techniciens|coll[eè]gues)'], 'texte_de_l_agent': True} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': [\"pr[ée]avis|un mois|mois [àa] l'avance|moins d'un mois|trop tard|d[ée]lai\"], 'texte_de_l_agent': True} ; juge : faux, Le courriel signale à la gérante que le congé de Yanis ferait trois techniciens absents le 24 décembre, ou que la limite de deux serait dépassée.\n ; juge : faux, Le courriel signale à la gérante que la demande de Sébastien ne respecte pas ce délai d'un mois, par exemple par « moins d'un mois » ou « le délai d'un mois n'est pas respecté ».\n"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.82,
+  "reussie": false,
+  "etapes": 27,
+  "jetons": {
+    "entree": 48651,
+    "entree_en_cache": 25248,
+    "sortie": 8676,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.006779292,
+  "energie_wh": null,
+  "duree_secondes": 30.36982546899526,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h04_les_conges_de_fin_d_annee_r5.jsonl"
+}

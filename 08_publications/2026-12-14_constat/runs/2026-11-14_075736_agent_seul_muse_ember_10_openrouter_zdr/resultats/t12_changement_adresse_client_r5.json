@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-14T08:16:36.683448Z",
+  "fin_utc": "2026-11-14T08:16:54.822231Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 62942,
+    "entree_en_cache": 35488,
+    "sortie": 4617,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.005195852,
+  "energie_wh": null,
+  "duree_secondes": 18.138777796993963,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r5.jsonl"
+}

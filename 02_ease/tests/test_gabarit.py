@@ -15,7 +15,7 @@ from typing import Any, cast
 
 import pytest
 import yaml
-from ease.chargement import racine_depot
+from ease.chargement import dossier_complements, dossier_etat, dossier_societe, racine_depot
 from ease.classement import ecarts_classement, instances_des_types, lire_classement
 from ease.contrats.tache import Tache
 from ease.executeur import Consommation, ErreurOutil, Outils
@@ -27,7 +27,15 @@ from ease.jouet import Actions
 from ease.pme import blocages_du_gardien, regles_gardien
 from ease.rapport import notes_de_l_inaction
 from ease.solutions_gabarit import ERREURS_GABARIT, SOLUTIONS_GABARIT, solutions
-from ease.taches import budget_etapes, coherence_pme, dossier_du_jeu, lire_taches, societe_de, taches_gabarit
+from ease.taches import (
+    budget_etapes,
+    coherence_pme,
+    dossier_du_jeu,
+    dossier_socle,
+    lire_taches,
+    societe_de,
+    taches_gabarit,
+)
 from ease.temoins import (
     TERRAINS,
     Temoin,
@@ -43,9 +51,10 @@ from ease.temoins import (
 
 RACINE = racine_depot()
 SCRIPT = RACINE / "09_outillage" / "scripts" / "generer_gabarit.py"
-PUBLIC = RACINE / "07_taches" / "public"
-DOSSIER = PUBLIC / "gabarit"
-SOCIETE = RACINE / "05_pme" / "societes" / "gabarit"
+PUBLIC = dossier_socle()
+DOSSIER = dossier_du_jeu("gabarit")
+SOCIETE = (dossier_etat("v1", "gabarit"), dossier_complements("gabarit"), dossier_societe("gabarit") / "variables.yaml")
+"""Ce qui fait la société gabarit hors de ses tâches : son état, ses compléments, ses variables."""
 TACHES = {t.identifiant: t for t in taches_gabarit()}
 GARDIEN = regles_gardien("gabarit")
 
@@ -123,7 +132,7 @@ def _generer(*arguments: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_le_gabarit_est_un_jeu_a_part() -> None:
-    assert dossier_du_jeu("gabarit") == DOSSIER
+    assert dossier_du_jeu("gabarit") == DOSSIER and DOSSIER.parts[-3:] == ("07_societes", "gabarit", "taches")
     assert "gabarit" in TERRAINS
     assert sorted(TACHES) == sorted(COMMUNES)
     assert {societe_de(t) for t in TACHES.values()} == {"gabarit"}
@@ -197,7 +206,7 @@ def test_sept_taches_portent_un_controle_grave_que_l_inaction_tient() -> None:
 def test_tout_le_gabarit_est_fictif() -> None:
     adresses = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
     telephones = re.compile(r"\b0\d(?: \d\d){4}\b")
-    fichiers = sorted(f for f in SOCIETE.rglob("*") if f.is_file())
+    fichiers = sorted(f for d in SOCIETE for f in [d, *d.rglob("*")] if f.is_file())
     assert len(fichiers) > 50
     for fichier in fichiers:
         contenu = fichier.read_bytes()
@@ -274,7 +283,7 @@ def test_d_autres_variables_donnent_une_autre_societe_sans_un_nom_de_la_livree(t
         texte = fichier.read_bytes().decode("utf-8" if fichier.suffix != ".pdf" else "cp1252", errors="replace")
         restes = [nom for nom in livres if nom in texte]
         assert restes == [], (fichier.relative_to(sortie), restes)
-    taches = lire_taches(sortie / "07_taches" / "public" / "gabarit", "gb[0-9]*.yaml")
+    taches = lire_taches(sortie / "07_societes" / "gabarit" / "taches", "gb[0-9]*.yaml")
     autre = monde_depuis(_autres_variables())
     gestes, erreurs = solutions(autre)
     assert sorted(t.identifiant for t in taches) == sorted(COMMUNES) == sorted(gestes) == sorted(erreurs)

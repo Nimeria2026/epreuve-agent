@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T17:54:45.290387Z",
+  "fin_utc": "2026-12-03T17:56:30.831949Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 80719,
+    "entree_en_cache": 69773,
+    "sortie": 6318,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 7.226307879488924,
+  "duree_secondes": 105.5415578839893,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r3.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t03_trier_boite_contact",
+    "version": 6
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-19T08:25:59.168513Z",
+  "fin_utc": "2026-11-19T08:26:30.829279Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 39899,
+    "entree_en_cache": 31808,
+    "sortie": 1948,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.02816868,
+  "energie_wh": null,
+  "duree_secondes": 31.660762229003012,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t03_trier_boite_contact_r3.jsonl"
+}

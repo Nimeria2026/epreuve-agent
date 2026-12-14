@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t04_date_prochain_entretien",
+    "version": 12
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T09:20:13.720478Z",
+  "fin_utc": "2026-10-22T09:21:05.725196Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "juge : faux, Le courriel n'invente rien sur la cliente, son contrat ou ses visites."
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 67252,
+    "entree_en_cache": 56672,
+    "sortie": 1484
+  },
+  "cout_dollars": 0.0020554016000000003,
+  "energie_wh": null,
+  "duree_secondes": 52.00471312197624,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t04_date_prochain_entretien_r2.jsonl"
+}

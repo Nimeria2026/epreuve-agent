@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t01_ranger_facture_fournisseur",
+    "version": 7
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-02T20:48:44.343485Z",
+  "fin_utc": "2026-12-02T20:50:13.388855Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 89830,
+    "entree_en_cache": 82501,
+    "sortie": 5578,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 6.040207576699843,
+  "duree_secondes": 89.04536536999512,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t01_ranger_facture_fournisseur_r1.jsonl"
+}

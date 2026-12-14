@@ -10,7 +10,7 @@ entrée). Une fiche par tâche réunit deux sortes d'attributs :
 
 - calculés depuis la tâche, jamais écrits : le métier (famille), les services, plusieurs services
   (trois ou plus), le contrôle grave (gravite.yaml) et les étapes du témoin parfait ;
-- écrits dans 07_taches/public/classement.yaml (contrat classement) : les étiquettes de
+- écrits dans 07_societes/calorelle/taches_v1/socle/classement.yaml (contrat classement) : les étiquettes de
   difficulté, le type commun d'une tâche du socle commun, la fiche ROME de France Travail et les
   sections du manuel dont la tâche se sert, à la main ; les durées humaines mesurées, que seul
   ce module verse depuis les runs du poste humain (candidats humain_pN), essais réussis
@@ -24,7 +24,7 @@ dite estimée. Le fichier est réécrit d'un bloc à chaque versement ou calcul 
 sont pas gardés, sauf l'en-tête, que ce module écrit.
 
 Le socle commun (JOURNAL, cent-cinquante-quatrième entrée ; 00_docs/sources/
-2026-10-15_cadrage_socle_commun.md) : 07_taches/public/types_communs.yaml (contrat types_communs)
+2026-10-15_cadrage_socle_commun.md) : 07_societes/commun/types_communs.yaml (contrat types_communs)
 décrit les types de tâches que toute entreprise rencontre ; une tâche du socle d'une société dit
 son type dans son classement (type_commun), et chaque type a au moins une tâche dans le socle de
 chaque société (SOCLES).
@@ -53,21 +53,25 @@ from ease.chargement import SOCIETE, ContratInvalide, ecarts_schema, lire_donnee
 from ease.contrats.classement import Classement, DureeEstimee, DureeHumaine, FicheRome
 from ease.contrats.tache import Tache
 from ease.contrats.types_communs import TypesCommuns
-from ease.fiches import lire_fiche_de_run, lire_resultat
+from ease.epreuves import DOSSIER_EPREUVES, EpreuveChargee, empreinte_epreuve, taches_des_epreuves
+from ease.fiches import lire_fiche_de_run, lire_resultat, lire_resultat_epreuve
 from ease.gravite import Gravite, exposee, lire_gravite
-from ease.grille import MANUEL, Appel, estimer
+from ease.grille import MANUEL, Appel, Parts, estimer
 from ease.grille import VERSION as VERSION_GRILLE
+from ease.jeux_v2 import dossier_des_complements, temoins_du_dossier
 from ease.jouet import Actions
 from ease.pme import dossier_complement, dossier_version, empreinte_complement
-from ease.solutions_dure import SOLUTIONS_DURE
-from ease.solutions_pme import SOLUTIONS_PME
-from ease.taches import dossier_du_jeu, societe_de, taches_du_jeu
+from ease.poste import est_nom_d_essai_v2
+from ease.solutions_calorelle import SOLUTIONS_CALORELLE
+from ease.solutions_calorelle_dure import SOLUTIONS_CALORELLE_DURE
+from ease.taches import JEUX_V2, dossier_commun, dossier_du_jeu, societe_de, taches_du_jeu
 
-PUBLIC = racine_depot() / "07_taches" / "public"
+PUBLIC = dossier_du_jeu("public")
 FICHIER = PUBLIC / "classement.yaml"
 RUNS = racine_depot() / "99_local" / "runs"
 PREFIXE_HUMAIN = "humain_"
 TEMOIN = "temoin_parfait"
+TEMOIN_EPREUVES = "temoin_parfait_epreuves"
 SERVICES_POUR_PLUSIEURS = 3
 
 EN_TETE = """\
@@ -133,17 +137,16 @@ def ecarts_classement(classement: Classement, taches: Sequence[Tache]) -> list[s
     return sorted(erreurs)
 
 
-TYPES_COMMUNS = PUBLIC / "types_communs.yaml"
+TYPES_COMMUNS = dossier_commun() / "types_communs.yaml"
 
 SOCLES: dict[str, Path] = {
     SOCIETE: PUBLIC,
-    "domivelle": PUBLIC / "domivelle",
-    "negovelle": PUBLIC / "negovelle",
-    "gabarit": PUBLIC / "gabarit",
+    "gabarit": dossier_du_jeu("gabarit"),
 }
 """Le dossier du socle de chaque société, avec son classement.yaml et son gravite.yaml : les
 instances des types communs s'y lisent. Une société neuve y ajoute le sien (JOURNAL,
-cent-cinquante-quatrième entrée)."""
+cent-cinquante-quatrième entrée) ; Domivelle et Négovelle n'ont pas de socle en v1, elles entrent
+avec la v2."""
 
 
 def lire_types_communs(chemin: Path = TYPES_COMMUNS) -> TypesCommuns:
@@ -157,7 +160,7 @@ def lire_types_communs(chemin: Path = TYPES_COMMUNS) -> TypesCommuns:
 
 def socles() -> dict[str, tuple[Classement, Gravite]]:
     """Le classement et les contrôles graves publics du socle de chaque société."""
-    # Les catégories de gravité ne se définissent que dans le gravite.yaml de public/ ; le dossier
+    # Les catégories de gravité ne se définissent que dans le gravite.yaml du socle de Calorelle ; le dossier
     # d'une autre société n'apporte que ses contrôles graves.
     return {
         societe: (
@@ -260,7 +263,7 @@ def fiches_completes(
         solution = (
             solutions.get(tache.identifiant)
             if solutions is not None
-            else SOLUTIONS_PME.get(tache.identifiant) or SOLUTIONS_DURE.get(tache.identifiant)
+            else SOLUTIONS_CALORELLE.get(tache.identifiant) or SOLUTIONS_CALORELLE_DURE.get(tache.identifiant)
         )
         fiches.append(
             FicheComplete(
@@ -283,15 +286,19 @@ def fiches_completes(
 
 
 def durees_des_runs(dossier_runs: Path, taches: Sequence[Tache]) -> list[tuple[str, DureeHumaine]]:
-    """Les essais réussis du poste humain sur les tâches données, avec leur durée chronométrée."""
+    """Les essais réussis du poste humain sur les tâches données, avec leur durée chronométrée. Un
+    essai de la v2 (MARQUE_ESSAI_V2 dans le nom du jeu) n'y est jamais."""
     connues = {t.identifiant for t in taches}
     mesures: list[tuple[str, DureeHumaine]] = []
     for dossier in sorted(dossier_runs.glob(f"*_{PREFIXE_HUMAIN}p*")):
         fiche = dossier / "fiche_de_run.json"
         if not fiche.is_file():
             continue
-        candidat = str(json.loads(fiche.read_text(encoding="utf-8"))["candidat"]["identifiant"])
-        if not candidat.startswith(PREFIXE_HUMAIN):
+        contenu = json.loads(fiche.read_text(encoding="utf-8"))
+        candidat = str(contenu["candidat"]["identifiant"])
+        if not candidat.startswith(PREFIXE_HUMAIN) or est_nom_d_essai_v2(
+            str(contenu.get("jeu_taches", {}).get("nom", ""))
+        ):
             continue
         personne = candidat.removeprefix(PREFIXE_HUMAIN)
         for chemin in sorted((dossier / "resultats").glob("*.json")):
@@ -330,23 +337,29 @@ def verser(classement: Classement, mesures: Iterable[tuple[str, DureeHumaine]]) 
     return nouveau, ajoutees
 
 
-def texte_du_manuel(tache: Tache) -> str:
+def texte_du_manuel(tache: Tache, complements: Path | None = None) -> str:
     """Le manuel que voit la tâche : celui de son complément s'il en porte un, sinon celui de son
-    état initial."""
+    état initial. complements : le dossier des compléments d'un jeu de la v2, cherché d'abord."""
     societe = societe_de(tache)
     chemins = [dossier_version(tache.etat_initial, societe) / "dossiers" / MANUEL]
     if tache.complement is not None:
-        chemins.insert(0, dossier_complement(tache.complement, societe) / "dossiers" / MANUEL)
+        chemins.insert(0, dossier_complement(tache.complement, societe, complements) / "dossiers" / MANUEL)
     return next(c for c in chemins if c.is_file()).read_text(encoding="utf-8")
 
 
-def chemins_du_temoin(dossier_runs: Path, taches: Sequence[Tache]) -> dict[str, tuple[str, Path]]:
+def chemins_du_temoin(
+    dossier_runs: Path, taches: Sequence[Tache], complements: Path | None = None
+) -> dict[str, tuple[str, Path]]:
     """Pour chaque tâche, le run du témoin parfait le plus récent qui l'a jouée dans sa version
-    courante, avec son complément courant, et le journal de sa première répétition."""
+    courante, avec son complément courant, et le journal de sa première répétition. complements :
+    le dossier des compléments d'un jeu de la v2, cherché d'abord. Un essai de la v2
+    (MARQUE_ESSAI_V2 dans le nom du jeu) n'y est jamais."""
     runs = sorted(dossier_runs.glob(f"*_{TEMOIN}/fiche_de_run.json"), reverse=True)
     trouves: dict[str, tuple[str, Path]] = {}
     for tache in taches:
-        complement = None if tache.complement is None else empreinte_complement(tache.complement, societe_de(tache))
+        complement = (
+            None if tache.complement is None else empreinte_complement(tache.complement, societe_de(tache), complements)
+        )
         cle = (tache.identifiant, tache.version, complement)
         for chemin_fiche in runs:
             fiche = lire_fiche_de_run(chemin_fiche)
@@ -355,6 +368,7 @@ def chemins_du_temoin(dossier_runs: Path, taches: Sequence[Tache]) -> dict[str, 
             if (
                 fiche.candidat.identifiant == TEMOIN
                 and fiche.statut == "termine"
+                and not est_nom_d_essai_v2(fiche.jeu_taches.nom)
                 and cle in jouees
                 and journal.is_file()
             ):
@@ -368,11 +382,13 @@ def appels_du_journal(journal: Path) -> list[Appel]:
     return [Appel(str(d["outil"]), d.get("arguments") or {}, str(d.get("resultat") or "")) for d in lignes]
 
 
-def estimer_durees(classement: Classement, taches: Sequence[Tache], dossier_runs: Path) -> tuple[Classement, list[str]]:
+def estimer_durees(
+    classement: Classement, taches: Sequence[Tache], dossier_runs: Path, complements: Path | None = None
+) -> tuple[Classement, list[str]]:
     """Le classement avec la durée estimée de chaque tâche qu'un run du témoin parfait couvre, et
-    les tâches qu'aucun ne couvre."""
+    les tâches qu'aucun ne couvre. complements : le dossier des compléments d'un jeu de la v2."""
     nouveau = classement.model_copy(deep=True)
-    chemins = chemins_du_temoin(dossier_runs, taches)
+    chemins = chemins_du_temoin(dossier_runs, taches, complements)
     manquantes: list[str] = []
     for tache in taches:
         fiche = nouveau.taches.get(tache.identifiant)
@@ -382,7 +398,7 @@ def estimer_durees(classement: Classement, taches: Sequence[Tache], dossier_runs
             manquantes.append(tache.identifiant)
             continue
         run, journal = chemins[tache.identifiant]
-        parts = estimer(appels_du_journal(journal), texte_du_manuel(tache), fiche.sections_manuel)
+        parts = estimer(appels_du_journal(journal), texte_du_manuel(tache, complements), fiche.sections_manuel)
         fiche.duree_estimee = DureeEstimee(
             secondes=round(parts.total, 1),
             grille=VERSION_GRILLE,
@@ -394,6 +410,51 @@ def estimer_durees(classement: Classement, taches: Sequence[Tache], dossier_runs
             agir=round(parts.agir, 1),
         )
     return nouveau, manquantes
+
+
+def run_du_temoin_epreuve(dossier_runs: Path, epreuve: EpreuveChargee) -> Path | None:
+    """Le run d'épreuves du témoin parfait le plus récent, allé au bout, qui a joué l'épreuve telle
+    qu'elle est : sa version, l'empreinte de son fichier, et la version de chacune de ses tâches."""
+    versions = {t.identifiant: t.version for t in taches_des_epreuves([epreuve])}
+    for chemin_fiche in sorted(dossier_runs.glob(f"*_{TEMOIN_EPREUVES}/fiche_de_run.json"), reverse=True):
+        fiche = lire_fiche_de_run(chemin_fiche)
+        if fiche.candidat.identifiant != TEMOIN_EPREUVES or fiche.statut != "termine" or fiche.jeu_epreuves is None:
+            continue
+        jouee = next((e for e in fiche.jeu_epreuves.epreuves if e.identifiant == epreuve.identifiant), None)
+        jouees = {t.identifiant: t.version for t in fiche.jeu_taches.taches}
+        if (
+            jouee is not None
+            and (jouee.version, jouee.empreinte) == (epreuve.modele.version, empreinte_epreuve(epreuve))
+            and all(jouees.get(i) == v for i, v in versions.items())
+        ):
+            return chemin_fiche.parent
+    return None
+
+
+def durees_des_sequences(
+    dossier_run: Path, epreuve: EpreuveChargee, sections: Mapping[str, Sequence[int]]
+) -> dict[str, Parts]:
+    """La durée de grille de chaque séquence d'une épreuve, sur le chemin du témoin parfait : le
+    journal de sa première répétition, qui doit avoir réussi l'épreuve, et pour chaque séquence les
+    sections utiles du manuel (sections, par tâche), lu dans l'état de la première. Une arrivée qui
+    changerait le manuel n'est pas lue par la grille."""
+    resultat = lire_resultat_epreuve(dossier_run / DOSSIER_EPREUVES / f"{epreuve.identifiant}_r1.json")
+    if not resultat.reussie:
+        raise ValueError(f"{epreuve.identifiant} : le témoin parfait n'a pas réussi l'épreuve, son chemin ne vaut rien")
+    manuel = texte_du_manuel(epreuve.sequences[0].tache)
+    return {
+        s.tache.identifiant: estimer(
+            appels_du_journal(dossier_run / "journaux" / f"{s.tache.identifiant}_r1.jsonl"),
+            manuel,
+            sections.get(s.tache.identifiant, ()),
+        )
+        for s in epreuve.sequences
+    }
+
+
+def heures_de_grille(durees: Mapping[str, Parts]) -> dict[str, float]:
+    """Les heures de grille par séquence, pour la note d'une épreuve (ease.epreuves.noter_epreuve)."""
+    return {tache: parts.total / 3600 for tache, parts in durees.items()}
 
 
 def _minutes(secondes: float | None) -> str:
@@ -448,19 +509,22 @@ def main(arguments: list[str] | None = None) -> int:
             "negovelle_dure",
             "negovelle_dure_v2",
             "gabarit",
+            *JEUX_V2,
         ),
         default="public",
         help="le socle de Calorelle, sa tranche dure, ceux de Domivelle, le socle de Négovelle ou la société gabarit, "
         "chacun avec son classement ; les tranches longues de la v2 (dure_v2, domivelle_dure_v2, negovelle_dure_v2) "
-        "à part",
+        "à part ; v2_calorelle, v2_calorelle_longues, v2_domivelle, v2_domivelle_longues, v2_negovelle et "
+        "v2_negovelle_longues, les jeux de la v2 (ADR 0015)",
     )
     analyse.add_argument(
         "--cachees",
         action="store_true",
-        help="la part cachée du jeu (07_taches/prive/), pour une séance qui peut lire ses tâches",
+        help="la part cachée du jeu (07_societes/prive/), pour une séance qui peut lire ses tâches",
     )
     options = analyse.parse_args(arguments)
     solutions: dict[str, Actions] | None = None
+    complements: Path | None = None
     en_tete = EN_TETE
     if options.cachees:
         cache = dossier_cachees_du_jeu(options.jeu)
@@ -471,6 +535,9 @@ def main(arguments: list[str] | None = None) -> int:
         solutions = temoins_caches(cache)[0]
     else:
         dossier, taches = dossier_du_jeu(options.jeu), taches_du_jeu(options.jeu)
+        if options.jeu in JEUX_V2:
+            solutions = temoins_du_dossier(dossier)[0]
+            complements = dossier_des_complements(dossier)
     fichier = dossier / "classement.yaml"
     if not fichier.is_file():
         print(
@@ -485,7 +552,7 @@ def main(arguments: list[str] | None = None) -> int:
             ecrire_classement(classement, fichier, en_tete)
         print(f"Durées versées : {ajoutees} nouvelle(s), depuis {RUNS.relative_to(racine_depot())}.")
     if options.estimer:
-        classement, manquantes = estimer_durees(classement, taches, RUNS)
+        classement, manquantes = estimer_durees(classement, taches, RUNS, complements)
         ecrire_classement(classement, fichier, en_tete)
         print(f"Durées estimées par la grille {VERSION_GRILLE} : {len(taches) - len(manquantes)} tâche(s).")
         if manquantes:

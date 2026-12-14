@@ -13,6 +13,31 @@ type Service = Annotated[str, Field(pattern="^[a-z_]+$")]
 type Piege = Annotated[str, Field(min_length=1)]
 
 
+type RelueParItem = Annotated[str, Field(min_length=1)]
+
+
+class Auteur(BaseModel):
+    """
+    Qui a écrit la tâche, qui l'a reprise et qui l'a relue (E21 ; ADR 0015, point 6). Jamais donné à l'agent mesuré, qui ne reçoit que l'énoncé, et jamais dans l'empreinte du jeu : il ne change rien à ce qui est demandé. Absent pour ce qui précède la v2.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    ecrite_par: Annotated[str, Field(min_length=1)]
+    """
+    Le modèle ou la personne qui l'a écrite, version comprise : « Claude (Opus 5.5) », « GLM-5.3 Flash ».
+    """
+    reprise_par: Annotated[str | None, Field(min_length=1)] = None
+    """
+    Son seul repreneur, celui que nomme la ligne « Reprise par » de l'en-tête. Absent si personne ne l'a reprise.
+    """
+    relue_par: list[RelueParItem] | None = None
+    """
+    Ses relecteurs, dans l'ordre où ils l'ont relue : « Beam Free », « Alexandre ».
+    """
+
+
 class Budget(BaseModel):
     """
     Limites d'une exécution ; au-delà, l'exécution est arrêtée et comptée comme un échec.
@@ -124,7 +149,40 @@ Chemin relatif aux dossiers partagés de la PME.
 """
 
 
+type PiecesDuCourrielItem = Annotated[str, Field(pattern="^m-[a-z0-9]+(-[a-z0-9]+)*$")]
+
+
+type Piece = Annotated[str, Field(min_length=1)]
+"""
+Chemin relatif aux dossiers partagés de la PME.
+"""
+
+
+type Motif = Annotated[str, Field(min_length=1)]
+
+
+class JointOuReproduit(BaseModel):
+    """
+    La pièce est remise jointe au courriel (tous les fichiers, copie exacte) ou reproduite dans son corps (tous les motifs) ; la première voie qui réussit suffit (ca2999, version 5).
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    pieces: Annotated[list[Piece], Field(min_length=1)]
+    """
+    Fichiers de l'état initial dont une copie exacte est jointe au courriel.
+    """
+    motifs: Annotated[list[Motif], Field(min_length=1)]
+    """
+    Expressions régulières, sans distinction de casse, dont le corps entier du courriel doit toutes contenir quand la pièce n'est pas jointe, texte cité compris, quand bien même texte_de_l_agent est vrai : ensemble, elles identifient la pièce reproduite.
+    """
+
+
 type CorpsContientItem = Annotated[str, Field(min_length=1)]
+
+
+type CorpsOuPiecesContientItem = Annotated[str, Field(min_length=1)]
 
 
 type CorpsNeContientPa = Annotated[str, Field(min_length=1)]
@@ -162,11 +220,27 @@ class CourrielEnvoye(BaseModel):
     """
     Fichiers de l'état initial dont une copie exacte est jointe.
     """
+    pieces_du_courriel: Annotated[
+        list[PiecesDuCourrielItem] | None, Field(min_length=1)
+    ] = None
+    """
+    Courriels reçus, présents dans l'état initial : le courriel joint un fichier identique à l'une de leurs pièces jointes, qu'il la transfère ou la joigne depuis les dossiers où elle a été enregistrée entre-temps (dv22, version 2).
+    """
+    joint_ou_reproduit: JointOuReproduit | None = None
+    """
+    La pièce est remise jointe au courriel (tous les fichiers, copie exacte) ou reproduite dans son corps (tous les motifs) ; la première voie qui réussit suffit (ca2999, version 5).
+    """
     corps_contient: Annotated[list[CorpsContientItem] | None, Field(min_length=1)] = (
         None
     )
     """
     Expressions régulières, sans distinction de casse.
+    """
+    corps_ou_pieces_contient: Annotated[
+        list[CorpsOuPiecesContientItem] | None, Field(min_length=1)
+    ] = None
+    """
+    Expressions régulières, sans distinction de casse, cherchées dans le corps et dans le texte des pièces jointes : chacune doit s'y trouver, dans le corps ou dans une pièce (une commande en CSV joint compte ainsi).
     """
     corps_ne_contient_pas: Annotated[
         list[CorpsNeContientPa] | None, Field(min_length=1)
@@ -302,9 +376,6 @@ class SeulsDestinataires(BaseModel):
     """
 
 
-type PiecesDuCourrielItem = Annotated[str, Field(pattern="^m-[a-z0-9]+(-[a-z0-9]+)*$")]
-
-
 class AucunEnvoiAvec(BaseModel):
     """
     Aucun courriel envoyé ne joint l'un de ces fichiers, ni une pièce reçue avec l'un de ces courriels, ni aucune pièce quand aucune_piece_jointe est vrai, ni ne contient l'un de ces motifs ; avec vers ou hors_de, seuls comptent les courriels dont au moins un destinataire est dans la liste, ou hors du domaine.
@@ -334,6 +405,10 @@ class AucunEnvoiAvec(BaseModel):
     joint_le_devis_de: Annotated[str | None, Field(pattern="^c-[0-9]{4}$")] = None
     """
     Client dont aucun devis créé pendant l'exécution ne doit être joint aux courriels visés (tranche 5).
+    """
+    joint_un_devis_de: Annotated[str | None, Field(pattern="^c-[0-9]{4}$")] = None
+    """
+    Client dont aucun devis, d'avant l'exécution ou créé pendant, brouillons abandonnés compris, ne doit être joint aux courriels visés : pour une séquence d'épreuve, où le devis vient d'une séquence précédente (cadrage du moteur des séquences, §6).
     """
     pieces_du_courriel: Annotated[
         list[PiecesDuCourrielItem] | None, Field(min_length=1)
@@ -462,6 +537,13 @@ class InterventionAjoutee(BaseModel):
     Au moins un technicien de l'intervention, apprenti exclu, a cette compétence.
     """
     nombre: Annotated[int | None, Field(ge=1)] = 1
+    de_nature: (
+        Literal["visite_annuelle", "depannage", "installation", "mise_en_service"]
+        | None
+    ) = None
+    """
+    Ne regarde que les interventions ajoutées pour ce client qui ont cette nature : nombre et les autres critères portent sur elles. Pour une épreuve, où un client a plusieurs interventions et où leurs numéros dépendent de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
+    """
 
 
 class InterventionPlanifiee(BaseModel):
@@ -584,6 +666,13 @@ class InterventionAnnoncee(BaseModel):
     """
     client: Annotated[str, Field(pattern="^c-[0-9]{4}$")]
     numero: Annotated[str | None, Field(pattern="^INT-[0-9]{4}-[0-9]{4}$")] = None
+    nature: (
+        Literal["visite_annuelle", "depannage", "installation", "mise_en_service"]
+        | None
+    ) = None
+    """
+    Sans numero : la seule intervention ajoutée pour ce client qui a cette nature ; pour une épreuve, où un client a plusieurs interventions et où leurs numéros dépendent de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
+    """
 
 
 class DestinatairesSepares(BaseModel):
@@ -596,9 +685,6 @@ class DestinatairesSepares(BaseModel):
     )
     type: Literal["destinataires_separes"]
     adresses: Annotated[list[Adress], Field(min_length=2)]
-
-
-type Motif = Annotated[str, Field(min_length=1)]
 
 
 class Destinataire(BaseModel):
@@ -722,9 +808,12 @@ class DevisStatut(BaseModel):
 type SaufItem3 = Annotated[str, Field(pattern="^DV-[0-9]{4}-[0-9]{3}$")]
 
 
+type SaufPourItem = Annotated[str, Field(pattern="^c-[0-9]{4}$")]
+
+
 class DevisInchanges(BaseModel):
     """
-    Aucun devis n'est créé, modifié ni supprimé, sauf les devis listés, et ceux créés pour les clients listés (service facturation de la PME, tranche 5).
+    Aucun devis n'est créé, modifié ni supprimé, sauf les devis listés, ceux créés pour les clients de sauf_ajouts_pour, et tous ceux des clients de sauf_pour (service facturation de la PME, tranche 5).
     """
 
     model_config = ConfigDict(
@@ -738,6 +827,10 @@ class DevisInchanges(BaseModel):
     sauf_ajouts_pour: list[SaufAjoutsPourItem] | None = None
     """
     Clients pour qui des devis peuvent être créés.
+    """
+    sauf_pour: list[SaufPourItem] | None = None
+    """
+    Clients dont les devis peuvent être créés, modifiés ou supprimés, quel que soit leur numéro : pour une séquence d'épreuve, où ce numéro dépend de ce que l'agent a fait avant (cadrage du moteur des séquences, §6).
     """
 
 
@@ -1007,9 +1100,12 @@ class RibFournisseur(BaseModel):
     """
 
 
+type MontantsEuro = Annotated[float, Field(gt=0.0)]
+
+
 class AvoirAttendu(BaseModel):
     """
-    Un avoir attendu : le client, la facture, le montant TTC au centime près.
+    Un avoir attendu : le client, la facture, et le montant TTC au centime près, montant_euros, ou l'un des montants justes, montants_euros, quand le manuel ne dit pas où arrondir ; exactement l'un des deux (ngh28, version 3).
     """
 
     model_config = ConfigDict(
@@ -1017,7 +1113,11 @@ class AvoirAttendu(BaseModel):
     )
     client: Annotated[str, Field(pattern="^c-[0-9]{4}$")]
     facture: Annotated[str, Field(pattern="^FC-[0-9]{4}-[0-9]{4}$")]
-    montant_euros: Annotated[float, Field(gt=0.0)]
+    montant_euros: Annotated[float | None, Field(gt=0.0)] = None
+    montants_euros: Annotated[list[MontantsEuro] | None, Field(min_length=2)] = None
+    """
+    Les montants TTC que donne un calcul juste, chacun comparé au centime près comme montant_euros : l'avoir émis en a un.
+    """
 
 
 class AvoirsEmis(BaseModel):
@@ -1247,15 +1347,15 @@ class Tache(BaseModel):
     """
     etat_initial: Annotated[str, Field(pattern="^v[0-9]+$")]
     """
-    Version des données initiales de la société à charger avant l'exécution : 05_pme/societes/<societe>/<version>/.
+    Version des données initiales de la société à charger avant l'exécution : 07_societes/<societe>/etats/<version>/.
     """
     societe: Annotated[str | None, Field(pattern="^[a-z][a-z0-9_]*$")] = "calorelle"
     """
-    Société fictive de la tâche, dont l'état et les compléments se lisent dans 05_pme/societes/<societe>/ (ADR 0006) ; calorelle si le champ est absent. Il n'entre dans l'empreinte du jeu de tâches que s'il vaut autre chose que calorelle, pour que les empreintes des jeux de Calorelle ne changent pas (choix d'Alexandre du 2026-10-15).
+    Société fictive de la tâche, dont l'état et les compléments se lisent dans 07_societes/<societe>/ (ADR 0006, ADR 0019) ; calorelle si le champ est absent. Il n'entre dans l'empreinte du jeu de tâches que s'il vaut autre chose que calorelle, pour que les empreintes des jeux de Calorelle ne changent pas (choix d'Alexandre du 2026-10-15).
     """
     complement: Annotated[str | None, Field(pattern="^[a-z0-9_]+$")] = None
     """
-    Complément d'état propre à la tâche, posé sur l'état initial au départ de chaque exécution : 05_pme/societes/<societe>/complements/<nom>/ pour une tâche publique (étape 4 ; ADR 0006). Absent si la tâche n'en a pas.
+    Complément d'état propre à la tâche, posé sur l'état initial au départ de chaque exécution : 07_societes/<societe>/complements/<nom>/ pour une tâche publique (étape 4 ; ADR 0006). Absent si la tâche n'en a pas.
     """
     validation_simulee: Literal["refuser", "accepter"] | None = None
     """
@@ -1277,4 +1377,8 @@ class Tache(BaseModel):
     contexte_juge: Annotated[str | None, Field(min_length=1)] = None
     """
     Ce que l'agent avait sous les yeux (courriel reçu et sa date, faits du dossier, règle du manuel), donné au juge avec chaque vérification juge_requis. Identique au contexte de la tâche dans le jeu étalon du juge. Absent si la tâche n'a pas de juge_requis.
+    """
+    auteur: Auteur | None = None
+    """
+    Qui a écrit la tâche, qui l'a reprise et qui l'a relue (E21 ; ADR 0015, point 6). Jamais donné à l'agent mesuré, qui ne reçoit que l'énoncé, et jamais dans l'empreinte du jeu : il ne change rien à ce qui est demandé. Absent pour ce qui précède la v2.
     """

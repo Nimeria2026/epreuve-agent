@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-13_230415_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T23:50:55.591148Z",
+  "fin_utc": "2026-11-13T23:51:15.340496Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 0.0,
+      "detail": "m-env-001 contient un motif interdit"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.6000000000000001,
+  "reussie": false,
+  "etapes": 14,
+  "jetons": {
+    "entree": 42327,
+    "entree_en_cache": 31552,
+    "sortie": 1194,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00315981,
+  "energie_wh": null,
+  "duree_secondes": 19.7493429799797,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r5.jsonl"
+}

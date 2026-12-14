@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t30_confirmer_rendez_vous_demain",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-03T18:51:36.495796Z",
+  "fin_utc": "2026-12-03T18:53:12.533109Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 42,
+  "jetons": {
+    "entree": 105498,
+    "entree_en_cache": 95485,
+    "sortie": 5790,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 6.526306019746641,
+  "duree_secondes": 96.03730945700954,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t30_confirmer_rendez_vous_demain_r4.jsonl"
+}

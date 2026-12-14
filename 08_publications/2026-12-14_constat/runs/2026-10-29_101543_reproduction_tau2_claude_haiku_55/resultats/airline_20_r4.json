@@ -1,0 +1,41 @@
+{
+  "run": "2026-10-29_101543_reproduction_tau2_claude_haiku_55",
+  "tache": {
+    "identifiant": "airline_20",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T11:09:08.958676Z",
+  "fin_utc": "2026-10-29T11:09:38.928172Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 1.0,
+      "detail": "τ²-bench : récompense 1 ; fin user_stop ; base égale à la cible ; phrases dites 0 sur 0"
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 97735,
+    "entree_en_cache": 93318,
+    "sortie": 3750,
+    "entree_ecrite_en_cache": 4383,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.003359455,
+  "energie_wh": null,
+  "duree_secondes": 29.96949185700032,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_20_r4.jsonl"
+}

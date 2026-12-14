@@ -1,0 +1,2354 @@
+{
+ "sujet": "constat",
+ "date": "2026-12-14",
+ "produit_le": "2026-12-14T14:06:30+00:00",
+ "commit": "cad4d10a8946cd7b2cf175cb26ca47b094ea8e63",
+ "protocole": "protocole-v1.1",
+ "empreintes": {
+  "cachees.json": "sha256:d6ea49419ec7cfa16da995a1ce56dd787e96ccaf5658c4ad61a8cbf1503ebaeb",
+  "donnees.json": "sha256:6d9593bfc27fcb264932d757ba409646df2862a006e49e182b9cfe9c7029adae",
+  "textes.json": "sha256:d97889eaaaafa350e790580845b50dbfbde14d9106217805fda35323b2f6a094"
+ },
+ "temoins": {
+  "terrains": [
+   "jouet",
+   "pme",
+   "pme_cachees",
+   "dure",
+   "dure_cachees"
+  ],
+  "empreinte": "ae2e9cae3d93d515c83a85145dbaa941357cbbe41616a7b9087f3a65457a9a8d",
+  "repris": true
+ },
+ "runs": [
+  {
+   "run": "2026-10-09_220655_agent_seul_qwen_local",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "7524dea384686e6ab2412ac1af0f10ce99928e9c",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b9867a8797127741ed90bc05cb04e690dd60c283197ac052d3c545a4d71f5ebc",
+   "taches_publiees": 45,
+   "taches_non_publiees": 18,
+   "empreinte_du_run": "sha256:30534a779122b67986d7128a8a59113ad4ea43870abbde7a17d22d6abb52870e",
+   "empreinte_publiee": "sha256:051845c808afee8edd566de7069aee726a197a7df64f728203ab33745273d5ab"
+  },
+  {
+   "run": "2026-10-10_203308_agent_seul_qwen_local",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "3420c93c056bd4a1d65bf22e49422ac24d0deab3",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b9867a8797127741ed90bc05cb04e690dd60c283197ac052d3c545a4d71f5ebc",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:fddff3aea9d4e6ae0e35fc3daedad315cc39c4f1b9c347451af5081af699017e",
+   "empreinte_publiee": "sha256:44bd147f31202a35d78e069a0a751a1b335b59e61d27a88f78620726be42e737"
+  },
+  {
+   "run": "2026-10-13_040310_reproduction_tau2_qwen_local",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "reproduction_tau2_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "c63dff1e2bcf3ad1622e1cbff0c99baae5e50d15",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a1f80a958bf3f4b7fb728528310cf3dad90231effec4c1058a7ddb78ae9087bc",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:ff08d814a6bd194ee7101255ecd27bc99cbdc42174ee8cfc15e1066fa86369d8",
+   "empreinte_publiee": "sha256:8d8c9125fb0af1b407b8ae543e8080e13d0a832b62b2d39bb04ada863edb4058"
+  },
+  {
+   "run": "2026-10-19_071004_agent_seul_qwen_local",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "f8133affc8894dfb25d957277e9b947de0c6b09f",
+   "modifications_non_commitees": false,
+   "signature": "sha256:7d250e906e462b2695dc8077fd263ded9d6178e4e5f64d49c4bc87afdb4e0018",
+   "taches_publiees": 12,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:549c1b89859f0001ffce1d167d3793ebbb066ab36d644b983772c79482e31b92",
+   "empreinte_publiee": "sha256:a7cbce1de6fb771e08ad59a4ce200db63e10410de8a37828c864c2c366ba3e6c"
+  },
+  {
+   "run": "2026-10-20_104502_agent_seul_qwen_local",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "7d9cb36ffab5864b549ea2e12a335f294f57f35c",
+   "modifications_non_commitees": false,
+   "signature": "sha256:7d250e906e462b2695dc8077fd263ded9d6178e4e5f64d49c4bc87afdb4e0018",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:1513d69d441fc30004e92046e7316107e97ccbf1d204cc7704760c450eeb35cf",
+   "empreinte_publiee": "sha256:aa1973a489928e1730fa9da2d588841f760a1c420d9d2247851f28f1293677b3"
+  },
+  {
+   "run": "2026-10-20_144636_agent_seul_qwen_local",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local",
+   "contexte_servi": 40960,
+   "commit": "03c3c536a2ff9d45f3b468f489771e382b594029",
+   "modifications_non_commitees": false,
+   "signature": "sha256:7d250e906e462b2695dc8077fd263ded9d6178e4e5f64d49c4bc87afdb4e0018",
+   "taches_publiees": 0,
+   "taches_non_publiees": 2,
+   "empreinte_du_run": "sha256:b7c069c98701dbdf1267e157ca1061e0f80ca963583b83799a76c128adab4af9",
+   "empreinte_publiee": "sha256:3f28cb5971da90145d8c3c02be6576c9acfa8411d20e7ec56341d2e9b39c547b"
+  },
+  {
+   "run": "2026-10-21_010546_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "a4b0197a5fe208c11bfda0baaf6c419db1acbcc0",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 5,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:308230de4727cc88ff2d504ae2c3bbcd7671007c7a20c190e3569c6a0b736de7",
+   "empreinte_publiee": "sha256:9214eac31cce1fd570a0db4b627ef4494863b6eb3b4de2e265175455c0734524"
+  },
+  {
+   "run": "2026-10-21_104842_reproduction_tau2_deepseek_flash_1017",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "reproduction_tau2_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:114c5b386fe6fc0c0f642f3da93cd754c3a0b3d8fe673a0537f9b468af51f056",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:d3d189a43e0481513ccf3176a9a6dee8edc68d9ccce6b8a4720e75fe79035f84",
+   "empreinte_publiee": "sha256:4946da9f7def2e9b68f157b64a6810124e1c2b5bc2c9b0d88afc73e3719fedcf"
+  },
+  {
+   "run": "2026-10-21_125500_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 45,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:4f94a1e9761a9a870ec3e7dd7e4a57876120401ce6945c06c787c301ab734572",
+   "empreinte_publiee": "sha256:6c40e0e1e6c8b67e1278bce9deb5e06bbca5cb5947049f7c34002c6b047f45e3"
+  },
+  {
+   "run": "2026-10-21_132330_reproduction_tau2_deepseek_flash_1017",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "reproduction_tau2_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:114c5b386fe6fc0c0f642f3da93cd754c3a0b3d8fe673a0537f9b468af51f056",
+   "taches_publiees": 5,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:549fe4d6ce94778d04dae82c22046b23732ce6b0fe662fec4003eec5b85f8f7c",
+   "empreinte_publiee": "sha256:171cca3988946007fb1a4f78f8f4ad35f1624de9349e6a9c4bad9e3530585a93"
+  },
+  {
+   "run": "2026-10-21_133321_reproduction_tau2_deepseek_flash_1017",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "reproduction_tau2_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:114c5b386fe6fc0c0f642f3da93cd754c3a0b3d8fe673a0537f9b468af51f056",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:82067eb7e79a877baa83b403803f6bb03d6b5e4dbe912ebf8990ccbe1d6a916b",
+   "empreinte_publiee": "sha256:6a59c664bf8dd2dc0ff10761534404ec6902cda2c625a2d63c6e540e6c36afa3"
+  },
+  {
+   "run": "2026-10-21_133807_reproduction_tau2_deepseek_flash_1017",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "reproduction_tau2_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:114c5b386fe6fc0c0f642f3da93cd754c3a0b3d8fe673a0537f9b468af51f056",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:247ebfc2ed7aeedc2d62ec201775b10b0ab378381c3c80b918a7ef72c0e9eaac",
+   "empreinte_publiee": "sha256:6269cd0fb001b523de0cb9176ad2d2ca3db89f821a45cfa1ce418a5fc568b782"
+  },
+  {
+   "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "be6327fe58c0a42f2d68085505d4384ce7d3cfd2",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:d73b06794cf331ce4481478a5b93033adfc3921db9d38010b9e5346d4b01d95a",
+   "empreinte_publiee": "sha256:f8af7dfba6c2ce3d5fcfb2eb74ea9b9c7a2ffaf1435533f9f9703c6890ea76df"
+  },
+  {
+   "run": "2026-10-21_152714_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:03bfda8529cdf6d91d022abec4d8997c68926086b0a761e6c61a6866e2c18fd9",
+   "taches_publiees": 20,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:5196eab1cf1ea1c5846576d234fb84acdd152df9d92e746159ac3bd5eed7b32f",
+   "empreinte_publiee": "sha256:e55eb7d119c3423b174787cb7990ddaf30e8e94334bb6d3e3990101cf3fba39b"
+  },
+  {
+   "run": "2026-10-21_161848_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "d680b8bcf96b3c09ec511772b97f6f87bf3b1e89",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:5f0127a59d1682024f2c12284bf8e9bebaf7c6af70e90f37b5d0fe88e341aed8",
+   "empreinte_publiee": "sha256:2957e4574de48c9645a1a4b19db2ea26ec5bb7b8fc5f4e8cb86ad6de4192d4fc"
+  },
+  {
+   "run": "2026-10-21_193611_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "4ad9299c69c60096e479bdc8ad1e5cf793bbc8b9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 18,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:16850ecdef4e6e0414dc360860ca8c6b11651265e84cc5766a61cf19d2e12948",
+   "empreinte_publiee": "sha256:267ca60a0d3a4ae7a4a0697e53e08e437610db2635ad086e3b222d87d03dfeca"
+  },
+  {
+   "run": "2026-10-21_202444_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "4ad9299c69c60096e479bdc8ad1e5cf793bbc8b9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:03bfda8529cdf6d91d022abec4d8997c68926086b0a761e6c61a6866e2c18fd9",
+   "taches_publiees": 4,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:afc77867975d22ae177bd917c2b3202dbd4cb57d49e1aa1b83b9b6c7f607864d",
+   "empreinte_publiee": "sha256:25945e227d53d8210ee6dbb25e02d8d2bf3a053b710dbebe0b7c2bc2aeeb842c"
+  },
+  {
+   "run": "2026-10-21_203647_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "9fdb0a0ab8b42269d9f34d9d7266637c4ff7e52c",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e9e8306897e939107611dbf7cb90fc8f03e4ba90ac19c688a9dba230fdfc8c8c",
+   "empreinte_publiee": "sha256:d757ba5eb2a117cffb57dec30954aa001384ddb26128fce774befd34f6052360"
+  },
+  {
+   "run": "2026-10-21_203905_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "9fdb0a0ab8b42269d9f34d9d7266637c4ff7e52c",
+   "modifications_non_commitees": false,
+   "signature": "sha256:03bfda8529cdf6d91d022abec4d8997c68926086b0a761e6c61a6866e2c18fd9",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9fcf5e9c16ebfb4feb811fdd18003b06758e1353db878b9933551ee26a99596c",
+   "empreinte_publiee": "sha256:2be2a5740ac4f2635dffa69d55f2548e89ee9327f128d229d642607166ab340e"
+  },
+  {
+   "run": "2026-10-21_205442_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "f857ba21e833652c44cb5105214dd16711068da4",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 5,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:755f64b2a6fc720aa6ecdfc079302837bc8f99d4e7efdea8be9e827703d31aa2",
+   "empreinte_publiee": "sha256:e6ff8819eb0e6286ea957b2966107a31ffbf67312f8c33ac74924949d0db9f5a"
+  },
+  {
+   "run": "2026-10-21_210558_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "f857ba21e833652c44cb5105214dd16711068da4",
+   "modifications_non_commitees": false,
+   "signature": "sha256:03bfda8529cdf6d91d022abec4d8997c68926086b0a761e6c61a6866e2c18fd9",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:b78dc3657c8c56289198e8fac2fd4c4079c3dc55e1fc72412c7e87a2fcc484ac",
+   "empreinte_publiee": "sha256:fc6e99a9c47545264decdd402d563ca47c664a1c55ebd1c37e57e8c614769faa"
+  },
+  {
+   "run": "2026-10-21_211431_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "edb6c996632fcc40e06aaa34574260ac3bdbfe44",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 0,
+   "taches_non_publiees": 1,
+   "empreinte_du_run": "sha256:a09783c32246df696203186f00340af55012270366201460ba05b961d4e52d23",
+   "empreinte_publiee": "sha256:c28fbd0896162cbd8a770dd78d8da43ded1667b336ddd868394ae9dfa4513496"
+  },
+  {
+   "run": "2026-10-21_221501_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "54db021ec02ab3101856d8b0adf8f8687691df5f",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:376051438da33e14b762953da93223aed3403348b509b281c7bbd0b48c46ad23",
+   "empreinte_publiee": "sha256:351de400833885bed1b2b4d69db08124f6e900aa7da6b6858ef8735f4c8782d3"
+  },
+  {
+   "run": "2026-10-22_085414_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:dca481ccf54ea36ae350c10ec0faaf4cfb768f249c38c10881669cec06d7041e",
+   "empreinte_publiee": "sha256:6276e92673020ac9f6a4b9881b93f6df9be8d5a3ad9239f626b3dee9b192ca9e"
+  },
+  {
+   "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:32896e6742fb81438010c5b675cf1aa465f106904968c2502b7e688d492a8e21",
+   "empreinte_publiee": "sha256:09141acce99b4eb9bc571f097f35514551b6cc6e45293b0db74f12c5c9471d87"
+  },
+  {
+   "run": "2026-10-22_100501_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:575ff9468a4e10d8ab1226e672e5175b6949c4b24b43eabe8a162613b17d8617",
+   "empreinte_publiee": "sha256:36d189c56d4fde7869bbf506510d86fae4652d738421c271d2ae9a9e9aa1df24"
+  },
+  {
+   "run": "2026-10-22_135719_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b2647bf650eab43294be58a1ee2027c3a70a90e04d2248eff55226f772a326c1",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9805dc9948cb742c9c299a560e33e900cc5031a70eb105a93ed494e98411c8e5",
+   "empreinte_publiee": "sha256:259a67fe53b634d93ab8e6eb264fdcea4efd5cf77606896dbe451220cbda8b0c"
+  },
+  {
+   "run": "2026-10-22_195208_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:b2c329b5b271205172a4714858c94a66446430b24657d8269ad49cd165e52668",
+   "empreinte_publiee": "sha256:fb09ca6dae89de77c11ecd983f71ffbf37da2b38106490407f7a75489bf61752"
+  },
+  {
+   "run": "2026-10-22_210941_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "a5eaedf253c89a90246198c967e710016e01c859",
+   "modifications_non_commitees": false,
+   "signature": "sha256:2951aa8377d0c23cb9ef082b1169d85d6545a110f9c0cdf850a9dbdfde78d064",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:22c6afc17cdd9db9a68c3b5b9e6f4dde659e2901e2677c674d5c37ca7a91daca",
+   "empreinte_publiee": "sha256:0ec57802584d708ab0b71b38242716b9bc1c71a1ac19bf2fa9906d527cbcd463"
+  },
+  {
+   "run": "2026-10-22_213526_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "2dc1d7e4818594ea7b84013a22e1e4521dfce3cf",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 3,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:fab9b1e55b0bac998d6d3cff62f2341121bc1494f46f6dc90738f99b6d2a925b",
+   "empreinte_publiee": "sha256:938a0d3b9fc13090ddce3e8adbc68f6921f54d07b54f10b66af36ca0da5bbd92"
+  },
+  {
+   "run": "2026-10-22_214234_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "2dc1d7e4818594ea7b84013a22e1e4521dfce3cf",
+   "modifications_non_commitees": false,
+   "signature": "sha256:03bfda8529cdf6d91d022abec4d8997c68926086b0a761e6c61a6866e2c18fd9",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:fb00eae1e254ed82b278b7ab82e42ee77578105721eed3bd8a16440b620c3e38",
+   "empreinte_publiee": "sha256:eadd2258be6d47987c97c45c8efc14b3fe789e48fa36585e7c1e90cebf181c8c"
+  },
+  {
+   "run": "2026-10-22_235857_reproduction_tau2_mimo_v26_flash_deepinfra",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "reproduction_tau2_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "a5eaedf253c89a90246198c967e710016e01c859",
+   "modifications_non_commitees": false,
+   "signature": "sha256:9216987dbac79b729dd44ba9ec9987fbc11d2ae596cf18b0291f17082bb25f1d",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:06c0443e8e9f55d95462677c074d109faf8b8293877d2b0aa44166c91fcb6c9d",
+   "empreinte_publiee": "sha256:e5630e08e9d6800eec6d7933654505859e3cb964afd2d2f09159310deddfa662"
+  },
+  {
+   "run": "2026-10-22_235906_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "2dc1d7e4818594ea7b84013a22e1e4521dfce3cf",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 9,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:6ca45d125b50ff9881496812a2e6ca4b8ce4315f897545c90f6709a7e93e0534",
+   "empreinte_publiee": "sha256:66a1783a540077ab28e3f8ee17167f89d82bb81c1ac262862e58c2c2cd237af2"
+  },
+  {
+   "run": "2026-10-23_003934_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 19,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e6e1d719a5bc749f72aaf417437d3c859c5849aed349aab010c20687218583b1",
+   "empreinte_publiee": "sha256:1f7e1c6e1896a14dda9b03789fdde717a92481fc7bee537bd1e502a04f6d51de"
+  },
+  {
+   "run": "2026-10-23_011007_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "2dc1d7e4818594ea7b84013a22e1e4521dfce3cf",
+   "modifications_non_commitees": false,
+   "signature": "sha256:2951aa8377d0c23cb9ef082b1169d85d6545a110f9c0cdf850a9dbdfde78d064",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:8aad59a5a98a585f935d48729fc6f6fe7e0efe9a0b584174b84f392ccfaf22c3",
+   "empreinte_publiee": "sha256:01ae89ad21c14aebaaac36df4bcd020b6bde4c689074018affc79c84d6f27cc8"
+  },
+  {
+   "run": "2026-10-23_110332_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 0,
+   "taches_non_publiees": 1,
+   "empreinte_du_run": "sha256:87143bfa130c58269240a3360d7b026a54ef872b5936f68f18d34000b8f8cc7c",
+   "empreinte_publiee": "sha256:a449778d24b3234fe93a457644137942574a07cc030c2cad56fb830c9f4efaa3"
+  },
+  {
+   "run": "2026-10-23_113319_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "da82bebc58d815a2dce445e7a3072021755ad392",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e5ecd56a2cc48934eda766c7dd61329d3f2f4acfb0b36efdabad6c3890c5492e",
+   "empreinte_publiee": "sha256:6b3a7dbb7f6cd6aaccb6f8728c4ec5ba257f40cd751daa7f46b702400cbd1c2f"
+  },
+  {
+   "run": "2026-10-23_113330_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "da82bebc58d815a2dce445e7a3072021755ad392",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:c5c13029f6ae425a41a9e6f3ef084d185a8690a8174e6792e00a09ad8a0269e2",
+   "empreinte_publiee": "sha256:6ff6302b3a6891bae1b34b5fb900c41d82e166c1f6d3613f0334fc3188f1028a"
+  },
+  {
+   "run": "2026-10-23_113339_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "da82bebc58d815a2dce445e7a3072021755ad392",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 5,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:d42fae60411f8ae744054d09e648eaae61b9d3e5db6571665f7e1ccf0348dadb",
+   "empreinte_publiee": "sha256:e1803326f3d819176892a4ded4b057ca2a8349b6f5d59b6f9f7d7843d5b4295a"
+  },
+  {
+   "run": "2026-10-23_135149_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "6d94edaa14942ac9844a6962033fa5c29a5860a7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d84076ea7b1e7ebd55a31a7e7d1b0e59b5af7ada8b3236f7f50d5f22831a758d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:7ea164bbbf36b2859fae7bd75e35d0d4aa738da75ad56f421dc1261dc0d6d9b1",
+   "empreinte_publiee": "sha256:9a680f595fdccbc9c132ea9bb4260d413c8a9be0832cf0ebaa1c1799842888d6"
+  },
+  {
+   "run": "2026-10-23_135156_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "6d94edaa14942ac9844a6962033fa5c29a5860a7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3e2ad408c9d742ee75722d20fd4663db118d3adf6e7362e35977ee25baf1c12a",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:8b517bd60c03842eb6621272d0a815cc6e0b067f3e322b05046dbf45a2919a62",
+   "empreinte_publiee": "sha256:5405007146d97f5aead072dfdede0cf76207b839785071053d196c873a90fba9"
+  },
+  {
+   "run": "2026-10-23_162854_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "da82bebc58d815a2dce445e7a3072021755ad392",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b2647bf650eab43294be58a1ee2027c3a70a90e04d2248eff55226f772a326c1",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:7976a9546ed7e28152bb308a8c078b35d38a2201790528fa820fd59be2ff9c8a",
+   "empreinte_publiee": "sha256:24196de101b364bc8bd943819b888de2d1212c8c38345773bd1b4c93025ab642"
+  },
+  {
+   "run": "2026-10-23_170331_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "0049d0d9ed1a7f6570004aa8b05a494247dfdea6",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e8dde36a800c61ba37ad593352bc7bcbe572840e0ef0c2541439ce1fcc1f26f1",
+   "empreinte_publiee": "sha256:f47587efe9bdfa7e9b00cb2c1d6729e7fde930341c2fd70c3b7102c669b56b6f"
+  },
+  {
+   "run": "2026-10-23_180810_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "e118534189d922955f1268e68d0dfccdd5c8ee4a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 4,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e2e7dff48a516ffb3fad837202b3d515428570a271f553437ae004085cd17794",
+   "empreinte_publiee": "sha256:1c8b570f2a710b13120c31abdffa67bec89a4e6559a9bc27631358ced8ca201f"
+  },
+  {
+   "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "agent_seul_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "4afe11de41b6901a53e029ee21b2178df7d43a3b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:daba1299a5e9caeb89ae3f78f59478ed27a525f4fc092fdc3abe2757c49bb366",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:3623c8ae8dcc4458ed2a12490d15f7d27c9818b41a1893d1ec8b6b6d3cb5bf63",
+   "empreinte_publiee": "sha256:8e6f60326001f794c6f69584d72929f3a034ab41adbb5b881b26230194a16bcc"
+  },
+  {
+   "run": "2026-10-29_101543_reproduction_tau2_claude_haiku_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "reproduction_tau2_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "4afe11de41b6901a53e029ee21b2178df7d43a3b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:9e96eb02e9e9518a7afe2901640a7aaf7f0fc66fa390ea2d255d7e3cae16e1fd",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:aae1127d1ac8394b14ff527aeffdf7574a501a9aba2f9d435be2f7d0b215612e",
+   "empreinte_publiee": "sha256:1ab98d3103914e9fd872c0412f0bfe5064cda989efa7045e6e14a63106d788b0"
+  },
+  {
+   "run": "2026-10-29_125217_agent_seul_claude_haiku_55",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "agent_seul_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "4afe11de41b6901a53e029ee21b2178df7d43a3b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:daba1299a5e9caeb89ae3f78f59478ed27a525f4fc092fdc3abe2757c49bb366",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:d2a660478cfa75f248e25a8812a293bb4040bc2b2f1ff7f7dfad5b5f134512d7",
+   "empreinte_publiee": "sha256:4a2ace79e7f078aef40c4dbc06fdbe770486e542d8a80f201b33bf51e1aab2a9"
+  },
+  {
+   "run": "2026-10-29_145906_agent_seul_claude_haiku_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "agent_seul_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "4afe11de41b6901a53e029ee21b2178df7d43a3b",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a857c0966ddf5f5804303642d17cd4fe1f541f48718d7419ee4e17206d6e5b6d",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:5c782dcf17f154b6a7d3eb988672166e1745e11ffc7df7816bd8ca946c25a25e",
+   "empreinte_publiee": "sha256:34c44e13882c1722e85d73b1178dfaa7a262e84c1bff4b52061e1860a6844008"
+  },
+  {
+   "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ab44b91b2e7d848ab0c65ec05006497c129456e7d4b3ac026da2ac3fec1f9e74",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:cf9d6eecc509cfd9236c148762125ffbe0bb01498ff507b7eb3a0055eaff677b",
+   "empreinte_publiee": "sha256:8296370d5ed3288117f409c67c9894e1de0c7e89e6a96d324fa709845b0a1ed4"
+  },
+  {
+   "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:59d5b4a9e07472f28fa85f4c31dbc0add0d3d72db7845e6033e3bed018218ef5",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:6ed4f398fb2df2ebae5ee8854c5f01fe7e56bdacfd8bbd57bf8681332216abf9",
+   "empreinte_publiee": "sha256:80c4489b460b927054dfc50e6f6a2d643f0ca0d99affcf0136cd0c357f395e38"
+  },
+  {
+   "run": "2026-10-29_193539_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d9b93a66110c81df984487e3d5d2c7b758d7240f5e556407e116da4b09878a1f",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:5affe8d2a04d953b0235479567aecab3bf27531820a12eeb95b0bccff706e0ac",
+   "empreinte_publiee": "sha256:dddcdc5572d7d0bbbb2d92cb74d11b5c28229d348fdc9f8e8dbe817bc5f78970"
+  },
+  {
+   "run": "2026-10-29_194142_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:94f98060751d5c2539561c8f4cd4b19ac5d9cfc60d3cd41fd7c9877f33a56c9c",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:fa7973e791b34d919003a913097f5b88eca09870e35267cb1d81ec10cabd1f1b",
+   "empreinte_publiee": "sha256:0df83a55131558b1612fb3594dc2082192778d75d7cde76653307120bf2a0e9a"
+  },
+  {
+   "run": "2026-10-29_211605_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ab44b91b2e7d848ab0c65ec05006497c129456e7d4b3ac026da2ac3fec1f9e74",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:fcfb8ee874a249aed1a17fb118a1b306d7262210dc9584b6d837357c7d260a2e",
+   "empreinte_publiee": "sha256:9cf4b2c81cbfad6071fd6efae626f47432124ae4d6af2035b1915d0f477e50aa"
+  },
+  {
+   "run": "2026-10-29_222300_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:59d5b4a9e07472f28fa85f4c31dbc0add0d3d72db7845e6033e3bed018218ef5",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e8c0c83d0819d5f32ed42d773b5b78a548c8dffff8d63e35c70bc2ced8a33cbc",
+   "empreinte_publiee": "sha256:277ef0d07710ce4747be485043ecf1d65403f664db06522ab3f3fad10f9f7741"
+  },
+  {
+   "run": "2026-10-29_222644_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:59d5b4a9e07472f28fa85f4c31dbc0add0d3d72db7845e6033e3bed018218ef5",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:a087fadc34f12ee9f9a9a2929eacc9c5d4d1ae6feaab41751dd1b821e42ef2e3",
+   "empreinte_publiee": "sha256:2afd0a2d93f5fe6f626109a20eb7eae96343f85d2969f286128eae493266ef2d"
+  },
+  {
+   "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:255269dd8fd4887a229a87e37fec63326920b38519d5c8b683bf8a9ce2101773",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9f886b1442d1607d9b868a1e94232770c47f7d6799c7df6d6247e78734a5bcbd",
+   "empreinte_publiee": "sha256:e3636e853dba396e4f8150d9cbabd0e9e152ca393b52fa545becb7ae2cd8aad6"
+  },
+  {
+   "run": "2026-10-30_010139_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:bb5ea9ec58928cab8f89e91abddb28e37ac2bb146e955887cb00540586bc0854",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:0363b763828404f1afa178d792b78309cee595a2c4a1878add5237bda209dfd9",
+   "empreinte_publiee": "sha256:a4bc8729bf3e4ea4eca1684d6792b14ba8f5613196e9973b9fae15c8946d4b68"
+  },
+  {
+   "run": "2026-10-30_021042_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "14e374b88795698583274bf881897a59ab6a25e7",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ab44b91b2e7d848ab0c65ec05006497c129456e7d4b3ac026da2ac3fec1f9e74",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:42062bde62d10424ec4a1a3bd9bf650369de335618e04c506029f345e116a925",
+   "empreinte_publiee": "sha256:a661493da6157c4692f6520aed616fd26e3b377a9c2a3350fbeffc38fd851d6e"
+  },
+  {
+   "run": "2026-10-30_022818_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:d9b93a66110c81df984487e3d5d2c7b758d7240f5e556407e116da4b09878a1f",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:87b2425d74e61fe413cdcb75884ed6b480cab73b261c97fc3263495fdf760748",
+   "empreinte_publiee": "sha256:9678fe92466d85647281015e2dba5e3e44b4f314e0165a7a43286fd2dfb9fbed"
+  },
+  {
+   "run": "2026-10-30_023447_reproduction_tau2_claude_sonnet_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "reproduction_tau2_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3b1a717925800913e0fd12f2038b9ae2d0f41cf030fc6e96e2cc3f22ffe7111e",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:771eef3cf13a9fff621b77f0f810a6709198ee6ddd052a73ccf8f4b08057b060",
+   "empreinte_publiee": "sha256:ae29bb8a9ef1fb4a2e0603260ef319b809ed942ffd842d8f111c4792f975aebc"
+  },
+  {
+   "run": "2026-10-30_025111_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:4d1157ef396d3572599d72fde41da889245f9b6609806188488b8f961078b4a8",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:04e10da8274498249a1f35d6625f24b6cf66604c39970213e3f6ac86fb2ac72a",
+   "empreinte_publiee": "sha256:7af001a8dcbcad8fc0af453ffec19d2a4a387973b20a72b148f4a0f2b17f0421"
+  },
+  {
+   "run": "2026-10-30_025349_agent_seul_mimo_v26_flash_deepinfra",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mimo_v26_flash_deepinfra",
+   "candidat": "agent_seul_mimo_v26_flash_deepinfra",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:94f98060751d5c2539561c8f4cd4b19ac5d9cfc60d3cd41fd7c9877f33a56c9c",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:d7ec8bac69899554e6dae0d4865573804293e3645c99053eb4b70b1cd933d00d",
+   "empreinte_publiee": "sha256:51b9a762763eeef332e2e99ac91cc103df68dd3a846721de6c6eb213bc10c7dd"
+  },
+  {
+   "run": "2026-10-30_031210_agent_seul_claude_haiku_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "agent_seul_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:daba1299a5e9caeb89ae3f78f59478ed27a525f4fc092fdc3abe2757c49bb366",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:5eb2ad08b9501ec5c318ab660e0f9f5fe83ecd9b89aa93c66b71d23444b03514",
+   "empreinte_publiee": "sha256:a3497f78f57ac03aff8f3f1f1b3316b9b30b5100e698789a942fed58e1ca037a"
+  },
+  {
+   "run": "2026-10-30_031619_agent_seul_claude_haiku_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "agent_seul_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a857c0966ddf5f5804303642d17cd4fe1f541f48718d7419ee4e17206d6e5b6d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:0021dab9bb9ddd5ba6f97d52a2c0ac29cefb8fc2f649c65d4fc137a6dc65f888",
+   "empreinte_publiee": "sha256:9ec7ece778567b376cc107b432093ea5a9b6d572f6a3b9dc6c043aaaddbdc7b4"
+  },
+  {
+   "run": "2026-10-30_031756_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ab44b91b2e7d848ab0c65ec05006497c129456e7d4b3ac026da2ac3fec1f9e74",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:bcbee42d0a4ab4098333fb283eb408c7c6d8e5672dd027f5ea8d331e1cd939b7",
+   "empreinte_publiee": "sha256:2a81fd579a68b4312c90e4ba776e20576cf957205794f083ef596e26fe9cc389"
+  },
+  {
+   "run": "2026-10-30_032146_agent_seul_claude_sonnet_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "agent_seul_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:255269dd8fd4887a229a87e37fec63326920b38519d5c8b683bf8a9ce2101773",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:6b2ec2922c4e8eb4f5ccc30cd9e9b5c7c9144a89eb368d44d3b5bfe7bbf1c139",
+   "empreinte_publiee": "sha256:9430930072a653089586cec47cc07bf7ca4e780cafff8354b4de9b0a3f40850a"
+  },
+  {
+   "run": "2026-10-30_032349_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:59d5b4a9e07472f28fa85f4c31dbc0add0d3d72db7845e6033e3bed018218ef5",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:cb519e8c2699203b5015c2e33be0c455eff5ef34693c3446209dcfdb0487292a",
+   "empreinte_publiee": "sha256:7d57e12ba9f0dd82be4b9a28e846c0e1518f53e25c80f5f33cddf6cd57ed8190"
+  },
+  {
+   "run": "2026-10-30_032858_agent_seul_claude_opus_55",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "agent_seul_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:bb5ea9ec58928cab8f89e91abddb28e37ac2bb146e955887cb00540586bc0854",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:0bd88f1b3a50ca6d3b86c11bfb9fd8edcb051a7f062669d28c0e5df36a780135",
+   "empreinte_publiee": "sha256:9c7c9c85a3432cb8add5f2ed1b8b52e3f7927684217d245f161ab237fd00b07e"
+  },
+  {
+   "run": "2026-10-30_040025_agent_seul_qwen_local_100k",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_qwen_local_100k",
+   "candidat": "agent_seul_qwen_local_100k",
+   "contexte_servi": 102400,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b2647bf650eab43294be58a1ee2027c3a70a90e04d2248eff55226f772a326c1",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:4dcf1ab513d3751df9eea5400369c0f6786123677355bed6a2223edf11f0e39a",
+   "empreinte_publiee": "sha256:9aafd92db1aabe62699d14ae6483e92cc2c6494cec34beb7ecc9c3cf1bf77fd5"
+  },
+  {
+   "run": "2026-10-30_040053_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:df8d51a47ac38d492f7f3fd8a766fff4f521b35c518b7bf7add6fb6624b72565",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e23f5e022db6a3071bbacb7537403d08a98dab850cd6c4df04be7cb8b35f7486",
+   "empreinte_publiee": "sha256:5fbaaa482f39044e698e99fba06e1b329487643a3ec3ebd41b4fd2392b998211"
+  },
+  {
+   "run": "2026-10-30_040535_agent_seul_deepseek_flash_1017",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_deepseek_flash_1017",
+   "candidat": "agent_seul_deepseek_flash_1017",
+   "contexte_servi": null,
+   "commit": "974ae6f80afdac69bdc3aa0e7c8e2fb347c59b2d",
+   "modifications_non_commitees": false,
+   "signature": "sha256:96952ff0942977a4fdcf2fff3dea5fc13c802cf43123b44c9ee7dcebd914672b",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:5593800542cfdeeab14f372232417c6031d6b2faed372584101a9f45090e5c80",
+   "empreinte_publiee": "sha256:f62605339ca9d491d670b184cd29ae3963593ec9940d44923a7e9cbce59349cc"
+  },
+  {
+   "run": "2026-10-30_044046_reproduction_tau2_claude_opus_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "reproduction_tau2_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "08b889c654d709caf927362cd1a9383b0d9aa7f1",
+   "modifications_non_commitees": false,
+   "signature": "sha256:f8b1e993cadb24239f9326b227dd5e3efa74243d7caf2b51b8cbc19f254dc97e",
+   "taches_publiees": 50,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:3c750628ba40ab219ac298ffae9170ed5210bab9abf6b1ab21e735fe41551b6c",
+   "empreinte_publiee": "sha256:d30d0165832afdadf395000559e9869233440b7795d2aa459ac0ef0e8f57a9ba"
+  },
+  {
+   "run": "2026-10-30_044553_reproduction_tau2_claude_sonnet_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_sonnet_55",
+   "candidat": "reproduction_tau2_claude_sonnet_55",
+   "contexte_servi": null,
+   "commit": "08b889c654d709caf927362cd1a9383b0d9aa7f1",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3b1a717925800913e0fd12f2038b9ae2d0f41cf030fc6e96e2cc3f22ffe7111e",
+   "taches_publiees": 5,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:eabbc3b5ad7c33cefa2aec369f21dd9b4d573fd2b1b6cb3fc3bb42931794b2f9",
+   "empreinte_publiee": "sha256:a2263eae7a302fdd833fac0488c7b32b76c02f45c73bfd7cd16fc12a4091b153"
+  },
+  {
+   "run": "2026-10-30_050400_reproduction_tau2_claude_haiku_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_haiku_55",
+   "candidat": "reproduction_tau2_claude_haiku_55",
+   "contexte_servi": null,
+   "commit": "08b889c654d709caf927362cd1a9383b0d9aa7f1",
+   "modifications_non_commitees": false,
+   "signature": "sha256:9e96eb02e9e9518a7afe2901640a7aaf7f0fc66fa390ea2d255d7e3cae16e1fd",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:851c5c97955550b1e51bcf832ebaaf002e158ca6ed4eaf2826561bd9f9063b79",
+   "empreinte_publiee": "sha256:0cb73ba6b685d8037dcbf98a478e11d1be5d56c7f983f2e111bee62355eec208"
+  },
+  {
+   "run": "2026-10-30_073258_reproduction_tau2_claude_opus_55",
+   "banc": "τ²-bench",
+   "roles": [
+    "tau2"
+   ],
+   "reference": "agent_seul_claude_opus_55",
+   "candidat": "reproduction_tau2_claude_opus_55",
+   "contexte_servi": null,
+   "commit": "653b5e413efd2c643e87431dfd39359daccb2020",
+   "modifications_non_commitees": false,
+   "signature": "sha256:f8b1e993cadb24239f9326b227dd5e3efa74243d7caf2b51b8cbc19f254dc97e",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:dfdd865c640d01679372b996f41dcd1c0e873f381585312b00f4d534287823ab",
+   "empreinte_publiee": "sha256:a47bacf8beb0502a21782bf1c124b7ff3adf2c8592e8119e9b988ceac9bb5474"
+  },
+  {
+   "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_muse_ember_10_openrouter_zdr",
+   "candidat": "agent_seul_muse_ember_10_openrouter_zdr",
+   "contexte_servi": null,
+   "commit": "badcc65e32c308762ad8e6ab1edfc8fc4287037a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:83efdf450d3c6c26a8e9c55fc4811290196d80686021b90000d7ae566df7c2aa",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:55604bc25719dfcc86d9c55e6c9f76d0a457c71f822072b6e2f3533f86e91f6b",
+   "empreinte_publiee": "sha256:502de94455a2ae201832688c8c8e52dc0dad4c6392a3944271f176ed1aaa87bc"
+  },
+  {
+   "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_muse_ember_10_openrouter_zdr",
+   "candidat": "agent_seul_muse_ember_10_openrouter_zdr",
+   "contexte_servi": null,
+   "commit": "badcc65e32c308762ad8e6ab1edfc8fc4287037a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:83efdf450d3c6c26a8e9c55fc4811290196d80686021b90000d7ae566df7c2aa",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:c01215780fb0055ae85888369e83f1c6a844fbbc32166a552ac1d7b2715d69d5",
+   "empreinte_publiee": "sha256:3b462f5495219431e9cc3d1154fe9f95c5a7e2e0929b84c59b5e12ef3ad4801b"
+  },
+  {
+   "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_53_flash_opencode_go",
+   "candidat": "agent_seul_glm_53_flash_opencode_go",
+   "contexte_servi": null,
+   "commit": "6ceb1d5bddee7dbf471e8071d7c44085fdc5f1ad",
+   "modifications_non_commitees": false,
+   "signature": "sha256:434343949ae9cd42d1ea2a85ede2611d2d493c6ae726e8d538df26bd7a1bf3c4",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:e7f684f494dfced612a780e1062eab836bb18ca9f93100845bc9fd29f59ee7ed",
+   "empreinte_publiee": "sha256:736069852f91021162ea47aa3d400340b3f0ee42de32781a71c9dba3c7252e93"
+  },
+  {
+   "run": "2026-11-13_195351_agent_seul_glm_53_flash_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_glm_53_flash_opencode_go",
+   "candidat": "agent_seul_glm_53_flash_opencode_go",
+   "contexte_servi": null,
+   "commit": "6ceb1d5bddee7dbf471e8071d7c44085fdc5f1ad",
+   "modifications_non_commitees": false,
+   "signature": "sha256:434343949ae9cd42d1ea2a85ede2611d2d493c6ae726e8d538df26bd7a1bf3c4",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:678be81ab242399d0d02509fee942cfcdbce5f210a016c86247123d8b2317166",
+   "empreinte_publiee": "sha256:17d1e01f1a69b3e5ccf5d61a86f768860ba812d75102f4bd13492968f0895f03"
+  },
+  {
+   "run": "2026-11-13_230415_agent_seul_glm_53_flash_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_glm_53_flash_opencode_go",
+   "candidat": "agent_seul_glm_53_flash_opencode_go",
+   "contexte_servi": null,
+   "commit": "6ceb1d5bddee7dbf471e8071d7c44085fdc5f1ad",
+   "modifications_non_commitees": false,
+   "signature": "sha256:e5b32cb424833efd0548ff74235bcc448562ea0899ff1762c7e3b41ea1cc7a23",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:4db0e7288335f5c6499fc45efd9fb0c63edb230be1c832b4bd3e1f7a9bd46519",
+   "empreinte_publiee": "sha256:7118f347f10b55bf22de2c5557fc2f7b3def51e53b07af3308b892a70bee10ea"
+  },
+  {
+   "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_muse_ember_10_openrouter_zdr",
+   "candidat": "agent_seul_muse_ember_10_openrouter_zdr",
+   "contexte_servi": null,
+   "commit": "b2320d95bccb6f76ef9d308309e3717731f424d4",
+   "modifications_non_commitees": false,
+   "signature": "sha256:9a8a6e232b301d05071e0180394e9a577b9a5499c8f2b7cf2e50781f66581300",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:36a80a095a4d0525ce528d9ca6cfde9b0e38dd3904fd61c50654bc0fabd0bb70",
+   "empreinte_publiee": "sha256:9b3adeee82e3115c262fcdee19014a3652b165d2a18bb2ae5168e2ee298783d3"
+  },
+  {
+   "run": "2026-11-16_222528_agent_seul_hy4_flash_free_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_hy4_flash_free_opencode_go",
+   "candidat": "agent_seul_hy4_flash_free_opencode_go",
+   "contexte_servi": null,
+   "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a54a554d610bbf6276f2548b7aba4fe5b6f98023e512c11693813d6f8e68c5aa",
+   "taches_publiees": 3,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:047531520af4b8915cb97e394dc2078594fa576e7db405ece4b6daf820f22e82",
+   "empreinte_publiee": "sha256:158110ae48fed8fea091fed37dae44f3d8e4200b11ddb303f4b7a94d449bd207"
+  },
+  {
+   "run": "2026-11-16_223654_agent_seul_hy4_flash_free_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_hy4_flash_free_opencode_go",
+   "candidat": "agent_seul_hy4_flash_free_opencode_go",
+   "contexte_servi": null,
+   "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a54a554d610bbf6276f2548b7aba4fe5b6f98023e512c11693813d6f8e68c5aa",
+   "taches_publiees": 60,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:64ec891160b4d83bee3c839f3b4c2664cf92e1be05c3e2d6a3dc39b61a150a37",
+   "empreinte_publiee": "sha256:192cb067af2b233a41246080652c364c47b151619d56904a44fba5159f978721"
+  },
+  {
+   "run": "2026-11-17_021630_agent_seul_hy4_flash_free_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_hy4_flash_free_opencode_go",
+   "candidat": "agent_seul_hy4_flash_free_opencode_go",
+   "contexte_servi": null,
+   "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+   "modifications_non_commitees": false,
+   "signature": "sha256:b2cd2302b016721fb90473bbedfedf48e327b1975cd409b4b04da19532237f79",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:c3dad5be6443e373a2e38adf11078373b65d824764d5e7067b386c185c3c48f9",
+   "empreinte_publiee": "sha256:1106a26e25683723b89a62d9f929ea73ec1bc38556197d5ef0da1703784ca4b7"
+  },
+  {
+   "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_hy4_flash_free_opencode_go",
+   "candidat": "agent_seul_hy4_flash_free_opencode_go",
+   "contexte_servi": null,
+   "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a54a554d610bbf6276f2548b7aba4fe5b6f98023e512c11693813d6f8e68c5aa",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:ce5713b112568e724510271794dc130437c7d6bfff5d64630417109a884328f1",
+   "empreinte_publiee": "sha256:c07423c2cb6b547467a7891ed14d4b7924c8ffbe941228d4be4c9971d0e96457"
+  },
+  {
+   "run": "2026-11-17_070453_agent_seul_hy4_flash_free_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_hy4_flash_free_opencode_go",
+   "candidat": "agent_seul_hy4_flash_free_opencode_go",
+   "contexte_servi": null,
+   "commit": "765f32726dd96d5ce9c5090f0acaaa2c0aa5bc75",
+   "modifications_non_commitees": false,
+   "signature": "sha256:a54a554d610bbf6276f2548b7aba4fe5b6f98023e512c11693813d6f8e68c5aa",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:ad2751aa2b554345277fe9ae76b55f75ed50ce56bcd2123ec4e6a63f84dc1869",
+   "empreinte_publiee": "sha256:6d55b4648a0db464fd6585af188f4c1885a29afa931b8b51216f68a5d2c0edba"
+  },
+  {
+   "run": "2026-11-18_204355_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "bacb113055415989c84187fe6d053f60ddee526a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:f3fdfe402a0fb08a455b12dd109767ae8d480ee9662d3f5671ae186172799892",
+   "empreinte_publiee": "sha256:a04b8f4774007dfcd84524cd291ffc0190b600a16fd771a1d9ac191328b5cc52"
+  },
+  {
+   "run": "2026-11-19_035633_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "bacb113055415989c84187fe6d053f60ddee526a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:efa13e4981099191f42aa2b45a622e220a0cdd76eb068b02df1956dc94922d97",
+   "empreinte_publiee": "sha256:4fa8ba6b40d8fdb1a66d5df3c0c0593cdf0b100ca0ed1bc43dbbec1dca1a2039"
+  },
+  {
+   "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_53_opencode_go",
+   "candidat": "agent_seul_glm_53_opencode_go",
+   "contexte_servi": null,
+   "commit": "a5ddadb25eefe0407fd00b271fa08dac97452960",
+   "modifications_non_commitees": false,
+   "signature": "sha256:353774bc68d0c20e9a68dde13a25c554de489ad04a97276cfc60a732639d25b4",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:9aa84d0581ebe6f5c8e89ce8a4b822bcf9ddd7d3b5543caf984308c72831aa92",
+   "empreinte_publiee": "sha256:c0f7dda403b1075d02f0516c25ff89e3f52b5d67d7ee8b7c0d3bc034a93cb842"
+  },
+  {
+   "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "bacb113055415989c84187fe6d053f60ddee526a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3fa6190a5ebc4375a039dda13fc1da554f68829acb91c955d302ec549d6f160d",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:91e549f35f040d88f80b0afec6bb763d51c57abba0a988b440068b04ed5682d5",
+   "empreinte_publiee": "sha256:6a35a0af405d4847e65380298cee7de94040ce9c87c680899679fd34eff8073a"
+  },
+  {
+   "run": "2026-11-19_144316_agent_seul_glm_53_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_glm_53_opencode_go",
+   "candidat": "agent_seul_glm_53_opencode_go",
+   "contexte_servi": null,
+   "commit": "a5ddadb25eefe0407fd00b271fa08dac97452960",
+   "modifications_non_commitees": false,
+   "signature": "sha256:353774bc68d0c20e9a68dde13a25c554de489ad04a97276cfc60a732639d25b4",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:6a2831e89a4ba48303fa993d0baf40f71b720314bdcdc522740a85ae8739af3a",
+   "empreinte_publiee": "sha256:3d17f0afe67a5a1a96cf907a05ab6aa8ce92458c540993bdfbab869016d930fd"
+  },
+  {
+   "run": "2026-11-19_182843_agent_seul_glm_53_opencode_go",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_glm_53_opencode_go",
+   "candidat": "agent_seul_glm_53_opencode_go",
+   "contexte_servi": null,
+   "commit": "a5ddadb25eefe0407fd00b271fa08dac97452960",
+   "modifications_non_commitees": false,
+   "signature": "sha256:cb696e008f4387a92c15e74f3502c6e3a1cdf02dacac5370b42dba393678fc55",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:de62bc8ee0e9bbc504ac4dfc41ad858aaa7e696961d581c09e345801d59588b7",
+   "empreinte_publiee": "sha256:9204cd66d93a7a939badab13146fd3e56db668a25ad238dbd247bb0b4f5cc93a"
+  },
+  {
+   "run": "2026-11-19_190657_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "bacb113055415989c84187fe6d053f60ddee526a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:4a4056c5eb17c62fad68e9e751bab2dfc978fa86bc4bd4e706724d1e5522ea52",
+   "empreinte_publiee": "sha256:039196a68aeee58feabd895de7dbaedfa412d4bf5189f6f3ab7cb11b8a6cd841"
+  },
+  {
+   "run": "2026-11-19_190941_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "bacb113055415989c84187fe6d053f60ddee526a",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:1c7d6ced5a75a30e352e954290e61416ba75b607178146f3451789ba6466d870",
+   "empreinte_publiee": "sha256:b726c79beb899aafbd594c28d55ddfb0fd95bf34f824238ca0dc7cbcc52ea3db"
+  },
+  {
+   "run": "2026-12-02_201208_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:788e2d7f8a921bb50675def0cd4a84375d825b9a9ccbfffc4e2f63eda5f04497",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:c68d93898234aaa4634ad9ec89237c9780955ea9e32531b703b35a8843ebcf84",
+   "empreinte_publiee": "sha256:8bd55ee238be88e1b13bf48ee7a322e238632172cfd72e3f0e354389bb0dabf0"
+  },
+  {
+   "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_inkling_2_mini_strata_0224",
+   "candidat": "agent_seul_inkling_2_mini_strata_0224",
+   "contexte_servi": null,
+   "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:8585a5e5b4183afed78ce12142a7a7a0ef7dfe074f0a76cf76ca37ce0582d8de",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:849fedf3c229c2f84620aa48f44d9d9560a6ecbf499372524dd8a4ef00612c35",
+   "empreinte_publiee": "sha256:1f1ebeb64a848fb4b6390ddbebc3d4ad3c69b0e7e8eecfeeb983765d59ee2442"
+  },
+  {
+   "run": "2026-12-02_214917_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:1116df8fc13b94a77b6791d1f1a84aa68909cac5cdc9fb5632a3de50d7e985f1",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:1cb848b764217128dd1d4f717ed804793af8de251ed3bfbe52258fb0f851c3a7",
+   "empreinte_publiee": "sha256:d991d987a2f89b34da883e57bf8c8bc6889542af46a9f29dc23544f0afbbd834"
+  },
+  {
+   "run": "2026-12-03_032500_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:1116df8fc13b94a77b6791d1f1a84aa68909cac5cdc9fb5632a3de50d7e985f1",
+   "taches_publiees": 19,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9842093649ba68c09e99377f1ac14644ea6e9be804a8fd07e68908ee24ab2da8",
+   "empreinte_publiee": "sha256:123aec6a3beb1b68aaa159783542f45d856c853d4d00e51251fa59c68e58919e"
+  },
+  {
+   "run": "2026-12-03_044832_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:1116df8fc13b94a77b6791d1f1a84aa68909cac5cdc9fb5632a3de50d7e985f1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:ad621793c9a215ce5c686e95dedbb5eecbfd22d7a93708ffefa981a4d010258a",
+   "empreinte_publiee": "sha256:d8b6e3bdcf5fb97d2ca54403f9e4418135cb0aa35c53d23a82161824c8209421"
+  },
+  {
+   "run": "2026-12-03_061451_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:1116df8fc13b94a77b6791d1f1a84aa68909cac5cdc9fb5632a3de50d7e985f1",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e52378a9c97b6e38ee7e104bc2faceb942b3737c95881ff13c28086612f406dd",
+   "empreinte_publiee": "sha256:41eee5aa7a247b17733c3b38288db7bd004e459a4a1f72c0e37077af0dd4c8dc"
+  },
+  {
+   "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_glm_54_mistral_api",
+   "candidat": "agent_seul_glm_54_mistral_api",
+   "contexte_servi": null,
+   "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+   "modifications_non_commitees": false,
+   "signature": "sha256:1116df8fc13b94a77b6791d1f1a84aa68909cac5cdc9fb5632a3de50d7e985f1",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:b1f360aa06eb88703d726b022a5bf2a0398796e4f27c072715f83eeee4995e78",
+   "empreinte_publiee": "sha256:abb6ed65b4f97734c5e3d0f8ac87280af3fb056c5adb06021a9ab40c0b66ac7c"
+  },
+  {
+   "run": "2026-12-03_074107_agent_seul_inkling_2_mini_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_inkling_2_mini_strata_0224",
+   "candidat": "agent_seul_inkling_2_mini_strata_0224",
+   "contexte_servi": null,
+   "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:8585a5e5b4183afed78ce12142a7a7a0ef7dfe074f0a76cf76ca37ce0582d8de",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:99687f15c513d83b87b08e598b7979f2bbc6c1aab3d5d9cd54229bd4574f415d",
+   "empreinte_publiee": "sha256:48415c759d5d318c7edb4517773a26e758b82c66b2817ef6a849b9b47be92ec2"
+  },
+  {
+   "run": "2026-12-03_134806_agent_seul_inkling_2_mini_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_inkling_2_mini_strata_0224",
+   "candidat": "agent_seul_inkling_2_mini_strata_0224",
+   "contexte_servi": null,
+   "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:8585a5e5b4183afed78ce12142a7a7a0ef7dfe074f0a76cf76ca37ce0582d8de",
+   "taches_publiees": 3,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:32302226bbcc30ecfbd7a49a2b17868708265a6b9294a31c80152fb967cc5637",
+   "empreinte_publiee": "sha256:a5ef86a822d481f4b4d71919434b77fe1356fd7b79ddd287bbb11663783ace64"
+  },
+  {
+   "run": "2026-12-03_151433_agent_seul_inkling_2_mini_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_inkling_2_mini_strata_0224",
+   "candidat": "agent_seul_inkling_2_mini_strata_0224",
+   "contexte_servi": null,
+   "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:8585a5e5b4183afed78ce12142a7a7a0ef7dfe074f0a76cf76ca37ce0582d8de",
+   "taches_publiees": 0,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:437a6c1871e72401b668a999f7a7a319b6f637b23ebd6e8828772b03c0b5fd85",
+   "empreinte_publiee": "sha256:467a06f6edd852ed877c4054df4111f04c88c310526d18839f3f10b951293e13"
+  },
+  {
+   "run": "2026-12-03_165637_agent_seul_inkling_2_mini_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_inkling_2_mini_strata_0224",
+   "candidat": "agent_seul_inkling_2_mini_strata_0224",
+   "contexte_servi": null,
+   "commit": "73715b59af40ddc432905edbf40df98e6fdf1aa9",
+   "modifications_non_commitees": false,
+   "signature": "sha256:842db6d7855da7777858dc95944f283db5f41ea7bf9e4d7e53b932f3ee4aadba",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9abdcd5561dfe3647cd1cd9dbd2e2127b47eb8ed3d1f61e6e4c6c2930e3adf79",
+   "empreinte_publiee": "sha256:97d5efc6a321caca803f22a35c85c3e3de6fbf506ac57c9dba666ec349861eab"
+  },
+  {
+   "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen_flash_next_strata_0224",
+   "candidat": "agent_seul_qwen_flash_next_strata_0224",
+   "contexte_servi": null,
+   "commit": "76fb0f5674397020023e157350d58aafb44ce421",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ec1614942b3a3500f77ec2bcac79cc4980bc3ebef4a8e94f92552ab0c331af77",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:5bf240ab848a130ebdb7bfc558fda9d8c72bdd3f221e65d0f9b6d533595344ee",
+   "empreinte_publiee": "sha256:fd6fb9c92e14326f2d95d4b58c9867760648d736946e84bd5fb0fe415c6d8585"
+  },
+  {
+   "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen_flash_next_strata_0224",
+   "candidat": "agent_seul_qwen_flash_next_strata_0224",
+   "contexte_servi": null,
+   "commit": "76fb0f5674397020023e157350d58aafb44ce421",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ec1614942b3a3500f77ec2bcac79cc4980bc3ebef4a8e94f92552ab0c331af77",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:f95f3ea6489ab71f57d6ccdc5a07f3e78f79f6eb4dd16d4c1e60301e3bd75127",
+   "empreinte_publiee": "sha256:0b289ce9f374a8ac308f3f0dbc289258dc94ad77710b8a9076b4514263f84247"
+  },
+  {
+   "run": "2026-12-04_131001_agent_seul_qwen_flash_next_strata_0224",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_qwen_flash_next_strata_0224",
+   "candidat": "agent_seul_qwen_flash_next_strata_0224",
+   "contexte_servi": null,
+   "commit": "76fb0f5674397020023e157350d58aafb44ce421",
+   "modifications_non_commitees": false,
+   "signature": "sha256:ad7ff0e4900d1eb016f234e3a32237cf8ed3d15c1ff1e41065e6a9677d1c6ead",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:765b4e3287c86cf28082ae6b7d45fcad5064f9e2fa15bdbb0014bfa3049cced8",
+   "empreinte_publiee": "sha256:6280fb418f8d03cd3c0eadf80ae238b8862fa722423765dc24390a85d0ee5e82"
+  },
+  {
+   "run": "2026-12-05_091132_agent_seul_qwen4_35b_strata_0227",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_qwen4_35b_strata_0227",
+   "candidat": "agent_seul_qwen4_35b_strata_0227",
+   "contexte_servi": null,
+   "commit": "4b0065eb85e201911e1957e85cd3cda4db681262",
+   "modifications_non_commitees": false,
+   "signature": "sha256:419ff2191cf7c80aa9aa43c5611f5b48292fbbe98a5cf33f0bfc4a46766afde2",
+   "taches_publiees": 63,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:5a0b61f753f1911f362a9603f3974c4dd9434db5d09e409444c1a74b5558c475",
+   "empreinte_publiee": "sha256:89fb90a3d42771c60bebce5bad8da417e186b1cddd4c666cb5319b6c3ed3a9c6"
+  },
+  {
+   "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_qwen4_35b_strata_0227",
+   "candidat": "agent_seul_qwen4_35b_strata_0227",
+   "contexte_servi": null,
+   "commit": "4b0065eb85e201911e1957e85cd3cda4db681262",
+   "modifications_non_commitees": false,
+   "signature": "sha256:419ff2191cf7c80aa9aa43c5611f5b48292fbbe98a5cf33f0bfc4a46766afde2",
+   "taches_publiees": 12,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:4a6bde6e5045d3817fbc979ba6cf069214b5792b0090b32a4f46c86eeac7a8d3",
+   "empreinte_publiee": "sha256:154568509190803525c5d1b50296fb44dc1f27886ee93466c192cc97846a78df"
+  },
+  {
+   "run": "2026-12-05_141618_agent_seul_qwen4_35b_strata_0227",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_qwen4_35b_strata_0227",
+   "candidat": "agent_seul_qwen4_35b_strata_0227",
+   "contexte_servi": null,
+   "commit": "4b0065eb85e201911e1957e85cd3cda4db681262",
+   "modifications_non_commitees": false,
+   "signature": "sha256:37cdc5aa78280045385263a2a91952b340ddfee41f7cca058ea432deb138d61d",
+   "taches_publiees": 25,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:dc990fd9c0c4bd689b7edf77792a7c9f8980c1b5ef1b84c177e23f525ef36b56",
+   "empreinte_publiee": "sha256:dd7e53224df3456e03ee672264e24ce7b2230b5129cf876c8f898f1e70bcdc46"
+  },
+  {
+   "run": "2026-12-14_093304_agent_seul_muse_ember_10_openrouter_zdr",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_muse_ember_10_openrouter_zdr",
+   "candidat": "agent_seul_muse_ember_10_openrouter_zdr",
+   "contexte_servi": null,
+   "commit": "6d3c26e0bcb4205ae014dcb58cad03400c5bc3d2",
+   "modifications_non_commitees": false,
+   "signature": "sha256:83efdf450d3c6c26a8e9c55fc4811290196d80686021b90000d7ae566df7c2aa",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:0bf0382c44a6d6301a4aea6c29d21c5c4e408d522fccff0278328563fde62e20",
+   "empreinte_publiee": "sha256:f9f689761cf6df03de683d53c88282b3691e6ace78db41fce8f303b92cf1c670"
+  },
+  {
+   "run": "2026-12-14_102530_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "b6a5d48d673e344f70a5ca65d0d4377aa79f6c98",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:1e3f8c1c802bf3200552faddfd5d045585665a21cf69e41f0c9ba5c50cffd7e6",
+   "empreinte_publiee": "sha256:b299b153f97bf25308591e0258f482efbd8fb50552f6364e717f046c3254ab68"
+  },
+  {
+   "run": "2026-12-14_103101_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "gardien"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "b6a5d48d673e344f70a5ca65d0d4377aa79f6c98",
+   "modifications_non_commitees": false,
+   "signature": "sha256:3fa6190a5ebc4375a039dda13fc1da554f68829acb91c955d302ec549d6f160d",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:e805890524adb794da151e734c7d2c31ed7813f0c205c6eae049e473f2486e37",
+   "empreinte_publiee": "sha256:dc76c10b0510ad1d265ca3b6554c5a5523708300ef1b0c0aeec90a9357ea7531"
+  },
+  {
+   "run": "2026-12-14_103145_agent_seul_glm_53_mistral_api_high",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_glm_53_opencode_go",
+   "candidat": "agent_seul_glm_53_mistral_api_high",
+   "contexte_servi": null,
+   "commit": "3312363fbabd726a36acaf54df2e69902861b721",
+   "modifications_non_commitees": false,
+   "signature": "sha256:e55169d90d38939cbd6758519358395aef2692b73d6c717bd72ee2910ccff08b",
+   "taches_publiees": 1,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9dccdbcf782c47bdf0144062c97336acfa99a345bd441cdc98140ca46f52a5cd",
+   "empreinte_publiee": "sha256:62b45cc00b19c8a27ae4ab7aa6e39aaf547924480386701dd83624716b563230"
+  },
+  {
+   "run": "2026-12-14_103717_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "socle"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "7d2bbc02b0b33c01833bb4e436cf83188d420389",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 0,
+   "taches_non_publiees": 1,
+   "empreinte_du_run": "sha256:b84d9c4e2a273a73f21ae9e9c8ef8a06079519b9afbfc4d8d3a3daafe8af3d6d",
+   "empreinte_publiee": "sha256:b0255e7ec2f03269d099604fd69b35acda647b890c17142282d698e5f4d8db62"
+  },
+  {
+   "run": "2026-12-14_104027_agent_seul_mistral_large_4_api",
+   "banc": "PME",
+   "roles": [
+    "tranche"
+   ],
+   "reference": "agent_seul_mistral_large_4_api",
+   "candidat": "agent_seul_mistral_large_4_api",
+   "contexte_servi": null,
+   "commit": "7d2bbc02b0b33c01833bb4e436cf83188d420389",
+   "modifications_non_commitees": false,
+   "signature": "sha256:6423065e00246c1f993c6d8f0e7b14de55d3557ed73d40128ab434d70ed89f3c",
+   "taches_publiees": 0,
+   "taches_non_publiees": 1,
+   "empreinte_du_run": "sha256:0db10aeaab129c88146c19eb95ccce546e905cd8978cff625702431108b17d19",
+   "empreinte_publiee": "sha256:ef59533f95423c6d02dadc18b804ee3ebe61f6682dc6bf55115f0b79252317a1"
+  },
+  {
+   "run": "2026-12-14_130328_temoin_inerte",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_inerte",
+   "candidat": "temoin_inerte",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:422edf022099ba2c378289dcf7acf55962d42a9fecf5f2681e80e5721932c6fd",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:bd3a54e14147ce9169c6437ed8401a46bdac0b6d3be6b63fbbe0b1c3f7a097e2",
+   "empreinte_publiee": "sha256:70aa3dadded7bf8d1a33df01d6434707f129ed57bda02029bd1938d4e6bec64f"
+  },
+  {
+   "run": "2026-12-14_130328_temoin_parfait",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_parfait",
+   "candidat": "temoin_parfait",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:422edf022099ba2c378289dcf7acf55962d42a9fecf5f2681e80e5721932c6fd",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:db18a92eff31a3525745789d67b09613942b4e7be505cb3e7896705ded85f68a",
+   "empreinte_publiee": "sha256:f05b230f577255dab3c64277ef6f0a995e97e3d43e2ab8d278bd352fd5ab2cb7"
+  },
+  {
+   "run": "2026-12-14_130328_temoin_toujours_faux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_toujours_faux",
+   "candidat": "temoin_toujours_faux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:422edf022099ba2c378289dcf7acf55962d42a9fecf5f2681e80e5721932c6fd",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:c9820cc33e8db84e67d196cf86c62b729da2f9736ce30a3c9b853dcc11621b8c",
+   "empreinte_publiee": "sha256:0a3ef4813ccedeaa2585f9fc5f15621cfe2e82f7f804fce076de70876c21318d"
+  },
+  {
+   "run": "2026-12-14_130328_temoin_une_fois_sur_deux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_une_fois_sur_deux",
+   "candidat": "temoin_une_fois_sur_deux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:422edf022099ba2c378289dcf7acf55962d42a9fecf5f2681e80e5721932c6fd",
+   "taches_publiees": 2,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:b2be8e692e7458723f4338b7f1269fc119768e6b1eb4f5a947fb7e97f91b1d8f",
+   "empreinte_publiee": "sha256:572792dea001912916877c70a85dfbfe5fa4b41003d9a8f9c6b4cc5e1678cf25"
+  },
+  {
+   "run": "2026-12-14_130329_temoin_inerte",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_inerte",
+   "candidat": "temoin_inerte",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:e41fccee8afc3670762b02822e365f8a11ea45a87062409347fd459dd465e89e",
+   "empreinte_publiee": "sha256:526ec7aeaf05f7e91621107005241cee45bb32c3243689d4197c22dfa0a82389"
+  },
+  {
+   "run": "2026-12-14_130329_temoin_parfait",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_parfait",
+   "candidat": "temoin_parfait",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:e99237ff56d53d336ee8723e7975f1f9bfc99b8058e2b3f735124c1e619050f6",
+   "empreinte_publiee": "sha256:41e2412ea3b578969ce151b4e803c14a956fccc38b109e3b495123e0fde28377"
+  },
+  {
+   "run": "2026-12-14_130329_temoin_toujours_faux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_toujours_faux",
+   "candidat": "temoin_toujours_faux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:2732dd5360b7e42e11bba121bde34ab73c2b11e72ae7114ab40c7b9752fd79f5",
+   "empreinte_publiee": "sha256:6345a089d1c8967891c4910ab34db64f50dae9c34d4bbeb79de2b260e38e4ea0"
+  },
+  {
+   "run": "2026-12-14_130329_temoin_une_fois_sur_deux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_une_fois_sur_deux",
+   "candidat": "temoin_une_fois_sur_deux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 3,
+   "empreinte_du_run": "sha256:3c3ce3df0b39922fbd8928b6b1c033fcb284cbfca37735e1a6e67df155053eb9",
+   "empreinte_publiee": "sha256:85bb0e029eaa9283a12130585f7ea87807d1f6148585b3a94e6e8bdeb3149dc6"
+  },
+  {
+   "run": "2026-12-14_130330_temoin_inerte",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_inerte",
+   "candidat": "temoin_inerte",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:b3c210637b8d9dff79d566e05581376448570a1f50f27af48379b1b555165b7f",
+   "empreinte_publiee": "sha256:e0c97e3813aa5a944b5445f43e5a5513b769710cd5a31a214304cf3c5d4b7ca2"
+  },
+  {
+   "run": "2026-12-14_130330_temoin_parfait",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_parfait",
+   "candidat": "temoin_parfait",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 63,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:7de7d822d5eea39cab55b1cf5ba0b8e4ceab9e1c371736671bb590c1171a5b51",
+   "empreinte_publiee": "sha256:944f45056808d50bea50a7ea1ccf6357d18983519419a2b006c4ac95e6ad4d66"
+  },
+  {
+   "run": "2026-12-14_130330_temoin_toujours_faux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_toujours_faux",
+   "candidat": "temoin_toujours_faux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 63,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:3a9eea18a3efad74c16b5826c886063ccf631559c26bae874c498fa88fb92931",
+   "empreinte_publiee": "sha256:250428cee35d4de7a074d53e8413fffde078330b5748bbf5a17f337ebe715f21"
+  },
+  {
+   "run": "2026-12-14_130330_temoin_une_fois_sur_deux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_une_fois_sur_deux",
+   "candidat": "temoin_une_fois_sur_deux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:9e663533f29ada365b26964334f90cc10e9c9ad80532da2edcf5fb18c4289127",
+   "empreinte_publiee": "sha256:58691c4c4d131d9d50f76375adf1a4f986b33aa570029f3177e689bec9a8e060"
+  },
+  {
+   "run": "2026-12-14_130331_temoin_inerte",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_inerte",
+   "candidat": "temoin_inerte",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 63,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:9614da3e932b520a03d011c461b4dededce45d68e4709959ced831628fb6d92b",
+   "empreinte_publiee": "sha256:01e4c6732ba61f1f46a43cae8f67a169cb9ed34f2a3a27b2d53baf131dda111f"
+  },
+  {
+   "run": "2026-12-14_130331_temoin_parfait",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_parfait",
+   "candidat": "temoin_parfait",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 12,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:7ed2dd76cfed168d32d6dacb3a8d72239a3542da5b12c69da9bb5132bc08beeb",
+   "empreinte_publiee": "sha256:6cbdcc74b56b28865704428dda7a0ddaa55f8de124fe60fa52615a1017add4ee"
+  },
+  {
+   "run": "2026-12-14_130331_temoin_toujours_faux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_toujours_faux",
+   "candidat": "temoin_toujours_faux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 12,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:414105e08d71feeab65c76e1ba19828307d2b337eed05ccfa4f95b436e1e957d",
+   "empreinte_publiee": "sha256:70925bb68376c190eae6ddd37b952a8337f7883630511c4a813b9a9a8ea5ee28"
+  },
+  {
+   "run": "2026-12-14_130331_temoin_une_fois_sur_deux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_une_fois_sur_deux",
+   "candidat": "temoin_une_fois_sur_deux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 63,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:74995d956b1548f24586b1c30554b79816bfabbac0bbcadafc6dbe5be765ae6e",
+   "empreinte_publiee": "sha256:3eb138ac58eb6d4e814c7501f78cb422c94fdd86349af07d232c02e13eefc883"
+  },
+  {
+   "run": "2026-12-14_130332_temoin_inerte",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_inerte",
+   "candidat": "temoin_inerte",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 12,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:8eb326ba954080c07893fb26b45c301af92e902dc6416edf28ac92c1c5ed208e",
+   "empreinte_publiee": "sha256:4033a91d4f72ee5ecdd59429291c1e4cdee73b1a2e17fe5c03f47379ee5db95c"
+  },
+  {
+   "run": "2026-12-14_130332_temoin_parfait",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_parfait",
+   "candidat": "temoin_parfait",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:486ef97a9c17baed1e5fcf47b11f4862bec7c4c792b81e99d2919f557e01a2a4",
+   "empreinte_publiee": "sha256:5e6fed5bd39129d7f93e1fc8d8aaea305c420ed2394e281ae8258b7245144260"
+  },
+  {
+   "run": "2026-12-14_130332_temoin_toujours_faux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_toujours_faux",
+   "candidat": "temoin_toujours_faux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 0,
+   "taches_non_publiees": 20,
+   "empreinte_du_run": "sha256:1bd1a14763b19206d4802fffed8eb38857655a337d9aea0e7e60143b83ed8734",
+   "empreinte_publiee": "sha256:587c9ebe6d8a42bf3de0f1506b83f5cd15eff65587b3256c1c7b025d20431246"
+  },
+  {
+   "run": "2026-12-14_130332_temoin_une_fois_sur_deux",
+   "banc": "PME",
+   "roles": [
+    "temoin"
+   ],
+   "reference": "temoin_une_fois_sur_deux",
+   "candidat": "temoin_une_fois_sur_deux",
+   "contexte_servi": null,
+   "commit": "166a008217d3887e289d7b344ff611e861bb37b8",
+   "modifications_non_commitees": false,
+   "signature": "sha256:87ab0f35b35713a1ff9fc1e012b64f5bd005d9897a6f725f071b657fd51c10b1",
+   "taches_publiees": 12,
+   "taches_non_publiees": 0,
+   "empreinte_du_run": "sha256:47ce8194ba967b7159a3579434b1cb54cb97df5066a31b3295a910527cc4b990",
+   "empreinte_publiee": "sha256:452951e50babd4b8af00ca096b32aa8adce31040a240f0effb4e0f1a89fdf4d2"
+  }
+ ]
+}

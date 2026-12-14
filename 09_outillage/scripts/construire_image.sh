@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Construit l'image du banc (étape 8) depuis l'archive git d'un commit. Seuls les fichiers suivis
-# entrent dans le contexte : jamais 07_taches/prive/, le .env ni 99_local/. L'image porte le
+# entrent dans le contexte : jamais 07_societes/prive/, le .env ni 99_local/. L'image porte le
 # commit dans son étiquette, poa-banc:<commit>, et reste figée sur lui comme le poste de mesure.
 #
 #   bash 09_outillage/scripts/construire_image.sh [COMMIT]    (défaut : HEAD)

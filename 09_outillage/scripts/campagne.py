@@ -8,9 +8,9 @@ La campagne est un clone privé de l'atelier, à un commit de main, dans
 <atelier>_campagnes/<nom>/ : git n'y copie que les fichiers suivis, ni les tâches cachées, ni le
 .env, ni 99_local/ ; le clone perd son dépôt distant, donc rien ne s'en pousse. Le script y écrit
 la fiche de la campagne (00_docs/sources/<date>_campagne_<nom>.md, avec les annexes du cadrage),
-met tous les agents d'opencode sur un modèle qui ne garde ni n'entraîne sur les requêtes, et
+met tous les agents d'opencode sur un modèle qui n'entraîne pas sur les requêtes, et
 commite l'ouverture dans le clone. Ses postes de mesure se font dans le clone, par
-make poste-mesure, à côté de lui ; ses runs restent dans son 99_local/. Rien n'en revient dans
+make poste-mesure, dans son 13_postes/ (ADR 0020) ; ses runs restent dans son 99_local/. Rien n'en revient dans
 l'atelier ; à la clôture, le dossier et ses postes se suppriment, avec l'accord d'Alexandre.
 
 Codes de refus : 2 un nom invalide, 3 la campagne existe déjà, 4 un commit hors de main, 5 lancé
@@ -139,7 +139,7 @@ confidentiel (cadrage, section 6) et se supprime à la clôture.
 - [ ] 5. Cadrage de la campagne, validé par l'entreprise.
 - [ ] 6. Construction : les variables du gabarit, `make gabarit`, les tâches du métier ; témoins
   conformes (`make temoins TERRAIN=gabarit`).
-- [ ] 7. Mesure, depuis un poste de ce dossier (`make poste-mesure POSTE=api` ou `POSTE=local`).
+- [ ] 7. Mesure, depuis un poste de ce dossier (`make poste-mesure POSTE=1`, `2` ou `3`, dans `13_postes/`).
 - [ ] 8. Rapport, avec ses limites, et sa présentation : `make rapport-campagne
   CANDIDATS=campagne_{nom}[,<référence>]`, depuis ce dossier, puis les passages « À écrire » ; la
   présentation suit le plan de l'annexe F.

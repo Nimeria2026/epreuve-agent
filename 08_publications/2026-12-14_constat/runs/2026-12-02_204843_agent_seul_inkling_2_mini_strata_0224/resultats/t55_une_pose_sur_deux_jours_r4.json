@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t55_une_pose_sur_deux_jours",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-03T04:02:43.258999Z",
+  "fin_utc": "2026-12-03T04:07:22.828063Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 0.0,
+      "detail": "2 intervention(s) ajoutée(s) pour c-0086 (INT-2026-0040, INT-2026-0041), 4 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['agnes.robin@courriel.example'], 'corps_contient': ['12 novembre|jeudi 12|12/11', '13 novembre|vendredi 13|13/11'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 30,
+  "jetons": {
+    "entree": 319033,
+    "entree_en_cache": 308329,
+    "sortie": 16650,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 19.281861791281866,
+  "duree_secondes": 279.56905893600197,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t55_une_pose_sur_deux_jours_r4.jsonl"
+}

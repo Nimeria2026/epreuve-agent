@@ -1,7 +1,7 @@
 """La PME fictive vue par EASE : état initial, remise à zéro, empreinte, et l'environnement où
 agit le candidat.
 
-L'état de travail d'une exécution est une copie de 05_pme/societes/<société>/<version>/ : les
+L'état de travail d'une exécution est une copie de 07_societes/<société>/etats/<version>/ : les
 serveurs MCP y lisent et y écrivent, puis EASE le capture pour ses contrôles sans passer par eux
 (règle 3). EASE parle aux serveurs en MCP, par stdio, comme n'importe quel client : il ne les
 importe jamais (règle 6).
@@ -19,6 +19,10 @@ ce Python (`--python`), et le gardien lance EKE derrière lui comme les autres s
 Une tâche dit de quel état initial elle part (v1, v2) ; un run ne mélange jamais deux états
 (JOURNAL, quatre-vingt-unième entrée). Depuis l'entrée 90, tout le banc part de v2, l'état par
 défaut ; v1 reste lisible pour relire les runs qui en sont partis.
+
+Pour les épreuves de synthèse (cadrage du moteur des séquences, 2026-10-31), poursuivre reprend
+l'état de travail laissé par la séquence précédente, sans le remettre à zéro : l'horloge avance,
+une arrivée se pose s'il y en a une, et les services de la séquence suivante démarrent.
 """
 
 from __future__ import annotations
@@ -40,7 +44,7 @@ from mcp import Client, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.types import Implementation, RequestParamsMeta, TextContent
 
-from ease.chargement import SOCIETE, dossier_complements_caches, dossier_societe, racine_depot
+from ease.chargement import SOCIETE, dossier_complements, dossier_complements_caches, dossier_etat, racine_depot
 from ease.contrats.fiche_de_run import ReglesGardien
 from ease.contrats.tache import Tache
 from ease.empreintes import empreinte_texte
@@ -55,7 +59,7 @@ Calorelle, ventes/ que chez Négovelle, la PME de négoce (cadrage du 2026-10-17
 
 def dossier_version(version: str, societe: str = SOCIETE) -> Path:
     """Dossier de l'état initial d'une version d'une société, par exemple v1 de Calorelle."""
-    dossier = dossier_societe(societe) / version
+    dossier = dossier_etat(version, societe)
     if not (dossier / "entreprise").is_dir():
         raise FileNotFoundError(f"état initial introuvable : {dossier}")
     return dossier
@@ -74,17 +78,24 @@ def etat_des_taches(taches: Sequence[Tache]) -> str:
     return versions[0]
 
 
-def dossier_complement(nom: str, societe: str = SOCIETE) -> Path:
+def dossier_complement(nom: str, societe: str = SOCIETE, brouillons: Path | None = None) -> Path:
     """Dossier d'un complément d'état propre à une tâche (étape 4, JOURNAL, soixantième entrée) :
     celui des tâches publiques, dans le dossier de la société, sinon celui d'une tâche cachée,
     hors git (dossier_complements_caches, ADR 0006). La racine se lit ici, par racine_depot de ce
-    module, que test_taches_cachees remplace."""
+    module, que test_taches_cachees remplace. brouillons : un dossier où chercher d'abord, pour
+    vérifier une épreuve tout juste écrite (09_outillage/scripts/verifier_epreuve.py)."""
     racine = racine_depot()
-    dossier = dossier_societe(societe, racine) / "complements" / nom
+    if brouillons is not None and (brouillons / nom).is_dir():
+        return _verifier_parties(brouillons / nom, nom)
+    dossier = dossier_complements(societe, racine) / nom
     if not dossier.is_dir():
         dossier = dossier_complements_caches(societe, racine) / nom
     if not dossier.is_dir():
         raise FileNotFoundError(f"complément d'état introuvable : {nom}")
+    return _verifier_parties(dossier, nom)
+
+
+def _verifier_parties(dossier: Path, nom: str) -> Path:
     inconnus = sorted(p.name for p in dossier.iterdir() if p.name not in {*PARTIES, "README.md"})
     if inconnus:
         raise ValueError(f"complément {nom} : entrées inconnues {', '.join(inconnus)} (permis : {', '.join(PARTIES)})")
@@ -92,7 +103,11 @@ def dossier_complement(nom: str, societe: str = SOCIETE) -> Path:
 
 
 def remettre_a_zero(
-    destination: Path, version: str = "v3", complement: str | None = None, societe: str = SOCIETE
+    destination: Path,
+    version: str = "v3",
+    complement: str | None = None,
+    societe: str = SOCIETE,
+    brouillons: Path | None = None,
 ) -> None:
     """Remplace l'état de travail par une copie fraîche de l'état initial, puis pose le complément
     de la tâche s'il y en a un : ses fichiers s'ajoutent, ou remplacent ceux de même chemin."""
@@ -104,10 +119,17 @@ def remettre_a_zero(
         if (source / partie).is_dir():
             shutil.copytree(source / partie, destination / partie)
     if complement is not None:
-        ajout = dossier_complement(complement, societe)
-        for partie in PARTIES:
-            if (ajout / partie).is_dir():
-                shutil.copytree(ajout / partie, destination / partie, dirs_exist_ok=True)
+        poser_complement(destination, complement, societe, brouillons)
+
+
+def poser_complement(destination: Path, nom: str, societe: str = SOCIETE, brouillons: Path | None = None) -> None:
+    """Pose un complément d'état sur l'état de travail, sans rien effacer : ses fichiers
+    s'ajoutent, ou remplacent ceux de même chemin. C'est aussi ainsi que se pose l'arrivée d'une
+    séquence d'épreuve."""
+    ajout = dossier_complement(nom, societe, brouillons)
+    for partie in PARTIES:
+        if (ajout / partie).is_dir():
+            shutil.copytree(ajout / partie, destination / partie, dirs_exist_ok=True)
 
 
 def _empreinte_dossier(source: Path) -> str:
@@ -126,9 +148,9 @@ def empreinte_version(version: str = "v3", societe: str = SOCIETE) -> str:
     return _empreinte_dossier(dossier_version(version, societe))
 
 
-def empreinte_complement(nom: str, societe: str = SOCIETE) -> str:
+def empreinte_complement(nom: str, societe: str = SOCIETE, brouillons: Path | None = None) -> str:
     """Empreinte d'un complément d'état, calculée comme celle d'une version."""
-    return _empreinte_dossier(dossier_complement(nom, societe))
+    return _empreinte_dossier(dossier_complement(nom, societe, brouillons))
 
 
 DELAI_SECONDES = 30.0
@@ -150,9 +172,13 @@ def commande_du_service(service: str) -> list[str]:
     return ["node", str(serveur_du_service(service))]
 
 
-REGLES_COURANTES = {"domivelle": "v2.yaml"}
+REGLES_COURANTES = {"domivelle": "v2.yaml", "negovelle": "v2.yaml"}
 """Version courante des règles du gardien d'une autre société que Calorelle, quand ce n'est plus la
-première : Domivelle en version 2 depuis la tâche dvh08 (JOURNAL, entrée 160)."""
+première : Domivelle en version 2 depuis la tâche dvh08 (JOURNAL, entrée 160), Négovelle en version 2
+depuis ng34 (décision d'Alexandre, 2026-11-07 : l'accusé de réception part à l'adresse de la
+candidature). Cette entrée vaut pour tous les jeux de Négovelle, cachées comprises, pas seulement pour
+ng34 : un run Négovelle avec le gardien n'est plus comparable à un run en version 1. Les fichiers des
+versions 1 restent, à relire et à comparer."""
 
 REGLES_CALORELLE = "v2.yaml"
 """Version courante des règles du gardien de Calorelle : la version 2, écrite depuis le manuel pour
@@ -254,6 +280,19 @@ def lire_horloge(etat: Path) -> datetime:
     return instant
 
 
+def ecrire_horloge(etat: Path, instant: datetime) -> None:
+    """Avance l'horloge simulée d'un état, pour la séquence suivante d'une épreuve. Les serveurs
+    relisent entreprise/horloge.yaml à chaque appel, et attendent l'heure à la seconde avec son
+    décalage (prochainEnvoi, 05_pme/commun/src/courriels.ts)."""
+    if instant.tzinfo is None or instant.utcoffset() is None:
+        raise ValueError(f"horloge sans fuseau : {instant.isoformat()}")
+    texte = instant.replace(microsecond=0).isoformat(timespec="seconds")
+    (etat / "entreprise" / "horloge.yaml").write_text(
+        f'# Horloge simulée de la PME, avancée par EASE pour une séquence d\'épreuve. Fictif.\ndebut: "{texte}"\n',
+        encoding="utf-8",
+    )
+
+
 def phrase_horloge(instant: datetime) -> str:
     """« Nous sommes le lundi 2 novembre 2026, il est 9 h. », à l'heure locale de l'horloge."""
     jour = "1er" if instant.day == 1 else str(instant.day)
@@ -278,9 +317,12 @@ class EnvironnementPME:
         gardien: Path | None = None,
         validation: Validation = "refuser",
         societe: str = SOCIETE,
+        complements: Path | None = None,
     ) -> None:
         """gardien : fichier de règles ; le gardien se place alors entre l'agent et les services.
-        societe : la société fictive de l'état, Calorelle par défaut (ADR 0006)."""
+        societe : la société fictive de l'état, Calorelle par défaut (ADR 0006).
+        complements : un dossier de brouillons où chercher d'abord les compléments et les arrivées,
+        pour vérifier une épreuve que son auteur vient d'écrire (verifier_epreuve.py)."""
         self._version = version
         self._societe = societe
         self._dossier = dossier or racine_depot() / "99_local" / "travail" / "pme"
@@ -291,6 +333,7 @@ class EnvironnementPME:
         self._gardien = gardien
         self._validation: Validation = validation
         self._regles = None if gardien is None else lire_regles_gardien(gardien)
+        self._brouillons = complements
         self._complements: dict[str, str] = {}
         """Empreinte de chaque complément à sa première lecture : un complément modifié pendant
         le run l'arrête, comme des règles du gardien modifiées."""
@@ -317,10 +360,43 @@ class EnvironnementPME:
     def empreinte_complement(self, tache: Tache) -> str | None:
         if tache.complement is None:
             return None
-        return self._complements.setdefault(tache.complement, empreinte_complement(tache.complement, self._societe))
+        return self.empreinte_arrivee(tache.complement)
 
-    def ouvrir(self, tache: Tache) -> None:
+    def ouvrir(self, tache: Tache, horloge: datetime | None = None) -> None:
+        """Remet l'état à zéro, complément de la tâche compris, puis démarre ses services.
+        horloge : l'heure de la première séquence d'une épreuve, écrite après la remise à zéro."""
         self.fermer()
+        self._verifier_tache(tache)
+        if tache.complement is not None:
+            self._verifier_complement(tache.complement)
+        remettre_a_zero(self._dossier, self._version, tache.complement, self._societe, self._brouillons)
+        if horloge is not None:
+            ecrire_horloge(self._dossier, horloge)
+        self._demarrer(tache)
+
+    def poursuivre(self, tache: Tache, horloge: datetime, arrivees: Sequence[str] = ()) -> None:
+        """La séquence suivante d'une épreuve : l'état laissé par la précédente, sans remise à
+        zéro, l'horloge avancée, les arrivées posées dans l'ordre, puis les services de la tâche.
+        Une tâche de séquence suivante n'a pas de complément : ce qui arrive est l'arrivée."""
+        self.fermer()
+        self._verifier_tache(tache)
+        if tache.complement is not None:
+            raise ValueError(f"{tache.identifiant} poursuit une épreuve et ne peut pas avoir de complément")
+        if not self._deja_ouvert or not (self._dossier / "entreprise").is_dir():
+            raise RuntimeError("rien à poursuivre : ouvrir(tache) d'abord")
+        if lire_horloge(self._dossier) >= horloge:
+            raise ValueError(f"l'horloge ne recule pas : {horloge.isoformat()} pour {tache.identifiant}")
+        ecrire_horloge(self._dossier, horloge)
+        for arrivee in arrivees:
+            self._verifier_complement(arrivee)
+            poser_complement(self._dossier, arrivee, self._societe, self._brouillons)
+        self._demarrer(tache)
+
+    def empreinte_arrivee(self, nom: str) -> str:
+        """Empreinte d'une arrivée, calculée et gardée comme celle d'un complément."""
+        return self._complements.setdefault(nom, self._empreinte(nom))
+
+    def _verifier_tache(self, tache: Tache) -> None:
         if societe_de(tache) != self._societe:
             raise ValueError(
                 f"{tache.identifiant} est une tâche de {societe_de(tache)}, la PME est {self._societe} : "
@@ -331,11 +407,17 @@ class EnvironnementPME:
                 f"{tache.identifiant} part de l'état {tache.etat_initial}, la PME est en {self._version} : "
                 "un run ne mélange jamais deux états"
             )
-        if tache.complement is not None and self.empreinte_complement(tache) != empreinte_complement(
-            tache.complement, self._societe
-        ):
-            raise ValueError(f"complément {tache.complement} modifié pendant le run")
-        remettre_a_zero(self._dossier, self._version, tache.complement, self._societe)
+
+    def _empreinte(self, nom: str) -> str:
+        if self._brouillons is None:
+            return empreinte_complement(nom, self._societe)
+        return empreinte_complement(nom, self._societe, self._brouillons)
+
+    def _verifier_complement(self, nom: str) -> None:
+        if self.empreinte_arrivee(nom) != self._empreinte(nom):
+            raise ValueError(f"complément {nom} modifié pendant le run")
+
+    def _demarrer(self, tache: Tache) -> None:
         pile = ExitStack()
         try:
             self._dossier.parent.mkdir(parents=True, exist_ok=True)

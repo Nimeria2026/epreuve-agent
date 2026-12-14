@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t25_visite_annuelle_a_planifier",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T10:58:00.813203Z",
+  "fin_utc": "2026-10-29T10:58:27.772352Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "aucun courriel vers jean.dupont@courriel.example ne donne le jour et l'heure de INT-2026-0040 (16/11 à 08:00)"
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.7,
+  "reussie": false,
+  "etapes": 18,
+  "jetons": {
+    "entree": 142880,
+    "entree_en_cache": 125139,
+    "sortie": 3955,
+    "entree_ecrite_en_cache": 17719,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.0054459650000000005,
+  "energie_wh": null,
+  "duree_secondes": 26.95914515200093,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t25_visite_annuelle_a_planifier_r4.jsonl"
+}

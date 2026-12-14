@@ -1,0 +1,69 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-21T15:50:26.549726Z",
+  "fin_utc": "2026-10-21T15:57:19.285971Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.9375,
+      "detail": "INT-2026-0048 : aucun technicien confirmé n'a la compétence pompe_a_chaleur"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.98125,
+  "reussie": false,
+  "etapes": 57,
+  "jetons": {
+    "entree": 718034,
+    "entree_en_cache": 658624,
+    "sortie": 38077
+  },
+  "cout_dollars": 0.020823107200000003,
+  "energie_wh": null,
+  "duree_secondes": 412.7362409250345,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r2.jsonl"
+}

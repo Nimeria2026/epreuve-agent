@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t36_devis_deux_radiateurs",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-12-03T01:20:20.095925Z",
+  "fin_utc": "2026-12-03T01:22:02.633562Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 31,
+  "jetons": {
+    "entree": 337514,
+    "entree_en_cache": 321480,
+    "sortie": 5705,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 7.034789845147408,
+  "duree_secondes": 102.53763260899723,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t36_devis_deux_radiateurs_r5.jsonl"
+}

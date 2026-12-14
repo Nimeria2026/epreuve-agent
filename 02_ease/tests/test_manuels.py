@@ -22,6 +22,7 @@ DOSSIERS = (
     "05_pme",
     "06_gardien",
     "07_taches",
+    "07_societes",
     "08_publications",
     "09_outillage",
     "10_deploiement",
@@ -29,7 +30,7 @@ DOSSIERS = (
     "12_coffre",
 )
 RACINES = ("AGENTS.md", "ATELIER.md", "BRIEF.md", "PLAN.md", "JOURNAL.md", "JOURNAL_PUBLIC.md", "Makefile")
-HORS_GIT = ("07_taches/prive", "99_local")
+HORS_GIT = ("07_societes/prive", "07_taches/prive", "99_local")
 """Ce qui manque à un clone neuf ou à une campagne, sans que le manuel soit faux."""
 
 pytestmark = pytest.mark.skipif(not PAGES, reason="les manuels restent dans l'atelier, hors de l'export public")

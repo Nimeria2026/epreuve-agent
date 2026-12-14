@@ -1,0 +1,39 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_muse_spark_13_opencode
+  nom: Agent seul sur Muse Spark 1.3 Contributor (OpenCode Go)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: muse-spark-1.3-contributor
+      fournisseur: OpenCode Go
+  cout_mesurable: true
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: muse-spark-1.3-contributor
+      fournisseur: OpenCode Go
+      version_renvoyee: "?"
+      parametres: {}
+      tarif:
+        entree_dollars_par_million: 0.10
+        entree_en_cache_dollars_par_million: 0.002
+        sortie_dollars_par_million: 0.20
+        source: https://opencode.ai/v2/docs/console/go/
+        releve_le: "2026-11-12"
+machine: null
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/muse_spark_13_opencode.yaml]
+  delai_secondes: 3600
+  sonde: null
+  creneau: null
+  energie: null
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/muse_spark_13_opencode.yaml

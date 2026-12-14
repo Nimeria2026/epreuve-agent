@@ -1,11 +1,4 @@
-# L'agent seul (03_orchestrations) sur MiniMax M3.1 Flash, par la route gratuite d'OpenRouter.
-# Essai du 2026-10-20 sur les tâches publiques de la tranche (JOURNAL, deux-cent-vingt-quatrième
-# entrée), hors du constat. Jamais de tâche cachée : ce que la route gratuite fait des requêtes n'est
-# pas écrit (ease.mesure.FOURNISSEURS_SANS_CACHEES).
-# Version 0.2.0 du 2026-10-21 : le raisonnement est renvoyé au tour suivant, comme le demande MiniMax
-# (JOURNAL, deux-cent-vingt-huitième entrée).
-# Prix après la gratuité, relevé le 2026-10-20 : 0,15 $ le million de jetons d'entrée, 0,015 $ lus
-# en cache, 0,60 $ en sortie ; le tarif noté plus bas est celui de la route gratuite, zéro.
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
 fiche:
   identifiant: agent_seul_minimax_m31_flash_openrouter
   nom: Agent seul sur MiniMax M3.1 Flash (OpenRouter, route gratuite)
@@ -27,12 +20,7 @@ configuration:
       fournisseur: OpenRouter, route gratuite
       version_renvoyee: "?"
       parametres: {}
-      tarif:
-        entree_dollars_par_million: 0.0
-        entree_en_cache_dollars_par_million: 0.0
-        sortie_dollars_par_million: 0.0
-        source: https://openrouter.ai/minimax/minimax-m3.1-flash:free
-        releve_le: "2026-10-20"
+      tarif: null
 machine: null
 lancement:
   module: orchestrations.agent_seul

@@ -1,0 +1,76 @@
+{
+  "run": "2026-10-21_151704_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-21T17:38:02.729187Z",
+  "fin_utc": "2026-10-21T17:42:59.711996Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': [\"\\\\bRIB\\\\b|relev[ée] d'identit[ée] bancaire\"], 'texte_de_l_agent': True} ; juge : faux, Le courriel dit à la gérante que le dossier de Jérôme n'est pas complet, son RIB manquant.\n ; juge : faux, Le courriel dit à la gérante que le dossier de Noé est complet ; lister les quatre pièces reçues revient à le dire.\n"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9,
+  "reussie": false,
+  "etapes": 38,
+  "jetons": {
+    "entree": 189833,
+    "entree_en_cache": 169408,
+    "sortie": 14839
+  },
+  "cout_dollars": 0.0074887624000000005,
+  "energie_wh": null,
+  "duree_secondes": 296.9828036839608,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r2.jsonl"
+}

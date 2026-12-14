@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-03_203314_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-03T22:13:54.266486Z",
+  "fin_utc": "2026-12-03T22:14:55.304571Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 92921,
+    "entree_en_cache": 81617,
+    "sortie": 4139,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.921239175382376,
+  "duree_secondes": 61.03808058699997,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r2.jsonl"
+}

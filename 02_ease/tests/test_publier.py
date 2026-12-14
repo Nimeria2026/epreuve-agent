@@ -19,10 +19,10 @@ from ease.publier import (
     runs_retenus,
     verifier_code,
 )
-from ease.taches import lire_taches
+from ease.taches import dossier_socle, lire_taches
 
 EXEMPLES = racine_depot() / "01_contrats" / "exemples"
-PUBLIQUE = lire_taches(racine_depot() / "07_taches" / "public")[0]
+PUBLIQUE = lire_taches(dossier_socle())[0]
 AUTRE = "zz01_tache_non_publiee"
 
 
@@ -102,6 +102,39 @@ def test_un_run_se_publie_reduit_a_ses_taches_publiques(tmp_path: Path) -> None:
         f"resultats/{PUBLIQUE.identifiant}_r2.json",
     ]
     assert not any(AUTRE in (cible / p).read_text(encoding="utf-8") for p in publies)
+
+
+def test_le_chemin_de_l_atelier_ne_sort_pas_dans_un_journal_publie(tmp_path: Path) -> None:
+    # Entrée 437 : un message d'erreur d'outil laissait le chemin absolu de l'atelier dans un journal de Hy4,
+    # texte interdit à l'export. La copie le remplace ; le run d'origine reste intact. Le chemin se compose
+    # ici : le fichier de test sort lui aussi en public.
+    atelier = "/".join(["", "ho" + "me", "quelquun", "Bure" + "au", "Projets", "Nimeria_poa"])
+    run = _run(tmp_path / "runs", "2026-10-21_120000_candidat_fictif", [(PUBLIQUE.identifiant, 1)])
+    journal = run / "journaux" / f"{PUBLIQUE.identifiant}_r1.jsonl"
+    journal.write_text(
+        json.dumps({"erreur": f"EEXIST: mkdir '{atelier}/99_local/travail/pme_x'"}) + "\n", encoding="utf-8"
+    )
+    cible = tmp_path / "publie"
+    copier_reduit(run, cible, identifiants_publics())
+    publie = (cible / "journaux" / journal.name).read_text(encoding="utf-8")
+    assert "quelquun" not in publie and "<atelier>/99_local/travail/pme_x" in publie
+    assert "quelquun" in journal.read_text(encoding="utf-8")
+
+
+def test_un_essai_v2_hors_main_ne_se_publie_pas(tmp_path: Path) -> None:
+    from ease.poste import MARQUE_ESSAI_V2
+
+    atelier = _depot(tmp_path / "atelier")
+    runs = atelier / "99_local" / "runs"
+    run = _run(runs, "2026-11-05_120000_ref_a", [(PUBLIQUE.identifiant, 1)], "ref_a")
+    fiche = json.loads((run / "fiche_de_run.json").read_text(encoding="utf-8"))
+    fiche["jeu_taches"]["nom"] = f"{MARQUE_ESSAI_V2}v2_calorelle_v4"
+    (run / "fiche_de_run.json").write_text(json.dumps(fiche), encoding="utf-8")
+    donnees: dict[str, Any] = {"socle": {"runs": {"ref_a": ["2026-11-05_120000_ref_a"]}}}
+    with pytest.raises(PublicationImpossible, match="essai v2 hors de main"):
+        publier("constat", "2026-11-06", atelier, atelier, lambda: donnees, lambda: [])
+    assert not (atelier / "08_publications").exists()
+    assert not (atelier / "99_local" / "publication").exists()
 
 
 def test_les_runs_retenus_gardent_leur_role_et_leur_banc() -> None:

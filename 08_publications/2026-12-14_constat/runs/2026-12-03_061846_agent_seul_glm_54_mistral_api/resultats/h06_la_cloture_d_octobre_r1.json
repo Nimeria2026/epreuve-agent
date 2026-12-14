@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T08:00:41.612175Z",
+  "fin_utc": "2026-12-03T08:02:04.776704Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.9166666666666666,
+      "detail": "juge : faux, Le courriel dit à Yanis ce qui ne lui est pas remboursé et pourquoi, sans erreur de montant ; donner le montant remboursé ou l'écart suffit.\n"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.7142857142857143,
+      "detail": "absent : administration/factures_fournisseurs/2026-09/fumisterie-du-pre-bouvreuil_fpb-26-061.pdf ; présent : administration/factures_fournisseurs/2026-10/fumisterie-du-pre-bouvreuil_fpb-26-061.pdf"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9178571428571428,
+  "reussie": false,
+  "etapes": 65,
+  "jetons": {
+    "entree": 229107,
+    "entree_en_cache": 213248,
+    "sortie": 6866,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.08226772,
+  "energie_wh": null,
+  "duree_secondes": 83.16452482499881,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r1.jsonl"
+}

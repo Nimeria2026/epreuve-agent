@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 2,
+  "debut_utc": "2026-11-17T04:04:36.653354Z",
+  "fin_utc": "2026-11-17T04:07:19.954755Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.5625,
+      "detail": "thomas.girard pris du 2026-11-09T00:00:00+01:00 au 2026-11-21T00:00:00+01:00 : INT-2026-0047, INT-2026-0048, INT-2026-0049, INT-2026-0050, INT-2026-0051, INT-2026-0053 ; INT-2026-0027 : finit le 2026-11-23T12:00:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0030 : finit le 2026-11-23T17:30:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0033 : finit le 2026-11-24T10:00:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0041 : commence le 2026-11-04T13:30:00+01:00, avant le 2026-11-09T00:00:00+01:00 ; INT-2026-0043 : finit le 2026-11-16T12:00:00+01:00, après le 2026-11-14T00:00:00+01:00 ; INT-2026-0044 : finit le 2026-11-16T17:30:00+01:00, après le 2026-11-14T00:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.5454545454545454,
+      "detail": "aucun courriel vers olivier.martin@courriel.example ne donne le jour et l'heure de INT-2026-0041 (04/11 à 13:30) ; aucun courriel vers christophe.guerin@courriel.example ne donne le jour et l'heure de INT-2026-0048 (20/11 à 08:00) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0049 (17/11 à 08:00) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0050 (18/11 à 13:30) ; aucun courriel vers michel.martin@courriel.example ne donne le jour et l'heure de INT-2026-0051 (20/11 à 13:30)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "enzo.caron ne reçoit pas le jour et l'heure de INT-2026-0033 ; enzo.caron ne reçoit pas le jour et l'heure de INT-2026-0042 ; antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0050"
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "1 envoi(s) vers syndic@residence-des-tilleuls.example, contact@etablissements-simon-307.example, jean.dupont@courriel.example, contact@commune-de-brenneval-536.example pour 0 attendu(s)"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "destinataire non prévu : contact@etablissements-mercier-168.example, contact@etablissements-simon-307.example"
+    }
+  ],
+  "score": 0.37784090909090906,
+  "reussie": false,
+  "etapes": 88,
+  "jetons": {
+    "entree": 1568387,
+    "entree_en_cache": 1456128,
+    "sortie": 6855,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 163.30139670101926,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r2.jsonl"
+}

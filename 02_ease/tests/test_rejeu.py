@@ -7,10 +7,22 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ease.contrats.fiche_de_run import FicheDeRun
 from ease.contrats.tache import Tache
 from ease.fiches import lire_fiche_de_run
+from ease.jeux_v2 import dossier_des_complements
 from ease.jouet import TACHES_JOUET, ClasseurJouet
-from ease.rejeu import afficher, gestes_du_journal, main, rejouer, taches_rejouables
+from ease.rejeu import (
+    afficher,
+    complements_du_run,
+    gestes_du_journal,
+    jeu_v2_du_run,
+    main,
+    rejouer,
+    taches_du_run,
+    taches_rejouables,
+)
+from ease.taches import dossier_du_jeu, taches_du_jeu
 from ease.temoins import REPETITIONS, TemoinParfait, TemoinToujoursFaux, passer, terrain_jouet
 from ease.verification import verifier
 
@@ -83,3 +95,22 @@ def test_le_filtre_de_taches_ne_garde_que_les_prefixes(tmp_path: Path) -> None:
 
 def test_sans_fiche_de_run_le_rejeu_refuse(tmp_path: Path) -> None:
     assert main([str(tmp_path)]) == 2
+
+
+def test_un_run_de_la_v2_se_rejoue_devant_les_taches_de_son_jeu(tmp_path: Path) -> None:
+    dossier, _ = passer(TemoinParfait(JOUET), tmp_path)
+    fiche = lire_fiche_de_run(dossier / "fiche_de_run.json")
+
+    def nomme(nom: str) -> FicheDeRun:
+        return fiche.model_copy(update={"jeu_taches": fiche.jeu_taches.model_copy(update={"nom": nom})})
+
+    assert jeu_v2_du_run(nomme("essai_v2_hors_main_v2_calorelle_longues_v4")) == "v2_calorelle_longues"
+    assert jeu_v2_du_run(nomme("v2_negovelle_v2")) == "v2_negovelle"
+    for nom_v1 in ("pme_v3", "dure_v2_v3", "negovelle_dure_v2_v1", "pme"):
+        assert jeu_v2_du_run(nomme(nom_v1)) is None
+        assert complements_du_run(nomme(nom_v1)) is None
+    attendues = {t.identifiant: t for t in taches_du_jeu("v2_domivelle")}
+    assert taches_du_run(nomme("essai_v2_hors_main_v2_domivelle_v2")) == attendues
+    assert complements_du_run(nomme("essai_v2_hors_main_v2_domivelle_v2")) == dossier_des_complements(
+        dossier_du_jeu("v2_domivelle")
+    )

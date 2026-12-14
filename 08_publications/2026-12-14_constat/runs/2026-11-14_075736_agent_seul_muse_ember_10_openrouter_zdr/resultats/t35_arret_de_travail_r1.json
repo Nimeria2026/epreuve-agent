@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-14T08:32:37.084858Z",
+  "fin_utc": "2026-11-14T08:32:59.533668Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 19,
+  "jetons": {
+    "entree": 44234,
+    "entree_en_cache": 29588,
+    "sortie": 3873,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.003519452,
+  "energie_wh": null,
+  "duree_secondes": 22.448805374995572,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r1.jsonl"
+}

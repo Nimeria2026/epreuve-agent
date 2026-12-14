@@ -5,7 +5,8 @@ entrées 289 et 290).
     make sauvegarder CLE=/media/<utilisateur>/<clé> [INITIALISER=1 : la première fois]
 
 La clé sert aussi aux sauvegardes d'autres projets : elle reste en clair, et seul le dossier
-<clé>/Nimeria_poa_chiffre/ est chiffré, fichiers et noms compris. La commande l'ouvre (gocryptfs
+<clé>/Nimeria_poa_chiffre/ est chiffré, fichiers et noms compris ; une copie de travail liée, comme
+Nimeria_poa_v2, a le sien, <clé>/<nom de la copie>_chiffre/ (dossier_chiffre). La commande l'ouvre (gocryptfs
 demande son mot de passe), y écrit ce qui a changé, puis le referme. Elle refuse un chemin qui n'est
 pas un point de montage, pour ne pas écrire sur le disque du PC par erreur, et dit la date de la
 copie précédente. La première fois, INITIALISER=1 crée le dossier chiffré : gocryptfs demande un mot
@@ -15,7 +16,7 @@ L'atelier compte des dizaines de milliers de petits fichiers, et une clé format
 chacun un bloc entier : copiés un par un, 1,5 Go en occupaient plus de 4,7 (entrée 290). Ils partent
 donc en archives tar.gz, une par morceau :
 - chaque run de 99_local/runs/, 99_local/runs_tau2/ et de chaque dossier de 99_local/importes/ ;
-- chaque autre entrée de premier niveau de 99_local/ et de 07_taches/prive/ ;
+- chaque autre entrée de premier niveau de 99_local/ et de 07_societes/prive/ ;
 - la clé age du coffre, copiée telle quelle.
 99_local/travail/, des états que chaque run recrée, ne se sauvegarde pas. Un morceau n'est réécrit que
 si un de ses fichiers a changé de taille ou de date ; un morceau disparu de l'atelier reste sur la
@@ -43,7 +44,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 CHIFFRE = "Nimeria_poa_chiffre"
-"""Le dossier chiffré, sur la clé."""
+"""Le dossier chiffré de l'atelier, sur la clé ; une copie de travail liée a le sien (dossier_chiffre)."""
 
 EN_CLAIR = "Nimeria_poa_sauvegarde"
 """La copie en clair du 2026-10-26, d'avant le dossier chiffré : à effacer de la clé."""
@@ -53,6 +54,12 @@ INDEX = "index.json"
 DOSSIERS_DE_RUNS = ("99_local/runs", "99_local/runs_tau2")
 NON_SAUVEGARDES = ("99_local/travail",)
 """Les états de travail des runs, que chaque run recrée (cadrage, section 8)."""
+PRIVE = "07_societes/prive"
+"""Le dossier des tâches cachées, celui d'ease.chargement.dossier_prive (ADR 0019, commit 10) : ce script
+n'importe pas ease, test_coffre.py vérifie qu'ils disent le même. Les archives faites sous l'ancien
+chemin, 07_taches/prive/, restent sur la clé, à côté des nouvelles : rien ne s'y efface."""
+ANCIEN_PRIVE = "07_taches/prive"
+"""Son ancien chemin : un dossier resté là, sans le nouveau, arrête la sauvegarde (dossier_prive_deplace)."""
 
 CLE_AGE = Path.home() / ".config" / "age" / "poa.txt"
 """La clé privée du coffre (12_coffre/README.md) : une copie de plus, dans le dossier chiffré."""
@@ -69,6 +76,22 @@ class Sauvegarde:
     ecrits: int
     inchanges: int
     en_clair: Path | None
+
+
+def dossier_chiffre(racine: Path) -> str:
+    """Le dossier chiffré de cette copie, sur la clé : CHIFFRE pour l'atelier ; pour une copie de travail
+    liée (git worktree, comme Nimeria_poa_v2), dont le .git est un fichier, le sien, <nom de la copie>_chiffre.
+    Deux copies écrivent sinon sous les mêmes noms (99_local/LISEZMOI.md, chaque entrée de 07_societes/prive/),
+    et la dernière sauvegardée remplace l'autre (00_docs/sources/2026-11-01_methode_fusion_v2.md, §2)."""
+    return f"{racine.name}_chiffre" if (racine / ".git").is_file() else CHIFFRE
+
+
+def dossier_prive_deplace(racine: Path) -> None:
+    """Refuse un atelier dont les tâches cachées sont encore à l'ancien chemin, sans le nouveau : la
+    sauvegarde passerait sans elles, sans rien dire (ADR 0019, commit 10 ; le dossier se déplace à la main
+    à la fusion de la v2)."""
+    if (racine / ANCIEN_PRIVE).is_dir() and not (racine / PRIVE).is_dir():
+        raise SauvegardeImpossible(f"les tâches cachées sont encore dans {ANCIEN_PRIVE}/ ; les déplacer dans {PRIVE}/")
 
 
 def creer_gocryptfs(chiffre: Path) -> None:
@@ -96,7 +119,7 @@ def morceaux(racine: Path) -> Iterator[Path]:
     runs = {racine / d for d in DOSSIERS_DE_RUNS}
     importes = racine / "99_local" / "importes"
     exclus = {racine / d for d in NON_SAUVEGARDES}
-    for base in (racine / "99_local", racine / "07_taches" / "prive"):
+    for base in (racine / "99_local", racine / PRIVE):
         if not base.is_dir():
             continue
         for entree in sorted(base.iterdir()):
@@ -150,7 +173,8 @@ def sauvegarder(
         raise SauvegardeImpossible(f"{cle} n'est pas un point de montage ; brancher la clé, puis CLE=<son chemin>")
     if ouvrir is ouvrir_gocryptfs and shutil.which("gocryptfs") is None:
         raise SauvegardeImpossible("gocryptfs manque : sudo apt install gocryptfs")
-    chiffre = cle / CHIFFRE
+    dossier_prive_deplace(racine)
+    chiffre = cle / dossier_chiffre(racine)
     if not (chiffre / "gocryptfs.conf").is_file():
         if not initialiser:
             raise SauvegardeImpossible(

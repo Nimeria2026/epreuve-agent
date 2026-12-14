@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T19:01:12.207854Z",
+  "fin_utc": "2026-10-29T19:01:42.371342Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 17,
+  "jetons": {
+    "entree": 77061,
+    "entree_en_cache": 74800,
+    "sortie": 2510,
+    "entree_ecrite_en_cache": 2245,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.076449,
+  "energie_wh": null,
+  "duree_secondes": 30.16348398700211,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r2.jsonl"
+}

@@ -11,11 +11,11 @@ from typing import Any
 
 import anyio
 import pytest
-from ease.chargement import racine_depot
 from ease.contrats.fiche_de_run import ReglesGardien
 from ease.etat_pme import Instantane
 from ease.executeur import BudgetEtapesDepasse, DescriptionOutil, ErreurOutil, Outils
 from ease.relais import Relais
+from ease.taches import dossier_socle
 from mcp import Client
 from mcp.types import TextContent
 
@@ -141,7 +141,7 @@ def test_un_courriel_lu_par_l_acces_en_lecture_seule_reste_non_lu(tmp_path: Path
     from ease.pme import REGLES_GARDIEN, EnvironnementPME
     from ease.taches import lire_tache
 
-    tache = lire_tache(racine_depot() / "07_taches" / "public" / "t03_trier_boite_contact.yaml")
+    tache = lire_tache(dossier_socle() / "t03_trier_boite_contact.yaml")
     environnement = EnvironnementPME("v3", tmp_path / "pme", REGLES_GARDIEN if avec_gardien else None)
     try:
         environnement.ouvrir(tache)

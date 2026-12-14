@@ -1,0 +1,42 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_glm_54_mistral_api
+  nom: Agent seul sur GLM-5.4 (API de Mistral, effort high)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: zai-glm-5-4
+      fournisseur: Mistral, clé d'API
+  cout_mesurable: true
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: zai-glm-5-4
+      fournisseur: Mistral, clé d'API
+      version_renvoyee: zai-glm-5-4
+      parametres:
+        temperature: "?"
+        top_p: "?"
+        reasoning_effort: high
+      tarif:
+        entree_dollars_par_million: 1.4
+        entree_en_cache_dollars_par_million: 0.14
+        sortie_dollars_par_million: 4.4
+        source: https://docs.mistral.ai/inference/pricing
+        releve_le: "2026-12-02"
+machine: null
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/glm_54_mistral_api.yaml]
+  delai_secondes: 3600
+  sonde: null
+  creneau: null
+  energie: null
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/glm_54_mistral_api.yaml

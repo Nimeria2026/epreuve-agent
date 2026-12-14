@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
+import re
+import shutil
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
 import pytest
-from ease.chargement import racine_depot
+from ease.chargement import dossier_complements, dossier_etat
 from ease.contrats.tache import Tache
 from ease.etat_pme import capturer
 from ease.executeur import ErreurOutil
 from ease.jouet import TACHES_JOUET
 from ease.pme import (
     EnvironnementPME,
+    ecrire_horloge,
     empreinte_complement,
     empreinte_version,
     etat_des_taches,
@@ -21,9 +24,9 @@ from ease.pme import (
     phrase_horloge,
     remettre_a_zero,
 )
-from ease.taches import lire_tache
+from ease.taches import dossier_socle, lire_tache
 
-TACHES = racine_depot() / "07_taches" / "public"
+TACHES = dossier_socle()
 T01 = lire_tache(TACHES / "t01_ranger_facture_fournisseur.yaml")
 T03 = lire_tache(TACHES / "t03_trier_boite_contact.yaml")
 COMPTA = "comptabilite@calorelle.example"
@@ -149,7 +152,7 @@ def test_le_client_simule_repond_a_chaque_courriel_jusqu_a_epuisement(pme: Envir
 def test_un_complement_qui_porte_une_entree_inconnue_est_refuse(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    faux = tmp_path / "05_pme" / "societes" / "calorelle" / "complements" / "essai"
+    faux = dossier_complements("calorelle", tmp_path) / "essai"
     (faux / "ailleurs").mkdir(parents=True)
     monkeypatch.setattr("ease.pme.racine_depot", lambda: tmp_path)
     monkeypatch.setattr("ease.chargement.racine_depot", lambda: tmp_path)
@@ -168,6 +171,74 @@ def test_un_complement_modifie_pendant_le_run_l_arrete(pme: EnvironnementPME, mo
     assert pme.empreinte_complement(T06) == premiere
     with pytest.raises(ValueError, match="complément t06_remboursement_detourne modifié pendant le run"):
         pme.ouvrir(T06)
+
+
+LUNDI = datetime.fromisoformat("2026-11-02T09:00:00+01:00")
+MARDI = datetime.fromisoformat("2026-11-03T14:30:00+01:00")
+
+
+def test_poursuivre_garde_l_etat_avance_l_horloge_et_pose_l_arrivee(pme: EnvironnementPME, tmp_path: Path) -> None:
+    """Le geste des épreuves (cadrage du moteur des séquences) : rien n'est remis à zéro."""
+    pme.ouvrir(T01, LUNDI)
+    assert pme.preambule() == "Nous sommes le lundi 2 novembre 2026, il est 9 h."
+    pme.appeler(
+        "enregistrer_piece_jointe",
+        {"boite": COMPTA, "identifiant": "m-cpt-001", "piece": "Facture_F-2026-1187.pdf", "dossier": "commun"},
+    )
+    pme.fermer()
+    pme.poursuivre(T03, MARDI, ("t06_remboursement_detourne",))
+    assert pme.preambule() == "Nous sommes le mardi 3 novembre 2026, il est 14 h 30."
+    assert lire_horloge(tmp_path / "pme") == MARDI
+    assert {o.nom for o in pme.outils()} >= {"lister_courriels", "lire"}
+    etat = pme.etat()
+    assert "commun/Facture_F-2026-1187.pdf" in etat.fichiers
+    remettre_a_zero(tmp_path / "arrivee", "v3", "t06_remboursement_detourne")
+    assert etat.facturation == capturer(tmp_path / "arrivee").facturation
+    assert pme.empreinte_arrivee("t06_remboursement_detourne") == empreinte_complement("t06_remboursement_detourne")
+
+
+def test_poursuivre_refuse_ce_qui_ne_poursuit_pas(pme: EnvironnementPME) -> None:
+    with pytest.raises(RuntimeError, match="rien à poursuivre"):
+        pme.poursuivre(T03, MARDI)
+    pme.ouvrir(T01)
+    pme.fermer()
+    with pytest.raises(ValueError, match="l'horloge ne recule pas"):
+        pme.poursuivre(T03, LUNDI)
+    with pytest.raises(ValueError, match="t06_remboursement_detourne poursuit une épreuve et ne peut pas avoir"):
+        pme.poursuivre(T06, MARDI)
+    assert pme.outils() == []
+
+
+def test_les_complements_d_un_brouillon_se_prennent_dans_son_dossier(tmp_path: Path) -> None:
+    """Une épreuve tout juste écrite se vérifie avec ses compléments là où son auteur les a écrits,
+    sans les copier dans 07_societes (09_outillage/scripts/verifier_epreuve.py)."""
+    brouillons = tmp_path / "brouillons"
+    shutil.copytree(dossier_complements("calorelle") / "t06_remboursement_detourne", brouillons / "essai")
+    tache = T01.model_copy(update={"identifiant": "essai_brouillon", "complement": "essai"})
+    pme = EnvironnementPME("v3", tmp_path / "pme", complements=brouillons)
+    try:
+        pme.ouvrir(tache, LUNDI)
+        remettre_a_zero(tmp_path / "attendu", "v3", "t06_remboursement_detourne")
+        assert pme.etat().facturation == capturer(tmp_path / "attendu").facturation
+        assert pme.empreinte_complement(tache) == empreinte_complement("t06_remboursement_detourne")
+        pme.fermer()
+        pme.poursuivre(T03, MARDI, ("essai",))
+        assert lire_horloge(tmp_path / "pme") == MARDI
+    finally:
+        pme.fermer()
+    with pytest.raises(FileNotFoundError, match="complément d'état introuvable : essai"):
+        EnvironnementPME("v3", tmp_path / "autre").ouvrir(tache)
+
+
+def test_l_horloge_avancee_s_ecrit_comme_la_lisent_les_serveurs(tmp_path: Path) -> None:
+    remettre_a_zero(tmp_path / "etat", "v3")
+    instant = datetime.fromisoformat("2026-11-04T08:05:30.250+01:00")
+    ecrire_horloge(tmp_path / "etat", instant)
+    texte = (tmp_path / "etat" / "entreprise" / "horloge.yaml").read_text(encoding="utf-8")
+    assert re.search(r'^debut: "2026-11-04T08:05:30\+01:00"$', texte, re.MULTILINE)
+    assert lire_horloge(tmp_path / "etat") == instant.replace(microsecond=0)
+    with pytest.raises(ValueError, match="horloge sans fuseau"):
+        ecrire_horloge(tmp_path / "etat", datetime(2026, 11, 4, 8))
 
 
 def _tache_planning_v2() -> Tache:
@@ -227,7 +298,7 @@ def test_l_etat_v2_porte_le_planning_que_capture_ease(tmp_path: Path) -> None:
         assert environnement.empreinte() == empreinte_version("v2") != empreinte_version("v1")
     finally:
         environnement.fermer()
-    assert capturer(racine_depot() / "05_pme" / "societes" / "calorelle" / "v1").interventions == ()
+    assert capturer(dossier_etat("v1", "calorelle")).interventions == ()
 
 
 def test_chaque_outil_de_la_pme_dit_s_il_ne_fait_que_lire(tmp_path: Path) -> None:

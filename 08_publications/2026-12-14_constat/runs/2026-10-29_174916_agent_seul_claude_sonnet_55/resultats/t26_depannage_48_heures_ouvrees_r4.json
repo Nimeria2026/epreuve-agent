@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t26_depannage_48_heures_ouvrees",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T18:57:07.998935Z",
+  "fin_utc": "2026-10-29T18:57:32.655466Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 18,
+  "jetons": {
+    "entree": 145492,
+    "entree_en_cache": 143347,
+    "sortie": 2746,
+    "entree_ecrite_en_cache": 2123,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0471462,
+  "energie_wh": null,
+  "duree_secondes": 24.656525525002507,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t26_depannage_48_heures_ouvrees_r4.jsonl"
+}

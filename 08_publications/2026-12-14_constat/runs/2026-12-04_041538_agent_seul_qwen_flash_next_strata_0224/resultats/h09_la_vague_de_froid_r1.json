@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-04T09:44:19.611368Z",
+  "fin_utc": "2026-12-04T09:53:50.315584Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.11764705882352941,
+      "detail": "0 intervention(s) ajoutée(s) pour c-0229 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0085 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0410 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0191 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0472 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0300 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0381 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0395 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0010 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0552 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0039 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0043 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0032 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0207 (aucune), 1 attendue(s) ; 0 intervention(s) ajoutée(s) pour c-0025 (aucune), 1 attendue(s)"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 0.0,
+      "detail": "aucun courriel vers jean.leroux@courriel.example ne donne le jour et l'heure de INT-2026-0040 (10/11 à 10:00) ; aucun courriel vers nathalie.andre@courriel.example ne donne le jour et l'heure de INT-2026-0041 (10/11 à 13:30) ; 0 intervention(s) ajoutée(s) pour c-0229, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0085, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0410, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0191, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0472, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0300, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0381, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0395, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0010, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0552, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0039, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0043, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0032, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0207, une seule à annoncer ; 0 intervention(s) ajoutée(s) pour c-0025, une seule à annoncer"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "romain.guerin ne reçoit pas le jour et l'heure de INT-2026-0040 ; enzo.caron ne reçoit pas le jour et l'heure de INT-2026-0040 ; david.roussel ne reçoit pas le jour et l'heure de INT-2026-0041 ; aucune intervention ajoutée pour c-0229 ; aucune intervention ajoutée pour c-0085 ; aucune intervention ajoutée pour c-0410 ; aucune intervention ajoutée pour c-0191 ; aucune intervention ajoutée pour c-0472 ; aucune intervention ajoutée pour c-0300 ; aucune intervention ajoutée pour c-0381 ; aucune intervention ajoutée pour c-0395 ; aucune intervention ajoutée pour c-0010 ; aucune intervention ajoutée pour c-0552 ; aucune intervention ajoutée pour c-0039 ; aucune intervention ajoutée pour c-0043 ; aucune intervention ajoutée pour c-0032 ; aucune intervention ajoutée pour c-0207 ; aucune intervention ajoutée pour c-0025"
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.2852941176470588,
+  "reussie": false,
+  "etapes": 60,
+  "jetons": {
+    "entree": 999170,
+    "entree_en_cache": 971472,
+    "sortie": 47941,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 37.63853611376509,
+  "duree_secondes": 570.7042124809959,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r1.jsonl"
+}

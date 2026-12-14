@@ -11,13 +11,12 @@ from typing import Any
 import pytest
 from ease import mesure
 from ease.candidats import lire_candidat
-from ease.chargement import racine_depot
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import Tache
 from ease.mesure import resume_texte
-from ease.taches import lire_taches
+from ease.taches import dossier_socle, lire_taches
 
-TACHES = lire_taches(racine_depot() / "07_taches" / "public")
+TACHES = lire_taches(dossier_socle())
 T01, T02, T03 = TACHES[0], TACHES[1], TACHES[2]
 
 

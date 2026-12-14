@@ -131,9 +131,95 @@
         }
       ],
       "description": "Le banc public sur lequel le candidat a été mesuré, hors de la PME (étape 7) ; null ou absent : un run de la PME. etat_pme porte alors la version et l'empreinte des données du banc."
+    },
+    "jeu_epreuves": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JeuEpreuves"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Les épreuves de synthèse d'un run d'épreuves (cadrage du moteur des séquences du 2026-10-31) ; leurs séquences et leurs bilans figurent dans jeu_taches. Null ou absent : un run de tâches."
     }
   },
   "$defs": {
+    "JeuEpreuves": {
+      "title": "JeuEpreuves",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["epreuves"],
+      "properties": {
+        "epreuves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EpreuveDuJeu"
+          }
+        }
+      }
+    },
+    "EpreuveDuJeu": {
+      "title": "EpreuveDuJeu",
+      "description": "Une épreuve du run : sa version, l'empreinte de son fichier, ses séquences, son bilan, et l'empreinte de chaque complément que ses arrivées peuvent poser.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifiant", "version", "empreinte", "sequences", "bilan", "arrivees"],
+      "properties": {
+        "identifiant": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "empreinte": {
+          "$ref": "#/$defs/Empreinte"
+        },
+        "sequences": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        },
+        "bilan": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arrivees": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ArriveeDuJeu"
+          }
+        }
+      }
+    },
+    "ArriveeDuJeu": {
+      "title": "ArriveeDuJeu",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nom", "empreinte"],
+      "properties": {
+        "nom": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "empreinte": {
+          "$ref": "#/$defs/Empreinte"
+        }
+      }
+    },
     "Inconnu": {
       "const": "?",
       "description": "Valeur inconnue ; le rapport la montre comme telle."

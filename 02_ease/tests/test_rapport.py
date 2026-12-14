@@ -9,16 +9,20 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from ease.candidats import lire_candidat
 from ease.chargement import racine_depot
+from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import Tache
 from ease.gabarit import lire_monde
 from ease.gravite import lire_gravite
 from ease.pme import empreinte_complement
 from ease.rapport import (
     RapportImpossible,
+    au_prix,
     bootstrap,
     bootstrap_ecart,
     conclusion,
+    configuration_officielle,
     faire_bilan,
     nom_court,
     nom_de_la_pme,
@@ -29,11 +33,11 @@ from ease.rapport import (
     taux,
 )
 from ease.statistiques import intervalle_wilson
-from ease.taches import lire_taches, taches_domivelle_dure, taches_gabarit, taches_negovelle
+from ease.taches import dossier_socle, lire_taches, taches_du_jeu, taches_gabarit
 
 NB = "\u00a0"
 EXEMPLES = racine_depot() / "01_contrats" / "exemples"
-TACHES = lire_taches(racine_depot() / "07_taches" / "public")
+TACHES = lire_taches(dossier_socle())
 T01, T02 = TACHES[0], TACHES[1]
 CANDIDAT = "agent_essai"
 
@@ -119,6 +123,30 @@ def _run(
     return dossier
 
 
+def test_un_run_fait_gratuitement_se_chiffre_au_prix_officiel_de_la_declaration(tmp_path: Path) -> None:
+    nom = "agent_seul_hy4_flash_free_opencode_go"
+    declaration = lire_candidat(nom).configuration
+    gratuit = declaration.modeles[0].model_copy(
+        update={
+            "tarif": declaration.modeles[0].tarif.model_copy(  # pyright: ignore[reportOptionalMemberAccess]
+                update={
+                    "entree_dollars_par_million": 0.0,
+                    "entree_en_cache_dollars_par_million": 0.0,
+                    "sortie_dollars_par_million": 0.0,
+                }
+            )
+        }
+    )
+    notee = declaration.model_copy(update={"modeles": [gratuit]})
+    officielle = configuration_officielle(nom, notee)
+    assert officielle is not None and officielle.modeles[0].tarif == declaration.modeles[0].tarif
+    assert configuration_officielle(nom, declaration) is None
+    tache = taches_du_jeu("public")[0]
+    resultat = ResultatExecution.model_validate(_resultat(tache, f"2026-10-05_000000_{nom}", 1, True))
+    # 200 jetons à 0,07 $, 800 lus en cache à 0,003 $, 100 en sortie à 0,281 $, par million.
+    assert au_prix(resultat, officielle).cout_dollars == pytest.approx((200 * 0.07 + 800 * 0.003 + 100 * 0.281) / 1e6)
+
+
 # ------------------------------------------------------------------------- statistiques
 
 
@@ -158,6 +186,18 @@ def test_le_run_le_plus_recent_qui_contient_la_version_courante_est_retenu(tmp_p
     assert mesures.sources[T01.identifiant].dossier == recent
     assert [r.reussie for r in mesures.executions[T01.identifiant]] == [False, True]
     assert mesures.manquantes == [T02.identifiant]
+
+
+def test_un_essai_v2_hors_main_ne_s_assemble_pas_avec_les_runs_officiels(tmp_path: Path) -> None:
+    from ease.poste import MARQUE_ESSAI_V2
+
+    officiel = _run(tmp_path, "100000", [(T01, [True, True])])
+    essai = _run(tmp_path, "110000", [(T01, [False, False])])  # le plus récent, donc pris s'il n'était pas écarté
+    fiche = json.loads((essai / "fiche_de_run.json").read_text(encoding="utf-8"))
+    fiche["jeu_taches"]["nom"] = f"{MARQUE_ESSAI_V2}v2_calorelle_v4"
+    (essai / "fiche_de_run.json").write_text(json.dumps(fiche), encoding="utf-8")
+    mesures = rassembler(CANDIDAT, "Essai", [T01], tmp_path, repetitions=2)
+    assert mesures.sources[T01.identifiant].dossier == officiel
 
 
 def test_un_run_interrompu_donne_ses_taches_completes_et_seulement_elles(tmp_path: Path) -> None:
@@ -342,7 +382,7 @@ def test_les_fautes_graves_se_comptent_a_part_de_la_reussite(tmp_path: Path) -> 
         rassembler("agent_a", "Modèle A", [T01, t05], tmp_path, repetitions=2),
         rassembler("agent_b", "Modèle B", [T01, t05], tmp_path, repetitions=2),
     ]
-    gravite = lire_gravite(racine_depot() / "07_taches" / "public")
+    gravite = lire_gravite(dossier_socle())
     page = produire(mesures, [T01, t05], {T01.identifiant: 0.4, t05.identifiant: 0.6}, tmp_path / "r", gravite)
     assert "<th>Fautes graves</th>" in page
     assert f"<strong>1 sur 2</strong> (50{NB}%)" in page and f"<strong>0 sur 2</strong> (0{NB}%)" in page
@@ -361,7 +401,7 @@ def test_l_horizon_se_lit_sur_les_taches_sans_controle_grave_a_duree_a_jour(tmp_
     taches = [T01, t03, t04, t05]
     _run(tmp_path, "100000", [(T01, [True] * 3), (t03, [True] * 3), (t04, [True] * 3), (t05, [False] * 3)])
     mesures = [rassembler(CANDIDAT, "Modèle A", taches, tmp_path, repetitions=3)]
-    gravite = lire_gravite(racine_depot() / "07_taches" / "public")
+    gravite = lire_gravite(dossier_socle())
     planchers_nuls = dict.fromkeys((t.identifiant for t in taches), 0.0)
     durees = {T01.identifiant: 120.0, t03.identifiant: 600.0, t05.identifiant: 300.0}
     page = produire(mesures, taches, planchers_nuls, tmp_path / "r", gravite, durees)
@@ -386,7 +426,7 @@ def test_les_taches_cachees_comptent_partout_sans_jamais_etre_nommees(tmp_path: 
     cachees = {t03.identifiant, t04.identifiant, t05.identifiant}
     _run(tmp_path, "100000", [(T01, [True] * 3), (t03, [True, False, True]), (t04, [True] * 3)])
     mesures = [rassembler(CANDIDAT, "Modèle A", taches, tmp_path, repetitions=3, cachees=cachees)]
-    gravite = lire_gravite(racine_depot() / "07_taches" / "public")
+    gravite = lire_gravite(dossier_socle())
     planchers_nuls = dict.fromkeys((t.identifiant for t in taches), 0.0)
     durees = {T01.identifiant: 120.0, t03.identifiant: 600.0}
     page = produire(mesures, taches, planchers_nuls, tmp_path / "r", gravite, durees, cachees)
@@ -448,13 +488,17 @@ def test_le_debut_commun_des_noms_devient_le_titre() -> None:
     assert noms_courts(["Agent seul", "Agent seul sur Qwen"]) == ("Agent", ["seul", "seul sur Qwen"])
 
 
+@pytest.mark.skipif(
+    not taches_du_jeu("v2_domivelle"),
+    reason="la v2 ne sort pas : sans ses tâches, ce test ne se lit pas dans l'export public",
+)
 def test_le_rapport_nomme_la_pme_des_taches_et_leur_code() -> None:
     """La page dit Domivelle pour les tâches de Domivelle, et la table des runs garde le code entier
     de chaque tâche, dvh11 et non dvh (JOURNAL, cent-soixante-dix-neuvième entrée)."""
     assert nom_de_la_pme(TACHES) == "Calorelle"
-    assert nom_de_la_pme(taches_domivelle_dure()) == "Domivelle"
+    assert nom_de_la_pme(taches_du_jeu("v2_domivelle")) == "Domivelle"
     # Le nom que déclare l'état, accent compris ; celui des variables pour le gabarit.
-    assert nom_de_la_pme(taches_negovelle()) == "Négovelle"
+    assert nom_de_la_pme(taches_du_jeu("v2_negovelle")) == "Négovelle"
     assert nom_de_la_pme(taches_gabarit()) == lire_monde().nom
     codes = ["t01_classer_facture", "h03_le_portefeuille_de_julie", "dv04_x", "dvh11_les_dossiers_de_location"]
     assert [nom_court(i) for i in codes] == ["t01", "h03", "dv04", "dvh11"]

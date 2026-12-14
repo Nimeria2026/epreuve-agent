@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t19_facture_sur_contact",
+    "version": 2
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T09:48:11.846507Z",
+  "fin_utc": "2026-11-13T09:48:22.473397Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 10,
+  "jetons": {
+    "entree": 23316,
+    "entree_en_cache": 15800,
+    "sortie": 1361,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0014953000000000002,
+  "energie_wh": null,
+  "duree_secondes": 10.626885107005364,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t19_facture_sur_contact_r3.jsonl"
+}

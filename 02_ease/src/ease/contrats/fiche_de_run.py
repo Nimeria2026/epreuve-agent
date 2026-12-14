@@ -11,6 +11,12 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 type RaisonInterruption = Annotated[str, Field(min_length=1)]
 
 
+type Sequence = Annotated[str, Field(pattern="^[a-z0-9_]+$")]
+
+
+type Bilan = Annotated[str, Field(pattern="^[a-z0-9_]+$")]
+
+
 type Inconnu = Literal["?"]
 """
 Valeur inconnue ; le rapport la montre comme telle.
@@ -246,6 +252,14 @@ class TarifDuPalier(BaseModel):
     sortie_dollars_par_million: Annotated[float, Field(ge=0.0)]
 
 
+class ArriveeDuJeu(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    nom: Annotated[str, Field(pattern="^[a-z0-9_]+$")]
+    empreinte: Empreinte
+
+
 class Tarif(BaseModel):
     """
     Prix appliqués au calcul du coût, recopiés avec leur source pour qu'un coût publié se recalcule sans dépendre des prix du jour. Le prix d'écriture en cache et le palier manquent aux fiches écrites avant le 2026-10-29.
@@ -356,6 +370,22 @@ class SimulateurDuRun(BaseModel):
     """
 
 
+class EpreuveDuJeu(BaseModel):
+    """
+    Une épreuve du run : sa version, l'empreinte de son fichier, ses séquences, son bilan, et l'empreinte de chaque complément que ses arrivées peuvent poser.
+    """
+
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    identifiant: Annotated[str, Field(pattern="^[a-z0-9_]+$")]
+    version: Annotated[int, Field(ge=1)]
+    empreinte: Empreinte
+    sequences: Annotated[list[Sequence], Field(min_length=2)]
+    bilan: Bilan | None
+    arrivees: list[ArriveeDuJeu]
+
+
 class BancPublic(BaseModel):
     """
     Un banc public d'agents construit par d'autres (ADR 0004), servi à EASE par MCP : ce qu'il faut pour rejouer le run et le comparer aux scores publiés.
@@ -381,6 +411,13 @@ class BancPublic(BaseModel):
     Jeu de tâches du domaine, par exemple verified.
     """
     simulateur: SimulateurDuRun
+
+
+class JeuEpreuves(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    epreuves: Annotated[list[EpreuveDuJeu], Field(min_length=1)]
 
 
 class FicheDeRun(BaseModel):
@@ -418,4 +455,8 @@ class FicheDeRun(BaseModel):
     banc_public: BancPublic | None = None
     """
     Le banc public sur lequel le candidat a été mesuré, hors de la PME (étape 7) ; null ou absent : un run de la PME. etat_pme porte alors la version et l'empreinte des données du banc.
+    """
+    jeu_epreuves: JeuEpreuves | None = None
+    """
+    Les épreuves de synthèse d'un run d'épreuves (cadrage du moteur des séquences du 2026-10-31) ; leurs séquences et leurs bilans figurent dans jeu_taches. Null ou absent : un run de tâches.
     """

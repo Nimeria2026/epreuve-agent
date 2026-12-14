@@ -1,0 +1,64 @@
+{
+  "run": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T08:46:30.925928Z",
+  "fin_utc": "2026-12-03T08:55:45.356275Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.9411764705882353,
+      "detail": "INT-2026-0054 : commence le 2026-11-12T13:30:00+01:00, après le 2026-11-12T11:15:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9823529411764707,
+  "reussie": false,
+  "etapes": 112,
+  "jetons": {
+    "entree": 441358,
+    "entree_en_cache": 414144,
+    "sortie": 19015,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.17974576,
+  "energie_wh": null,
+  "duree_secondes": 554.4303424279933,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r1.jsonl"
+}

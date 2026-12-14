@@ -263,6 +263,31 @@ def test_l_attente_demandee_par_retry_after_est_respectee(monkeypatch: pytest.Mo
     assert module_modele.attente_imposee("demain") == 0.0
 
 
+def test_l_attente_imposee_vaut_aussi_pour_une_api_compatible_openai(monkeypatch: pytest.MonkeyPatch) -> None:
+    """OpenCode Go annonce un retry-after sur ses 429 (52 482 s pour LongCat 2.5 Free le 2026-11-14) :
+    le banc l'attend, plafonné, au lieu de réessayer après dix secondes."""
+    monkeypatch.setattr(module_modele, "ATTENTES_SECONDES", (2.0, 10.0))
+    attentes: list[float] = []
+
+    async def dormir(secondes: float) -> None:
+        attentes.append(secondes)
+
+    monkeypatch.setattr(anyio, "sleep", dormir)
+    reponses: Reponses = [
+        (429, {"error": {"type": "rate_limit_error"}}, {"retry-after": "52482"}),
+        (200, {"choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}]}, {}),
+    ]
+    serveur = _serveur(reponses, [])
+
+    async def appeler() -> dict[str, Any]:
+        configuration = _configuration(api="openai", parametres={})
+        async with Modele(configuration, None, transport=httpx2.MockTransport(serveur)) as modele:
+            return await modele.repondre([{"role": "user", "content": "Énoncé."}], [])
+
+    assert anyio.run(appeler)["choices"][0]["message"]["content"] == "ok"
+    assert attentes == [0.0, module_modele.ATTENTE_IMPOSEE_MAX_SECONDES]
+
+
 def test_le_bilan_compte_l_ecriture_en_cache_et_le_palier(tmp_path: Path) -> None:
     bilan = Bilan(role="agent", fin="termine", appels_modele=2)
     bilan.ajouter_usage(modele_anthropic.traduire_usage(_usage(reste=5, lus=0, ecrits=60_000, sortie=10), 100_000))

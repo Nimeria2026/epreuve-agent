@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 import yaml
-from ease.chargement import racine_depot
+from ease.chargement import dossier_etat, racine_depot
 from ease.contrats.courriel import Courriel
 from ease.courriels import lire_courriel
 
 RACINE = racine_depot()
-V1 = RACINE / "05_pme" / "societes" / "calorelle" / "v1"
+V1 = dossier_etat("v1", "calorelle")
 DOSSIERS = V1 / "dossiers"
 BOITES = V1 / "messagerie" / "boites"
 COURRIELS = sorted(BOITES.glob("*/*/*.json"))

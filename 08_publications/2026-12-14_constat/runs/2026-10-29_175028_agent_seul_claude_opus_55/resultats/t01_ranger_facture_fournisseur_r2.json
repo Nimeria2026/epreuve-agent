@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t01_ranger_facture_fournisseur",
+    "version": 7
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T17:50:49.796342Z",
+  "fin_utc": "2026-10-29T17:51:15.241626Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 11,
+  "jetons": {
+    "entree": 33105,
+    "entree_en_cache": 26892,
+    "sortie": 1835,
+    "entree_ecrite_en_cache": 6199,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0731294,
+  "energie_wh": null,
+  "duree_secondes": 25.44528015099786,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t01_ranger_facture_fournisseur_r2.jsonl"
+}

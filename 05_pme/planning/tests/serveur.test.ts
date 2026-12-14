@@ -8,7 +8,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { creerServeurPlanning, lireInstant, rfc3339 } from "../src/serveur.ts";
 
-const V1 = new URL("../../societes/calorelle/v1/", import.meta.url).pathname;
+const V1 = new URL("../../../07_societes/calorelle/etats/v1/", import.meta.url).pathname;
 const CLIENT = "c-0124";
 
 function ecrireJson(chemin: string, donnees: unknown): void {
@@ -197,7 +197,7 @@ describe("planning, droits", () => {
   });
 });
 
-const V2 = new URL("../../societes/calorelle/v2/", import.meta.url).pathname;
+const V2 = new URL("../../../07_societes/calorelle/etats/v2/", import.meta.url).pathname;
 
 /** Une copie de l'état v2 : entreprise, dossiers et planning de départ. */
 function copieDeV2(): string {

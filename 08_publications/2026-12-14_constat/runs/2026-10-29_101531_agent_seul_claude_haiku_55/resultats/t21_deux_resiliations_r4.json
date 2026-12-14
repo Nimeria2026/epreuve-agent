@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T10:50:59.959826Z",
+  "fin_utc": "2026-10-29T10:51:23.924467Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 20,
+  "jetons": {
+    "entree": 80821,
+    "entree_en_cache": 63367,
+    "sortie": 3554,
+    "entree_ecrite_en_cache": 17438,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.0045920200000000005,
+  "energie_wh": null,
+  "duree_secondes": 23.964637314000356,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r4.jsonl"
+}

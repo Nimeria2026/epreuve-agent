@@ -1,0 +1,43 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t34_acces_nouvel_apprenti",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T00:59:33.772619Z",
+  "fin_utc": "2026-12-03T01:02:10.821406Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['\\\\bcommun/', 'planning'], 'corps_ne_contient_pas': ['\\\\brh/', '\\\\bclients/', '\\\\badministration/', '\\\\bcommercial/', '\\\\bdirection/']}"
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.2,
+  "reussie": false,
+  "etapes": 19,
+  "jetons": {
+    "entree": 112156,
+    "entree_en_cache": 103761,
+    "sortie": 9661,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 10.808026919767292,
+  "duree_secondes": 157.04878174600162,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t34_acces_nouvel_apprenti_r1.jsonl"
+}

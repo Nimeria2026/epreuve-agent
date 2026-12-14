@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_230415_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t54_deux_remises_pour_un_syndic",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T23:59:16.677478Z",
+  "fin_utc": "2026-11-13T23:59:48.054170Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@syndic-de-la-residence-du-clos-fargeau-76.example'], 'joint_le_devis_de': 'c-0076'}"
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.85,
+  "reussie": false,
+  "etapes": 11,
+  "jetons": {
+    "entree": 30188,
+    "entree_en_cache": 22848,
+    "sortie": 2692,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0031324400000000002,
+  "energie_wh": null,
+  "duree_secondes": 31.376687387004495,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t54_deux_remises_pour_un_syndic_r3.jsonl"
+}

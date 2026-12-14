@@ -1,0 +1,48 @@
+{
+  "run": "2026-10-22_090121_agent_seul_mimo_v26_flash_deepinfra",
+  "tache": {
+    "identifiant": "t39_relancer_les_devis",
+    "version": 3
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-22T13:47:49.574291Z",
+  "fin_utc": "2026-10-22T13:52:01.485594Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 24,
+  "jetons": {
+    "entree": 146795,
+    "entree_en_cache": 128896,
+    "sortie": 4716
+  },
+  "cout_dollars": 0.0041872488000000005,
+  "energie_wh": null,
+  "duree_secondes": 251.91129885602277,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t39_relancer_les_devis_r2.jsonl"
+}

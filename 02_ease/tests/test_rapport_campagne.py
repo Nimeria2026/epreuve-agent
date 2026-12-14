@@ -8,15 +8,14 @@ import re
 from pathlib import Path
 
 import pytest
-from ease.chargement import racine_depot
 from ease.gravite import lire_gravite
 from ease.rapport import rassembler
 from ease.rapport_campagne import A_ECRIRE, Contexte, main, rediger
-from ease.taches import dossier_du_jeu, taches_gabarit
+from ease.taches import dossier_du_jeu, dossier_socle, taches_gabarit
 from ease.temoins import TemoinParfait, TemoinToujoursFaux, passer, terrain_gabarit
 
 TACHES = taches_gabarit()
-GRAVITE = lire_gravite(racine_depot() / "07_taches" / "public", dossier_du_jeu("gabarit"))
+GRAVITE = lire_gravite(dossier_socle(), dossier_du_jeu("gabarit"))
 CONTEXTE = Contexte("essai", "Entreprise d'essai", "Valmoret", "entretien de locaux", "26/10/2026")
 
 

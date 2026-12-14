@@ -33,9 +33,10 @@ from typing import Any, cast
 
 import generer_donnees_v1 as v1
 import yaml
+from ease.chargement import dossier_etat
 
 RACINE = v1.RACINE
-V2 = RACINE / "05_pme" / "societes" / "calorelle" / "v2"
+V2 = dossier_etat("v2", "calorelle", RACINE)
 GENERES = ("dossiers", "messagerie", "planning")
 JOURS_SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 

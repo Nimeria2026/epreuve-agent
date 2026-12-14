@@ -6,14 +6,14 @@ Un sous-dossier par service, chacun étant un serveur MCP autonome (`messagerie/
 puis `clients/` et les suivants), avec son `package.json`, son `src/` et ses `tests/`. L'interface
 web de la PME (`interface_web/`, ADR 0005) suit la même forme.
 
-`societes/` contient un dossier par société fictive (ADR 0006), avec ses données et rien
-d'autre : l'état de départ versionné (salariés, clients, courriels, documents) et les
-compléments d'état des tâches. Toutes ces données sont fictives et présentées comme telles. Les
-services, eux, servent toutes les sociétés ; ce que le code porte encore de propre à Calorelle
-est listé dans `societes/README.md`.
+Les données des sociétés fictives sont dans `07_societes/<société>/` depuis l'ADR 0019 : l'état
+de départ versionné (salariés, clients, courriels, documents) dans `etats/<version>/`, et les
+compléments d'état des tâches dans `complements/`. Toutes ces données sont fictives et présentées
+comme telles. Les services, eux, servent toutes les sociétés ; ce que le code porte encore de
+propre à Calorelle est listé dans `07_societes/README.md`.
 
-N'y met pas les tâches (`07_taches/`) ni le gardien (`06_gardien/`). Un service ne connaît ni les
-agents ni les contrôles.
+N'y met pas les tâches ni les données des sociétés (`07_societes/`), ni le gardien
+(`06_gardien/`). Un service ne connaît ni les agents ni les contrôles.
 
 Contenu actuel :
 
@@ -30,15 +30,15 @@ Contenu actuel :
   commandes, livraisons, retours), écrit pour Négovelle (cadrage du 2026-10-17) ;
 - `interface_web/` : l'interface web de la PME, le poste humain qui chronomètre une personne sur
   une tâche (ADR 0005, JOURNAL, entrée 121) ; un client des services, pas un serveur MCP ;
-- `societes/calorelle/` : les données de Calorelle, la PME du banc depuis l'étape 2 (jusqu'au
-  2026-10-15 dans `donnees_initiales/`) ; états de départ v1, v2 et v3, dont
+- `07_societes/calorelle/` : les données de Calorelle, la PME du banc depuis l'étape 2 (jusqu'au
+  2026-10-15 dans `donnees_initiales/`) ; états de départ `etats/v1` à `etats/v4`, dont
   `entreprise/acces_dossiers.yaml` pour les droits et `entreprise/horloge.yaml` pour l'heure
   simulée ; v2 ajoute `planning/`, les données du service de planning ; v3 ajoute le tarif et les
   devis de la facturation ; et `complements/`, propres à chaque tâche.
-- `societes/domivelle/` : les données de Domivelle, seconde PME fictive, en administration de
+- `07_societes/domivelle/` : les données de Domivelle, seconde PME fictive, en administration de
   biens (ADR 0006 ; JOURNAL, entrée 155) ; état de départ v1, qui se déclare aux services par
   `entreprise/societe.yaml`.
-- `societes/negovelle/` : les données de Négovelle, troisième PME fictive, en négoce de gros
+- `07_societes/negovelle/` : les données de Négovelle, troisième PME fictive, en négoce de gros
   (cadrage du 2026-10-17) ; état de départ v1, dont `ventes/`, les données du service des ventes.
 
 Chaque outil déclare s'il ne fait que lire (annotation MCP `readOnlyHint`) : une orchestration

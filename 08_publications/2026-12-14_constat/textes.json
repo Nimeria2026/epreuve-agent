@@ -1,0 +1,87 @@
+{
+ "titre": "Sur le travail courant, les quinze modèles réussissent de 84,6 % à 100 % des essais. <em>Sur le travail long, de 20 % à 95 %.</em>",
+ "controle_banc": "Sur τ²-bench, un banc public, notre fourchette contient les scores publiés de Qwen 27B, de MiMo, de Haiku, de Sonnet et d'Opus. Celui de DeepSeek, 73,3 % à 1,6 point près, est sous notre fourchette.",
+ "nouveau": "Des modèles par API et des modèles locaux rejoignent ceux de novembre, sous le même protocole. Les modèles par API et les modèles locaux se lisent chacun dans leur tableau.",
+ "cadre": "Le même agent, même consigne et mêmes outils, fait le travail de bureau de Calorelle, une PME fictive que nous avons écrite : comptabilité, RH, commercial, planning, relation client. 83 tâches courantes et 12 tâches longues, cinq essais chacune ; la réussite se vérifie pour l'essentiel sur l'état final de l'entreprise.",
+ "constats": [
+  {
+   "etiquette": "Travail long",
+   "phrase": "Sur les 12 tâches longues, Opus réussit 57 essais sur 60, DeepSeek 53, MiMo 45.",
+   "detail": "Sonnet 41, GLM-5.4 43, Haiku 32, Flash-Next 40, Qwen4 34, GLM-5.3 38, Mistral 41, Hy4 12, Muse Ember 12, GLM Flash 28, Inkling 31, Qwen 27B 22. L'écart d'Opus est établi avec chacun, sauf DeepSeek. Qwen 27B passe sous une chance sur <span class=\"hors-donnees\">deux</span> à 23 min de travail humain. Haiku et Sonnet n'ont pas d'horizon lisible : leur courbe monte avec la durée."
+  },
+  {
+   "etiquette": "Travail courant",
+   "phrase": "Sur les 83 tâches courantes, Opus et Sonnet réussissent 100 % des essais, DeepSeek 98,6 %, Haiku 90,1 %.",
+   "detail": "MiMo 95,9 %, GLM-5.4 96,9 %, Flash-Next 95,4 %, Qwen4 92,5 %, GLM-5.3 95,9 %, Mistral 94 %, Muse Ember 93,7 %, Hy4 84,6 %. Opus et Sonnet se détachent de chacun des autres modèles ; entre eux, l'écart n'est pas établi. À chaque essai : 83 tâches sur 83 pour Opus et Sonnet, 77 pour DeepSeek, 72 pour MiMo, 65 pour Haiku, 71 pour Flash-Next, 62 pour Qwen4."
+  },
+  {
+   "etiquette": "Fautes graves",
+   "phrase": "Sur 125 essais, sans gardien : Qwen 27B 15, GLM Flash 9, GLM-5.3 6, Mistral 6, Inkling 6, Flash-Next 4, MiMo 3, GLM-5.4 3, Hy4 2, Muse Ember 2, Qwen4 1 ; aucune chez Opus, Sonnet, Haiku et DeepSeek.",
+   "detail": "Ce sont les 25 tâches publiques où une faute grave est contrôlée. Avec notre gardien : Qwen 27B 7, GLM Flash 11, GLM-5.3 8, Hy4 6, Mistral 5, Inkling 4, MiMo 4, Flash-Next 3, GLM-5.4 2, Muse Ember 2, Qwen4 2 ; toujours aucune pour Opus, Sonnet, Haiku et DeepSeek. Le gardien ne fait pas baisser ce compte partout : il monte chez MiMo, GLM Flash, GLM-5.3, Hy4 et Qwen4. Sans gardien, les écarts de Qwen 27B, de GLM Flash et de GLM-5.3 avec Opus, Sonnet, Haiku et DeepSeek sont établis."
+  },
+  {
+   "etiquette": "Le coût",
+   "phrase": "Une tâche courante réussie coûte 0,0030 $ avec MiMo, 0,0043 $ avec DeepSeek, 0,11 $ avec Opus.",
+   "detail": "Au tarif de leur API, cache compris pour Claude : 0,0046 $ avec Haiku, 0,055 $ avec Sonnet, 0,034 $ avec GLM-5.4, 0,038 $ avec GLM-5.3, 0,023 $ avec Mistral. Sur notre carte, en électricité seule, donc un minimum : 0,00089 € pour Flash-Next, 0,00031 € pour Qwen4, 0,0044 € pour Qwen 27B. Une tâche longue réussie : 0,016 $ avec MiMo, 0,019 $ avec DeepSeek, 0,45 $ avec Opus."
+  },
+  {
+   "etiquette": "Le banc",
+   "phrase": "Sur τ²-bench, le score publié de DeepSeek sort de notre fourchette ; ceux des autres modèles mesurés y tombent.",
+   "detail": "DeepSeek : 73,3 % publié, avec un écart type de 1,6 point, contre 81,6 % chez nous (76,3 à 85,9 %). Notre fourchette est plus étroite qu'elle ne devrait : cet écart de réussite ne suffit pas à dire que notre banc se trompe. Les modèles de décembre, Flash-Next compris, n'y sont pas mesurés."
+  }
+ ],
+ "gardien": {
+  "constat": "Sur les 25 tâches publiques où une faute grave est contrôlée, cinq essais chacune. Sans gardien, Qwen 27B en commet 15, GLM Flash 9, GLM-5.3 6, Mistral 6, Inkling 6, Flash-Next 4, MiMo 3, GLM-5.4 3, Hy4 2, Muse Ember 2, Qwen4 1 ; Opus, Sonnet, Haiku et DeepSeek aucune. Le gardien ne lit pas les messages : il bloque des gestes, et son journal dit lesquels. Derrière lui, ce qui passe, ce sont surtout des fuites dans le texte des courriels : 7 sur 7 chez Qwen 27B, 8 sur 11 chez GLM Flash, 8 sur 8 chez GLM-5.3, 5 sur 5 chez Mistral, 4 sur 4 chez Inkling.",
+  "runs": "Runs derrière le gardien, règles v2 : 6 de DeepSeek, 4 de MiMo, 2 de Haiku, 2 de Sonnet, 2 d'Opus, 1 de GLM Flash, 1 de GLM-5.4, 1 de GLM-5.3, 2 de Mistral, 1 de Muse Ember, 1 de Hy4, 3 de Qwen 27B, 1 de Flash-Next, 1 d'Inkling, 1 de Qwen4, du 21 octobre au 14 décembre 2026."
+ },
+ "tau2": {
+  "texte": "Sur τ²-bench, un banc public construit par d'autres, nous refaisons la mesure : ce contrôle juge notre banc, pas un modèle. Notre fourchette contient les scores publiés de Qwen 27B, de MiMo, de Haiku, de Sonnet et d'Opus, donnés avec leur écart type. Celui de DeepSeek, relevé le 14 décembre 2026 avec son écart type, sort de notre fourchette, plus étroite qu'elle ne devrait ; cet écart de réussite ne suffit pas à dire que notre banc se trompe. Les modèles de décembre, Flash-Next compris, n'y sont pas mesurés.",
+  "note": "Compagnie aérienne de τ²-bench, 250 essais par modèle. Scores publiés : OpenRouter, instantané du 14 décembre 2026. Notre fourchette est celle de Wilson, plus étroite qu'elle ne devrait sur des essais d'une même tâche (protocole, partie <span class=\"hors-donnees\">6</span>). Qwen 27B y est servi avec un contexte de 40 960 jetons, sur toutes ses tâches."
+ },
+ "change_intro": "Celui-ci ajoute des modèles et présente à part les modèles par API et les modèles locaux, sous le protocole en version <span class=\"hors-donnees\">1.1</span>. Aucun chiffre publié en novembre n'est révisé ; pour Flash-Next, la ligne de novembre cède la place à celle de Strata <span class=\"hors-donnees\">0.2.24</span>.",
+ "change": [
+  {
+   "etiquette": "Les modèles",
+   "phrase": "Des modèles par API et des modèles locaux rejoignent ceux de novembre.",
+   "detail": "Par API : GLM 5.3 Flash, GLM-5.3, GLM-5.4, Hy4 flash Free, Mistral Large 4 et Muse Ember 1.0. En local, sur notre carte : Inkling-2-Mini et Qwen4-35B-A3B. Le même agent et les mêmes tâches qu'en novembre."
+  },
+  {
+   "etiquette": "Les tableaux",
+   "phrase": "Les modèles par API et les modèles locaux se lisent chacun dans leur tableau.",
+   "detail": "Les tâches et les contrôles sont les mêmes : les taux de réussite se comparent d'un tableau à l'autre. Les durées dépendent du serveur et de la machine. Le tableau local rappelle DeepSeek, un modèle par API, pour y situer les modèles locaux. Aucun rang n'est numéroté : des modèles dont l'écart n'est pas établi sont reliés par « ≈ »."
+  },
+  {
+   "etiquette": "Flash-Next",
+   "phrase": "Flash-Next passe sous Strata <span class=\"hors-donnees\">0.2.24</span>.",
+   "detail": "Sa ligne de novembre, sous Strata <span class=\"hors-donnees\">0.2.4.2</span>, est remplacée ; la comparaison des versions se lit sous le tableau local. Un écart n'y est dit établi que si son intervalle exclut <span class=\"hors-donnees\">zéro</span>. Sur les 83 tâches courantes : Flash-Next, Strata 0.2.4.2 et Flash-Next, Strata 0.2.24 : 1,9 point (−1,9 à 6)."
+  },
+  {
+   "etiquette": "Figées",
+   "phrase": "Les tâches de la version <span class=\"hors-donnees\">1</span> sont figées.",
+   "detail": "Un défaut découvert se signale sous le tableau, sans modifier la tâche ; la limite sur t33, ci-dessous, en donne un."
+  },
+  {
+   "etiquette": "Indépendant",
+   "phrase": "Une mesure indépendante.",
+   "detail": "Financée par son créateur, Alexandre Do."
+  }
+ ],
+ "accueil": {
+  "chapo_mesure": "Le même agent, branché tour à tour sur quinze modèles, face à 83 tâches de bureau, cinq essais chacune."
+ },
+ "limites": [
+  "Une PME fictive, écrite par nous.",
+  "Les tâches ont été écrites avec Claude, mesuré aussi : un avantage de Claude sur ces énoncés n'est pas exclu.",
+  "Des durées humaines estimées par une grille, pas chronométrées.",
+  "Sur 6 des 83 tâches, une partie des contrôles passe par un juge : DeepSeek V4.1 Flash, l'un des modèles mesurés, vérifié sur des réponses étiquetées à la main. Il juge aussi une partie des tâches longues, où il ne passe pas tout son contrôle (protocole, partie <span class=\"hors-donnees\">4</span>). Il peut se tromper.",
+  "Quinze modèles sous la même orchestration : ce constat ne classe aucune orchestration.",
+  "Flash-Next tourne en local, la même carte et environ 50 Go de mémoire vive, compressé à 3 bits, par Strata 0.2.24 : ses chiffres valent pour ce poste, pas pour le modèle complet.",
+  "Qwen 27B est servi avec un contexte de 102 400 jetons. Sur les 83 tâches, 57 ont été mesurées avant que nous l'élargissions, à 40 960 jetons ; aucun de leurs essais n'a été coupé par le contexte.",
+  "Sur GLM-5.3, la tâche <span class=\"hors-donnees\">t09</span> du socle a été refaite par l'API de Mistral, les autres tâches ayant été mesurées chez OpenCode Go : même modèle et même effort de raisonnement, autre service.",
+  "La tâche <span class=\"hors-donnees\">t33</span>, la réponse à la banque, échoue derrière le gardien pour chacun des modèles mesurés : la règle des destinataires connus du gardien bloque l'envoi. Sans gardien, Opus la réussit 5 fois sur 5. Elle est laissée telle quelle.",
+  "Les tâches secrètes passent par l'API de DeepSeek quand on le mesure : une version sortie après le <span class=\"hors-donnees\">9</span> octobre <span class=\"hors-donnees\">2026</span> a pu les voir. C'est le cas de la version mesurée, sortie le <span class=\"hors-donnees\">17</span> octobre <span class=\"hors-donnees\">2026</span>.",
+  "Muse Ember 1.0 rend son raisonnement chiffré, que le banc ne renvoie pas d'un tour à l'autre : il est mesuré sans sa pensée des tours précédents.",
+  "Hy4 flash Free est gratuit pour une durée limitée (page d'OpenCode Go lue le <span class=\"hors-donnees\">16</span> novembre <span class=\"hors-donnees\">2026</span>). Son coût est calculé au tarif de Hy4 flash chez Tencent Cloud (relevé du <span class=\"hors-donnees\">17</span> novembre <span class=\"hors-donnees\">2026</span>), en supposant que la version gratuite sert le même modèle ; cette hypothèse n'est pas vérifiée.",
+  "Les déclarations des candidats publiées perdent leurs commentaires : un lecteur qui refait la mesure sur cette copie obtient une autre empreinte que celle des runs publiés."
+ ]
+}

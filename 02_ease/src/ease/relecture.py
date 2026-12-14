@@ -127,12 +127,23 @@ def main(arguments: list[str] | None = None) -> int:
     analyse.add_argument("--qui", default=QUI)
     analyse.add_argument("--controle", action="store_true", help="les désaccords du jeu de contrôle")
     analyse.add_argument("--dure", action="store_true", help="les désaccords du jeu de la tranche dure")
+    analyse.add_argument("--v2", action="store_true", help="les désaccords du jeu de la v2, contrôle seul")
     options = analyse.parse_args(arguments)
-    prefixe = ("dure_" if options.dure else "") + ("controle" if options.controle else "etalonnage")
+    if options.dure and options.v2:
+        print("--dure et --v2 ne se mettent pas ensemble.", file=sys.stderr)
+        return 2
+    if options.v2 and not options.controle:
+        print("la v2 n'a pas d'étalon : --controle.", file=sys.stderr)
+        return 2
+    prefixe = (
+        ("dure_" if options.dure else "")
+        + ("v2_" if options.v2 else "")
+        + ("controle" if options.controle else "etalonnage")
+    )
     try:
         relire(
             dernier_etalonnage(options.qui, prefixe=prefixe),
-            dossier_etalon(options.dure, options.controle),
+            dossier_etalon(options.dure, options.controle, options.v2),
             qui=options.qui,
         )
     except FileNotFoundError as erreur:

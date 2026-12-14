@@ -39,7 +39,7 @@ make temoins        les témoins : 100 %, 0 %, 50 % et 0 %, sinon c'est le banc 
 ├── 99_local/travail/            les états de travail des runs (PME, serveurs, verrous)
 ├── 99_local/publication/        les brouillons des publications
 └── 08_publications/<date>_<sujet>/   l'officiel : manifeste, données, runs réduits ; figé
-<dépôt>_postes/api, /local       les postes de mesure, seuls points de départ d'un run
+<dépôt>/13_postes/1, /2, /3      les postes de mesure, hors git, seuls points de départ d'un run
 ```
 
 Un run qu'aucun manifeste de `08_publications/` ne liste est conservé, jamais cité comme résultat.
@@ -48,15 +48,15 @@ Un run qu'aucun manifeste de `08_publications/` ne liste est conservé, jamais c
 
 Une mesure (`make essai`, `make mesure`, `make mesure-tau2`) part toujours d'un poste de mesure :
 une copie du dépôt figée sur un commit de `main`, dont le `99_local` est celui du dépôt. Pendant
-qu'elle tourne, le travail continue dans le dépôt sans rien changer au run. Deux postes : `api`
-pour les modèles par API, `local` pour ceux de la carte graphique. Les témoins (`make temoins`), la
-publication et le serveur d'un modèle local (`make qwen`, `make strata`, `make strata-deepseek`,
+qu'elle tourne, le travail continue dans le dépôt sans rien changer au run. Trois postes, `1`, `2` et
+`3`, dans `13_postes/`, sans rôle attaché : un modèle par API ou la carte, un run à la fois sur la carte. Les témoins (`make temoins`), la
+publication et le serveur d'un modèle local (`make qwen`, `make strata`,
 dans un terminal à part, avant l'essai) se lancent depuis le dépôt. `make strata` refuse depuis le
 passage de Strata en 0.2.8 (fiche `strata_flash_next.md`).
 
 ```
-make poste-mesure POSTE=api              depuis le dépôt ; COMMIT=<commit> pour un autre que HEAD
-cd ../<dépôt>_postes/api
+make poste-mesure POSTE=1                depuis le dépôt ; COMMIT=<commit> pour un autre que HEAD
+cd 13_postes/1
 make essai CANDIDAT=<identifiant>        t01, une répétition : sonde, outils, réglages
 make mesure CANDIDAT=<identifiant>       les lots : [TACHES=t01,t03] [GARDIEN=1] [CACHEES=1] [JEU=<jeu>]
 make mesure-tau2 CANDIDAT=<identifiant>  τ²-bench, compagnie aérienne
@@ -67,7 +67,7 @@ dans `main`. Sur la carte, un run à la fois.
 
 Un modèle mesuré pour un constat passe quatre lots, un run à la fois, depuis son poste : le socle
 avec ses cachées, la tranche dure avec ses cachées, le gardien sur les 25 tâches du socle qui
-portent un contrôle grave (les clés `graves` de `07_taches/public/gravite.yaml`), τ²-bench.
+portent un contrôle grave (les clés `graves` de `07_societes/calorelle/taches_v1/socle/gravite.yaml`), τ²-bench.
 
 ```
 make mesure CANDIDAT=<identifiant> CACHEES=1
@@ -91,8 +91,12 @@ candidats ; `make journal CHEMIN=<run> TACHE=<préfixe>` montre les traces d'un 
      l'agent seul.
 2. Remplir chaque champ ; un réglage, un prix, une version viennent d'une source datée, sinon ils
    s'écrivent `?`. Une clé d'API se lit dans une variable du `.env`, jamais dans un fichier suivi.
+   Le `tarif` est le prix officiel, celui que paierait le lecteur, jamais le prix payé pour l'essai
+   (gratuit, forfait, crédit) et jamais 0 ; inconnu, il s'écrit `tarif: null`. Un rapport ou une
+   publication recalcule sur les jetons le coût d'un run qui a noté d'autres prix que la
+   déclaration.
 3. Un moteur local a sa commande dans `09_outillage/scripts/`, lancée par une cible du `Makefile`
-   (`make qwen`, `make strata`, `make strata-deepseek`), jamais seulement dans le journal du moteur, et sa fiche officielle
+   (`make qwen`, `make strata`), jamais seulement dans le journal du moteur, et sa fiche officielle
    dans `02_ease/src/ease/moteurs/` : versions, réglages, machine, limites. Le préréglage qu'un
    moteur exporte (celui de Strata) y est rangé et compté dans l'empreinte des déclarations qui s'en
    servent ; un relevé de versions (celui de vLLM) ne l'est pas, pour que les runs déjà faits
@@ -111,30 +115,34 @@ candidats ; `make journal CHEMIN=<run> TACHE=<préfixe>` montre les traces d'un 
 
 ## Écrire ou modifier une tâche
 
-Les règles sont dans `07_taches/README.md` : la nomenclature, le contrat
-(`01_contrats/tache.schema.json`, modèle `07_taches/public/modele_tache.yaml`), les vérifications,
-les contrôles graves, les compléments d'état. Les données d'une société sont dans
-`05_pme/societes/<société>/`, dont le `README.md` dit le format ; `make donnees` régénère ses états
-initiaux, les générateurs de `09_outillage/scripts/` ses compléments. Les jeux : `dure` pour
-Calorelle, `domivelle`, `domivelle_dure`, `negovelle`, `negovelle_dure`, et leur part v2.
-`gabarit`, la société des campagnes, se règle par `05_pme/societes/gabarit/variables.yaml` :
+Les règles sont dans `07_societes/README.md` : la nomenclature, le contrat
+(`01_contrats/tache.schema.json`, modèle `07_societes/commun/modele_tache.yaml`), les vérifications,
+les contrôles graves, les compléments d'état. Tout ce qui fait une société est dans
+`07_societes/<société>/` : ses états (`etats/`), ses compléments, ses tâches de la v1 (`taches_v1/`,
+figé ; `taches/` pour le gabarit) ; son `README.md` dit le format. `make donnees`
+régénère ses états initiaux, les générateurs de `09_outillage/scripts/` ses compléments. Les jeux de la v1 : `public`
+(le socle de Calorelle, par défaut), `documents`, `dure` ; la v1 ne mesure que Calorelle.
+`gabarit`, la société des campagnes, se règle par `07_societes/gabarit/variables.yaml` :
 ses tâches `gb01` à `gb10` ne s'écrivent pas à la main, `make gabarit` les régénère ; une tâche du
 métier d'une campagne s'ajoute à côté, `gb11` et suivantes.
 
 1. Une tâche modifiée, ou son complément, monte sa version : ses runs d'avant ne s'assemblent plus
    avec les suivants. Un code de tâche ne se renomme jamais.
-2. Le témoin parfait a sa solution dans `02_ease/src/ease/solutions_<jeu>.py` : la tâche et sa
-   solution changent ensemble.
+2. Le témoin parfait a sa solution dans `02_ease/src/ease/solutions_*.py` (`solutions_calorelle.py`
+   pour le socle) : la tâche et sa solution changent ensemble.
 3. Vérifier au premier plan : `make temoins TERRAIN=<jeu>` (100 %, 0 %, 50 % et 0 %),
    `make couverture` (chaque contrôle testé sur une réponse juste et une fausse),
    `make classement JEU=<jeu> ESTIMER=1` (la durée estimée par la grille), puis les tests de ce qui
    a changé.
 4. Un contrôle tranché par le juge (`juge_requis`) prend son critère dans le jeu étalon
-   (`07_taches/public/etalon/`) et ne compte qu'une fois le juge étalonné sur lui.
-5. Une tâche cachée ne s'écrit que dans une séance dont le fournisseur ne garde ni n'entraîne sur
+   (`07_societes/commun/etalon/`) et ne compte qu'une fois le juge étalonné sur lui.
+5. Une tâche cachée ne s'écrit que dans une séance dont le fournisseur n'entraîne pas sur
    les requêtes (« Les tâches cachées »).
-6. Une tâche se corrige quand elle est en cause dans un résultat : une consigne ambiguë, un
-   contrôle trop étroit, une donnée fausse. Jamais pour qu'un modèle réussisse mieux.
+6. Les tâches de la version 1 (`07_societes/calorelle/taches_v1/` et les cachées de la v1) sont
+   figées depuis le 2026-12-03 : un défaut découvert (une consigne ambiguë, un contrôle trop étroit,
+   une donnée fausse) est signalé avec le constat, sans modifier la tâche ni son complément.
+   Ailleurs, une tâche se corrige quand elle est en cause dans un résultat, jamais pour qu'un modèle
+   réussisse mieux.
 
 ## Publier
 
@@ -163,11 +171,11 @@ public. Les renvois du code à un
 
 ## Les tâches cachées
 
-Une part des tâches reste cachée, pour mesurer ce qu'aucun modèle n'a pu voir : `07_taches/prive/`,
+Une part des tâches reste cachée, pour mesurer ce qu'aucun modèle n'a pu voir : `07_societes/prive/`,
 hors git, absent du dépôt public. Une IA ne les ouvre pas, sauf pour les écrire à la demande ; elle
 ne lit pas les journaux des runs qui les contiennent, et n'en cite que des comptes, sans leurs noms.
-Elles ne partent que chez un fournisseur dont la politique de données dit qu'il ne garde ni
-n'entraîne sur les requêtes. Leur copie en ligne, dans `12_coffre/`, est chiffrée ; rien n'y entre
+Elles ne partent que chez un fournisseur dont la politique de données dit qu'il n'entraîne pas sur
+les requêtes. Leur copie en ligne, dans `12_coffre/`, est chiffrée ; rien n'y entre
 en clair.
 
 ## Les règles du banc
@@ -199,9 +207,10 @@ La référence est `arborescence.toml`.
 - `02_ease/` : le banc de mesure, Python ; ses candidats déclarés dans `src/ease/candidats/`
 - `03_orchestrations/` : les orchestrations d'agents, Python
 - `04_eke/` : l'outil documentaire, Python
-- `05_pme/` : les serveurs MCP de la PME, son interface web, ses données, TypeScript
+- `05_pme/` : les serveurs MCP de la PME, son interface web, TypeScript
 - `06_gardien/` : la passerelle MCP qui filtre les gestes des agents, TypeScript
-- `07_taches/` : les tâches, `public/` versionné, `prive/` hors git
+- `07_societes/` : tout ce qui fait une société, ses états, ses compléments et ses tâches ;
+  `commun/` pour ce qu'aucune ne possède, `prive/` hors git
 - `08_publications/` : les publications, figées et datées
 - `09_outillage/` : la garde, les crochets git, les scripts
 - `10_deploiement/` : l'image du banc et son conteneur

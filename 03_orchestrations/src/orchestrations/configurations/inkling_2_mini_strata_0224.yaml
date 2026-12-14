@@ -1,0 +1,15 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: inkling-2-mini-sq-20
+adresse: http://127.0.0.1:30003/v1
+cle_env: STRATA_API_KEY
+parametres:
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0
+  min_p: 0.0
+  reasoning_effort: high
+raisonnement_renvoye: reasoning_content
+graine_par_repetition: true
+delai_appel_secondes: 3600
+tours_max: 60

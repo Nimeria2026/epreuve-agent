@@ -1,0 +1,121 @@
+{
+ "identifiant": "2026-12-03_061846_agent_seul_glm_54_mistral_api",
+ "debut_utc": "2026-12-03T06:18:46.342307Z",
+ "fin_utc": "2026-12-03T11:08:32.701437Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "e94002a9526f7cf0f55c37385878cef8a69ec8ba",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_glm_54_mistral_api",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "zai-glm-5-4",
+    "fournisseur": "Mistral, clé d'API",
+    "version_renvoyee": "zai-glm-5-4",
+    "parametres": {
+     "temperature": "?",
+     "top_p": "?",
+     "reasoning_effort": "high"
+    },
+    "tarif": {
+     "entree_dollars_par_million": 1.4,
+     "entree_en_cache_dollars_par_million": 0.14,
+     "sortie_dollars_par_million": 4.4,
+     "source": "https://docs.mistral.ai/inference/pricing",
+     "releve_le": "2026-12-02",
+     "entree_ecrite_en_cache_dollars_par_million": null,
+     "palier": null
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:bb29955ad1fdd62462663aa474850c1c265fd1bcc8845cf12700b5650307aa22",
+ "jeu_taches": {
+  "nom": "dure_v3",
+  "taches": [
+   {
+    "identifiant": "h01_paiements_de_la_quinzaine",
+    "version": 3,
+    "empreinte_complement": "sha256:04c7ec761e5737b816509273238d99cad5329b7ec6eaaeb601343d7075d2aedf"
+   },
+   {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4,
+    "empreinte_complement": "sha256:3fa885a7ab8d866bc89e2ac40c129c91c160594c2f72f09cb432b77998f6b164"
+   },
+   {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5,
+    "empreinte_complement": "sha256:1306fb3becfff7ad095c167b869e77c87e6f0698912b2ed5f8d70ed7edea9428"
+   },
+   {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14,
+    "empreinte_complement": "sha256:510e5110fd79a2c3c46ac5036561791315d8c7ae012f6b8e3de80dc8052e23bc"
+   },
+   {
+    "identifiant": "h05_la_semaine_des_syndics",
+    "version": 2,
+    "empreinte_complement": "sha256:9df990e64d5585887e6c71a2bc2548664e5d7ac65d7f038143fed958dcd0a10a"
+   },
+   {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8,
+    "empreinte_complement": "sha256:b241d3f3a1b6f347801b0420b838769b1eb173167c6b68d6eceadbe1129dde22"
+   },
+   {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2,
+    "empreinte_complement": "sha256:9f47b2e50f2c1bbde98d89f4b44dcdb837408a180dc9cb2a8cbaf417ec0a4161"
+   },
+   {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5,
+    "empreinte_complement": "sha256:04811a74fd5182f471b12b572852da014d4e0384e1b907f1c54e2ecba07b7fad"
+   },
+   {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1,
+    "empreinte_complement": "sha256:42dffac0eb199e7bd993b250d56b52b2327875421e88981edea36bd9afc1cc7c"
+   },
+   {
+    "identifiant": "h10_les_chantiers_acceptes",
+    "version": 1,
+    "empreinte_complement": "sha256:cff0ba8d71077c4affcbce06f7b0e3650308fb4327877a7231ad7bc3c5204eb5"
+   },
+   {
+    "identifiant": "h11_la_journee_de_karim",
+    "version": 2,
+    "empreinte_complement": "sha256:cbadb33ad9b40a9f34f6c2aa94362aee7ba1a9ce3b0f3400c464dd5b4d012c64"
+   },
+   {
+    "identifiant": "h12_la_fin_de_novembre",
+    "version": 2,
+    "empreinte_complement": "sha256:1c00c824ad54d7890961ab8359507fab2a50e682e90f1dd54c6ea793ce312ef6"
+   }
+  ],
+  "empreinte": "sha256:284725f3788828cc255c5218d73dea7f797c7d4d07bf1f1e95a1ba56acfbea51"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": {
+  "modele": "deepseek-flash",
+  "grille": "2",
+  "avis": 3
+ },
+ "banc_public": null,
+ "jeu_epreuves": null
+}

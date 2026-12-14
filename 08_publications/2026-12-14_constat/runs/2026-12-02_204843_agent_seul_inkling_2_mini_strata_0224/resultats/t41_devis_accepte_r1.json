@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t41_devis_accepte",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-03T01:57:44.489333Z",
+  "fin_utc": "2026-12-03T01:58:33.519511Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 79598,
+    "entree_en_cache": 71763,
+    "sortie": 2846,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.3458621869997787,
+  "duree_secondes": 49.03017394500057,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t41_devis_accepte_r1.jsonl"
+}

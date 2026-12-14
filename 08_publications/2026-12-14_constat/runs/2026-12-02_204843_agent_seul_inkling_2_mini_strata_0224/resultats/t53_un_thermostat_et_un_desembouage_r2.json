@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t53_un_thermostat_et_un_desembouage",
+    "version": 1
+  },
+  "repetition": 2,
+  "debut_utc": "2026-12-03T03:29:46.216646Z",
+  "fin_utc": "2026-12-03T03:34:20.277577Z",
+  "arret": "budget_etapes",
+  "detail_arret": "budget de 45 étapes atteint",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 0.0,
+      "detail": "DV-2026-013 : ligne MO-01 à 5.5 % absente, ligne MO-01 à 10 % absente, statut brouillon au lieu de envoye, total 683.55 € TTC au lieu de 872.34 €"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.4,
+  "reussie": false,
+  "etapes": 45,
+  "jetons": {
+    "entree": 633697,
+    "entree_en_cache": 618357,
+    "sortie": 15897,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 18.889984558552573,
+  "duree_secondes": 274.06092699499277,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t53_un_thermostat_et_un_desembouage_r2.jsonl"
+}

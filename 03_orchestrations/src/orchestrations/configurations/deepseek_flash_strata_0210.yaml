@@ -1,0 +1,10 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+role: agent
+modele: deepseek-v4.1-flash
+adresse: http://127.0.0.1:30002/v1
+cle_env: STRATA_API_KEY
+parametres:
+  reasoning_effort: high
+raisonnement_renvoye: reasoning_content
+delai_appel_secondes: 3600
+tours_max: 60

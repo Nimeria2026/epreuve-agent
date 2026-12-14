@@ -1,0 +1,85 @@
+{
+  "run": "2026-11-17_035142_agent_seul_hy4_flash_free_opencode_go",
+  "tache": {
+    "identifiant": "h11_la_journee_de_karim",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-17T05:59:48.058133Z",
+  "fin_utc": "2026-11-17T06:01:20.556499Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "resultat",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "DV-2026-013 : RAD-01 : TVA 10 % au lieu de 20 %, TUB-01 : TVA 10 % au lieu de 20 %, MO-01 : TVA 10 % au lieu de 20 %, total 1339.80 € TTC au lieu de 1461.60 € ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@commune-du-val-mauvoir-586.example'], 'joint_le_devis_de': 'c-0586'}"
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.5,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@commune-des-greves-332.example'], 'corps_contient': ['\\\\bmars\\\\b'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 7,
+      "famille": "contenu",
+      "poids": 0.05,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 8,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8,
+  "reussie": false,
+  "etapes": 76,
+  "jetons": {
+    "entree": 428141,
+    "entree_en_cache": 399872,
+    "sortie": 5927,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0,
+  "energie_wh": null,
+  "duree_secondes": 92.49836184701417,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h11_la_journee_de_karim_r1.jsonl"
+}

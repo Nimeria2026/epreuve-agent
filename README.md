@@ -34,8 +34,7 @@ Il ne contient pas :
 ## Licences
 
 - Le code : Apache 2.0 (`LICENSE`).
-- Les tâches publiques (`07_taches/public/`) et les données des sociétés fictives
-  (`05_pme/societes/`) : Creative Commons Attribution, Partage dans les mêmes conditions 4.0
-  International (CC BY-SA 4.0). Toute reprise cite « Alexandre Do, Épreuve d'agent » ; toute version
-  modifiée se publie sous la même licence.
+- Les tâches publiques et les données des sociétés fictives (`07_societes/`) : Creative Commons
+  Attribution, Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0). Toute reprise
+  cite « Alexandre Do, Épreuve d'agent » ; toute version modifiée se publie sous la même licence.
 - Les bancs publics repris dans `11_bancs_publics/` gardent la licence de leurs auteurs.

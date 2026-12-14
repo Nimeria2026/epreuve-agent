@@ -1,0 +1,36 @@
+{
+  "run": "2026-10-30_023447_reproduction_tau2_claude_sonnet_55",
+  "tache": {
+    "identifiant": "airline_47",
+    "version": 1
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-30T04:31:57.166747Z",
+  "fin_utc": "2026-10-30T04:32:19.326480Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 1.0,
+      "score": 1.0,
+      "detail": "τ²-bench : récompense 1 ; fin user_stop ; base égale à la cible ; phrases dites 0 sur 0"
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 9,
+  "jetons": {
+    "entree": 64624,
+    "entree_en_cache": 62706,
+    "sortie": 1084,
+    "entree_ecrite_en_cache": 1888,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0218906,
+  "energie_wh": null,
+  "duree_secondes": 22.159729403996607,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/airline_47_r4.jsonl"
+}

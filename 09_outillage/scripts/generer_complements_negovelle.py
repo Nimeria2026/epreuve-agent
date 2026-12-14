@@ -10,7 +10,7 @@ viennent de l'état v1, lu ici : un complément ne contredit jamais son état, e
 l'état ne porte plus ce que la tâche suppose (un stock, une limite d'encours, une facture).
 
 Rejouable à l'octet près : PDF sans date ni identifiant, JSON dans un ordre fixe. Écrit
-05_pme/societes/negovelle/complements/<tâche>/. Tout est fictif : adresses en .example, mention
+07_societes/negovelle/complements/<tâche>/. Tout est fictif : adresses en .example, mention
 FICTIF dans chaque document.
 
 Usage, depuis la racine du dépôt :
@@ -35,11 +35,11 @@ from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 import yaml
+from ease.chargement import dossier_complements, dossier_etat
 
 RACINE = Path(__file__).resolve().parents[2]
-NEGOVELLE = RACINE / "05_pme" / "societes" / "negovelle"
-V1 = NEGOVELLE / "v1"
-COMPLEMENTS = NEGOVELLE / "complements"
+V1 = dossier_etat("v1", "negovelle", RACINE)
+COMPLEMENTS = dossier_complements("negovelle", RACINE)
 MENTION = "Document FICTIF : Négovelle et ses partenaires n'existent pas."
 PARIS = ZoneInfo("Europe/Paris")
 DOMAINE = "negovelle.example"

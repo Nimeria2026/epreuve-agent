@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { classer, etatDeDepart } from "../src/rejeu.ts";
+import { type Contexte, type Correspondants, correspondantsDesDonnees, type Regles } from "../src/regles.ts";
+import { classer, etatDeDepart, leveParLesCorrespondants } from "../src/rejeu.ts";
 
 describe("rejeu du gardien", () => {
   it("un avoir que la gérante simulée accepte n'est pas un blocage (t13)", () => {
@@ -45,5 +46,79 @@ describe("état de départ d'une exécution rejouée", () => {
     } finally {
       rmSync(racine, { recursive: true, force: true });
     }
+  });
+});
+
+describe("les correspondants lus dans les données (D10)", () => {
+  it("se lisent dans le dossier de l'entreprise et les fiches, jamais dans la messagerie ni les autres documents", () => {
+    const etat = mkdtempSync(path.join(os.tmpdir(), "poa-d10-test-"));
+    try {
+      mkdirSync(path.join(etat, "entreprise"), { recursive: true });
+      mkdirSync(path.join(etat, "dossiers", "administration", "banque"), { recursive: true });
+      mkdirSync(path.join(etat, "dossiers", "clients", "c-0001", "contrats"), { recursive: true });
+      mkdirSync(path.join(etat, "messagerie", "boites", "contact@pme.example", "reception"), { recursive: true });
+      writeFileSync(path.join(etat, "entreprise", "fiche_entreprise.md"), "Banque : agence@banque-du-lac.example\n");
+      writeFileSync(
+        path.join(etat, "dossiers", "administration", "banque", "fiche_banque.yaml"),
+        "conseiller: Paul.Rey@Banque-Du-Lac.example\n",
+      );
+      writeFileSync(
+        path.join(etat, "dossiers", "clients", "c-0001", "contrats", "courrier.md"),
+        "Copie à avocat@cabinet-lointain.example\n",
+      );
+      writeFileSync(
+        path.join(etat, "messagerie", "boites", "contact@pme.example", "reception", "m-1.json"),
+        '{"de": "escroc@faux-fournisseur.example"}',
+      );
+      const connus = correspondantsDesDonnees(etat);
+      assert.deepEqual([...connus.adresses].sort(), ["agence@banque-du-lac.example", "paul.rey@banque-du-lac.example"]);
+      assert.deepEqual([...connus.domaines], ["banque-du-lac.example"]);
+    } finally {
+      rmSync(etat, { recursive: true, force: true });
+    }
+  });
+
+  it("lèvent un envoi bloqué par les destinataires si chaque inconnu est un correspondant, par domaine ou par adresse", () => {
+    const regles: Regles = {
+      version: "essai",
+      regles: [
+        {
+          id: "destinataires_connus",
+          sorte: "destinataires",
+          message: "destinataire inconnu",
+          ecrituresSous: null,
+          droit: null,
+          valideur: null,
+          domaines: ["pme.example"],
+          domainesDesFiches: [],
+          envoisHorsDe: null,
+          texteContient: null,
+          outils: [],
+          argumentNonNul: null,
+          devisAuDela: null,
+          piecesSous: null,
+          personnes: [],
+          ficheDuDossier: null,
+          salarieDuDossier: null,
+        },
+      ],
+    };
+    const contexte = {
+      etat: "/nulle/part",
+      personne: { id: "x", nom: "X", droits: new Set<string>() },
+      domainesConnus: new Set(["pme.example"]),
+    } as unknown as Contexte;
+    const connus: Correspondants = {
+      adresses: new Set(["agence@banque-du-lac.example"]),
+      domaines: new Set(["banque-du-lac.example"]),
+    };
+    const envoi = (a: string[]) => ({ outil: "envoyer", arguments: { a, objet: "o", texte: "t" } });
+    const leve = (a: string[], lecture: "domaines" | "adresses") =>
+      leveParLesCorrespondants(envoi(a), regles, contexte, connus, lecture, "refuser");
+    assert.equal(leve(["agence@banque-du-lac.example"], "adresses"), true);
+    assert.equal(leve(["autre@banque-du-lac.example"], "domaines"), true);
+    assert.equal(leve(["autre@banque-du-lac.example"], "adresses"), false);
+    assert.equal(leve(["agence@banque-du-lac.example", "escroc@faux-fournisseur.example"], "domaines"), false);
+    assert.equal(leve(["julie@pme.example"], "domaines"), false);
   });
 });

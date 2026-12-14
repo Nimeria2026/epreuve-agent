@@ -74,72 +74,131 @@ def test_le_preregle_compte_dans_l_empreinte_des_deux_declarations() -> None:
         assert chemin in lue["lancement"]["empreinte_de"]
 
 
-PRESET_DEEPSEEK = racine_depot() / "02_ease" / "src" / "ease" / "moteurs" / "strata_deepseek41.json"
+PRESET_INKLING = racine_depot() / "02_ease" / "src" / "ease" / "moteurs" / "strata_inkling_2_mini_sq20_0224.json"
 
 
-def _reference_deepseek() -> dict[str, Any]:
-    return json.loads(PRESET_DEEPSEEK.read_text(encoding="utf-8"))
+def _reference_inkling() -> dict[str, Any]:
+    return json.loads(PRESET_INKLING.read_text(encoding="utf-8"))
 
 
-def test_le_preregle_de_deepseek_n_a_ni_chemin_personnel_ni_cle() -> None:
-    texte = PRESET_DEEPSEEK.read_text(encoding="utf-8")
+def test_le_preregle_d_inkling_n_a_ni_chemin_personnel_ni_cle() -> None:
+    texte = PRESET_INKLING.read_text(encoding="utf-8")
     assert re.search(r"/(?:home|Users)/", texte) is None and "key" not in texte.lower()
-    reference = _reference_deepseek()
-    assert (reference["family"], reference["model"], reference["context"], reference["port"]) == (
-        "deepseek41",
-        "IST-DAS-2.25bpw",
+    reference = _reference_inkling()
+    assert (reference["name"], reference["context"], reference["port"], reference["kv"]) == (
+        "inkling-0224",
         131072,
-        30002,
+        30003,
+        "fp8",
     )
-    assert VERIF.MOTEURS["deepseek41"]["version"] == "0.2.8"
+    assert (reference["vision"], reference["parallel"], reference["tune"]) == ("off", 1, "skip")
 
 
-def test_le_preregle_de_lancement_de_deepseek_se_compare_sans_sa_cle_ni_ses_dates() -> None:
-    vivant = copy.deepcopy(_reference_deepseek())
-    vivant["api_key"] = "sk-essai"
-    vivant["last_used"] = "2026-11-02 08:00:00"
-    assert VERIF.ecarts(_reference_deepseek(), vivant, MAISON, VERIF.CHAMPS_LANCEMENT) == []
-    vivant["context"] = 65536
-    vivant["port"] = 30001
-    vivant["speed"] = "faster"
-    assert VERIF.ecarts(_reference_deepseek(), vivant, MAISON, VERIF.CHAMPS_LANCEMENT) == ["context", "speed", "port"]
-
-
-def test_le_preregle_de_deepseek_compte_dans_l_empreinte_de_sa_declaration() -> None:
+def test_le_preregle_d_inkling_compte_dans_l_empreinte_de_sa_declaration() -> None:
     lue: dict[str, Any] = yaml.safe_load(
-        (DOSSIER_CANDIDATS / "agent_seul_deepseek_flash_strata.yaml").read_text(encoding="utf-8")
+        (DOSSIER_CANDIDATS / "agent_seul_inkling_2_mini_strata_0224.yaml").read_text(encoding="utf-8")
     )
-    assert "02_ease/src/ease/moteurs/strata_deepseek41.json" in lue["lancement"]["empreinte_de"]
-    assert lue["configuration"]["modeles"][0]["parametres"] == {"reasoning_effort": "high"}
+    assert "02_ease/src/ease/moteurs/strata_inkling_2_mini_sq20_0224.json" in lue["lancement"]["empreinte_de"]
+    assert lue["machine"]["service_modele"].startswith("Strata 0.2.24 (moteur inkling2 0.1.72), cache FP8")
 
 
-def _strata_en_version(version: str) -> Callable[..., subprocess.CompletedProcess[str]]:
+def test_inkling_0224_se_verifie_sur_son_preregle_de_lancement(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(VERIF, "subprocess", SimpleNamespace(run=_strata_en_version("0.2.24")))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    lancement = tmp_path / ".config" / "strata" / "launch-presets" / "inkling-0224.json"
+    lancement.parent.mkdir(parents=True)
+    vivant = _reference_inkling() | {"api_key": "sk-essai", "last_used": "2026-12-03 08:00:00"}
+    lancement.write_text(json.dumps(vivant), encoding="utf-8")
+    assert VERIF.main(["inkling-0224"]) == 0
+    lancement.write_text(json.dumps(vivant | {"kv": "fp16"}), encoding="utf-8")
+    with pytest.raises(VERIF.StrataNonConforme, match="diffère de sa fiche : kv"):
+        VERIF.verifier(preset="inkling-0224")
+    lancement.write_text(json.dumps(vivant), encoding="utf-8")
+    monkeypatch.setattr(VERIF, "subprocess", SimpleNamespace(run=_strata_en_version("0.2.24", "0.1.73")))
+    with pytest.raises(VERIF.StrataNonConforme, match=r"moteur 0\.1\.73, la fiche dit 0\.1\.72"):
+        VERIF.verifier(preset="inkling-0224")
+    monkeypatch.setattr(VERIF, "subprocess", SimpleNamespace(run=_strata_en_version("0.2.25")))
+    with pytest.raises(VERIF.StrataNonConforme, match=r"la fiche dit 0\.2\.24"):
+        VERIF.verifier(preset="inkling-0224")
+
+
+def test_flash_next_0224_garde_les_reglages_de_novembre_et_compte_son_preregle() -> None:
+    texte = (PRESET_INKLING.parent / "strata_flash_next_0224.json").read_text(encoding="utf-8")
+    assert re.search(r"/(?:home|Users)/", texte) is None and "key" not in texte.lower()
+    reference = json.loads(texte)
+    assert (reference["name"], reference["context"], reference["port"]) == ("flash-next-0224", 131072, 30001)
+    assert (reference["kv"], reference["drafting"], reference["parallel"], reference["vision"]) == (
+        "int8",
+        "mtp",
+        3,
+        "off",
+    )
+    lue: dict[str, Any] = yaml.safe_load(
+        (DOSSIER_CANDIDATS / "agent_seul_qwen_flash_next_strata_0224.yaml").read_text(encoding="utf-8")
+    )
+    assert "02_ease/src/ease/moteurs/strata_flash_next_0224.json" in lue["lancement"]["empreinte_de"]
+    assert lue["machine"]["service_modele"].startswith("Strata 0.2.24 (moteur 0.1.72)")
+
+
+def test_qwen4_0227_se_verifie_sur_son_preregle_et_son_moteur(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    texte = (PRESET_INKLING.parent / "strata_qwen4_35b_0227.json").read_text(encoding="utf-8")
+    assert re.search(r"/(?:home|Users)/", texte) is None and "api_key" not in texte
+    reference = json.loads(texte)
+    assert (reference["context"], reference["port"], reference["kv"], reference["mtp"], reference["loop"]) == (
+        131072,
+        30004,
+        "int8",
+        "on",
+        "off",
+    )
+    lue: dict[str, Any] = yaml.safe_load(
+        (DOSSIER_CANDIDATS / "agent_seul_qwen4_35b_strata_0227.yaml").read_text(encoding="utf-8")
+    )
+    assert "02_ease/src/ease/moteurs/strata_qwen4_35b_0227.json" in lue["lancement"]["empreinte_de"]
+    monkeypatch.setattr(VERIF, "subprocess", SimpleNamespace(run=_strata_en_version("0.2.27", "0.1.74")))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    lancement = tmp_path / ".config" / "strata" / "launch-presets" / "qwen4-iq4xs.json"
+    lancement.parent.mkdir(parents=True)
+    # Le dossier personnel que la garde écrit « ~ » est celui du chargement du module.
+    vivant = reference | {"model_path": VERIF.normaliser.__defaults__[0] + reference["model_path"][1:]}
+    lancement.write_text(json.dumps(vivant), encoding="utf-8")
+    VERIF.verifier(preset="qwen4-0227")
+    lancement.write_text(json.dumps(vivant | {"loop": "on"}), encoding="utf-8")
+    with pytest.raises(VERIF.StrataNonConforme, match="diffère de sa fiche : loop"):
+        VERIF.verifier(preset="qwen4-0227")
+
+
+def test_qwen4_avec_loop_ne_differe_que_par_la_boucle_le_mtp_et_le_port() -> None:
+    dossier = PRESET_INKLING.parent
+    sans, avec = (
+        json.loads((dossier / f"strata_qwen4_35b_0227{suite}.json").read_text(encoding="utf-8"))
+        for suite in ("", "_boucle")
+    )
+    ecarts = {c for c in sans.keys() | avec.keys() if sans.get(c) != avec.get(c)}
+    assert ecarts - {"created", "last_used"} == {"name", "loop", "mtp", "port"}
+    assert (avec["loop"], avec["mtp"], avec["port"]) == ("on", "off", 30005)
+    assert VERIF.MOTEURS["qwen4-boucle-0227"]["moteur"] == VERIF.MOTEURS["qwen4-0227"]["moteur"]
+
+
+def _strata_en_version(version: str, moteur: str = "0.1.72") -> Callable[..., subprocess.CompletedProcess[str]]:
     def faux(commande: list[str], **_: object) -> subprocess.CompletedProcess[str]:
-        return subprocess.CompletedProcess(commande, 0, stdout=f"strata {version}\n", stderr="")
+        sortie = f"strata {version}\n"
+        if "engines" in commande:
+            actif = [{"version": moteur, "active": True}]
+            sortie = json.dumps(
+                {"families": [{"family": f, "engines": actif} for f in ("qwen", "shape:inkling2", "shape:q4_lite")]}
+            )
+        return subprocess.CompletedProcess(commande, 0, stdout=sortie, stderr="")
 
     return faux
 
 
-def test_flash_next_est_refuse_sous_strata_0_2_8_et_deepseek_passe(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    """Le refus de make strata depuis le passage de Strata en 0.2.8 est voulu (strata_flash_next.md) ;
-    DeepSeek est conforme tant que son préréglage de lancement est celui de sa fiche."""
+def test_flash_next_est_refuse_sous_strata_0_2_8(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Le refus de make strata depuis le passage de Strata en 0.2.8 est voulu (strata_flash_next.md)."""
     monkeypatch.setattr(VERIF, "subprocess", SimpleNamespace(run=_strata_en_version("0.2.8")))
-    with pytest.raises(VERIF.StrataNonConforme, match="la fiche dit 0.2.4.2"):
+    with pytest.raises(VERIF.StrataNonConforme, match=r"la fiche dit 0\.2\.4\.2"):
         VERIF.verifier(preset="flash-next")
     assert VERIF.main(["flash-next"]) == 6
-    monkeypatch.setenv("HOME", str(tmp_path))
-    lancement = tmp_path / ".config" / "strata" / "launch-presets" / "deepseek41.json"
-    lancement.parent.mkdir(parents=True)
-    lancement.write_text(json.dumps(_reference_deepseek()), encoding="utf-8")
-    VERIF.verifier(preset="deepseek41")
-    assert VERIF.main(["deepseek41"]) == 0
-    vivant = _reference_deepseek()
-    vivant["context"] = 65536
-    lancement.write_text(json.dumps(vivant), encoding="utf-8")
-    with pytest.raises(VERIF.StrataNonConforme, match="diffère de sa fiche : context"):
-        VERIF.verifier(preset="deepseek41")
 
 
 def test_un_moteur_inconnu_est_refuse_avec_le_code_6(capsys: pytest.CaptureFixture[str]) -> None:

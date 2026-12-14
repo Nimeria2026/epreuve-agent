@@ -14,7 +14,7 @@
 # Image : poa-banc:<commit>, COMMIT=HEAD par défaut, construite d'abord par make image.
 # Monté : 99_local/ en écriture ; le .env en lecture seule, comme fichier, jamais versé dans
 # l'environnement du conteneur (un candidat hérite de tout l'environnement d'EASE) ;
-# 07_taches/prive/ en lecture seule, s'il existe. Les fichiers écrits appartiennent à qui lance.
+# 07_societes/prive/ en lecture seule, s'il existe. Les fichiers écrits appartiennent à qui lance.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -42,8 +42,8 @@ fi
 mkdir -p 99_local
 VOLUMES=()
 if [ -f .env ]; then VOLUMES+=(--volume "$PWD/.env:/poa/.env:ro"); fi
-if [ -d 07_taches/prive ]; then
-  VOLUMES+=(--volume "$PWD/07_taches/prive:/poa/07_taches/prive:ro")
+if [ -d 07_societes/prive ]; then
+  VOLUMES+=(--volume "$PWD/07_societes/prive:/poa/07_societes/prive:ro")
 fi
 
 POA_COMMIT="$COMMIT" POA_UID="$(id -u)" POA_GID="$(id -g)" \

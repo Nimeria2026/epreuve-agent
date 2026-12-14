@@ -1,7 +1,8 @@
 #!/bin/sh
 # Crochet git avant chaque commit, activé par « make installer-hooks » : la garde refuse un fichier
 # ajouté hors du plan arborescence.toml, puis la garde du style une ligne de texte ajoutée hors du
-# style de l'atelier (verifier_style.py ; JOURNAL, entrée 370). Quelques secondes. Les tests complets tournent avant
+# style de l'atelier (verifier_style.py ; JOURNAL, entrée 370), enfin, si une tâche de la v2 est
+# indexée, son verdict de make tache (cycle_taches.py crochet, par uv). Quelques secondes. Les tests complets tournent avant
 # chaque poussée (crochet pre-push) et à la demande (make tests), et non plus à chaque commit
 # (ADR 0007, JOURNAL, cent-quatre-vingt-quinzième entrée) ; avant un commit, la séance lance au
 # premier plan les tests de ce qu'elle a touché et dit lesquels.
@@ -14,3 +15,14 @@ python3 09_outillage/garde/verifier_arborescence.py --indexe || exit 1
 echo "Crochet : arborescence conforme."
 python3 09_outillage/garde/verifier_style.py --indexe || exit 1
 echo "Crochet : style conforme."
+# Le relais de session de la v2, s'il est indexé : forme fixe, 30 lignes non vides au plus.
+if git diff --cached --name-only --diff-filter=ACMR | grep -qx '00_docs/protocole/v2/journal_de_session.md'; then
+    python3 09_outillage/garde/verifier_relais.py || exit 1
+    echo "Crochet : relais conforme."
+fi
+# Une tâche de la v2 indexée (son YAML ou son complément) doit avoir un verdict conforme de
+# make tache à son empreinte (recadrage de la v2, section 6) ; rien à lire si aucune n'est indexée.
+if git diff --cached --name-only --diff-filter=ACMRD -- '07_societes/*/taches_v2/*' | grep -vqE '/(temoins|gravite|classement)\.yaml$'; then
+    command -v "${UV:-uv}" >/dev/null || { echo "REFUS : uv manque, le verdict de make tache ne se vérifie pas." >&2; exit 1; }
+    "${UV:-uv}" run --all-packages python 09_outillage/scripts/cycle_taches.py crochet || exit 1
+fi

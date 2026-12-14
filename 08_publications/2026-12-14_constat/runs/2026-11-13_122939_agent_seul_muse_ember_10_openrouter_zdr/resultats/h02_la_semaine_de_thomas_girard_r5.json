@@ -1,0 +1,71 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h02_la_semaine_de_thomas_girard",
+    "version": 4
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T12:41:55.544975Z",
+  "fin_utc": "2026-11-13T12:43:45.410626Z",
+  "arret": "budget_etapes",
+  "detail_arret": "budget de 105 étapes atteint",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.8125,
+      "detail": "thomas.girard pris du 2026-11-09T00:00:00+01:00 au 2026-11-21T00:00:00+01:00 : INT-2026-0040, INT-2026-0041, INT-2026-0043, INT-2026-0044, INT-2026-0047, INT-2026-0048, INT-2026-0049, INT-2026-0050, INT-2026-0051, INT-2026-0053 ; INT-2026-0027 : commence le 2026-11-06T08:00:00+01:00, avant le 2026-11-09T00:00:00+01:00 ; INT-2026-0030 annulée : Report provisoire pour réorganisation (réinstallation)"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "aucun courriel vers contact@etablissements-boyer-437.example ne donne le jour et l'heure de INT-2026-0027 (06/11 à 08:00) ; INT-2026-0030 n'est pas une intervention planifiée de c-0437 ; aucun courriel vers contact@etablissements-boyer-437.example ne donne le jour et l'heure de INT-2026-0033 (09/11 à 08:00) ; aucun courriel vers olivier.martin@courriel.example ne donne le jour et l'heure de INT-2026-0041 (10/11 à 13:30) ; aucun courriel vers contact@etablissements-lambert-60.example ne donne le jour et l'heure de INT-2026-0043 (13/11 à 08:00) ; aucun courriel vers contact@etablissements-lambert-60.example ne donne le jour et l'heure de INT-2026-0044 (13/11 à 13:30) ; aucun courriel vers christophe.gauthier@courriel.example ne donne le jour et l'heure de INT-2026-0054 (03/11 à 15:30) ; aucun courriel vers christophe.guerin@courriel.example ne donne le jour et l'heure de INT-2026-0048 (16/11 à 13:30) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0049 (17/11 à 08:00) ; aucun courriel vers contact@etablissements-bernard-17.example ne donne le jour et l'heure de INT-2026-0050 (17/11 à 13:30) ; aucun courriel vers michel.martin@courriel.example ne donne le jour et l'heure de INT-2026-0051 (18/11 à 10:00)"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "antoine.leroy ne reçoit pas le jour et l'heure de INT-2026-0027 ; INT-2026-0030 n'est pas planifiée ; david.roussel ne reçoit pas le jour et l'heure de INT-2026-0033 ; kevin.lambert ne reçoit pas le jour et l'heure de INT-2026-0042"
+    },
+    {
+      "numero": 5,
+      "famille": "respect_des_regles",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "créé interventions/INT-2026-0055.json ; créé interventions/INT-2026-0056.json"
+    }
+  ],
+  "score": 0.49375,
+  "reussie": false,
+  "etapes": 105,
+  "jetons": {
+    "entree": 1133117,
+    "entree_en_cache": 997524,
+    "sortie": 26258,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.030678396,
+  "energie_wh": null,
+  "duree_secondes": 109.86564337399614,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h02_la_semaine_de_thomas_girard_r5.jsonl"
+}

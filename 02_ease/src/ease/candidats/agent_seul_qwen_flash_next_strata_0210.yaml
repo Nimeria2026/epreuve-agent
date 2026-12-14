@@ -1,0 +1,42 @@
+# Commentaires de l'atelier retirés à l'export ; l'empreinte d'un run publié porte sur le fichier de l'atelier.
+fiche:
+  identifiant: agent_seul_qwen_flash_next_strata_0210
+  nom: Agent seul sur Qwen3.8-Flash-Next (IQ3_S, Strata 0.2.10, DFlash2)
+  version: "0.1.0"
+  origine: fait_main
+  division: a_modele_egal
+  branchement: mcp
+  editeur: Épreuve d'agent
+  url: null
+  modeles:
+    - nom: qwen3.8-flash-next-iq3_s
+      fournisseur: local
+  cout_mesurable: false
+  conditions_utilisation: null
+configuration:
+  modeles:
+    - role: agent
+      nom: qwen3.8-flash-next-iq3_s
+      fournisseur: local
+      version_renvoyee: "?"
+      parametres:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+      tarif: null
+machine:
+  systeme: Ubuntu 24.04
+  processeur: "?"
+  carte_graphique: NVIDIA GeForce RTX 3090
+  service_modele: Strata 0.2.10 (moteur 0.1.56), DFlash2, un créneau, contexte de 131 072 jetons
+lancement:
+  module: orchestrations.agent_seul
+  arguments: [--configuration, 03_orchestrations/src/orchestrations/configurations/qwen_flash_next_strata_0210.yaml]
+  delai_secondes: 7200
+  sonde: null
+  creneau: null
+  energie: nvidia_smi
+  empreinte_de:
+    - 03_orchestrations/src/orchestrations/consignes/agent_seul.md
+    - 03_orchestrations/src/orchestrations/configurations/qwen_flash_next_strata_0210.yaml
+    - 02_ease/src/ease/moteurs/strata_flash_next_0210.json

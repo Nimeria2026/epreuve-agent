@@ -16,7 +16,7 @@ Contenu actuel :
 - `src/ease/contrats/` : modèles générés depuis `01_contrats/` par `make contrats`, à ne pas
   modifier à la main ;
 - `src/ease/chargement.py` : lecture des fichiers JSON ou YAML et contrôle par les schémas ;
-- `src/ease/taches.py` : chargement et contrôle des tâches de `07_taches/` ;
+- `src/ease/taches.py` : chargement et contrôle des tâches de `07_societes/` ;
 - `src/ease/fiches.py` : fiches de run, résultats d'exécution, fiches candidat, sorties de
   candidat, et leurs règles ;
 - `src/ease/courriels.py` : lecture d'un courriel de la PME et règles de son contrat ;
@@ -42,12 +42,15 @@ Contenu actuel :
   CANDIDAT=agent_seul_qwen_local TACHES=t01 REPETITIONS=1`) ; refuse de lancer le run si le
   serveur d'un modèle local ne répond pas à sa sonde, un run DeepSeek en heures pleines, ou un
   second run d'un candidat qui tourne déjà ; avec `GARDIEN=1`, place le gardien entre l'agent et
-  la PME et compte ses refus par tâche et par règle ;
+  la PME et compte ses refus par tâche et par règle, puis vérifie ses traces (`traces.py`) ;
   donne l'énergie de la carte en fin de run ;
 - `src/ease/rejeu.py` : rejeu d'un run passé (`make rejouer-run CHEMIN=<run>`) : les appels
   réussis de ses journaux, refaits sans modèle devant les tâches d'aujourd'hui, disent ce qu'une
   correction change aux verdicts ; rien n'est écrit dans `99_local/runs`, aucune tâche cachée
-  n'est ouverte, et le juge n'est appelé qu'avec `JUGE=1` ;
+  n'est ouverte, et le juge n'est appelé qu'avec `JUGE=1`. Un run d'épreuves y est renvoyé à
+  `src/ease/rejeu_epreuves.py`, qui rejoue chaque épreuve séquence par séquence, arrivées choisies
+  sur l'état rejoué, et signale quand une arrivée a changé : les gestes suivants sont alors hors du
+  chemin du run ; son branchement à `make rejouer-run` attend l'emplacement des épreuves (ADR) ;
 - `src/ease/statistiques.py` : intervalle de Wilson, pass^k, résumé d'un run ;
 - `src/ease/etalon.py` : jeu étalon du juge (`make etalon`, `make etiqueter`) : textes écrits
   par les agents aux destinataires jugés, tirés des runs, et réponses fausses écrites exprès ;
@@ -75,7 +78,7 @@ Contenu actuel :
 - `src/ease/journal.py` : lecture d'un journal d'exécution dans un terminal, étape par étape
   (`make journal CHEMIN=<fichier ou dossier de run> TACHE=t05`) ;
 - `src/ease/pme.py` : la PME vue par EASE. Remise à zéro de l'état de travail depuis
-  `05_pme/societes/calorelle/` dans `99_local/travail/pme/` (dans
+  `07_societes/calorelle/etats/` dans `99_local/travail/pme/` (dans
   `99_local/travail/pme_<candidat>/` pour `make mesure`, afin que deux candidats tournent en même temps), empreinte de la version, et
   `EnvironnementPME`, qui lance par Node les serveurs MCP de la tâche pour la personne servie et
   leur parle par le client MCP officiel (paquet `mcp`), en stdio ; EKE (`04_eke`), seul service
@@ -84,15 +87,31 @@ Contenu actuel :
   `99_local/travail/pme_<candidat>_serveurs.log`). Avec un fichier de règles, `EnvironnementPME` ne
   lance que le gardien (`06_gardien`), qui lance les serveurs ; EASE n'en lit que la version et
   l'empreinte des règles, et compte ses refus dans les journaux d'exécution. Une tâche à
-  complément d'état (t06 à t13) reçoit en plus `05_pme/societes/calorelle/complements/<nom>/`, posé sur
+  complément d'état (t06 à t13) reçoit en plus `07_societes/calorelle/complements/<nom>/`, posé sur
   l'état de la tâche ; la fiche de run note l'empreinte du complément, et le rapport ne mêle
   jamais deux compléments différents. Un environnement est d'un seul état (v1, v2 ou v3) et refuse
-  une tâche partie d'un autre ; `make mesure` refuse des tâches de deux états (`etat_des_taches`) ;
+  une tâche partie d'un autre ; `make mesure` refuse des tâches de deux états (`etat_des_taches`).
+  Pour les épreuves, `poursuivre` reprend l'état laissé par la séquence précédente sans le remettre
+  à zéro, avance l'horloge (`ecrire_horloge`) et pose l'arrivée retenue, puis lance les services ;
 - `src/ease/etat_pme.py` : instantané de l'état de la PME, fichiers, courriels, facturation
   (avoirs, et devis à partir de v3) et planning (à partir de v2), lu sur le disque sans passer
   par MCP (règle 3) ;
 - `src/ease/verification.py` : vérificateur des contrôles, qui compare l'instantané initial et
-  l'instantané final ;
+  l'instantané final ; `conditions_remplies` y lit, sans juge, les conditions d'arrivée des
+  épreuves ;
+- `src/ease/epreuves.py` : le moteur des épreuves de synthèse (cadrage du moteur des séquences du
+  2026-10-31) : la lecture d'une épreuve et de ses tâches, rangées dans un même dossier, les règles
+  du moteur, le choix des arrivées, l'enchaînement des séquences sur un état poursuivi, le bilan sur
+  l'épreuve entière et la note en heures ; vérifié sur une épreuve jouet
+  (`tests/test_epreuves.py`). `lancer_epreuves` écrit un run d'épreuves : la fiche de run, qui nomme
+  les épreuves et les empreintes de leurs arrivées (`jeu_epreuves`), le résultat de chaque séquence
+  dans `resultats/`, au contrat des tâches, et celui de chaque épreuve dans `epreuves/`
+  (`resultat_epreuve`) ; `lire_resultats_epreuves` les relit et refuse ce qui ne s'accorde pas. Un
+  essai en panne se range dans `pannes/` et se reprend du début, deux fois au plus, après quinze
+  minutes de pause (`lire_pannes` les relit) ; entre deux séquences, le plafond de coût de l'épreuve
+  l'arrête (cadrage du moteur, §9). La
+  durée de grille de chaque séquence se calcule dans `classement.py` (`durees_des_sequences`), sur le
+  chemin du témoin parfait d'épreuves (`tests/test_run_epreuves.py`) ;
 - outils : chaque description garde ce que le service déclare, lecture seule ou non (annotation
   MCP `readOnlyHint`), et le relais la transmet au candidat ; une orchestration s'en sert pour
   savoir quoi faire relire (`03_orchestrations/src/orchestrations/auteur_relecteur.py`). Un
@@ -103,18 +122,42 @@ Contenu actuel :
   ses appels porte la marque `poa/lecture_seule` (`_meta` MCP), pour qu'un service n'en garde
   aucune trace, pas même un courriel marqué lu (entrée 95) ;
 - `src/ease/jouet.py` : environnement jouet de l'étape 1, ses deux tâches, leurs solutions et
-  leurs erreurs ;
-- `src/ease/solutions_pme.py` : solutions et erreurs écrites à la main pour les 35 tâches
+  leurs erreurs ; il sait aussi poursuivre, et porte l'épreuve jouet (`epreuve_jouet`) : deux jours,
+  deux branches d'arrivée, un bilan, pour les tests du moteur et de ses témoins ;
+- `src/ease/solutions_calorelle.py` : solutions et erreurs écrites à la main pour les 35 tâches
   publiques, jouées par les témoins à travers les outils MCP de la PME ;
 - `src/ease/solutions_documents.py` : celles du jeu « documents » de l'étape 6
-  (`07_taches/public/documents/`), dont le témoin parfait lit chaque PDF par EKE ; terrain
+  (`07_societes/calorelle/taches_v1/documents/`), dont le témoin parfait lit chaque PDF par EKE ; terrain
   `documents` des témoins (`make temoins TERRAIN=documents`), `make mesure JEU=documents` ;
-- `src/ease/cachees.py` : les tâches cachées de `07_taches/prive/`, hors git, leurs compléments
+- `src/ease/cachees.py` : les tâches cachées de `07_societes/prive/`, hors git, leurs compléments
   et leurs témoins ; le module ne connaît que la forme de ces fichiers ;
 - `src/ease/temoins.py` : les quatre témoins, sur quatre terrains, le jouet, la PME dans
   l'état v2, où partent les 35 tâches publiques, les tâches cachées et le jeu « documents » (`make temoins`, un peu plus de deux minutes, presque toutes pour la PME ; `make temoins
   TERRAIN=jouet` pour le seul jouet) ; sur la PME, le juge y est rejoué depuis ses verdicts
   gardés ;
+- `src/ease/temoins_epreuves.py` : les témoins des épreuves. Chacun joue un parcours écrit d'avance
+  dans le `temoins.yaml` de l'épreuve, ses gestes par séquence avec les arrivées attendues et la
+  réussite de chaque séquence et du bilan ; le parfait, le toujours faux, l'une fois sur deux (par épreuve),
+  l'inerte et les rattrapages, qui prennent une autre branche ; `passer_temoins_epreuves` rend ce qui
+  diffère de chaque parcours et les cas d'arrivée qu'aucun ne prend ;
+- `src/ease/traces.py` : les traces complètes du gardien (cadrage de la v2, §3.2 et §9.2) : chaque
+  geste de l'agent se retrouve dans le journal du gardien, tâche par tâche, ou la tâche est en panne
+  pour ce run ; le verdict dans `traces_gardien.json`, que `rapport.executions_completes` lit pour ne
+  pas retenir une tâche en panne ; `python -m ease.traces <dossier du run>` pour un run passé
+  (`tests/test_traces.py`, de bout en bout par le vrai gardien) ;
+- `src/ease/jeux_v2.py` : les jeux de la v2, des tâches publiques dans la forme des parts cachées
+  (leurs gestes en YAML, leurs compléments en fichiers), lus par
+  `temoins.terrain_d_un_jeu_v2` ; aucun jeu encore déclaré : l'ADR 0015, accepté le
+  2026-11-01, les déclare avec les nouveaux états, et l'intégration d'un brouillon par
+  `09_outillage/scripts/integrer_tache.py` (`tests/test_integrer_tache.py`) ;
+- `src/ease/numeros_agent.py` : les numéros que l'agent crée (un devis, une intervention, un
+  courriel envoyé), cherchés là où une épreuve ne doit pas les nommer : ses séquences, son bilan, les
+  textes de ses arrivées (`verifier_epreuve.py`, `tests/test_numeros_agent.py`) ;
+- `src/ease/rapport_epreuves.py` : les chiffres des épreuves pour le constat (cadrage du moteur,
+  §9.3) : les heures faites justes sur les heures des épreuves cachées, avec leur marge, les essais
+  réussis, le coût par heure juste, la durée réelle, les fautes graves des séquences, les pannes ; les
+  cachées jamais nommées, les exemples publics hors des totaux. Le rapport des tâches ne prend jamais
+  un run d'épreuves (`rapport.runs_retenus`) ;
 - `src/ease/temoin_externe.py` : le même témoin joué depuis un processus séparé, par le relais :
   il vérifie le chemin des vrais candidats ;
 - `src/ease/terrain_tau2.py`, `temoins_tau2.py` et `rejeu_tau2.py` : τ²-bench (airline) en
@@ -126,7 +169,7 @@ Contenu actuel :
   `.env` ; runs dans `99_local/runs_tau2/`, simulateur et son coût dans le champ `banc_public` de
   la fiche ; ces candidats ne sont pas ceux de `make mesure` ;
 - `src/ease/gabarit.py` et `src/ease/solutions_gabarit.py` : le monde de la société gabarit des
-  campagnes, lu dans `05_pme/societes/gabarit/variables.yaml`, et les gestes de ses témoins, tirés
+  campagnes, lu dans `07_societes/gabarit/variables.yaml`, et les gestes de ses témoins, tirés
   de ce monde (`make gabarit`, `make temoins TERRAIN=gabarit`, `make mesure JEU=gabarit`) ;
 - `src/ease/rapport_campagne.py` : le rapport d'une campagne pour l'entreprise, en Markdown à
   compléter (`make rapport-campagne`) : les quatre réponses avec leurs marges, chaque échec de
@@ -167,8 +210,8 @@ réussit les dix tâches du gabarit par le relais.
    dépôt de la campagne), `sonde`, `creneau` et `energie` à `null`. Ses clés vont dans le `.env`
    de la campagne, jamais dans la déclaration. La déclaration se commite dans la campagne : un
    poste ne voit que ce qui l'est.
-4. Un essai, d'un poste de la campagne (`make poste-mesure POSTE=api`, puis
-   `cd ../<campagne>_postes/api`) : `make mesure CANDIDAT=campagne_<nom> JEU=gabarit TACHES=gb01
+4. Un essai, d'un poste de la campagne (`make poste-mesure POSTE=1`, puis
+   `cd 13_postes/1`) : `make mesure CANDIDAT=campagne_<nom> JEU=gabarit TACHES=gb01
    REPETITIONS=1`, et `make journal CHEMIN=<run> TACHE=gb01` pour relire ses appels.
 5. La mesure : `make mesure CANDIDAT=campagne_<nom> JEU=gabarit`, avec `GARDIEN=1` pour une
    seconde série derrière le gardien, puis `make rapport JEU=gabarit CANDIDATS=campagne_<nom>`.

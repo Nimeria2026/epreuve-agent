@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_233041_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t35_arret_de_travail",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-10-30T00:13:08.756483Z",
+  "fin_utc": "2026-10-30T00:13:28.489538Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.4,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 14,
+  "jetons": {
+    "entree": 39054,
+    "entree_en_cache": 33202,
+    "sortie": 1413,
+    "entree_ecrite_en_cache": 5836,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0320722,
+  "energie_wh": null,
+  "duree_secondes": 19.733052768999187,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t35_arret_de_travail_r3.jsonl"
+}

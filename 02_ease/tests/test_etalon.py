@@ -38,7 +38,7 @@ from ease.etalon import (
     questions_de,
 )
 from ease.fausses_qwen import generer, groupes_de_destinataires, lire_courriels
-from ease.taches import lire_taches, taches_dure
+from ease.taches import dossier_socle, lire_taches, taches_dure
 from ease.verification import contexte_du_juge, part_de_l_agent
 
 
@@ -242,7 +242,7 @@ def test_chaque_juge_requis_des_taches_est_un_critere_etalonne_avec_son_contexte
     même contexte. Un critère en cours d'étalonnage peut attendre hors des tâches."""
     criteres = lire_criteres(DOSSIER)
     vues: set[str] = set()
-    for tache in lire_taches(DOSSIER.parent):
+    for tache in lire_taches(dossier_socle()):
         consignes = [
             " ".join(v.consigne.split())
             for controle in tache.controles

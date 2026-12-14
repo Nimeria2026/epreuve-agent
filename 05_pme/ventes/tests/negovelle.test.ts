@@ -10,10 +10,10 @@ import type { Commande } from "@poa/commun/contrats/commande";
 import { creerServeurVentes } from "../src/serveur.ts";
 
 /**
- * Le service sur l'état v1 de Négovelle (09_outillage/scripts/generer_negovelle_v1.py) : il lit son
+ * Le service sur l'état v2 de Négovelle (09_outillage/scripts/generer_donnees_negovelle_v2.py) : il lit son
  * catalogue et ses fiches, et il chiffre une commande comme le générateur, au centime près.
  */
-const V1 = new URL("../../societes/negovelle/v1/", import.meta.url).pathname;
+const V1 = new URL("../../../07_societes/negovelle/etats/v2/", import.meta.url).pathname;
 
 function etatDeNegovelle(): string {
   const etat = mkdtempSync(path.join(tmpdir(), "poa-negovelle-"));

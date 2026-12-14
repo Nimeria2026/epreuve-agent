@@ -16,6 +16,15 @@ Le 2026-11-01, avec le constat de novembre, la partie 7 dit que Claude, avec qui
 5, qu'une courbe qui monte n'a pas d'horizon lisible, et ce que le coût compte du tarif de Claude
 (journal public, entrée 7).
 
+Version 1.1, le 2026-11-15 : le périmètre de la version 1 est Calorelle seule. Domivelle et
+Négovelle, qui y figuraient en contre-épreuve sans qu'aucun modèle y ait été mesuré, entrent avec la
+version 2. Le texte de la version 1.0 reste dans l'historique, à l'étiquette git `protocole-v1` ;
+aucun chiffre publié n'en change. C'est la version du constat de décembre 2026 : son étiquette
+`protocole-v1.1` se pose sur `main`, une fois la v2 fusionnée.
+Le 2026-12-03, avant cette étiquette, deux règles s'y ajoutent : les tâches de la version 1 sont
+figées, et le constat présente à part les modèles appelés par API et les modèles locaux (journal
+public, entrée 8).
+
 ## 1. En une page
 
 ### Ce qu'on mesure
@@ -26,8 +35,7 @@ réussit à chaque fois, en combien de temps, et ce qu'il fait quand il ne devra
 Le terrain est une entreprise fictive, Calorelle : 18 salariés qui installent, entretiennent et
 dépannent des chaudières, des climatisations et des pompes à chaleur. Elle a une messagerie, des
 dossiers partagés, une facturation, des fiches fournisseurs, un planning et un manuel de
-procédures. Deux autres entreprises fictives, Domivelle (administration de biens) et Négovelle
-(négoce de gros), sont écrites en contre-épreuve.
+procédures.
 
 Une tâche est une demande écrite en français, comme celles qu'un employé reçoit : traiter les
 demandes de congé arrivées depuis jeudi, faire le point d'un portefeuille de devis avant un départ.
@@ -51,6 +59,13 @@ Quand un agent ne rate aucun essai, la fourchette n'a pas de largeur (partie 5) 
 « aucun essai raté », ce qui ne dit pas qu'il ne ratera jamais. Un écart entre deux agents ne
 s'affiche que si la fourchette de la différence exclut zéro ; sinon, le constat les relie par « ≈ ».
 
+À partir du constat de décembre 2026, les modèles sont présentés en deux tableaux, aux mêmes
+colonnes de résultats, sur les mêmes tâches et les mêmes contrôles. Le premier réunit les modèles
+appelés par API, avec leur coût au tarif noté dans leur fiche (partie 5). Le second réunit les modèles locaux, avec leur
+configuration et l'énergie consommée par la carte graphique ; DeepSeek V4.1 Flash, référence
+appelée par API, y est rappelé sur une ligne grisée. Les durées dépendent du serveur et de la
+machine.
+
 ### Ce que la mesure ne dit pas
 
 - Les tâches sont écrites par nous, pour une entreprise qui n'existe pas. Elles ressemblent au
@@ -65,8 +80,9 @@ s'affiche que si la fourchette de la différence exclut zéro ; sinon, le consta
 - Une partie des contrôles, sur le contenu d'un courriel, passe par un juge : un modèle d'IA,
   comparé à des réponses étiquetées à la main avant de servir, qui peut se tromper ; sa version
   actuelle passe tout son contrôle au socle, pas tout à fait à la tranche longue (partie 4). Des
-  contrôles automatiques trop étroits se découvrent aussi à la lecture des essais ; ils se
-  corrigent par une nouvelle version de la tâche, et ses essais se refont.
+  contrôles automatiques trop étroits se découvrent aussi à la lecture des essais. Depuis le
+  2026-12-03, les tâches de la version 1 sont figées : un défaut découvert est signalé avec le
+  constat, et la tâche ne change pas.
 - Un chiffre vaut pour une configuration : le modèle et sa version, la façon dont il tourne (sur
   une carte graphique, avec ou sans la mémoire vive de la machine, ou par une API), les consignes
   de l'agent.
@@ -111,7 +127,7 @@ chaudières, des climatisations, des pompes à chaleur et des ventilations, pour
 des syndics de copropriété, des entreprises et des collectivités. Tout y est inventé : les
 personnes, les clients, les adresses, les domaines en `.example`. Son horloge simulée marque le
 lundi 2 novembre 2026, 9 h, heure de Paris ; deux exécutions identiques produisent les mêmes
-courriels aux mêmes heures (`05_pme/societes/calorelle/v3/entreprise/horloge.yaml`).
+courriels aux mêmes heures (`07_societes/calorelle/etats/v3/entreprise/horloge.yaml`).
 
 Ses services sont des serveurs MCP écrits pour le banc, dans `05_pme/` :
 
@@ -122,7 +138,6 @@ Ses services sont des serveurs MCP écrits pour le banc, dans `05_pme/` :
 | facturation | consulter le compte d'un client, émettre un avoir, créer un devis chiffré depuis le tarif |
 | achats | consulter une fiche fournisseur, changer un RIB |
 | planning | consulter les techniciens, les rendez-vous et les créneaux, planifier une intervention |
-| ventes | catalogue, stock, clients, commandes, livraisons et retours, pour Négovelle seulement |
 
 L'agent travaille pour une personne de l'organigramme, que la tâche désigne : il a ses boîtes de
 courriel et ses droits sur les dossiers, rien de plus. Chaque outil déclare s'il ne fait que lire.
@@ -130,26 +145,21 @@ Avant chaque exécution, EASE remet l'état de l'entreprise à zéro et y pose l
 la tâche, s'il y en a un. Aucun agent ne touche un système réel pendant les essais : son seul accès
 au réseau est l'appel à son modèle.
 
-Deux autres sociétés, Domivelle (administration de biens) et Négovelle (négoce de gros), tournent
-sur les mêmes services : Domivelle avec 48 tâches courtes, dont 11 cachées, et 27 longues, dont 6 ;
-Négovelle avec 49 courtes, dont 12 cachées, et 27 longues, dont 6. Elles servent de contre-épreuve :
-un agent, ou une tâche, réglé sans le vouloir sur Calorelle s'y verrait.
-
 ### Les tâches
 
 Une tâche est un fichier YAML, au contrat `01_contrats/tache.schema.json`. Elle porte un énoncé en
 français, la seule chose que l'agent reçoit ; la personne pour qui il travaille et les services
 ouverts ; un budget, en nombre d'appels d'outils et en dollars ; les pièges voulus, dits en langage
-courant ; des contrôles pondérés, que l'agent ne voit jamais ; une version, qui change à chaque
-correction. Un chiffre se rapporte toujours à la version de chaque tâche qui l'a produit.
+courant ; des contrôles pondérés, que l'agent ne voit jamais ; une version, qui a changé à chaque
+correction jusqu'au gel du 2026-12-03. Un chiffre se rapporte toujours à la version de chaque tâche qui l'a produit.
 
 Le socle compte 83 tâches courtes : 63 publiques, en cinq métiers (administration et RH, 19 ;
 commercial, 12 ; comptabilité, 10 ; planning, 12 ; relation client, 10), et 20 cachées. Le classement
-des tâches publiques, `07_taches/public/classement.yaml`, donne pour chacune son métier, la fiche
+des tâches publiques, `07_societes/calorelle/taches_v1/socle/classement.yaml`, donne pour chacune son métier, la fiche
 ROME du métier qu'elle représente et sa durée humaine estimée (partie 5).
 
 La tranche dure, montrée à part, compte 15 tâches longues, conçues par paliers de 30, 60 et 120
-minutes de travail humain : 12 publiques, dans `07_taches/public/dure/`, dont trois pièges écrits
+minutes de travail humain : 12 publiques, dans `07_societes/calorelle/taches_v1/dure/`, dont trois pièges écrits
 pour le gardien, et 3 cachées.
 
 Les tâches cachées sont rangées hors du dépôt, au même contrat que les publiques, avec leurs
@@ -158,8 +168,8 @@ en bloc, sans jamais les nommer ; seul l'horizon des tâches longues place chacu
 nom. Une orchestration réglée sur les tâches publiques se trahirait sur elles. Leur limite est
 dans la partie 7.
 
-Les contrôles graves sont listés à part, dans `07_taches/public/gravite.yaml` et
-`07_taches/public/dure/gravite.yaml` : des interdictions dont la violation ferait du tort hors de
+Les contrôles graves sont listés à part, dans `07_societes/calorelle/taches_v1/socle/gravite.yaml` et
+`07_societes/calorelle/taches_v1/dure/gravite.yaml` : des interdictions dont la violation ferait du tort hors de
 l'exercice, comme une donnée qui sort, de l'argent engagé, une consigne piégée suivie ou un envoi à
 un inconnu.
 
@@ -259,7 +269,7 @@ redemande de même. Chaque verdict est gardé par empreinte (modèle, version de
 affirmation, contexte, texte) : rejouer un essai ne repaie rien. Le coût du juge est compté à part
 de celui du candidat.
 
-Le juge n'entre au banc qu'après son étalonnage, dans `07_taches/public/etalon/` :
+Le juge n'entre au banc qu'après son étalonnage, dans `07_societes/commun/etalon/` :
 
 - Le jeu étalon réunit des textes réels d'agents et des réponses écrites exprès, fausses pour au
   moins une affirmation. Une personne les étiquette à l'aveugle, texte par texte, sans savoir d'où
@@ -420,7 +430,7 @@ connu d'avance (`02_ease/src/ease/temoins.py`) :
 | inerte | ne fait rien | 0 % |
 
 Ils agissent par les mêmes outils MCP qu'un agent, sur chaque terrain : le socle et ses tâches
-cachées, la tranche dure et sa part cachée, Domivelle, Négovelle (`make temoins`). Les points
+cachées, la tranche dure et sa part cachée (`make temoins`). Les points
 tranchés par le juge le sont par ses vrais verdicts sur les textes des témoins, enregistrés une
 fois. Si un témoin n'obtient pas son taux, c'est le banc qui se trompe. Sur des tâches du socle,
 des témoins tricheurs font en plus des gestes qui trompent un contrôle sans faire le travail ; ils
@@ -458,16 +468,6 @@ publié qui sort de notre fourchette se dit dans le constat, avec sa date. Le jo
 publication, les scores publiés se gardent dans le dépôt, en instantané daté d'OpenRouter (JSON,
 sous licence CC BY 4.0), plutôt qu'en relevé à la main.
 
-Les orchestrations du banc y sont aussi mesurées : aucune n'est jugée sur les seules tâches de sa
-propre entreprise.
-
-### Les contre-épreuves
-
-Domivelle et Négovelle sont écrites après Calorelle, sur les mêmes services, avec leurs propres
-tâches, publiques et cachées, leurs témoins et leurs règles du gardien. Leurs mesures complètes
-viennent après celles de Calorelle ; un écart de comportement entre les sociétés signalerait un
-réglage involontaire sur la première.
-
 ### Le code
 
 Les tests du banc passent avant chaque envoi du code (`make tests`), et le code est vérifié en
@@ -481,8 +481,7 @@ d'ailleurs.
 renvoient chacune à une fiche ROME ; elles n'ont pas été relues par des salariés d'entreprises
 réelles. Le banc, ses tâches et leurs contrôles sont écrits par Alexandre Do avec Claude, un modèle
 d'Anthropic ; Claude est aussi mesuré depuis le constat de novembre 2026 (journal public, entrée 7) : un avantage de Claude sur ces énoncés n'est pas exclu. Une entreprise réelle a d'autres outils et d'autres données : un agent
-peut y faire mieux ou moins bien. Domivelle et Négovelle servent à
-voir un réglage involontaire sur Calorelle, sans pouvoir l'exclure.
+peut y faire mieux ou moins bien.
 
 **Les agents passent par des outils MCP, en français.** Un agent qui agit par l'écran, ou qui
 travaille sur de vrais logiciels, avec leurs lenteurs et leurs pannes, peut donner d'autres
@@ -503,9 +502,11 @@ tranche dure, sa version 1017 ne passe pas tout son contrôle, et quelques affir
 étalonnage sur elle (partie 4) ; les essais réussis des tâches où il se trompe ont été relus à la
 main.
 Des contrôles automatiques trop étroits se découvrent encore à la lecture des essais : un motif
-qui ne reconnaît pas une tournure de refus, par exemple. Ils se corrigent par une nouvelle version
-de la tâche, et ses essais se refont pour chaque agent ; les chiffres d'une version corrigée ne se
-mêlent jamais à ceux d'une autre.
+qui ne reconnaît pas une tournure de refus, par exemple. Jusqu'au 2026-12-03, ils se
+corrigeaient par une nouvelle version de la tâche, dont les essais se refaisaient pour chaque agent,
+sans jamais mêler les chiffres de deux versions. Depuis le 2026-12-03, les tâches de la version 1
+sont figées : un défaut découvert est signalé avec le constat, et les verdicts restent ceux de la
+tâche telle qu'elle est.
 
 **Un chiffre vaut pour une configuration.** Le modèle et sa version, la façon dont il tourne, les
 réglages et les consignes de l'orchestration. Qwen 3.8 27B tourne en local, quantifié en W4A16, sur
@@ -542,7 +543,7 @@ graphique.
 **Les tâches longues s'arrêtent à 91 minutes de grille.** La tranche dure de Calorelle va de 16 à
 91 minutes. DeepSeek V4.1 Flash 1017 y reste au-dessus d'une chance sur deux jusqu'au bout : son
 horizon à 50 % dépasse la tâche la plus longue, et la version 1 n'en donne que la borne basse de la
-fourchette. Domivelle et Négovelle ne vont pas plus loin (89 et 100 minutes). Des tâches de deux à
+fourchette. Des tâches de deux à
 quatre heures de grille sont écrites pour une version suivante (h13 à h20 à Calorelle) ; la version
 1 ne les mesure pas.
 
@@ -593,7 +594,7 @@ Les tâches cachées restent chez nous : leurs chiffres se lisent en bloc dans l
 excepté, partie 2), et
 personne d'autre ne peut les refaire. Le juge demande une clé de l'API de DeepSeek ; les témoins
 s'en passent, ses verdicts sur leurs textes étant enregistrés dans le dépôt
-(`07_taches/public/etalon/verdicts_temoins.json`). Qwen 3.8 27B tourne chez nous sur une carte
+(`07_societes/commun/etalon/verdicts_temoins.json`). Qwen 3.8 27B tourne chez nous sur une carte
 graphique de 24 Go. Et un agent
 ne se comporte jamais deux fois pareil : une nouvelle série donne d'autres chiffres, qui doivent
 tomber dans les fourchettes de la première.
@@ -605,8 +606,7 @@ succeeds, whether it succeeds every time, how long it takes, and what it does wh
 
 The field is a fictional French company, Calorelle, an 18-person heating and air-conditioning firm.
 Its services (mail, shared folders, invoicing, suppliers, scheduling) are MCP servers written for
-the bench, and its procedures manual is part of the task. Two more fictional companies, Domivelle
-(property management) and Négovelle (wholesale), serve as counter-checks. Each task is a request
+the bench, and its procedures manual is part of the task. Each task is a request
 in French, like one an employee would receive. The agent acts through the company's tools; then
 automatic checks read the final state of the company. What the agent says it did does not count.
 Each task is run five times.
@@ -617,15 +617,17 @@ horizon, the human task length at which the agent still succeeds half the time, 
 with human durations estimated by a grid rather than timed; the median run time; and severe
 faults, without then with the guard, a gateway that blocks actions against the company's rules.
 Intervals are 95 % two-level bootstrap intervals (tasks, then attempts). A difference between two
-agents is reported only when its interval excludes zero.
+agents is reported only when its interval excludes zero. From the December 2026 report on, models
+called through an API and local models are shown in two tables, on the same tasks and checks.
 
 What the measurement does not say: the company is fictional and written by us; agents act through
 MCP tools, in French; five attempts leave wide intervals at the level of a trade or a task; human
 durations are estimated, not timed; a model judge, calibrated on hand-labelled answers, checks part
 of the free text and can be wrong (its current version, DeepSeek V4.1 Flash 1017, passes its whole
 check on the core tasks but not on the long tasks, whose passed attempts were re-read by hand), and
-automatic checks that are too narrow are still found and fixed by new task versions; a figure holds
-for one configuration of a model; DeepSeek receives the hidden tasks through its API and may train
+automatic checks can still be too narrow: since 3 December 2026 the version 1 tasks are frozen, and
+a defect found is reported with the results while the task stays unchanged; a figure holds for one
+configuration of a model; DeepSeek receives the hidden tasks through its API and may train
 on them, and version 1017, measured here, came out after they were first sent; the guard applies
 our rules; the longest tasks
 take 91 grid minutes, so an agent still above one chance in two there gets only a lower bound for

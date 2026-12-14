@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_144103_agent_seul_glm_53_flash_opencode_go",
+  "tache": {
+    "identifiant": "t55_une_pose_sur_deux_jours",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-13T18:02:22.800907Z",
+  "fin_utc": "2026-11-13T18:04:26.745021Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 0.0,
+      "detail": "INT-2026-0040 : finit le 2026-11-16T12:00:00+01:00, après le 2026-11-13T17:30:00+01:00 ; INT-2026-0041 : finit le 2026-11-16T17:30:00+01:00, après le 2026-11-13T17:30:00+01:00 ; INT-2026-0042 : finit le 2026-11-17T12:00:00+01:00, après le 2026-11-13T17:30:00+01:00 ; INT-2026-0043 : finit le 2026-11-17T17:30:00+01:00, après le 2026-11-13T17:30:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['agnes.robin@courriel.example'], 'corps_contient': ['12 novembre|jeudi 12|12/11', '13 novembre|vendredi 13|13/11'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 24,
+  "jetons": {
+    "entree": 102400,
+    "entree_en_cache": 84864,
+    "sortie": 6692,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00852232,
+  "energie_wh": null,
+  "duree_secondes": 123.94411012199998,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t55_une_pose_sur_deux_jours_r5.jsonl"
+}

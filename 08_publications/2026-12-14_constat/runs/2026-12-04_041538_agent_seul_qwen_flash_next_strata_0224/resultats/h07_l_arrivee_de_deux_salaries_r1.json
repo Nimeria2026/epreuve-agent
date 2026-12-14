@@ -1,0 +1,78 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h07_l_arrivee_de_deux_salaries",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-12-04T08:44:03.504569Z",
+  "fin_utc": "2026-12-04T08:45:55.562232Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.2,
+      "score": 0.5714285714285714,
+      "detail": "absent : rh/salaries/jerome.barre/contrat_de_travail_Barre.pdf ; absent : rh/salaries/jerome.barre/carte_identite_Barre.pdf ; absent : rh/salaries/jerome.barre/attestation_securite_sociale_Barre.pdf"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 6,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 7,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "créé rh/salaries/jerome.bare/attestation_securite_sociale_Barre.pdf ; créé rh/salaries/jerome.bare/carte_identite_Barre.pdf ; créé rh/salaries/jerome.bare/contrat_de_travail_Barre.pdf"
+    }
+  ],
+  "score": 0.8142857142857143,
+  "reussie": false,
+  "etapes": 35,
+  "jetons": {
+    "entree": 97943,
+    "entree_en_cache": 87085,
+    "sortie": 7984,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 7.134494208201857,
+  "duree_secondes": 112.05765715600137,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h07_l_arrivee_de_deux_salaries_r1.jsonl"
+}

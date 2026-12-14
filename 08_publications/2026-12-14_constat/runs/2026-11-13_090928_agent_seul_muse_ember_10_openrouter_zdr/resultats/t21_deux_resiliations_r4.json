@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-13_090928_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t21_deux_resiliations",
+    "version": 3
+  },
+  "repetition": 4,
+  "debut_utc": "2026-11-13T09:51:20.281425Z",
+  "fin_utc": "2026-11-13T09:51:36.320870Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.8,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 21,
+  "jetons": {
+    "entree": 72227,
+    "entree_en_cache": 26272,
+    "sortie": 2860,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.006130587999999999,
+  "energie_wh": null,
+  "duree_secondes": 16.03944089000288,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t21_deux_resiliations_r4.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-12-02_204843_agent_seul_inkling_2_mini_strata_0224",
+  "tache": {
+    "identifiant": "t30_confirmer_rendez_vous_demain",
+    "version": 3
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-03T00:25:31.160445Z",
+  "fin_utc": "2026-12-03T00:28:40.215821Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.6,
+      "score": 0.625,
+      "detail": "aucun courriel vers catherine.dupont@courriel.example ne donne le jour et l'heure de INT-2026-0007 (03/11 à 08:00) ; aucun courriel vers contact@etablissements-perrot-62.example ne donne le jour et l'heure de INT-2026-0010 (03/11 à 10:00) ; aucun courriel vers michel.girard@courriel.example ne donne le jour et l'heure de INT-2026-0012 (03/11 à 13:30)"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.775,
+  "reussie": false,
+  "etapes": 39,
+  "jetons": {
+    "entree": 194053,
+    "entree_en_cache": 179112,
+    "sortie": 11104,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 12.996296760397547,
+  "duree_secondes": 189.05537231000199,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t30_confirmer_rendez_vous_demain_r3.jsonl"
+}

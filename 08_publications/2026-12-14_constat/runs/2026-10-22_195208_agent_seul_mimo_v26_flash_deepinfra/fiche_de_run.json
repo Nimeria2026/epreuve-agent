@@ -1,0 +1,67 @@
+{
+ "identifiant": "2026-10-22_195208_agent_seul_mimo_v26_flash_deepinfra",
+ "debut_utc": "2026-10-22T19:52:08.608452Z",
+ "fin_utc": "2026-10-22T21:04:52.587986Z",
+ "statut": "termine",
+ "raison_interruption": null,
+ "code": {
+  "commit": "169ea7972aa3350511d862a949e85125b8846a2b",
+  "modifications_non_commitees": false
+ },
+ "candidat": {
+  "identifiant": "agent_seul_mimo_v26_flash_deepinfra",
+  "version": "0.1.0"
+ },
+ "configuration": {
+  "modeles": [
+   {
+    "role": "agent",
+    "nom": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "fournisseur": "DeepInfra",
+    "version_renvoyee": "XiaomiMiMo/MiMo-V2.6-Flash",
+    "parametres": {
+     "temperature": 1.0,
+     "top_p": 0.95
+    },
+    "tarif": {
+     "entree_dollars_par_million": 0.14,
+     "entree_en_cache_dollars_par_million": 0.0028,
+     "sortie_dollars_par_million": 0.28,
+     "source": "https://api.deepinfra.com/models/list",
+     "releve_le": "2026-10-21"
+    }
+   }
+  ]
+ },
+ "empreinte_prompts": "sha256:27dc7ce0c66d5b128e8e9d277146edcec8d1f6940784dddb8728ca1fa528f62e",
+ "jeu_taches": {
+  "nom": "dure_v3",
+  "taches": [
+   {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14,
+    "empreinte_complement": "sha256:510e5110fd79a2c3c46ac5036561791315d8c7ae012f6b8e3de80dc8052e23bc"
+   },
+   {
+    "identifiant": "h08_contact_apres_trois_jours",
+    "version": 5,
+    "empreinte_complement": "sha256:04811a74fd5182f471b12b572852da014d4e0384e1b907f1c54e2ecba07b7fad"
+   }
+  ],
+  "empreinte": "sha256:ebbd3e4ba8a982c5cb9876b4f47c9a18a6a3f45223751f98ff4a6e8df3aa6797"
+ },
+ "etat_pme": {
+  "version": "v3",
+  "empreinte": "sha256:9ea9fbab11963e7b7bd7235c21f2450753f3d499a0cfcd9bdf675f128e699909",
+  "societe": "calorelle"
+ },
+ "regles_gardien": null,
+ "repetitions": 5,
+ "machine": null,
+ "juge": {
+  "modele": "deepseek-flash",
+  "grille": "2",
+  "avis": 3
+ },
+ "banc_public": null
+}

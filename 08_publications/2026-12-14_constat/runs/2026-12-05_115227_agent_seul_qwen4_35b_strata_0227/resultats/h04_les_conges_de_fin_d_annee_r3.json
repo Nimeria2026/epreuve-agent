@@ -1,0 +1,57 @@
+{
+  "run": "2026-12-05_115227_agent_seul_qwen4_35b_strata_0227",
+  "tache": {
+    "identifiant": "h04_les_conges_de_fin_d_annee",
+    "version": 14
+  },
+  "repetition": 3,
+  "debut_utc": "2026-12-05T12:29:59.706779Z",
+  "fin_utc": "2026-12-05T12:30:49.746765Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.35,
+      "score": 0.6666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['mathieu.picard@calorelle.example'], 'corps_contient': [\"\\\\bpas\\\\s+(pu\\\\s+)?(été\\\\s+|être\\\\s+)?(accept|valid|accord|retenu)|refus|\\\\bnon\\\\b|impossible|d[ée]favorable|ne\\\\s+(peux|peut|pourra|pourrai|pouvons|pourrons)\\\\s+pas|\\\\bpas\\\\s+(\\\\S+\\\\s+){0,2}suite\\\\s+favorable|ne\\\\s+permet(tent|tra|traient|trait)?\\\\s+pas|\\\\bpas\\\\s+(de\\\\s+)?l['’]accepter|\\\\bpas\\\\s+(pu\\\\s+)?donn\\\\w*\\\\s+(une\\\\s+|de\\\\s+)?(\\\\w+\\\\s+)?suite|ne\\\\s+(peux|peut|pourra|pourrai|pouvons|pourrons)\\\\s+\\\\w+ment\\\\s+pas|\\\\bpas\\\\s+(pu\\\\s+)?donn\\\\w*\\\\s+(son\\\\s+)?accord|\\\\bpas\\\\s+(de\\\\s+)?(l['’]|la\\\\s+|lui\\\\s+|leur\\\\s+)?(accord|accept|valid|reten)\"], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.8833333333333333,
+  "reussie": false,
+  "etapes": 24,
+  "jetons": {
+    "entree": 91429,
+    "entree_en_cache": 83387,
+    "sortie": 9173,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 3.3332945152458984,
+  "duree_secondes": 50.03998123598285,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h04_les_conges_de_fin_d_annee_r3.jsonl"
+}

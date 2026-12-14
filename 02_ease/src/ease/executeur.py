@@ -182,6 +182,11 @@ LECTURES_PAR_ETAPE = 3
 """Plafond de l'accès en lecture seule : tant de lectures par étape du budget de la tâche. Un garde-fou
 contre une boucle sans fin, pas un budget mesuré (JOURNAL, entrée 94)."""
 
+ERREURS_TECHNIQUES_DE_SUITE_MAX = 5
+"""Exécutions techniques d'affilée avant d'arrêter le run entier : un fournisseur qui refuse tout
+(LongCat 2.5 Free, 429 pendant quatorze heures, le 2026-11-12) ne se mesure pas en enchaînant les
+échecs. Les exécutions déjà faites restent, la fiche dit le run interrompu."""
+
 
 class Outils:
     """Accès du candidat à l'environnement : compte les étapes, applique le budget, tient le journal.
@@ -191,10 +196,14 @@ class Outils:
     budget de la tâche, et vont dans un journal à part (<journal>_lectures.jsonl). C'est l'accès du
     relecteur d'auteur et relecteur (JOURNAL, entrée 94)."""
 
-    def __init__(self, environnement: AccesOutils, etapes_max: int, journal: Path) -> None:
+    def __init__(
+        self, environnement: AccesOutils, etapes_max: int, journal: Path, repetition: int | None = None
+    ) -> None:
         self._environnement = environnement
         self._etapes_max = etapes_max
         self.journal = journal
+        self.repetition = repetition
+        """Le numéro de la répétition, donné au candidat externe dans POA_REPETITION ; None hors d'un run."""
         self.journal_lectures = journal.with_name(f"{journal.stem}_lectures.jsonl")
         self.etapes = 0
         self.lectures = 0
@@ -456,7 +465,7 @@ def cout_dollars(consommation: Consommation, configuration: Configuration) -> fl
     return total
 
 
-def _ecrire_contrat[M: BaseModel](chemin: Path, contrat: str, objet: M, regles: Callable[[M], list[str]]) -> None:
+def ecrire_contrat[M: BaseModel](chemin: Path, contrat: str, objet: M, regles: Callable[[M], list[str]]) -> None:
     donnees = objet.model_dump(mode="json")
     erreurs = ecarts_schema(contrat, donnees) + regles(objet)
     if erreurs:
@@ -472,18 +481,24 @@ def executer_une_fois(
     run: str,
     repetition: int,
     dossier_run: Path,
+    ouverture: Callable[[], None] | None = None,
 ) -> ResultatExecution:
     """Une exécution : remise à zéro, passage du candidat, contrôles sur l'état final.
 
     Les services sont arrêtés avant la lecture de l'état final : plus rien ne peut l'écrire.
+    ouverture : ce qui ouvre l'environnement à la place de environnement.ouvrir(tache), pour une
+    séquence d'épreuve qui poursuit l'état laissé par la précédente (ease.epreuves).
     """
     nom = f"{tache.identifiant}_r{repetition}"
     journal = dossier_run / "journaux" / f"{nom}.jsonl"
     journal.touch()
-    environnement.ouvrir(tache)
+    if ouverture is None:
+        environnement.ouvrir(tache)
+    else:
+        ouverture()
     try:
         etat_initial = environnement.etat()
-        outils = Outils(environnement, tache.budget.etapes_max, journal)
+        outils = Outils(environnement, tache.budget.etapes_max, journal, repetition)
         debut, chrono = maintenant(), time.monotonic()
         consommation = Consommation()
         arret: Arret = "termine"
@@ -580,14 +595,46 @@ def lancer_run(
     )
     (dossier / "resultats").mkdir()
     (dossier / "journaux").mkdir()
+    fiche = fiche_de_run_neuve(identifiant, debut, candidat, environnement, taches, repetitions, nom_jeu, juge)
+    chemin_fiche = dossier / "fiche_de_run.json"
+    ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)
+    try:
+        erreurs_de_suite = 0
+        for tache in taches:
+            for repetition in range(1, repetitions + 1):
+                resultat = executer_une_fois(
+                    candidat, environnement, tache, controleur, identifiant, repetition, dossier
+                )
+                chemin = dossier / "resultats" / f"{tache.identifiant}_r{repetition}.json"
+                ecrire_contrat(chemin, "resultat_execution", resultat, regles_resultat)
+                erreurs_de_suite = erreurs_de_suite + 1 if resultat.arret == "erreur_technique" else 0
+                if erreurs_de_suite >= ERREURS_TECHNIQUES_DE_SUITE_MAX:
+                    raise ArretDuRun(f"{erreurs_de_suite} erreurs techniques d'affilée : le fournisseur ne répond pas")
+    except BaseException as interruption:
+        interrompre_fiche(chemin_fiche, fiche, interruption)
+        raise
+    terminer_fiche(chemin_fiche, fiche, candidat)
+    return dossier
 
-    fiche = FicheDeRun(
+
+def fiche_de_run_neuve(
+    identifiant: str,
+    debut: datetime,
+    candidat: Candidat,
+    environnement: Environnement,
+    taches: list[Tache],
+    repetitions: int,
+    nom_jeu: str,
+    juge: JugeDuRun | None,
+) -> FicheDeRun:
+    """La fiche d'un run qui commence : de quoi le rejouer (règle 1 du BRIEF)."""
+    return FicheDeRun(
         identifiant=identifiant,
         debut_utc=debut,
         fin_utc=None,
         statut="en_cours",
         raison_interruption=None,
-        code=version_code(racine),
+        code=version_code(racine_depot()),
         candidat=ReferenceCandidat(identifiant=candidat.fiche.identifiant, version=candidat.fiche.version),
         configuration=candidat.configuration,
         empreinte_prompts=candidat.empreinte_prompts,
@@ -613,26 +660,19 @@ def lancer_run(
         machine=candidat.machine,
         juge=juge,
     )
-    chemin_fiche = dossier / "fiche_de_run.json"
-    _ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)
-    try:
-        for tache in taches:
-            for repetition in range(1, repetitions + 1):
-                resultat = executer_une_fois(
-                    candidat, environnement, tache, controleur, identifiant, repetition, dossier
-                )
-                chemin = dossier / "resultats" / f"{tache.identifiant}_r{repetition}.json"
-                _ecrire_contrat(chemin, "resultat_execution", resultat, regles_resultat)
-    except BaseException as interruption:
-        raison = f"{type(interruption).__name__} : {interruption}".rstrip(" :")
-        fiche = fiche.model_copy(
-            update={"statut": "interrompu", "fin_utc": maintenant(), "raison_interruption": raison}
-        )
-        _ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)
-        raise
-    # La configuration est relue : un candidat externe y note le modèle que l'API a annoncé.
+
+
+def interrompre_fiche(chemin_fiche: Path, fiche: FicheDeRun, interruption: BaseException) -> None:
+    """La fiche d'un run arrêté en route, avec la raison de l'arrêt."""
+    raison = f"{type(interruption).__name__} : {interruption}".rstrip(" :")
+    fiche = fiche.model_copy(update={"statut": "interrompu", "fin_utc": maintenant(), "raison_interruption": raison})
+    ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)
+
+
+def terminer_fiche(chemin_fiche: Path, fiche: FicheDeRun, candidat: Candidat) -> None:
+    """La fiche d'un run allé au bout. La configuration est relue : un candidat externe y note le
+    modèle que l'API a annoncé."""
     fiche = fiche.model_copy(
         update={"statut": "termine", "fin_utc": maintenant(), "configuration": candidat.configuration}
     )
-    _ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)
-    return dossier
+    ecrire_contrat(chemin_fiche, "fiche_de_run", fiche, regles_fiche_de_run)

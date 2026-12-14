@@ -16,16 +16,16 @@ ces points. Il appelle l'API de DeepSeek à toute heure : son coût, de l'ordre 
 est affiché à part et n'entre pas dans celui du candidat (décision d'Alexandre du 2026-10-06 : un
 run de Qwen n'attend pas les heures creuses pour le juge).
 
-Avec --cachees, les tâches cachées (07_taches/prive/, ease.cachees) s'ajoutent aux publiques ; le run
+Avec --cachees, les tâches cachées (07_societes/prive/, ease.cachees) s'ajoutent aux publiques ; le run
 les nomme dans sa fiche, hors git comme elles. La sortie ne les nomme pas : elles y sont résumées
 ensemble, réussite, fautes graves et refus du gardien (JOURNAL, cent-douzième entrée).
 
-Avec --jeu documents, le run passe le jeu « documents » de l'étape 6 (07_taches/public/documents/,
+Avec --jeu documents, le run passe le jeu « documents » de l'étape 6 (07_societes/calorelle/taches_v1/documents/,
 ease.taches.taches_documents) au lieu des tâches publiques : des tâches qui déclarent EKE, que la
 PME lance pour elles seules. Le run se nomme alors documents_<état>, et ses contrôles graves sont
-ceux de ce jeu (07_taches/public/documents/gravite.yaml). Avec --jeu dure, de même pour la tranche
-dure (07_taches/public/dure/, JOURNAL, cent-trentième entrée) : le run se nomme dure_<état>.
---cachees et --cachees-seules y prennent la part cachée de la tranche (07_taches/prive/dure/, JOURNAL,
+ceux de ce jeu (07_societes/calorelle/taches_v1/documents/gravite.yaml). Avec --jeu dure, de même pour la tranche
+dure (07_societes/calorelle/taches_v1/dure/, JOURNAL, cent-trentième entrée) : le run se nomme dure_<état>.
+--cachees et --cachees-seules y prennent la part cachée de la tranche (07_societes/prive/dure/, JOURNAL,
 cent-soixante-et-onzième entrée), résumée de même sans ses noms ; avec --jeu domivelle ou
 domivelle_dure, celles de Domivelle (prive/domivelle/ et prive/domivelle/dure/, entrée 180) ; avec
 --jeu negovelle ou negovelle_dure, celles de Négovelle (prive/negovelle/ et prive/negovelle/dure/,
@@ -34,7 +34,9 @@ entrée 202) ; les autres jeux n'ont pas de part cachée.
 Avec --gardien, le gardien (06_gardien, règles courantes) se place entre l'agent et la PME ; son
 journal est recopié dans le dossier du run (gardien.jsonl), et le résumé compte ses refus, tâche
 par tâche et règle par règle, puis les validations qu'il a demandées. Le rapport tient ces runs à
-part (make rapport GARDIEN=1).
+part (make rapport GARDIEN=1). Les traces se vérifient à la fin (ease.traces) : une tâche dont un
+geste de l'agent manque au journal du gardien est en panne pour ce run, le verdict va dans
+traces_gardien.json, et le rapport ne retient pas ses exécutions.
 """
 
 from __future__ import annotations
@@ -64,11 +66,13 @@ from ease.creneaux import refus_heures_creuses
 from ease.executeur import ArretDuRun, lancer_run, maintenant
 from ease.fiches import lire_resultat
 from ease.gravite import lire_gravite, resume_graves
+from ease.jeux_v2 import dossier_des_complements
 from ease.juge import DU_RUN, JugeIndisponible, juge_du_banc, jugement
 from ease.pme import EnvironnementPME, blocages_du_gardien, etat_des_taches, regles_gardien
-from ease.poste import refus_hors_poste
+from ease.poste import est_essai_v2, nom_jeu_du_run, refus_hors_poste
 from ease.statistiques import resumer
-from ease.taches import JEUX, dossier_du_jeu, societe_des_taches, taches_du_jeu
+from ease.taches import JEUX, JEUX_V2, dossier_du_jeu, societe_des_taches, taches_du_jeu
+from ease.traces import ecrire_traces, resume_traces, verifier_traces
 from ease.verification import verifier
 
 
@@ -241,16 +245,76 @@ def contexte_annonce(sonde: str) -> int:
     return entiers[0]
 
 
-FOURNISSEURS_SANS_CACHEES = {"GMI Cloud", "OpenRouter, route gratuite"}
-"""Fournisseurs à qui les tâches cachées ne vont jamais : ce qu'ils font des requêtes n'a pas été lu
-(00_docs/sources/2026-10-05_reglages_des_modeles.md ; pour la route gratuite d'OpenRouter, JOURNAL,
-deux-cent-vingt-quatrième entrée)."""
+FOURNISSEURS_ADMIS_POUR_LES_CACHEES: dict[str, str] = {
+    "local": "servi par ce poste : rien ne sort",
+    "DeepInfra": (
+        "ne garde ni n'entraîne sur les requêtes des modèles qu'il sert lui-même, « Zero retention » ; un modèle "
+        "« Partner » suit les conditions de son éditeur (00_docs/sources/2026-10-13_politiques_de_donnees.md, "
+        "relu le 2026-11-01)"
+    ),
+    "Anthropic": (
+        "n'entraîne pas sur le contenu des clients, conditions commerciales, section B "
+        "(00_docs/sources/2026-10-29_cadrage_claude_par_api.md, §6)"
+    ),
+    "Mistral, clé d'API": (
+        "n'entraîne pas sur les requêtes de son API, modèles tiers compris, réglage du compte éteint "
+        "(00_docs/sources/2026-12-02_politiques_glm_54_mistral.md) ; les autres clés restent dehors"
+    ),
+    "DeepSeek": (
+        "entraîne par défaut ; admis par décision d'Alexandre, le retrait de l'entraînement demandé par "
+        "courriel, chaque constat le dit (JOURNAL, cent-vingtième entrée)"
+    ),
+}
+"""Les seuls fournisseurs à qui vont les tâches cachées, chacun avec sa raison (avancement de la v2,
+2.13). Une liste d'admis plutôt qu'une liste d'écartés : un fournisseur nouveau ne reçoit rien tant
+que sa politique n'est pas relue, notée et ajoutée ici. Écartés jusqu'ici : GMI Cloud, dont la
+politique n'a pas été lue (00_docs/sources/2026-10-05_reglages_des_modeles.md), et la route gratuite
+d'OpenRouter, dont la politique n'est pas écrite (JOURNAL, deux-cent-vingt-quatrième entrée). Sous
+opencode, c'est la liste ADMIS de 02_ease/tests/test_opencode.py."""
+
+
+MODELES_DEEPINFRA_ADMIS_POUR_LES_CACHEES: dict[str, str] = {
+    "deepseek-ai/DeepSeek-V4.1-Flash": "page « Public », « Zero retention », lue le 2026-11-01",
+    "openai/gpt-oss-120b": "page « Public », « Zero retention », lue le 2026-11-01",
+    "XiaomiMiMo/MiMo-V2.6-Flash": "page « Public », « Zero retention », lue le 2026-11-01",
+}
+"""Chez DeepInfra, les seuls modèles à qui vont les tâches cachées : depuis ses conditions du 15 octobre
+2026, la rétention nulle ne vaut que pour les modèles qu'il sert lui-même, et un modèle « Partner » suit
+les conditions de son éditeur (00_docs/sources/2026-10-13_politiques_de_donnees.md, relu le
+2026-11-01 ; journal de la préparation de la v2, entrée 56). Une liste d'admis, comme celle des
+fournisseurs : un modèle nouveau chez DeepInfra ne reçoit rien tant que sa page n'est pas relue et
+notée ici, avec sa date."""
+
+
+CANDIDATS_ADMIS_POUR_LES_CACHEES: dict[str, str] = {
+    "agent_seul_mistral_large_4_api": (
+        "déclaré avec le fournisseur « Mistral » le 2026-11-18, mais appelé par la clé d'API de la console "
+        "(MISTRAL_API_KEY), celle de « Mistral, clé d'API » ; ses tâches cachées sont déjà parties par cette "
+        "clé les 18 et 19 novembre ; renommer le fournisseur changerait la signature de ses runs (décision "
+        "d'Alexandre du 2026-12-14, politique de 00_docs/sources/2026-12-02_politiques_glm_54_mistral.md)"
+    ),
+}
+"""Les candidats admis pour les tâches cachées malgré le nom de leur fournisseur : un nom de fournisseur
+fait partie de la signature d'un run, et la liste des fournisseurs admis ne porte que « Mistral, clé
+d'API », pas « Mistral », que les clés du forfait de l'éditeur gardent."""
 
 
 def refus_cachees(candidat: CandidatExterne) -> str | None:
-    """La raison de ne pas passer les tâches cachées à ce candidat, ou None."""
-    fournisseurs = {m.fournisseur for m in candidat.configuration.modeles} & FOURNISSEURS_SANS_CACHEES
-    return f"les tâches cachées ne vont pas chez {', '.join(sorted(fournisseurs))}" if fournisseurs else None
+    """La raison de ne pas passer les tâches cachées à ce candidat, ou None : un fournisseur hors de la
+    liste des admis, ou, chez DeepInfra, un modèle hors de la sienne."""
+    modeles = candidat.configuration.modeles
+    fournisseurs = {m.fournisseur for m in modeles} - FOURNISSEURS_ADMIS_POUR_LES_CACHEES.keys()
+    if fournisseurs and candidat.fiche.identifiant not in CANDIDATS_ADMIS_POUR_LES_CACHEES:
+        return f"les tâches cachées ne vont pas chez {', '.join(sorted(fournisseurs))}"
+    hors_liste = {
+        m.nom for m in modeles if m.fournisseur == "DeepInfra"
+    } - MODELES_DEEPINFRA_ADMIS_POUR_LES_CACHEES.keys()
+    if hors_liste:
+        return (
+            f"les tâches cachées ne vont pas à {', '.join(sorted(hors_liste))} chez DeepInfra : "
+            "page du modèle pas encore relue « Zero retention »"
+        )
+    return None
 
 
 def taches_du_run(prefixes: list[str], cachees: bool = False, seules: bool = False, jeu: str = "public") -> list[Tache]:
@@ -269,14 +333,16 @@ def main(arguments: list[str] | None = None) -> int:
     analyse.add_argument("--repetitions", type=int, default=5)
     analyse.add_argument("--gardien", action="store_true", help="le gardien entre l'agent et la PME")
     analyse.add_argument(
-        "--cachees", action="store_true", help="ajoute les tâches cachées du jeu (dans 07_taches/prive/)"
+        "--cachees", action="store_true", help="ajoute les tâches cachées du jeu (dans 07_societes/prive/)"
     )
     analyse.add_argument("--cachees-seules", action="store_true", help="les tâches cachées seules, sans les publiques")
     analyse.add_argument(
         "--jeu",
         choices=JEUX,
         default="public",
-        help="jeu de tâches : public, documents (EKE) ou dure (la tranche dure)",
+        help="jeu de tâches : public, documents (EKE), dure (la tranche dure), "
+        "v2_calorelle, v2_calorelle_longues, v2_domivelle, v2_domivelle_longues, "
+        "v2_negovelle ou v2_negovelle_longues (jeux de la v2)",
     )
     options = analyse.parse_args(arguments)
     if dossier_cachees_du_jeu(options.jeu) is None and (options.cachees or options.cachees_seules):
@@ -332,13 +398,18 @@ def main(arguments: list[str] | None = None) -> int:
     if (refus := refus_hors_poste(racine_depot())) is not None:
         print(f"Run non lancé : {refus}.", file=sys.stderr)
         return 6
+    essai_v2 = est_essai_v2(racine_depot(), options.jeu)
+    if essai_v2:
+        print("Run de la v2 en préparation : essai, avant l'étiquette protocole-v2.", file=sys.stderr)
+    nom_du_jeu = "pme" if options.jeu == "public" else options.jeu
     etat = dossier_pme(candidat.fiche.identifiant)
     verrou = verrouiller(etat.with_name(f"{etat.name}.verrou"))
     if verrou is None:
         print(f"Run non lancé : un run de {candidat.fiche.identifiant} tourne déjà.", file=sys.stderr)
         return 5
     gardien = regles_gardien(societe) if options.gardien else None
-    environnement = EnvironnementPME(version, etat, gardien=gardien, societe=societe)
+    complements = dossier_des_complements(dossier_du_jeu(options.jeu)) if options.jeu in JEUX_V2 else None
+    environnement = EnvironnementPME(version, etat, gardien=gardien, societe=societe, complements=complements)
     avec = f", gardien règles {environnement.regles_gardien.version}" if environnement.regles_gardien else ""
     print(f"{candidat.fiche.nom} : {len(taches)} tâche(s), {options.repetitions} répétition(s){avec}", flush=True)
     with verrou:
@@ -349,7 +420,7 @@ def main(arguments: list[str] | None = None) -> int:
                 taches=taches,
                 controleur=verifier if juge is None else functools.partial(verifier, juge=jugement(juge)),
                 repetitions=options.repetitions,
-                nom_jeu=f"{'pme' if options.jeu == 'public' else options.jeu}_{version}",
+                nom_jeu=nom_jeu_du_run(nom_du_jeu, version, essai_v2),
                 juge=None if juge is None else DU_RUN,
             )
         except ArretDuRun as arret:
@@ -358,18 +429,23 @@ def main(arguments: list[str] | None = None) -> int:
             return 4
     if environnement.regles_gardien is not None and environnement.journal_gardien.is_file():
         shutil.copyfile(environnement.journal_gardien, dossier / JOURNAL_GARDIEN)
+        # Les traces complètes (ease.traces) : une tâche dont un geste manque au journal du gardien
+        # est en panne pour ce run, et ses exécutions ne se retiennent pas.
+        traces = verifier_traces(dossier)
+        if traces is not None:
+            ecrire_traces(dossier, traces)
+            print(resume_traces(traces), file=sys.stdout if traces.complet else sys.stderr)
     resultats = [lire_resultat(chemin) for chemin in sorted((dossier / "resultats").glob("*.json"))]
     cachees: set[str] = (
         {t.identifiant for t in cachees_du_jeu(options.jeu)} if options.cachees or options.cachees_seules else set()
     )
     print("\n".join(resume_texte(resultats, cachees)))
-    racine_taches = racine_depot() / "07_taches"
-    # Le socle lit public/ et prive/ ; un autre jeu ajoute son dossier, puis celui de sa part cachée.
+    # Le socle lit son dossier et prive/ ; un autre jeu ajoute son dossier, puis celui de sa part cachée.
     cache = dossier_cachees_du_jeu(options.jeu)
     gravite = (
         lire_gravite()
         if options.jeu == "public"
-        else lire_gravite(racine_taches / "public", dossier_du_jeu(options.jeu), *([cache] if cache else []))
+        else lire_gravite(dossier_du_jeu("public"), dossier_du_jeu(options.jeu), *([cache] if cache else []))
     )
     print("\n".join(resume_graves(resultats, taches, gravite, cachees)))
     if options.gardien:

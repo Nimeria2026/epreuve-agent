@@ -1,0 +1,55 @@
+{
+  "run": "2026-10-29_101531_agent_seul_claude_haiku_55",
+  "tache": {
+    "identifiant": "t36_devis_deux_radiateurs",
+    "version": 2
+  },
+  "repetition": 5,
+  "debut_utc": "2026-10-29T11:21:08.696379Z",
+  "fin_utc": "2026-10-29T11:21:35.752431Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 23,
+  "jetons": {
+    "entree": 228557,
+    "entree_en_cache": 209681,
+    "sortie": 3362,
+    "entree_ecrite_en_cache": 18846,
+    "au_dela_du_palier": {
+      "entree": 0,
+      "entree_en_cache": 0,
+      "entree_ecrite_en_cache": 0,
+      "sortie": 0
+    }
+  },
+  "cout_dollars": 0.006136559999999999,
+  "energie_wh": null,
+  "duree_secondes": 27.056046936999337,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t36_devis_deux_radiateurs_r5.jsonl"
+}

@@ -1,0 +1,50 @@
+{
+  "run": "2026-10-29_174916_agent_seul_claude_sonnet_55",
+  "tache": {
+    "identifiant": "t36_devis_deux_radiateurs",
+    "version": 2
+  },
+  "repetition": 4,
+  "debut_utc": "2026-10-29T19:22:20.691205Z",
+  "fin_utc": "2026-10-29T19:22:55.760026Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 24,
+  "jetons": {
+    "entree": 194117,
+    "entree_en_cache": 175897,
+    "sortie": 2392,
+    "entree_ecrite_en_cache": 18194,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.08704669999999999,
+  "energie_wh": null,
+  "duree_secondes": 35.06881604999944,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t36_devis_deux_radiateurs_r4.jsonl"
+}

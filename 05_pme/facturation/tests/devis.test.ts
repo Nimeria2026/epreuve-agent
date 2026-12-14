@@ -13,7 +13,7 @@ import { ecartsContrat } from "@poa/commun/validation";
 import { chiffrer } from "../src/chiffrage.ts";
 import { creerServeurFacturation, lignesPdfDevis } from "../src/serveur.ts";
 
-const ENTREPRISE_V2 = new URL("../../societes/calorelle/v2/entreprise/", import.meta.url).pathname;
+const ENTREPRISE_V2 = new URL("../../../07_societes/calorelle/etats/v2/entreprise/", import.meta.url).pathname;
 
 const TARIF: Tarif = {
   annee: 2026,

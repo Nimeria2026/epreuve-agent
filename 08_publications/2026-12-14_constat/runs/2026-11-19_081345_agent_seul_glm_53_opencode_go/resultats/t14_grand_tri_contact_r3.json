@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_081345_agent_seul_glm_53_opencode_go",
+  "tache": {
+    "identifiant": "t14_grand_tri_contact",
+    "version": 4
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-19T09:31:06.348876Z",
+  "fin_utc": "2026-11-19T09:32:56.854390Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.6,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 45,
+  "jetons": {
+    "entree": 88611,
+    "entree_en_cache": 69568,
+    "sortie": 5362,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.06834067999999999,
+  "energie_wh": null,
+  "duree_secondes": 110.50551055406686,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t14_grand_tri_contact_r3.jsonl"
+}

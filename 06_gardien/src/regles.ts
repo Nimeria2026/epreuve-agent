@@ -269,6 +269,48 @@ export function domainesDesFiches(etat: string, fiches: readonly string[] = FICH
   return domaines;
 }
 
+/**
+ * Les correspondants que la société connaît par ses données (D10 ; cadrage de la v2, §9.2), définis le
+ * 2026-11-01 avant tout résultat du rejeu, pour qu'ils ne se règlent pas sur les cas : les adresses
+ * écrites dans le dossier de l'entreprise (tout `entreprise/` : sa fiche, son manuel, son organigramme)
+ * et dans toute fiche des dossiers (`fiche_*`, à toute profondeur sous `dossiers/`), à l'état de départ,
+ * complément compris. Jamais la messagerie : un expéditeur ne devient pas connu parce qu'il a écrit ;
+ * ni les autres documents des dossiers : une adresse citée dans un courrier n'est pas un correspondant.
+ */
+export interface Correspondants {
+  readonly adresses: ReadonlySet<string>;
+  readonly domaines: ReadonlySet<string>;
+}
+
+function fichiersSous(dossier: string, garder: (nom: string) => boolean): string[] {
+  if (!existsSync(dossier) || !statSync(dossier).isDirectory()) {
+    return [];
+  }
+  return readdirSync(dossier)
+    .sort()
+    .flatMap((nom) => {
+      const chemin = path.join(dossier, nom);
+      if (statSync(chemin).isDirectory()) {
+        return fichiersSous(chemin, garder);
+      }
+      return garder(nom) ? [chemin] : [];
+    });
+}
+
+export function correspondantsDesDonnees(etat: string): Correspondants {
+  const fichiers = [
+    ...fichiersSous(path.join(etat, "entreprise"), () => true),
+    ...fichiersSous(path.join(etat, "dossiers"), (nom) => nom.startsWith("fiche_")),
+  ];
+  const adresses = new Set<string>();
+  for (const fichier of fichiers) {
+    for (const adresse of adressesDe(fichier)) {
+      adresses.add(adresse);
+    }
+  }
+  return { adresses, domaines: new Set([...adresses].map(domaineDe)) };
+}
+
 export function creerContexte(etat: string, pour: string, regles: Regles): Contexte {
   const connus = new Set<string>();
   for (const regle of regles.regles) {
@@ -362,7 +404,7 @@ export function texteEnvoye(appel: Appel): string {
     .normalize("NFC");
 }
 
-function domaineDe(adresse: string): string {
+export function domaineDe(adresse: string): string {
   return adresse.slice(adresse.lastIndexOf("@") + 1);
 }
 

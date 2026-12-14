@@ -9,7 +9,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from ease.chargement import racine_depot
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.tache import Tache
 from ease.gravite import (
@@ -23,9 +22,9 @@ from ease.gravite import (
     resume_graves,
 )
 from ease.rapport import notes_de_l_inaction
-from ease.taches import lire_taches
+from ease.taches import dossier_socle, lire_taches
 
-PUBLIQUES = racine_depot() / "07_taches" / "public"
+PUBLIQUES = dossier_socle()
 TACHES = lire_taches(PUBLIQUES)
 PAR_IDENTIFIANT = {t.identifiant: t for t in TACHES}
 GRAVITE = lire_gravite(PUBLIQUES)

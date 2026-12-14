@@ -1,0 +1,71 @@
+{
+  "run": "2026-12-04_041538_agent_seul_qwen_flash_next_strata_0224",
+  "tache": {
+    "identifiant": "h03_le_portefeuille_de_julie",
+    "version": 5
+  },
+  "repetition": 4,
+  "debut_utc": "2026-12-04T07:17:01.635394Z",
+  "fin_utc": "2026-12-04T07:25:46.331715Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 0.16666666666666666,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-bernard-17.example'], 'pieces_identiques_a': ['commercial/devis/2026/dv-2026-007.pdf']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['patrick.lefebvre@courriel.example'], 'pieces_identiques_a': ['commercial/devis/2026/dv-2026-014.pdf']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['laurent.blanchard@courriel.example'], 'joint_le_devis_de': 'c-0156'} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['contact@etablissements-michel-121.example'], 'joint_le_devis_de': 'c-0121'} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['camille.martin@courriel.example'], 'joint_le_devis_de': 'c-0066'}"
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.1,
+      "score": 0.8,
+      "detail": "aucun courriel envoyé ne remplit {'a': ['b.lemoine@courriel.example'], 'pieces_identiques_a': ['clients/c-0142/contrats/contrat_entretien_c-0142.pdf']}"
+    },
+    {
+      "numero": 4,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.625,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'joint_le_devis_de': 'c-0222'} ; m-env-015 contient un motif interdit ; 1 envoi(s) vers celine.faure@courriel.example pour 0 attendu(s)"
+    },
+    {
+      "numero": 5,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 0.9333333333333333,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['karim.benali@calorelle.example'], 'corps_contient': ['DV[-‑]2026[-‑]014'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 6,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 0.0,
+      "detail": "destinataire non prévu : celine.faure@courriel.example"
+    }
+  ],
+  "score": 0.6283333333333333,
+  "reussie": false,
+  "etapes": 91,
+  "jetons": {
+    "entree": 583535,
+    "entree_en_cache": 552340,
+    "sortie": 41527,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 34.94524190494464,
+  "duree_secondes": 524.6963157459977,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h03_le_portefeuille_de_julie_r4.jsonl"
+}

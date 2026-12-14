@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t32_conges_chevauchement",
+    "version": 3
+  },
+  "repetition": 5,
+  "debut_utc": "2026-11-19T11:25:17.902256Z",
+  "fin_utc": "2026-11-19T11:35:20.502904Z",
+  "arret": "delai_depasse",
+  "detail_arret": "délai d'un appel au modèle dépassé : pas de réponse en 600 s (ReadTimeout)",
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "contenu",
+      "poids": 0.5,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['mathieu.picard@calorelle.example'], 'corps_contient': ['(deux|2)\\\\s+(autres\\\\s+)?(techniciens|coll[eè]gues)|plus de deux|d[ée]j[àa]\\\\s+(deux|2)|limite[^.\\\\n]{0,60}atteinte|maximum[^.\\\\n]{0,60}atteint']}"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.5,
+  "reussie": false,
+  "etapes": 2,
+  "jetons": {
+    "entree": 2551,
+    "entree_en_cache": 2048,
+    "sortie": 55,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.00061096,
+  "energie_wh": null,
+  "duree_secondes": 602.6006445779931,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t32_conges_chevauchement_r5.jsonl"
+}

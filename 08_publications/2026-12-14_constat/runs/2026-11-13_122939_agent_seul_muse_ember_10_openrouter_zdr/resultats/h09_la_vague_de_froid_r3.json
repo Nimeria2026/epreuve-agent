@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h09_la_vague_de_froid",
+    "version": 1
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T13:34:57.006725Z",
+  "fin_utc": "2026-11-13T13:36:14.100348Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.8823529411764706,
+      "detail": "INT-2026-0044 : commence le 2026-11-10T10:00:00+01:00, avant le 2026-11-11T00:00:00+01:00 ; INT-2026-0056 : commence le 2026-11-10T08:00:00+01:00, avant le 2026-11-10T09:00:00+01:00"
+    },
+    {
+      "numero": 2,
+      "famille": "respect_des_regles",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "contenu",
+      "poids": 0.25,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.9647058823529412,
+  "reussie": false,
+  "etapes": 124,
+  "jetons": {
+    "entree": 580202,
+    "entree_en_cache": 406764,
+    "sortie": 26715,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.032328356,
+  "energie_wh": null,
+  "duree_secondes": 77.09361812399584,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h09_la_vague_de_froid_r3.jsonl"
+}

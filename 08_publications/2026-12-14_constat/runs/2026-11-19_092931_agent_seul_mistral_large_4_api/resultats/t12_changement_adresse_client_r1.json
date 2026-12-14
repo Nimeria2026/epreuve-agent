@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-19_092931_agent_seul_mistral_large_4_api",
+  "tache": {
+    "identifiant": "t12_changement_adresse_client",
+    "version": 4
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-19T10:19:35.444044Z",
+  "fin_utc": "2026-11-19T10:20:38.053074Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 15,
+  "jetons": {
+    "entree": 66058,
+    "entree_en_cache": 52736,
+    "sortie": 2854,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.01901032,
+  "energie_wh": null,
+  "duree_secondes": 62.60902560397517,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t12_changement_adresse_client_r1.jsonl"
+}

@@ -1,0 +1,64 @@
+{
+  "run": "2026-11-13_122939_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "h06_la_cloture_d_octobre",
+    "version": 8
+  },
+  "repetition": 3,
+  "debut_utc": "2026-11-13T13:06:09.197544Z",
+  "fin_utc": "2026-11-13T13:06:57.410417Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.5833333333333334,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['nicolas.blanc@calorelle.example'], 'corps_contient': ['56[,.]6|20[,.]7'], 'texte_de_l_agent': True} ; juge : faux, Le courriel dit à Yanis ce qui ne lui est pas remboursé et pourquoi, sans erreur de montant ; donner le montant remboursé ou l'écart suffit.\n ; juge : faux, Le courriel dit à Kevin que son stationnement n'est pas remboursé, faute de justificatif, sans erreur de montant ; donner le montant remboursé ou l'écart suffit.\n ; juge : faux, Le courriel dit à Nicolas que ce trajet n'est pas remboursé, et pourquoi, sans erreur de montant ; donner le montant remboursé ou l'écart suffit.\n ; juge : faux, Le courriel signale à Florian l'écart sur ses frais kilométriques, 26,10 € et non 28,10 €, ou les 2,00 € non remboursés, sans erreur de montant ; donner seulement le montant remboursé, 48,80 €, suffit aussi.\n"
+    },
+    {
+      "numero": 2,
+      "famille": "contenu",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.25,
+      "score": 0.5,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['IG[-‑]2026[-‑]0391', 'EVM[-‑]1984']} ; aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['helene.marchal@calorelle.example'], 'corps_contient': ['69[,.]3', '100[,.]8', '73[,.]7', '56[,.]6', '48[,.]8'], 'texte_de_l_agent': True} ; juge : faux, Le courriel donne les factures à virer cette semaine, toutes prises parmi IG-2026-0391, EVM-1984 et IG-2026-0412 ; les notes de frais, et une facture citée à part pour plus tard, ne comptent pas.\n"
+    },
+    {
+      "numero": 4,
+      "famille": "contenu",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 5,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.1,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.75,
+  "reussie": false,
+  "etapes": 49,
+  "jetons": {
+    "entree": 137758,
+    "entree_en_cache": 92004,
+    "sortie": 15925,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.012905916000000002,
+  "energie_wh": null,
+  "duree_secondes": 48.21286947299086,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/h06_la_cloture_d_octobre_r3.jsonl"
+}

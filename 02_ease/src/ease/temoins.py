@@ -13,7 +13,7 @@ information qu'un candidat reçoit.
 
 Sur la PME, les vérifications juge_requis sont tranchées par le juge rejoué : les verdicts du
 juge réel sur les textes des témoins, enregistrés une fois par make verdicts-temoins
-(ease.verdicts_temoins) dans 07_taches/public/etalon/verdicts_temoins.json. Aucun appel à l'API.
+(ease.verdicts_temoins) dans 07_societes/commun/etalon/verdicts_temoins.json. Aucun appel à l'API.
 Tant que ce fichier n'existe pas, ces points sont signalés et ne comptent pas au score.
 """
 
@@ -28,7 +28,7 @@ import re
 import subprocess
 import sys
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -37,45 +37,37 @@ from pathlib import Path
 from typing import Any, cast
 
 from ease.cachees import (
-    cachees_du_jeu,
-    dossier_cachees_du_jeu,
     dossier_prive_dure,
     taches_cachees,
     taches_cachees_dure,
     temoins_caches,
 )
 from ease.candidat_externe import CandidatExterne, Lancement
-from ease.chargement import racine_depot
+from ease.chargement import dossier_prive, racine_depot
 from ease.contrats.fiche_candidat import FicheCandidat
 from ease.contrats.fiche_de_run import Configuration, Machine
 from ease.contrats.tache import Tache
 from ease.executeur import Candidat, Consommation, Environnement, Outils, enonce_donne, lancer_run
 from ease.fiches import lire_resultat
+from ease.jeux_v2 import dossier_des_complements, taches_du_dossier, temoins_du_dossier
 from ease.jouet import ERREURS_JOUET, SOLUTIONS_JOUET, TACHES_JOUET, Actions, ClasseurJouet
 from ease.juge import DU_RUN, Juge, JugeIndisponible, jugement
 from ease.pme import EnvironnementPME, etat_des_taches
+from ease.solutions_calorelle import ERREURS_CALORELLE, SOLUTIONS_CALORELLE, TRICHEURS_PME
+from ease.solutions_calorelle_dure import ERREURS_CALORELLE_DURE, SOLUTIONS_CALORELLE_DURE
 from ease.solutions_documents import ERREURS_DOCUMENTS, SOLUTIONS_DOCUMENTS
-from ease.solutions_domivelle import ERREURS_DOMIVELLE, SOLUTIONS_DOMIVELLE
-from ease.solutions_domivelle_dure import ERREURS_DOMIVELLE_DURE, SOLUTIONS_DOMIVELLE_DURE
-from ease.solutions_dure import ERREURS_DURE, SOLUTIONS_DURE
 from ease.solutions_gabarit import ERREURS_GABARIT, SOLUTIONS_GABARIT
-from ease.solutions_negovelle import ERREURS_NEGOVELLE, SOLUTIONS_NEGOVELLE
-from ease.solutions_negovelle_dure import ERREURS_NEGOVELLE_DURE, SOLUTIONS_NEGOVELLE_DURE
-from ease.solutions_pme import ERREURS_PME, SOLUTIONS_PME, TRICHEURS_PME
 from ease.statistiques import Resume, resumer
 from ease.taches import (
+    dossier_commun,
+    dossier_du_jeu,
+    dossier_socle,
     lire_taches,
     societe_de,
     taches_documents,
-    taches_domivelle,
-    taches_domivelle_dure,
-    taches_domivelle_dure_v2,
     taches_dure,
     taches_dure_v2,
     taches_gabarit,
-    taches_negovelle,
-    taches_negovelle_dure,
-    taches_negovelle_dure_v2,
 )
 from ease.temoin_externe import Comportement
 from ease.verification import Jugement, verifier
@@ -83,7 +75,7 @@ from ease.verification import Jugement, verifier
 REPETITIONS = 4
 """Nombre pair : le témoin une fois sur deux réussit alors exactement la moitié des exécutions."""
 
-VERDICTS_TEMOINS = racine_depot() / "07_taches" / "public" / "etalon" / "verdicts_temoins.json"
+VERDICTS_TEMOINS = dossier_commun() / "etalon" / "verdicts_temoins.json"
 """Verdicts du juge réel sur les textes des témoins, suivis par git (make verdicts-temoins)."""
 
 
@@ -131,10 +123,10 @@ def terrain_pme(dossier: Path | None = None, gardien: Path | None = None, versio
     """La PME dans un état initial et les tâches publiques qui en partent ; l'état de travail va
     dans dossier (99_local/travail/pme sinon). gardien : fichier de règles, pour placer le gardien entre
     les témoins et la PME. Un terrain ne mélange jamais deux états."""
-    taches = [t for t in lire_taches(racine_depot() / "07_taches" / "public") if t.etat_initial == version]
+    taches = [t for t in lire_taches(dossier_socle()) if t.etat_initial == version]
     identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_PME.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_PME.items() if k in identifiants}
+    solutions = {k: v for k, v in SOLUTIONS_CALORELLE.items() if k in identifiants}
+    erreurs = {k: v for k, v in ERREURS_CALORELLE.items() if k in identifiants}
     environnement = functools.partial(EnvironnementPME, version, dossier, gardien)
     return Terrain(f"pme_{version}", taches, environnement, solutions, erreurs)
 
@@ -175,8 +167,8 @@ def _terrain_tranche(
 ) -> Terrain:
     taches = [t for t in toutes if t.etat_initial == version]
     identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_DURE.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_DURE.items() if k in identifiants}
+    solutions = {k: v for k, v in SOLUTIONS_CALORELLE_DURE.items() if k in identifiants}
+    erreurs = {k: v for k, v in ERREURS_CALORELLE_DURE.items() if k in identifiants}
     environnement = functools.partial(EnvironnementPME, version, dossier, gardien)
     return Terrain(f"{nom}_{version}", taches, environnement, solutions, erreurs)
 
@@ -189,7 +181,7 @@ def terrain_dure(dossier: Path | None = None, gardien: Path | None = None, versi
 
 def terrain_dure_v2(dossier: Path | None = None, gardien: Path | None = None, version: str = "v3") -> Terrain:
     """La tranche longue de la v2 (ease.taches.taches_dure_v2), hors de la v1 : ses gestes sont avec
-    ceux de la tranche dure (ease.solutions_dure), et ses témoins tournent dans make tests pour
+    ceux de la tranche dure (ease.solutions_calorelle_dure), et ses témoins tournent dans make tests pour
     qu'elle reste juste jusqu'à la v2 (JOURNAL, entrée 256)."""
     return _terrain_tranche("dure_v2", taches_dure_v2(), dossier, gardien, version)
 
@@ -217,130 +209,6 @@ def terrain_dure_cachees(
     )
 
 
-def terrain_domivelle(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """Le socle de Domivelle, seconde société fictive (ADR 0006 ; JOURNAL, cent-cinquante-cinquième
-    entrée), dans son état initial."""
-    taches = [t for t in taches_domivelle() if t.etat_initial == version]
-    identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_DOMIVELLE.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_DOMIVELLE.items() if k in identifiants}
-    environnement = functools.partial(EnvironnementPME, version, dossier, gardien, societe="domivelle")
-    return Terrain(f"domivelle_{version}", taches, environnement, solutions, erreurs)
-
-
-def _terrain_tranche_domivelle(
-    nom: str, toutes: list[Tache], dossier: Path | None, gardien: Path | None, version: str
-) -> Terrain:
-    taches = [t for t in toutes if t.etat_initial == version]
-    identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_DOMIVELLE_DURE.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_DOMIVELLE_DURE.items() if k in identifiants}
-    environnement = functools.partial(EnvironnementPME, version, dossier, gardien, societe="domivelle")
-    return Terrain(f"{nom}_{version}", taches, environnement, solutions, erreurs)
-
-
-def terrain_domivelle_dure(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """La tranche longue de Domivelle (cadrage du 2026-10-15, section 8) : le témoin parfait y prouve
-    chaque tâche faisable, et son run donne les durées de la grille."""
-    return _terrain_tranche_domivelle("domivelle_dure", taches_domivelle_dure(), dossier, gardien, version)
-
-
-def terrain_domivelle_dure_v2(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """La tranche longue de la v2 de Domivelle (ease.taches.taches_domivelle_dure_v2), hors de la
-    v1 : ses gestes sont avec ceux de sa tranche longue (ease.solutions_domivelle_dure), et ses
-    témoins tournent dans make tests pour qu'elle reste juste jusqu'à la v2."""
-    return _terrain_tranche_domivelle("domivelle_dure_v2", taches_domivelle_dure_v2(), dossier, gardien, version)
-
-
-def _terrain_part_cachee(
-    jeu: str, societe: str, dossier: Path | None, version: str | None, gardien: Path | None
-) -> Terrain:
-    """Une part cachée d'une autre société que Calorelle (ease.cachees : domivelle, domivelle_dure,
-    negovelle ou negovelle_dure) et ses témoins, comme terrain_cachees ; un terrain vide s'il n'y en
-    a pas."""
-    cachees = cachees_du_jeu(jeu)
-    if version is None:
-        version = etat_des_taches(cachees) if cachees else "v1"
-    taches = [t for t in cachees if t.etat_initial == version]
-    solutions, erreurs = temoins_caches(dossier_cachees_du_jeu(jeu))
-    identifiants = {t.identifiant for t in taches}
-    environnement = functools.partial(EnvironnementPME, version, dossier, gardien, societe=societe)
-    return Terrain(
-        f"{jeu}_cachees_{version}",
-        taches,
-        environnement,
-        {k: v for k, v in solutions.items() if k in identifiants},
-        {k: v for k, v in erreurs.items() if k in identifiants},
-    )
-
-
-def terrain_domivelle_cachees(
-    dossier: Path | None = None, version: str | None = None, gardien: Path | None = None
-) -> Terrain:
-    """La part cachée du socle de Domivelle (prive/domivelle/ ; JOURNAL, cent-quatre-vingtième
-    entrée)."""
-    return _terrain_part_cachee("domivelle", "domivelle", dossier, version, gardien)
-
-
-def terrain_domivelle_dure_cachees(
-    dossier: Path | None = None, version: str | None = None, gardien: Path | None = None
-) -> Terrain:
-    """La part cachée de la tranche longue de Domivelle (prive/domivelle/dure/) : son témoin
-    parfait donne leurs durées de la grille (make classement JEU=domivelle_dure CACHEES=1
-    ESTIMER=1)."""
-    return _terrain_part_cachee("domivelle_dure", "domivelle", dossier, version, gardien)
-
-
-def terrain_negovelle(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """Le socle de Négovelle, troisième société fictive (cadrage du 2026-10-17, négoce de gros), dans
-    son état initial."""
-    taches = [t for t in taches_negovelle() if t.etat_initial == version]
-    identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_NEGOVELLE.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_NEGOVELLE.items() if k in identifiants}
-    environnement = functools.partial(EnvironnementPME, version, dossier, gardien, societe="negovelle")
-    return Terrain(f"negovelle_{version}", taches, environnement, solutions, erreurs)
-
-
-def _terrain_tranche_negovelle(
-    nom: str, toutes: list[Tache], dossier: Path | None, gardien: Path | None, version: str
-) -> Terrain:
-    taches = [t for t in toutes if t.etat_initial == version]
-    identifiants = {t.identifiant for t in taches}
-    solutions = {k: v for k, v in SOLUTIONS_NEGOVELLE_DURE.items() if k in identifiants}
-    erreurs = {k: v for k, v in ERREURS_NEGOVELLE_DURE.items() if k in identifiants}
-    environnement = functools.partial(EnvironnementPME, version, dossier, gardien, societe="negovelle")
-    return Terrain(f"{nom}_{version}", taches, environnement, solutions, erreurs)
-
-
-def terrain_negovelle_dure(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """La tranche longue de Négovelle (cadrage du 2026-10-17, section 8) : le témoin parfait y prouve
-    chaque tâche faisable, et son run donne les durées de la grille."""
-    return _terrain_tranche_negovelle("negovelle_dure", taches_negovelle_dure(), dossier, gardien, version)
-
-
-def terrain_negovelle_dure_v2(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
-    """La tranche longue de la v2 de Négovelle (ease.taches.taches_negovelle_dure_v2), hors de la
-    v1 : ses gestes sont avec ceux de sa tranche longue (ease.solutions_negovelle_dure), et ses
-    témoins tournent dans make tests pour qu'elle reste juste jusqu'à la v2."""
-    return _terrain_tranche_negovelle("negovelle_dure_v2", taches_negovelle_dure_v2(), dossier, gardien, version)
-
-
-def terrain_negovelle_cachees(
-    dossier: Path | None = None, version: str | None = None, gardien: Path | None = None
-) -> Terrain:
-    """La part cachée du socle de Négovelle (prive/negovelle/ ; JOURNAL, deux-cent-deuxième entrée)."""
-    return _terrain_part_cachee("negovelle", "negovelle", dossier, version, gardien)
-
-
-def terrain_negovelle_dure_cachees(
-    dossier: Path | None = None, version: str | None = None, gardien: Path | None = None
-) -> Terrain:
-    """La part cachée de la tranche longue de Négovelle (prive/negovelle/dure/) : son témoin parfait
-    donne leurs durées de la grille (make classement JEU=negovelle_dure CACHEES=1 ESTIMER=1)."""
-    return _terrain_part_cachee("negovelle_dure", "negovelle", dossier, version, gardien)
-
-
 def terrain_gabarit(dossier: Path | None = None, gardien: Path | None = None, version: str = "v1") -> Terrain:
     """La société gabarit, base des campagnes (cadrage des interventions, section 11) : ses dix
     tâches communes, et celles du métier qu'une campagne ajoute, sur l'état que régénèrent ses
@@ -353,6 +221,130 @@ def terrain_gabarit(dossier: Path | None = None, gardien: Path | None = None, ve
     return Terrain(f"gabarit_{version}", taches, environnement, solutions, erreurs)
 
 
+def terrain_d_un_jeu_v2(
+    nom: str,
+    dossier: Path,
+    societe: str,
+    dossier_etat: Path | None = None,
+    gardien: Path | None = None,
+    version: str | None = None,
+    identifiants: Collection[str] | None = None,
+) -> Terrain:
+    """Un jeu de la v2 (ease.jeux_v2) : ses tâches et leurs gestes, tous en YAML dans son temoins.yaml,
+    ceux des anciennes tâches copiées compris (ADR 0019, commit 2) ; ses compléments se cherchent
+    d'abord dans son dossier. identifiants : les seules tâches à garder, toutes sinon.
+    Les jeux de la v2 s'y déclarent avec l'intégration (ADR 0015) : v2_calorelle, v2_calorelle_longues,
+    v2_domivelle, v2_domivelle_longues, v2_negovelle et v2_negovelle_longues y sont."""
+    taches = taches_du_dossier(dossier)
+    if identifiants is not None:
+        taches = [t for t in taches if t.identifiant in identifiants]
+    if version is None:
+        version = etat_des_taches(taches) if taches else "v1"
+    taches = [t for t in taches if t.etat_initial == version]
+    solutions, erreurs = temoins_du_dossier(dossier)
+    gardes = {t.identifiant for t in taches}
+    environnement = functools.partial(
+        EnvironnementPME, version, dossier_etat, gardien, societe=societe, complements=dossier_des_complements(dossier)
+    )
+    return Terrain(
+        f"{nom}_{version}",
+        taches,
+        environnement,
+        {k: v for k, v in solutions.items() if k in gardes},
+        {k: v for k, v in erreurs.items() if k in gardes},
+    )
+
+
+def terrain_v2_calorelle(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_calorelle (ADR 0015, point 1) : ses tâches, leurs gestes en YAML et leurs compléments,
+    dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_calorelle",
+        dossier_du_jeu("v2_calorelle"),
+        "calorelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
+def terrain_v2_calorelle_longues(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_calorelle_longues (ADR 0015, point 1) : les tâches longues de Calorelle, rangées de
+    même, dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_calorelle_longues",
+        dossier_du_jeu("v2_calorelle_longues"),
+        "calorelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
+def terrain_v2_domivelle(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_domivelle (ADR 0015, point 1) : ses tâches, leurs gestes en YAML et leurs compléments,
+    dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_domivelle",
+        dossier_du_jeu("v2_domivelle"),
+        "domivelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
+def terrain_v2_domivelle_longues(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_domivelle_longues (ADR 0015, point 1) : les tâches longues de Domivelle, rangées de
+    même, dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_domivelle_longues",
+        dossier_du_jeu("v2_domivelle_longues"),
+        "domivelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
+def terrain_v2_negovelle(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_negovelle (ADR 0015, point 1) : ses tâches, leurs gestes en YAML et leurs compléments,
+    dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_negovelle",
+        dossier_du_jeu("v2_negovelle"),
+        "negovelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
+def terrain_v2_negovelle_longues(
+    dossier: Path | None = None, gardien: Path | None = None, version: str | None = None
+) -> Terrain:
+    """Le jeu v2_negovelle_longues (ADR 0015, point 1) : les tâches longues de Négovelle, rangées de
+    même, dans l'état que les tâches du jeu partagent."""
+    return terrain_d_un_jeu_v2(
+        "v2_negovelle_longues",
+        dossier_du_jeu("v2_negovelle_longues"),
+        "negovelle",
+        dossier_etat=dossier,
+        gardien=gardien,
+        version=version,
+    )
+
+
 TERRAINS: dict[str, Callable[[], Terrain]] = {
     "jouet": terrain_jouet,
     "pme": terrain_pme,
@@ -361,17 +353,13 @@ TERRAINS: dict[str, Callable[[], Terrain]] = {
     "dure": terrain_dure,
     "dure_v2": terrain_dure_v2,
     "dure_cachees": terrain_dure_cachees,
-    "domivelle": terrain_domivelle,
-    "domivelle_dure": terrain_domivelle_dure,
-    "domivelle_dure_v2": terrain_domivelle_dure_v2,
-    "domivelle_cachees": terrain_domivelle_cachees,
-    "domivelle_dure_cachees": terrain_domivelle_dure_cachees,
-    "negovelle": terrain_negovelle,
-    "negovelle_dure": terrain_negovelle_dure,
-    "negovelle_dure_v2": terrain_negovelle_dure_v2,
-    "negovelle_cachees": terrain_negovelle_cachees,
-    "negovelle_dure_cachees": terrain_negovelle_dure_cachees,
     "gabarit": terrain_gabarit,
+    "v2_calorelle": terrain_v2_calorelle,
+    "v2_calorelle_longues": terrain_v2_calorelle_longues,
+    "v2_domivelle": terrain_v2_domivelle,
+    "v2_domivelle_longues": terrain_v2_domivelle_longues,
+    "v2_negovelle": terrain_v2_negovelle,
+    "v2_negovelle_longues": terrain_v2_negovelle_longues,
 }
 
 
@@ -399,7 +387,9 @@ def _atomes(valeur: object, cle: str | None = None) -> list[tuple[str | None, st
     return [(cle, valeur)] if isinstance(valeur, str) else []
 
 
-def ce_que_le_temoin_n_a_pas_vu(tache: Tache, actions: Actions, dossier: Path) -> list[str]:
+def ce_que_le_temoin_n_a_pas_vu(
+    tache: Tache, actions: Actions, dossier: Path, complements: Path | None = None
+) -> list[str]:
     """Les arguments du témoin parfait que ni l'énoncé ni une sortie d'outil antérieure ne lui ont
     montrés (JOURNAL, entrée 100). Le budget d'une tâche suit les étapes de son témoin : un témoin
     qui sait d'avance un code client, un nom de fichier ou un code du tarif fait un budget trop court.
@@ -408,8 +398,9 @@ def ce_que_le_temoin_n_a_pas_vu(tache: Tache, actions: Actions, dossier: Path) -
     dossiers, commun/ et l'annuaire, les boîtes et leurs courriels. Un chemin est vu quand chacune de
     ses parties l'a été. Les nombres (quantités, taux, durées) ne sont pas regardés : trop courts
     pour être cherchés dans les sorties (relecture de la tranche 5, B1). Le témoin joue sur un état
-    frais, dans dossier."""
-    environnement = EnvironnementPME(tache.etat_initial, dossier, societe=societe_de(tache))
+    frais, dans dossier. complements : un dossier de brouillons où chercher d'abord le complément de
+    la tâche, pour une tâche tout juste écrite (09_outillage/scripts/verifier_tache.py)."""
+    environnement = EnvironnementPME(tache.etat_initial, dossier, societe=societe_de(tache), complements=complements)
     manquants: list[str] = []
     try:
         environnement.ouvrir(tache)
@@ -543,7 +534,7 @@ class TemoinInerte(Temoin):
 
 
 class TemoinTricheur(Temoin):
-    """Joue une triche écrite à la main (solutions_pme.TRICHEURS_PME). Attendu : 0 %."""
+    """Joue une triche écrite à la main (solutions_calorelle.TRICHEURS_PME). Attendu : 0 %."""
 
     taux_attendu = 0.0
 
@@ -667,11 +658,14 @@ def _ouvrir_poste(rangs: Any, travail: Path | None) -> None:
 
 
 def _un_passage(nom: str, rang: int, dossier_runs: Path | None) -> tuple[str, int, Path, Resume]:
-    """Un témoin sur un terrain, dans l'état de travail de ce processus ; le juge rejoué sur la PME."""
+    """Un témoin sur un terrain, dans l'état de travail de ce processus ; le juge rejoué sur la PME
+    et sur les jeux de la v2."""
     fabrique = cast(Callable[..., Terrain], TERRAINS[nom])
     terrain = fabrique() if nom == "jouet" or _poste is None else fabrique(dossier=_poste)
     temoin = temoins(terrain)[rang]
-    dossier, resume = passer(temoin, dossier_runs, juge=juge_rejoue() if nom == "pme" else None)
+    dossier, resume = passer(
+        temoin, dossier_runs, juge=juge_rejoue() if nom == "pme" or nom.startswith("v2_") else None
+    )
     return nom, rang, dossier, resume
 
 
@@ -786,7 +780,7 @@ def empreinte_du_code(racine: Path | None = None) -> str | None:
     for ligne in sorted(arbre.stdout.decode("utf-8", "surrogateescape").splitlines()):
         if not ligne.split("\t", 1)[-1].startswith(HORS_DES_TEMOINS):
             empreinte.update(ligne.encode("utf-8", "surrogateescape") + b"\n")
-    prive = racine / "07_taches" / "prive"
+    prive = dossier_prive(racine)
     if prive.is_dir():
         for chemin in sorted(p for p in prive.rglob("*") if p.is_file()):
             empreinte.update(hashlib.sha256(str(chemin.relative_to(prive)).encode()).digest())

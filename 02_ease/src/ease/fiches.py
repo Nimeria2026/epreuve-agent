@@ -17,6 +17,7 @@ from pydantic import BaseModel
 from ease.chargement import ContratInvalide, ecarts_schema, ecarts_utc, lire_donnees, valider_modele
 from ease.contrats.fiche_candidat import FicheCandidat
 from ease.contrats.fiche_de_run import FicheDeRun, SimulateurDuRun
+from ease.contrats.resultat_epreuve import ResultatEpreuve
 from ease.contrats.resultat_execution import ResultatExecution
 from ease.contrats.sortie_candidat import SortieCandidat
 from ease.contrats.tache import Tache
@@ -58,6 +59,23 @@ def regles_fiche_de_run(fiche: FicheDeRun) -> list[str]:
         erreurs.append("configuration/modeles : deux modèles portent le même rôle")
     if fiche.banc_public is not None:
         erreurs += _regles_simulateur(fiche.banc_public.simulateur, fiche.statut)
+    if fiche.jeu_epreuves is not None:
+        erreurs += _regles_jeu_epreuves(fiche)
+    return erreurs
+
+
+def _regles_jeu_epreuves(fiche: FicheDeRun) -> list[str]:
+    """Un run d'épreuves ne joue que leurs séquences et leurs bilans, chacun dans une seule épreuve."""
+    assert fiche.jeu_epreuves is not None
+    erreurs: list[str] = []
+    noms = [e.identifiant for e in fiche.jeu_epreuves.epreuves]
+    if len(noms) != len(set(noms)):
+        erreurs.append("jeu_epreuves/epreuves : une épreuve figure deux fois")
+    des_epreuves = [t for e in fiche.jeu_epreuves.epreuves for t in [*e.sequences, *([e.bilan] if e.bilan else [])]]
+    if len(des_epreuves) != len(set(des_epreuves)):
+        erreurs.append("jeu_epreuves/epreuves : une tâche sert à deux épreuves, ou deux fois à la même")
+    if sorted(des_epreuves) != sorted(t.identifiant for t in fiche.jeu_taches.taches):
+        erreurs.append("jeu_taches : un run d'épreuves joue leurs séquences et leurs bilans, ni plus ni moins")
     return erreurs
 
 
@@ -127,6 +145,40 @@ def regles_resultat(resultat: ResultatExecution) -> list[str]:
 def lire_resultat(chemin: Path) -> ResultatExecution:
     """Lit un résultat d'exécution, ou lève ContratInvalide avec tous les écarts."""
     return _lire(chemin, "resultat_execution", ResultatExecution, regles_resultat)
+
+
+# ------------------------------------------------------------------- résultat d'épreuve
+
+
+def regles_resultat_epreuve(resultat: ResultatEpreuve) -> list[str]:
+    """Règles que le schéma du résultat d'épreuve ne sait pas exprimer ; que reussie s'accorde avec
+    les résultats des séquences se vérifie à leur lecture (ease.epreuves.lire_resultats_epreuves)."""
+    erreurs: list[str] = []
+    premiere = resultat.sequences[0]
+    if premiere.cas or premiere.arrivees:
+        erreurs.append("sequences/1 : la première séquence part sans arrivée")
+    taches = [s.tache for s in resultat.sequences]
+    if len(taches) != len(set(taches)):
+        erreurs.append("sequences : une tâche ne se joue qu'une fois par épreuve")
+    if resultat.erreur_technique and (resultat.reussie or resultat.bilan is not None or resultat.plafond_atteint):
+        erreurs.append("erreur_technique : une épreuve interrompue n'est pas réussie et n'a pas de bilan")
+    if resultat.plafond_atteint and resultat.reussie:
+        erreurs.append("plafond_atteint : une épreuve arrêtée par son plafond de coût n'est pas réussie")
+    if resultat.bilan is not None:
+        numeros = [c.numero for c in resultat.bilan]
+        if numeros != list(range(1, len(numeros) + 1)):
+            erreurs.append("bilan : les numéros doivent aller de 1 à n, dans l'ordre")
+        somme = math.fsum(c.poids for c in resultat.bilan)
+        if not math.isclose(somme, 1.0, abs_tol=TOLERANCE):
+            erreurs.append(f"bilan : la somme des poids vaut {somme:g}, elle doit valoir 1")
+        if resultat.reussie and any(c.score < 1 for c in resultat.bilan):
+            erreurs.append("reussie : une épreuve réussie a chaque contrôle du bilan à son score plein")
+    return erreurs
+
+
+def lire_resultat_epreuve(chemin: Path) -> ResultatEpreuve:
+    """Lit un résultat d'épreuve, ou lève ContratInvalide avec tous les écarts."""
+    return _lire(chemin, "resultat_epreuve", ResultatEpreuve, regles_resultat_epreuve)
 
 
 def coherence_resultat(resultat: ResultatExecution, tache: Tache) -> list[str]:

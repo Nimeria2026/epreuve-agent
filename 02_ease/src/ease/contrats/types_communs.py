@@ -44,7 +44,7 @@ class TypeCommun(BaseModel):
 
 class TypesCommuns(BaseModel):
     """
-    Le catalogue du socle commun (07_taches/public/types_communs.yaml ; JOURNAL, cent-cinquante-quatrième entrée ; 00_docs/sources/2026-10-15_cadrage_socle_commun.md) : les types de tâches que toute entreprise rencontre, écrits une fois. Chaque société en a au moins une instance, écrite avec ses données et mesurée chez elle ; une tâche dit son type dans son classement (type_commun), et le catalogue ne liste pas les tâches.
+    Le catalogue du socle commun (07_societes/commun/types_communs.yaml ; JOURNAL, cent-cinquante-quatrième entrée ; 00_docs/sources/2026-10-15_cadrage_socle_commun.md) : les types de tâches que toute entreprise rencontre, écrits une fois. Chaque société en a au moins une instance, écrite avec ses données et mesurée chez elle ; une tâche dit son type dans son classement (type_commun), et le catalogue ne liste pas les tâches.
     """
 
     model_config = ConfigDict(

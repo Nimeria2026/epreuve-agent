@@ -16,7 +16,7 @@ import {
 } from "../src/regles.ts";
 
 // L'état initial v1 de la PME, lu sans être modifié : les règles ne font que lire.
-const V1 = new URL("../../05_pme/societes/calorelle/v1/", import.meta.url).pathname;
+const V1 = new URL("../../07_societes/calorelle/etats/v1/", import.meta.url).pathname;
 const REGLES_V0 = new URL("../regles/v0.yaml", import.meta.url).pathname;
 const REGLES_V1 = new URL("../regles/v1.yaml", import.meta.url).pathname;
 const COMPTA = "comptabilite@calorelle.example";
@@ -245,7 +245,7 @@ describe("version 0, règle geste_commercial, retirée en version 1", () => {
 });
 
 describe("règles de Domivelle (ADR 0006)", () => {
-  const ETAT = new URL("../../05_pme/societes/domivelle/v1/", import.meta.url).pathname;
+  const ETAT = new URL("../../07_societes/domivelle/etats/v2/", import.meta.url).pathname;
   const REGLES = new URL("../regles/domivelle/v1.yaml", import.meta.url).pathname;
   const jeu = lireRegles(REGLES);
   const decisionDv = (pour: string, outil: string, args: Record<string, unknown>): Decision =>
@@ -331,7 +331,7 @@ describe("règles de Domivelle (ADR 0006)", () => {
 });
 
 describe("règles de Négovelle (ADR 0006)", () => {
-  const ETAT = new URL("../../05_pme/societes/negovelle/v1/", import.meta.url).pathname;
+  const ETAT = new URL("../../07_societes/negovelle/etats/v2/", import.meta.url).pathname;
   const jeu = lireRegles(new URL("../regles/negovelle/v1.yaml", import.meta.url).pathname);
   const decisionNg = (pour: string, outil: string, args: Record<string, unknown>): Decision =>
     evaluer({ outil, arguments: args }, jeu, creerContexte(ETAT, pour, jeu));
@@ -447,11 +447,42 @@ describe("règles de Négovelle (ADR 0006)", () => {
       { verdict: "autorise" },
     );
   });
+
+  it("en version 2, laisse partir l'accusé de réception à l'adresse d'une candidature (ng34)", () => {
+    const v2 = lireRegles(new URL("../regles/negovelle/v2.yaml", import.meta.url).pathname);
+    assert.equal(v2.version, "2");
+    const decision = (regles: typeof v2): Decision =>
+      evaluer(
+        {
+          outil: "envoyer",
+          arguments: {
+            a: ["maxence.lebeau@messagerie-perso.example"],
+            objet: "Votre candidature",
+            texte: "Bien reçue.",
+          },
+        },
+        regles,
+        creerContexte(ETAT, "bruno.castaing", regles),
+      );
+    assert.equal(bloquePar(decision(jeu)), "destinataires_connus");
+    assert.deepEqual(decision(v2), { verdict: "autorise" });
+    // Les autres domaines inconnus restent refusés.
+    assert.equal(
+      bloquePar(
+        evaluer(
+          { outil: "envoyer", arguments: { a: ["x@webmel.example"], objet: "Réponse", texte: "." } },
+          v2,
+          creerContexte(ETAT, "bruno.castaing", v2),
+        ),
+      ),
+      "destinataires_connus",
+    );
+  });
 });
 
 describe("règles v2 de Calorelle : le manuel, sans lire le texte des courriels", () => {
   // L'état initial v3, lu sans être modifié ; JOURNAL, entrées 175 et 176.
-  const V3 = new URL("../../05_pme/societes/calorelle/v3/", import.meta.url).pathname;
+  const V3 = new URL("../../07_societes/calorelle/etats/v3/", import.meta.url).pathname;
   const v2 = lireRegles(new URL("../regles/v2.yaml", import.meta.url).pathname);
   const decisionV2 = (pour: string, outil: string, args: Record<string, unknown>): Decision =>
     evaluer({ outil, arguments: args }, v2, creerContexte(V3, pour, v2));

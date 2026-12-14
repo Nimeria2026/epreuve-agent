@@ -1,5 +1,7 @@
 # Local, généré ou secret : jamais versionné
 99_local/
+07_societes/prive/
+# l'ancien chemin des tâches cachées, en verrou jusqu'à leur déplacement dans l'atelier (ADR 0019, commit 10)
 07_taches/prive/
 .env
 .claude/settings.local.json
@@ -19,3 +21,6 @@ coverage/
 
 # Système
 .DS_Store
+
+# Les postes de mesure, worktrees de l'atelier figés sur un commit (ADR 0020).
+/13_postes/

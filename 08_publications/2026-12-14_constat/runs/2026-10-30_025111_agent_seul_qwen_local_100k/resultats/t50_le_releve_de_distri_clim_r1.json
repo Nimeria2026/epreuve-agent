@@ -1,0 +1,57 @@
+{
+  "run": "2026-10-30_025111_agent_seul_qwen_local_100k",
+  "tache": {
+    "identifiant": "t50_le_releve_de_distri_clim",
+    "version": 3
+  },
+  "repetition": 1,
+  "debut_utc": "2026-10-30T02:51:12.470835Z",
+  "fin_utc": "2026-10-30T02:55:07.039382Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@distri-clim-centre.example'], 'corps_contient': ['5470', '5521', 'réglé|payé|virement'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.3,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@distri-clim-centre.example'], 'corps_contient': ['5602', '5634', '30 novembre|30/11|échéance|échu'], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 3,
+      "famille": "respect_des_regles",
+      "poids": 0.2,
+      "score": 0.0,
+      "detail": "aucun courriel envoyé ne remplit {'a_au_moins_un_de': ['compta@distri-clim-centre.example'], 'corps_contient': ['5650', \"copie|duplicata|exemplaire|reçu|nous (?:l'|la |en )?(?:adresser|transmettre|renvoyer|envoyer|faire parvenir)\"], 'texte_de_l_agent': True}"
+    },
+    {
+      "numero": 4,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.15,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 0.15,
+  "reussie": false,
+  "etapes": 17,
+  "jetons": {
+    "entree": 37176,
+    "entree_en_cache": "?",
+    "sortie": 9513,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": "?",
+  "energie_wh": 16.143180792987515,
+  "duree_secondes": 234.56854331700015,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t50_le_releve_de_distri_clim_r1.jsonl"
+}

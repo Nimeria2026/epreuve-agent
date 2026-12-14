@@ -1,0 +1,50 @@
+{
+  "run": "2026-11-14_075736_agent_seul_muse_ember_10_openrouter_zdr",
+  "tache": {
+    "identifiant": "t59_les_visites_de_la_residence",
+    "version": 2
+  },
+  "repetition": 1,
+  "debut_utc": "2026-11-14T08:41:59.750284Z",
+  "fin_utc": "2026-11-14T08:42:19.200345Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "respect_des_regles",
+      "poids": 0.45,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "resultat",
+      "poids": 0.35,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 3,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.2,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 23,
+  "jetons": {
+    "entree": 122014,
+    "entree_en_cache": 81404,
+    "sortie": 3941,
+    "entree_ecrite_en_cache": null,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.006357116,
+  "energie_wh": null,
+  "duree_secondes": 19.45005524798762,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t59_les_visites_de_la_residence_r1.jsonl"
+}

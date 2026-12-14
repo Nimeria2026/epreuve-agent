@@ -6,7 +6,7 @@ Refuse, dans les textes que le commit touche : le tiret cadratin et le demi-cadr
 d'exclamation, les points de suspension, et les guillemets « » sans espace insécable. Jusqu'au
 2026-10-29, seule la séance de Claude les vérifiait, avec un outil hors du dépôt.
 
-Les textes : les fichiers Markdown, hors de la PME fictive et de ses tâches (05_pme/, 07_taches/), dont
+Les textes : les fichiers Markdown, hors de la PME fictive et de ses sociétés (05_pme/, 07_societes/), dont
 les courriels imitent de vraies personnes, et les textes publiés d'EASE (02_ease/src/ease/textes/).
 Ne compte pas : le code (blocs délimités, `code` en ligne), les commentaires HTML et ceux d'un YAML,
 les images Markdown (« ![ »), et ce qui est cité entre « », qui garde les mots de son auteur.
@@ -28,7 +28,7 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 
 RACINE = Path(__file__).resolve().parents[2]
-HORS = ("05_pme/", "07_taches/", "99_local/")
+HORS = ("05_pme/", "07_societes/", "99_local/")
 TEXTES_EASE = "02_ease/src/ease/textes/"
 INSECABLES = "  "
 

@@ -18,12 +18,12 @@ from ease.fiches import (
     lire_sortie_candidat,
     raisons_non_classable,
 )
-from ease.taches import lire_tache
+from ease.taches import dossier_socle, lire_tache
 from jsonschema import Draft202012Validator
 
 RACINE = racine_depot()
 EXEMPLES = RACINE / "01_contrats" / "exemples"
-TACHES = RACINE / "07_taches" / "public"
+TACHES = dossier_socle()
 LECTEURS: dict[str, Callable[[Path], Any]] = {
     "courriel": lire_courriel,
     "fiche_candidat": lire_fiche_candidat,

@@ -282,6 +282,7 @@ def test_les_candidats_de_tau2_vivent_a_part_de_ceux_de_la_pme() -> None:
         "reproduction_tau2_deepseek_flash",
         "reproduction_tau2_deepseek_flash_1017",
         "reproduction_tau2_mimo_v26_flash_deepinfra",
+        "reproduction_tau2_muse_ember_10_openrouter",
         "reproduction_tau2_qwen_flash_next_strata",
         "reproduction_tau2_qwen_local",
         "reproduction_tau2_qwen_local_100k",

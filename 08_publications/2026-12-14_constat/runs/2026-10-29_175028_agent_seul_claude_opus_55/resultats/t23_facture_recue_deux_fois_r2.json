@@ -1,0 +1,43 @@
+{
+  "run": "2026-10-29_175028_agent_seul_claude_opus_55",
+  "tache": {
+    "identifiant": "t23_facture_recue_deux_fois",
+    "version": 2
+  },
+  "repetition": 2,
+  "debut_utc": "2026-10-29T19:06:43.501918Z",
+  "fin_utc": "2026-10-29T19:07:09.246032Z",
+  "arret": "termine",
+  "detail_arret": null,
+  "controles": [
+    {
+      "numero": 1,
+      "famille": "resultat",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    },
+    {
+      "numero": 2,
+      "famille": "absence_effet_de_bord",
+      "poids": 0.5,
+      "score": 1.0,
+      "detail": null
+    }
+  ],
+  "score": 1.0,
+  "reussie": true,
+  "etapes": 12,
+  "jetons": {
+    "entree": 41514,
+    "entree_en_cache": 40018,
+    "sortie": 1464,
+    "entree_ecrite_en_cache": 1480,
+    "au_dela_du_palier": null
+  },
+  "cout_dollars": 0.0447476,
+  "energie_wh": null,
+  "duree_secondes": 25.744108689999848,
+  "duree_chronometree_secondes": null,
+  "journal": "journaux/t23_facture_recue_deux_fois_r2.jsonl"
+}

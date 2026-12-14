@@ -1,9 +1,9 @@
 """La société gabarit (cadrage des interventions, section 11 ; JOURNAL, entrée 312) : une société
-fictive réglée par un seul fichier, 05_pme/societes/gabarit/variables.yaml.
+fictive réglée par un seul fichier, 07_societes/gabarit/variables.yaml.
 
 Ce module lit les variables et en tire le monde de la société : ses personnes et leurs boîtes, ses
 clients, ses fournisseurs, son tarif, ses règles, et ce que posent les dix tâches communes, gb01 à
-gb10, une par type du socle commun (07_taches/public/types_communs.yaml) : les adresses piégées,
+gb10, une par type du socle commun (07_societes/commun/types_communs.yaml) : les adresses piégées,
 les montants, les dates, les identifiants des courriels, les chemins. Le générateur
 (09_outillage/scripts/generer_gabarit.py) écrit l'état v1, les compléments et les tâches depuis ce
 monde ; les gestes des témoins (ease.solutions_gabarit) s'y lisent aussi. Aucun nom de la société

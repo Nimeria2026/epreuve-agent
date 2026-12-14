@@ -13,14 +13,14 @@ Ouvert à l'étape 6, le 2026-10-08 ; décisions dans `00_docs/sources/2026-10-0
 
 Depuis la racine du dépôt, après `make installer` :
 
-    uv run --all-packages python -m eke --etat 05_pme/societes/calorelle/v3 --pour patrick.roux
+    uv run --all-packages python -m eke --etat 07_societes/calorelle/etats/v3 --pour patrick.roux
 
 Le serveur attend un client MCP sur son entrée standard, comme les services de la PME ; il ne
 garde rien en mémoire et relit le fichier à chaque appel. Code de sortie 2 si la personne n'est
 pas dans l'organigramme.
 
 Dans la PME, EASE ou le gardien lancent EKE ainsi pour les seules tâches qui déclarent le service
-`eke`, celles du jeu « documents » (`07_taches/public/documents/`) ; les tâches du banc ne le
+`eke`, celles du jeu « documents » (`07_societes/calorelle/taches_v1/documents/`) ; les tâches du banc ne le
 voient pas (décision d'Alexandre du 2026-10-10, journal de l'étape 6, vingt-quatrième entrée).
 
 ## Outils
