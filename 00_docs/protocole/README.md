@@ -24,6 +24,9 @@ aucun chiffre publié n'en change. C'est la version du constat de décembre 2026
 Le 2026-12-03, avant cette étiquette, deux règles s'y ajoutent : les tâches de la version 1 sont
 figées, et le constat présente à part les modèles appelés par API et les modèles locaux (journal
 public, entrée 8).
+Le 2026-12-14, après la pose de cette étiquette, une phrase de la partie 6 se corrige : elle disait
+que les scores publiés tombent dans nos fourchettes, ce que l'instantané du jour dément pour DeepSeek
+1017. La méthode ne change pas, aucun chiffre publié non plus (journal public, entrée 9).
 
 ## 1. En une page
 
@@ -462,7 +465,9 @@ essais y était coupé par le contexte, le calcul s'arrêterait (`contexte_plus_
 
 Ce contrôle juge le banc, pas un modèle : il dit que notre harnais, notre format d'outils et notre
 simulateur reproduisent le banc des autres. Il repose sur les modèles dont le score publié porte un
-écart type ; leurs scores tombent dans nos fourchettes. Un score publié sans écart type ne dit pas
+écart type ; jusqu'en novembre 2026, leurs scores tombaient dans nos fourchettes. Dans l'instantané
+du 14 décembre 2026, celui de DeepSeek 1017, 73,3 % à 1,6 point près, sort de la nôtre, 76,3 à
+85,9 % ; les cinq autres y restent (journal public, entrée 9). Un score publié sans écart type ne dit pas
 sa marge, et il bouge : celui de DeepSeek 1017 valait 77,3 % le 21 octobre, 73,3 % le 26. Un score
 publié qui sort de notre fourchette se dit dans le constat, avec sa date. Le jour d'une
 publication, les scores publiés se gardent dans le dépôt, en instantané daté d'OpenRouter (JSON,
